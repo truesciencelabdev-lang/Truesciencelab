@@ -1,0 +1,278 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #111518;
+  --trl-ink: #111518;
+  --trl-navy: #0a1930;
+  --trl-muted: #55606e;
+  --trl-hair: rgba(17, 21, 24, 0.08);
+  --trl-teal: #2ee6b8;
+  --trl-teal-dark: #0f3d33;
+  --trl-mint: #e3fbf4;
+  --trl-sky: #cbe5fc;
+  --trl-lavender: #e8e5ff;
+  --trl-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --trl-spring: cubic-bezier(0.3, 1.45, 0.5, 1);
+  --trl-wash: linear-gradient(
+    180deg,
+    rgba(227, 251, 244, 0.62) 0%,
+    rgba(203, 229, 252, 0.52) 55%,
+    rgba(232, 229, 255, 0.42) 100%
+  );
+  --trl-wash-x: linear-gradient(
+    105deg,
+    rgba(232, 229, 255, 0.72) 0%,
+    rgba(203, 229, 252, 0.72) 50%,
+    rgba(227, 251, 244, 0.88) 100%
+  );
+  --trl-night:
+    radial-gradient(110% 130% at 10% -15%, rgba(46, 230, 184, 0.16) 0%, transparent 52%),
+    radial-gradient(90% 120% at 92% 115%, rgba(75, 47, 143, 0.32) 0%, transparent 58%),
+    linear-gradient(180deg, #0d1f3f 0%, #0a1930 100%);
+}
+
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+  color: var(--foreground);
+  background: var(--background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-reverse 34s linear infinite;
+}
+
+/* Shared liquid-glass & soft clinical surface system */
+.trl-wash-page {
+  background:
+    radial-gradient(700px 320px at 88% 0%, rgba(227, 251, 244, 0.85) 0%, transparent 65%),
+    linear-gradient(
+      105deg,
+      rgba(232, 229, 255, 0.48) 0%,
+      rgba(203, 229, 252, 0.42) 48%,
+      rgba(255, 255, 255, 0.96) 100%
+    );
+}
+
+.trl-wash-band {
+  background: var(--trl-wash);
+}
+
+.trl-wash-x {
+  background: var(--trl-wash-x);
+}
+
+.trl-night-surface {
+  background: var(--trl-night);
+}
+
+.trl-glass-nav {
+  background: rgba(255, 255, 255, 0.74);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.88),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -8px 16px -12px rgba(45, 72, 128, 0.16),
+    0 12px 32px -12px rgba(10, 25, 48, 0.16),
+    0 0 0 0.5px rgba(17, 21, 24, 0.08);
+}
+
+.trl-card {
+  background: #ffffff;
+  box-shadow:
+    0 0 0 0.5px rgba(28, 40, 84, 0.12),
+    0 14px 30px -18px rgba(28, 40, 84, 0.22);
+}
+
+.trl-pill {
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  transition: transform 0.22s var(--trl-spring), background-color 0.2s var(--trl-ease),
+    color 0.2s var(--trl-ease), box-shadow 0.2s var(--trl-ease);
+}
+
+.trl-pill:active {
+  transform: scale(0.97);
+}
+
+@keyframes trlVialDrift {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) rotate(-14deg);
+  }
+  28% {
+    transform: translate3d(3px, -8px, 0px) rotate(-11.8deg);
+  }
+  58% {
+    transform: translate3d(-2px, -3px, 0px) rotate(-15.2deg);
+  }
+  82% {
+    transform: translate3d(2px, 5px, 0px) rotate(-12.8deg);
+  }
+}
+
+.trl-vial-drift {
+  animation: trlVialDrift 5.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .trl-glass-nav {
+    background: #ffffff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+.stroke-text {
+  -webkit-text-stroke: 1px #71717a;
+  color: transparent;
+}
+
+/* Organic subtle floating frequency animations for product cards */
+@keyframes floatSubtle0 {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes floatSubtle1 {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(6px); }
+}
+@keyframes floatSubtle2 {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes floatSubtle3 {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(7px); }
+}
+
+.float-card-0 {
+  animation: floatSubtle0 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+.float-card-1 {
+  animation: floatSubtle1 4.8s ease-in-out infinite 0.6s;
+  will-change: transform;
+}
+.float-card-2 {
+  animation: floatSubtle2 4.4s ease-in-out infinite 1.2s;
+  will-change: transform;
+}
+.float-card-3 {
+  animation: floatSubtle3 5.0s ease-in-out infinite 1.8s;
+  will-change: transform;
+}
+
+/* Dark glass input autofill styling */
+.dark-glass-input:-webkit-autofill,
+.dark-glass-input:-webkit-autofill:hover,
+.dark-glass-input:-webkit-autofill:focus,
+.dark-glass-input:-webkit-autofill:active {
+  -webkit-text-fill-color: #ffffff !important;
+  -webkit-box-shadow: 0 0 0px 1000px rgba(22, 26, 28, 0.95) inset !important;
+  box-shadow: 0 0 0px 1000px rgba(22, 26, 28, 0.95) inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+
+/* Payload admin (/pb-console): its `.collection-list .table` rule sets
+   `max-width: unset` plus a negative-margin full-bleed width, meant for desktop
+   edge-to-edge rows. On narrow viewports there's no room for that bleed, so it
+   drags the whole table past `.table-wrap`'s bounds instead of staying inside its
+   scroll boundary, and the overflow escapes all the way out to the page. Dropping
+   the bleed keeps the table inside `.table-wrap`, which is then free to actually
+   scroll horizontally on its own with the sidebar/header staying put. */
+.collection-list .table {
+  width: 100%;
+  max-width: 100%;
+  left: 0;
+  padding-left: 0;
+}
+.table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Normal container sizing replaces legacy zoom: 1.1 */
+.shop-laptop-zoom {
+  width: 100%;
+}
+
+/* Blog article TOC: Fixed on the left middle of the screen while main contents scroll */
+@media (min-width: 768px) {
+  .blog-toc-sticky-center {
+    position: -webkit-sticky;
+    position: sticky;
+    top: max(84px, calc(50vh - 220px));
+    z-index: 20;
+    align-self: flex-start;
+  }
+}
+
+/* Honour the OS "reduce motion" preference across the whole site. This covers every CSS
+   transition, animation and smooth scroll. GSAP tweens are set inline and are NOT reachable
+   from here, so each GSAP block checks matchMedia separately (see HomeClient). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
