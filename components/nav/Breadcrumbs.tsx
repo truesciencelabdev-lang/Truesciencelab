@@ -15,13 +15,13 @@ interface BreadcrumbsProps {
 }
 
 /**
- * Universal TRL Research Breadcrumb Navigation Component.
+ * Universal True Science Lab Breadcrumb Navigation Component.
  * Minimalist uppercase editorial trail: HOME > SECTION > PAGE.
  */
 export default function Breadcrumbs({
   items,
   className = "",
-  theme = "dark",
+  theme = "light",
 }: BreadcrumbsProps) {
   if (!items || items.length === 0) return null;
 
@@ -30,12 +30,12 @@ export default function Breadcrumbs({
   return (
     <nav
       aria-label="Breadcrumb"
-      className={`font-caviar ${className}`}
+      className={`font-sans ${className}`}
     >
       <ol
         role="list"
-        className={`flex flex-wrap items-center gap-2 text-[10px] sm:text-[11px] uppercase tracking-[0.14em] ${
-          isDark ? "text-white/65" : "text-slate-400"
+        className={`flex flex-wrap items-center gap-2 text-[11px] sm:text-xs uppercase tracking-[0.12em] ${
+          isDark ? "text-white/65" : "text-trl-muted"
         }`}
       >
         {items.map((item, index) => {
@@ -46,7 +46,7 @@ export default function Breadcrumbs({
               {index > 0 && (
                 <span
                   aria-hidden="true"
-                  className={isDark ? "text-white/40" : "text-[#A1A1AA]"}
+                  className={isDark ? "text-white/40" : "text-trl-black/30"}
                 >
                   &gt;
                 </span>
@@ -56,7 +56,7 @@ export default function Breadcrumbs({
                 <span
                   aria-current={isLast ? "page" : undefined}
                   className={`font-semibold truncate max-w-[240px] sm:max-w-none ${
-                    isDark ? "text-white" : "text-white"
+                    isDark ? "text-white" : "text-trl-black"
                   }`}
                 >
                   {item.label}
@@ -65,7 +65,7 @@ export default function Breadcrumbs({
                 <Link
                   href={item.href}
                   className={`transition-colors truncate max-w-[180px] sm:max-w-none ${
-                    isDark ? "hover:text-white" : "hover:text-white"
+                    isDark ? "hover:text-white" : "hover:text-trl-black"
                   }`}
                 >
                   {item.label}

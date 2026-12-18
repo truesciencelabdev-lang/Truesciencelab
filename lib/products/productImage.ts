@@ -11,7 +11,7 @@
  * resolves in this order:
  *
  *   1. A stored image from Payload/Media, IF it is not a known PTBL asset.  <-- future uploads
- *   2. An TRL Research asset whose label has been visually verified to match
+ *   2. An True Science Lab asset whose label has been visually verified to match
  *      this exact product identity AND dosage.
  *   3. The neutral placeholder.
  *
@@ -71,7 +71,7 @@ const BLOCKED_IMAGE_BASENAMES: ReadonlySet<string> = new Set([
   // Named "placeholder" but actually a PTBL Retatrutide vial — a trap for future work
   "product-placeholder.webp",
   "product-placeholder-400x400.webp",
-  // Legacy Amino Based shelf vials (replaced by TRL Research studio vials)
+  // Legacy Amino Based shelf vials (replaced by True Science Lab studio vials)
   "shelf_vial_bpc157.png",
   "shelf_vial_tb500.png",
   "shelf_vial_glp1trz.png",
@@ -92,9 +92,9 @@ const BLOCKED_IMAGE_STEMS: ReadonlySet<string> = new Set(
 );
 
 /**
- * Escape hatch for genuinely new TRL Research uploads. A filename beginning with `amino-` is
+ * Escape hatch for genuinely new True Science Lab uploads. A filename beginning with `amino-` is
  * always allowed, even if the rest of the name collides with a blocked stem. Use this prefix
- * when uploading TRL Research photography for a product that PTBL also sold
+ * when uploading True Science Lab photography for a product that PTBL also sold
  * (e.g. `amino-retatrutide-10mg.webp`).
  */
 const ALWAYS_ALLOWED_PREFIX = "amino-";
@@ -125,7 +125,7 @@ export function isBlockedProductImage(url: string | null | undefined): boolean {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Verified TRL Research assets
+// Verified True Science Lab assets
 // ---------------------------------------------------------------------------------------------
 
 /**
@@ -157,37 +157,37 @@ const VERIFIED_PRODUCT_IMAGES: readonly VerifiedProductImage[] = [
     identity: "bpc157",
     dosage: "10mg",
     asset: "/assets/brand/trl-bpc157-vial.jpg",
-    labelText: "TRL Research — BPC-157 10 mg",
+    labelText: "True Science Lab — BPC-157 10 mg",
   },
   {
     identity: "tb500",
     dosage: "10mg",
     asset: "/assets/brand/trl-tb500-vial.jpg",
-    labelText: "TRL Research — TB-500 10 mg",
+    labelText: "True Science Lab — TB-500 10 mg",
   },
   {
     identity: "glp1trz",
     dosage: "10mg",
     asset: "/assets/brand/trl-glp1trz-vial.jpg",
-    labelText: "TRL Research — GLP-1TRZ 10 mg",
+    labelText: "True Science Lab — GLP-1TRZ 10 mg",
   },
   {
     identity: "glp3rta",
     dosage: "10mg",
     asset: "/assets/brand/trl-glp3rta-vial.jpg",
-    labelText: "TRL Research — GLP-3RTA 10 mg",
+    labelText: "True Science Lab — GLP-3RTA 10 mg",
   },
   {
     identity: "semaglutide",
     dosage: "10mg",
     asset: "/assets/brand/trl-semaglutide-vial.jpg",
-    labelText: "TRL Research — SEMAGLUTIDE 10 mg",
+    labelText: "True Science Lab — SEMAGLUTIDE 10 mg",
   },
   {
     identity: "retatrutide",
     dosage: "10mg",
     asset: "/assets/brand/trl-retatrutide-vial.png",
-    labelText: "TRL Research — RETATRUTIDE 10 mg",
+    labelText: "True Science Lab — RETATRUTIDE 10 mg",
   },
 ];
 
@@ -215,7 +215,7 @@ export function normaliseDosage(value: string | null | undefined): string {
 // ---------------------------------------------------------------------------------------------
 
 /**
- * Every spelling of a dosage that an TRL Research filename is known to use. The catalogue
+ * Every spelling of a dosage that an True Science Lab filename is known to use. The catalogue
  * contains three shapes, all verified against the live image set:
  *
  *   amino-glp-1trz-20mg.webp                    -> "20mg"
@@ -287,13 +287,13 @@ export type ResolveProductImageArgs = {
  * The only function that should decide which image represents a product.
  *
  * Returns a stored CMS image when one exists and is not inherited PTBL imagery; otherwise a
- * verified TRL Research asset when identity and dosage both match; otherwise the placeholder.
+ * verified True Science Lab asset when identity and dosage both match; otherwise the placeholder.
  * Never returns a PTBL asset.
  */
 export function resolveProductImageUrl(args: ResolveProductImageArgs): string {
   const { name, slug, dosage, dbImageUrl } = args;
 
-  // 1. A stored image wins, so newly uploaded TRL Research photography propagates everywhere
+  // 1. A stored image wins, so newly uploaded True Science Lab photography propagates everywhere
   //    the moment it is associated with the product — no code change required.
   if (dbImageUrl && !isBlockedProductImage(dbImageUrl)) {
     return dbImageUrl;

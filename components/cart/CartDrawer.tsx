@@ -46,9 +46,9 @@ export default function CartDrawer() {
         aria-hidden="true"
       />
 
-      {/* TRL Research Drawer Shell */}
+      {/* True Science Lab Drawer Shell */}
       <aside
-        className={`fixed top-0 right-0 h-full w-full max-w-md sm:max-w-lg z-[100] bg-white text-trl-black border-l border-gray-200 flex flex-col overflow-hidden transition-all duration-300 ease-in-out font-sans ${
+        className={`fixed top-0 right-0 h-full w-full max-w-[360px] sm:max-w-[380px] z-[100] bg-white text-trl-black border-l border-trl-black/10 flex flex-col overflow-hidden transition-all duration-300 ease-in-out font-sans ${
           isOpen
             ? "translate-x-0 shadow-[0_25px_70px_rgba(7,20,43,0.28)] pointer-events-auto visible"
             : "translate-x-full shadow-none pointer-events-none invisible"
@@ -58,16 +58,16 @@ export default function CartDrawer() {
         aria-hidden={!isOpen}
       >
         {/* Header */}
-        <div className="relative z-10 flex items-center justify-between px-6 py-4 border-b border-gray-200 bg-white">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full bg-trl-black flex items-center justify-center text-white shadow-xs">
-              <ShoppingBag className="w-4 h-4" />
+        <div className="relative z-10 flex items-center justify-between px-5 py-3.5 border-b border-trl-black/[0.08] bg-white">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-full bg-trl-black flex items-center justify-center text-white shadow-xs shrink-0">
+              <ShoppingBag className="w-3.5 h-3.5" />
             </div>
             <div>
-              <h2 className="font-sans font-bold text-xl text-trl-black leading-tight">
+              <h2 className="font-display font-normal text-xl tracking-[-0.02em] text-trl-black leading-tight">
                 Your Research Cart
               </h2>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-gray-500">
+              <span className="text-[10.5px] font-medium uppercase tracking-[0.1em] text-trl-muted">
                 {itemCount} {itemCount === 1 ? "compound" : "compounds"} selected
               </span>
             </div>
@@ -76,7 +76,7 @@ export default function CartDrawer() {
           <button
             type="button"
             onClick={closeCart}
-            className="w-9 h-9 rounded-full flex items-center justify-center text-gray-500 hover:text-trl-black hover:bg-trl-tealSoft border border-gray-200 transition-colors"
+            className="w-8 h-8 rounded-full flex items-center justify-center text-trl-muted hover:text-trl-black hover:bg-trl-tealSoft border border-trl-black/10 transition-colors cursor-pointer"
             aria-label="Close cart"
           >
             <X className="w-4 h-4" />
@@ -110,22 +110,22 @@ export default function CartDrawer() {
         )}
 
         {/* Cart Items List */}
-        <div className="relative z-10 flex-1 overflow-y-auto px-5 sm:px-6 py-6">
+        <div className="relative z-10 flex-1 overflow-y-auto px-5 py-5">
           {items.length === 0 ? (
-            <div className="h-full flex flex-col items-center justify-center text-center py-16 px-4">
-              <div className="w-16 h-16 rounded-lg bg-trl-tealSoft border border-gray-200 flex items-center justify-center text-trl-tealDark mb-4 shadow-sm">
-                <ShoppingBag className="w-7 h-7" strokeWidth={1.5} />
+            <div className="h-full flex flex-col items-center justify-center text-center py-12 px-3">
+              <div className="w-14 h-14 rounded-2xl bg-trl-tealSoft border border-trl-black/[0.06] flex items-center justify-center text-trl-tealDark mb-4 shadow-sm">
+                <ShoppingBag className="w-6 h-6" strokeWidth={1.5} />
               </div>
-              <h3 className="font-sans font-bold text-2xl text-trl-black mb-1.5">
+              <h3 className="font-display font-normal text-2xl tracking-[-0.02em] text-trl-black mb-2">
                 Your Cart is Empty
               </h3>
-              <p className="text-gray-500 text-xs sm:text-sm font-normal max-w-xs mb-6 leading-relaxed">
+              <p className="text-trl-muted text-sm font-normal max-w-[260px] mb-6 leading-relaxed">
                 Explore our laboratory catalog of HPLC-verified peptide formulations and analytical research supplies.
               </p>
               <Link
                 href="/shop"
                 onClick={closeCart}
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-xs font-bold uppercase tracking-[0.14em] text-white bg-trl-black hover:bg-trl-tealDark transition-all shadow-sm"
+                className="trl-pill inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-semibold text-white bg-trl-black hover:bg-trl-navy shadow-sm"
               >
                 Browse Catalog
                 <ArrowRight className="w-3.5 h-3.5" />

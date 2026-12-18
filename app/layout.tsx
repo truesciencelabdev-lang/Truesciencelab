@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anek_Latin, Poppins } from "next/font/google";
+import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
 import CartDrawer from "@/components/cart/CartDrawer";
 import SessionProvider from "@/components/providers/SessionProvider";
@@ -13,16 +13,16 @@ import SitePreloader from "@/components/preloader/SitePreloader";
 import { siteUrl } from "@/lib/siteUrl";
 import { SITE_INDEXING_ENABLED } from "@/lib/indexability";
 
-const anekLatinFont = Anek_Latin({
+const playfairDisplayFont = Playfair_Display({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-anek",
+  weight: ["400", "500", "600"],
+  variable: "--font-home-display",
 });
 
-const poppinsFont = Poppins({
+const interBodyFont = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-poppins",
+  weight: ["400", "500", "600"],
+  variable: "--font-home-body",
 });
 
 // Indexing is opt-IN via SITE_INDEXABLE, shared with robots.ts and sitemap.ts through
@@ -49,7 +49,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "TRL Research | Research Peptides & Analytical Purity",
+  title: "True Science Lab | Research Peptides & Analytical Purity",
   description: "Research-grade peptides engineered for consistency, verified HPLC/LC-MS purity, and batch-level COA traceability.",
   // Belt and braces alongside robots.ts: a robots.txt rule only asks a crawler not to fetch,
   // whereas this meta tag also keeps an already-known staging URL out of the index. Omitted
@@ -63,13 +63,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${playfairDisplayFont.variable} ${interBodyFont.variable}`}
+    >
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover" />
       </head>
       <body
         suppressHydrationWarning
-        className={`${anekLatinFont.variable} ${poppinsFont.variable} font-sans antialiased bg-white text-trl-black selection:bg-trl-teal/25 selection:text-trl-black`}
+        className={`${playfairDisplayFont.variable} ${interBodyFont.variable} ${interBodyFont.className} font-sans antialiased bg-white text-trl-black selection:bg-trl-teal/25 selection:text-trl-black`}
       >
         <SitePreloader />
         <Analytics />

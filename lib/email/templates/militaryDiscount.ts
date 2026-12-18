@@ -64,7 +64,7 @@ export function generateMilitaryRejectedEmail(): { subject: string; html: string
       ${emailParagraph("We recently received your request for our military discount program.")}
       ${emailParagraph("Unfortunately, we were unable to clearly verify the ID document you provided, and your request could not be approved at this time.", { mb: 24 })}
       ${emailCallout(`<p style="margin:0;font-size:15px;color:#2A2A2A;line-height:1.6;">If you believe this was an error, please try submitting a clearer photo of your ID on our website, or reply directly to this email to speak with our support team.</p>`)}
-      <p style="margin:0;font-size:15px;color:#0B0F0E;line-height:1.6;font-weight:700;">Best regards,<br />The TRL Research Team</p>
+      <p style="margin:0;font-size:15px;color:#0B0F0E;line-height:1.6;font-weight:700;">Best regards,<br />The True Science Lab Team</p>
     `,
   });
   return { subject, html };

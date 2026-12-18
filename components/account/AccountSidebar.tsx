@@ -48,19 +48,19 @@ export function AccountSidebar({ userName, userEmail }: AccountSidebarProps) {
         <Link
           href="/"
           className="flex items-center gap-2.5 group pt-1 pb-4"
-          aria-label="TRL Research — Home"
+          aria-label="True Science Lab — Home"
         >
           <div className="w-9 h-9 rounded-lg bg-black border border-white/20 flex items-center justify-center shrink-0 shadow-sm transition-transform group-hover:scale-105 overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/assets/brand/trl-logo-mark.png"
-              alt="TRL Research"
+              alt="True Science Lab"
               className="w-full h-full object-contain"
             />
           </div>
           <div className="flex flex-col leading-none">
             <span className="text-sm font-extrabold tracking-[0.12em] text-white">
-              TRL RESEARCH
+              TRUE SCIENCE LAB
             </span>
             <span className="text-[8.5px] font-semibold tracking-[0.2em] text-[#2EE6B8] uppercase mt-0.5">
               Research Portal

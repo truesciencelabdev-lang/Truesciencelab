@@ -16,9 +16,9 @@ import { siteUrl } from "@/lib/siteUrl";
 
 export const dynamic = "force-dynamic";
 
-const TITLE = "Research Peptides Catalog | ≥99% HPLC Verified | TRL Research";
+const TITLE = "Research Peptides Catalog | ≥99% HPLC Verified | True Science Lab";
 const DESCRIPTION =
-  "Browse TRL Research's full catalog of research-grade peptides — GLP-1, recovery, longevity, and metabolic analogs. Every batch is HPLC tested with a Certificate of Analysis.";
+  "Browse True Science Lab's full catalog of research-grade peptides — GLP-1, recovery, longevity, and metabolic analogs. Every batch is HPLC tested with a Certificate of Analysis.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: `${siteUrl}/shop`,
-    siteName: "TRL Research",
+    siteName: "True Science Lab",
     type: "website",
     images: [{ url: `${siteUrl}/placeholder-wide.svg` }],
   },

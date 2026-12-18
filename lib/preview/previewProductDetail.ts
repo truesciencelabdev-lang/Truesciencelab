@@ -36,7 +36,7 @@ import type { ShopProduct } from "@/lib/types/shop";
  * that is noindexed in development. No availability is asserted in the UI.
  *
  * This is temporary scaffolding. It is read ONLY when `IS_DESIGN_PREVIEW` is
- * true, and it is NOT a future source of truth: when the independent TRL Research
+ * true, and it is NOT a future source of truth: when the independent True Science Lab
  * database is created later, products will be imported there through a
  * controlled migration and this module retired.
  */

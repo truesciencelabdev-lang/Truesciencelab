@@ -3,9 +3,9 @@ import AboutUsClient from "@/components/about/AboutUsClient";
 import type { FAQItem } from "@/components/FAQSection";
 import { siteUrl } from "@/lib/siteUrl";
 
-const TITLE = "About TRL Research | Pure Peptide Synthesis for Research Excellence";
+const TITLE = "About True Science Lab | Pure Peptide Synthesis for Research Excellence";
 const DESCRIPTION =
-  "Inside the US facility behind TRL Research: automated solid-phase peptide synthesis, independent HPLC and mass spectrometry verification, and a Certificate of Analysis on every batch. RUO.";
+  "Inside the US facility behind True Science Lab: automated solid-phase peptide synthesis, independent HPLC and mass spectrometry verification, and a Certificate of Analysis on every batch. RUO.";
 
 export const metadata = {
   title: TITLE,
@@ -16,23 +16,23 @@ export const metadata = {
     description:
       "A US-based synthesis facility, independent HPLC and mass spectrometry verification, and a Certificate of Analysis on every batch. For laboratory research use only.",
     url: `${siteUrl}/about-us`,
-    siteName: "TRL Research",
+    siteName: "True Science Lab",
     type: "website",
-    images: [{ url: `${siteUrl}/assets/axiom-about-lab.jpg` }],
+    images: [{ url: `${siteUrl}/assets/brand/tsl-contact-left.jpg` }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [`${siteUrl}/assets/axiom-about-lab.jpg`],
+    images: [`${siteUrl}/assets/brand/tsl-contact-left.jpg`],
   },
 };
 
 const ABOUT_FAQS: FAQItem[] = [
   {
-    question: "Where are TRL Research research peptides synthesized?",
+    question: "Where are True Science Lab research peptides synthesized?",
     answer:
-      "All TRL Research compounds are manufactured in domestic United States laboratory facilities equipped with automated solid-phase peptide synthesis (SPPS) platforms, high-vacuum lyophilization manifolds, and controlled cleanroom environments.",
+      "All True Science Lab compounds are manufactured in domestic United States laboratory facilities equipped with automated solid-phase peptide synthesis (SPPS) platforms, high-vacuum lyophilization manifolds, and controlled cleanroom environments.",
   },
   {
     question: "What analytical methods verify compound purity and identity?",
@@ -62,7 +62,7 @@ const ABOUT_FAQS: FAQItem[] = [
   {
     question: "What regulatory standards govern the use of these compounds?",
     answer:
-      "All compounds supplied by TRL Research are sold strictly for in-vitro laboratory research and biochemical investigation (RUO). They are not intended for human or veterinary use, clinical diagnostics, pharmaceuticals, cosmetics, or consumer applications.",
+      "All compounds supplied by True Science Lab are sold strictly for in-vitro laboratory research and biochemical investigation (RUO). They are not intended for human or veterinary use, clinical diagnostics, pharmaceuticals, cosmetics, or consumer applications.",
   },
 ];
 
@@ -72,8 +72,8 @@ const jsonLd = {
     {
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
-      name: "TRL Research",
-      alternateName: "TRL",
+      name: "True Science Lab",
+      alternateName: "TSL",
       url: siteUrl,
       logo: {
         "@type": "ImageObject",
@@ -81,11 +81,11 @@ const jsonLd = {
       },
       description:
         "United States supplier of research-grade peptides produced by solid-phase peptide synthesis and verified by independent HPLC and mass spectrometry analysis, with a Certificate of Analysis on every batch. For laboratory research use only.",
-      email: "orders@trlresearch.com",
+      email: "orders@truesciencelab.com",
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer support",
-        email: "orders@trlresearch.com",
+        email: "orders@truesciencelab.com",
         areaServed: "US",
         availableLanguage: "English",
       },

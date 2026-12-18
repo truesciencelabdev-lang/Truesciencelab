@@ -6,9 +6,9 @@ import CertificatesClient from "@/components/certificates/CertificatesClient";
 
 export const dynamic = "force-dynamic";
 
-const TITLE = "Certificates of Analysis (COA) | HPLC & MS Verified | TRL Research";
+const TITLE = "Certificates of Analysis (COA) | HPLC & MS Verified | True Science Lab";
 const DESCRIPTION =
-  "Access batch-specific Certificates of Analysis for all TRL Research research peptides. View reverse-phase HPLC purity chromatograms and mass spectrometry reports.";
+  "Access batch-specific Certificates of Analysis for all True Science Lab research peptides. View reverse-phase HPLC purity chromatograms and mass spectrometry reports.";
 
 export const metadata = {
   title: TITLE,
@@ -18,7 +18,7 @@ export const metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: `${siteUrl}/certificates`,
-    siteName: "TRL Research",
+    siteName: "True Science Lab",
     type: "website",
     images: [{ url: `${siteUrl}/assets/certificates/coa-hero-lab.jpg` }],
   },

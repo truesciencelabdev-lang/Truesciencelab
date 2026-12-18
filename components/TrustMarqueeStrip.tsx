@@ -17,7 +17,7 @@ const TRUST_ITEMS = [
 export default function TrustMarqueeStrip() {
   return (
     <section
-      aria-label="TRL Research Laboratory Standards"
+      aria-label="True Science Lab Standards"
       data-motion-owner="true"
       className="relative w-full py-4 sm:py-5 bg-[#0B162C] border-y border-white/10 overflow-hidden select-none font-caviar"
     >

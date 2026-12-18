@@ -38,7 +38,7 @@ export default function AuthShell({
       <div className="absolute inset-0 z-0">
         <Image
           src={showcaseImage}
-          alt="TRL Research Precision Peptides"
+          alt="True Science Lab Precision Peptides"
           fill
           priority
           unoptimized
@@ -63,17 +63,17 @@ export default function AuthShell({
       {/* FLOATING FROSTED CARD */}
       <div className="relative z-20 w-full max-w-[420px] rounded-xl bg-trl-black/90 backdrop-blur-xl border border-white/15 shadow-[0_30px_80px_rgba(7,20,43,0.7)] p-6 sm:p-9 text-white">
 
-        {/* Top Center: TRL Research Logo */}
+        {/* Top Center: True Science Lab Logo */}
         <div className="flex justify-center mb-6">
           <Link
             href="/"
-            aria-label="TRL Research — Home"
+            aria-label="True Science Lab — Home"
             className="w-12 h-12 rounded-lg bg-black border border-white/20 flex items-center justify-center shadow-md transition-transform hover:scale-105 active:scale-95 group overflow-hidden"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/assets/brand/trl-logo-mark.png"
-              alt="TRL Research"
+              alt="True Science Lab"
               className="w-full h-full object-contain"
             />
           </Link>

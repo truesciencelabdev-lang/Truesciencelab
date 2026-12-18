@@ -3,20 +3,20 @@ import ContactUsClient from "@/components/contact/ContactUsClient";
 import { siteUrl } from "@/lib/siteUrl";
 
 export const metadata: Metadata = {
-  title: "Contact Us | TRL Research",
+  title: "Contact Us | True Science Lab",
   description:
-    "Get in touch with TRL Research for batch Certificates of Analysis, institutional quotes, or laboratory order support.",
+    "Get in touch with True Science Lab for batch Certificates of Analysis, institutional quotes, or laboratory order support.",
   alternates: {
     canonical: `${siteUrl}/contact-us`,
   },
   openGraph: {
-    title: "Contact Us | TRL Research",
+    title: "Contact Us | True Science Lab",
     description:
-      "Get in touch with TRL Research's laboratory support team for technical inquiries, institutional quotes, or order support.",
+      "Get in touch with True Science Lab's laboratory support team for technical inquiries, institutional quotes, or order support.",
     url: `${siteUrl}/contact-us`,
-    siteName: "TRL Research",
+    siteName: "True Science Lab",
     type: "website",
-    images: [{ url: `${siteUrl}/assets/axiom-about-lab.jpg` }],
+    images: [{ url: `${siteUrl}/assets/brand/tsl-contact-left.jpg` }],
   },
 };
 
@@ -26,15 +26,15 @@ const JSON_LD = {
     {
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
-      name: "TRL Research",
-      alternateName: "TRL",
+      name: "True Science Lab",
+      alternateName: "TSL",
       url: siteUrl,
-      email: "orders@trlresearch.com",
+      email: "orders@truesciencelab.com",
       contactPoint: [
         {
           "@type": "ContactPoint",
           contactType: "customer support",
-          email: "orders@trlresearch.com",
+          email: "orders@truesciencelab.com",
           areaServed: "US",
           availableLanguage: "English",
         },
@@ -44,9 +44,9 @@ const JSON_LD = {
       "@type": "ContactPage",
       "@id": `${siteUrl}/contact-us#webpage`,
       url: `${siteUrl}/contact-us`,
-      name: "Contact Us | TRL Research",
+      name: "Contact Us | True Science Lab",
       description:
-        "Contact TRL Research for batch COA verification, institutional quotes, and laboratory support.",
+        "Contact True Science Lab for batch COA verification, institutional quotes, and laboratory support.",
       isPartOf: {
         "@id": `${siteUrl}/#website`,
       },

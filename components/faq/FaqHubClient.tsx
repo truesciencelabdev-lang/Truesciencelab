@@ -104,7 +104,7 @@ export default function FaqHubClient() {
   return (
     <div className="w-full font-sans bg-[#F8FAFC] text-trl-black">
       {/* ===================================================================== */}
-      {/* 1. PASTEL MESH HERO WITH FLANKING TRL VIALS & PILL SEARCH             */}
+      {/* 1. PASTEL MESH HERO WITH FLANKING TSL VIALS & PILL SEARCH             */}
       {/* ===================================================================== */}
       <section className="relative overflow-hidden pt-28 sm:pt-32 pb-14 sm:pb-18 px-4 sm:px-6 lg:px-8 bg-[radial-gradient(ellipse_at_top_left,_rgba(46,230,184,0.16),_transparent_52%),radial-gradient(ellipse_at_top_right,_rgba(186,230,253,0.45),_transparent_52%),linear-gradient(180deg,#FFFFFF_0%,#F8FAFC_100%)] border-b border-trl-black/8">
         <div
@@ -113,7 +113,7 @@ export default function FaqHubClient() {
         >
           <Image
             src="/assets/brand/trl-retatrutide-vial.png"
-            alt="TRL Research Vial"
+            alt="True Science Lab Vial"
             fill
             priority
             sizes="208px"
@@ -400,7 +400,7 @@ export default function FaqHubClient() {
             <User className="w-4 h-4 text-trl-tealDark" />
             <span>
               Written &amp; Curated by:{" "}
-              <strong className="text-trl-black">TRL Research Scientific Operations</strong>
+              <strong className="text-trl-black">True Science Lab Scientific Operations</strong>
             </span>
           </div>
 
@@ -410,7 +410,7 @@ export default function FaqHubClient() {
               <span>Research Use Only</span>
             </p>
             <p className="text-slate-600 text-xs leading-relaxed">
-              Products supplied by TRL Research are intended strictly for laboratory and in-vitro research by qualified professionals. They are not drugs, dietary supplements, or cosmetics, and are not intended for human or animal consumption.
+              Products supplied by True Science Lab are intended strictly for laboratory and in-vitro research by qualified professionals. They are not drugs, dietary supplements, or cosmetics, and are not intended for human or animal consumption.
             </p>
           </div>
         </div>

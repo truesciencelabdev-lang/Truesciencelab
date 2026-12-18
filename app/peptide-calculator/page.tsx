@@ -5,7 +5,7 @@ import { CALCULATOR_FAQS } from "@/lib/calculatorFaqs";
 import Footer from "@/components/Footer";
 import { siteUrl } from "@/lib/siteUrl";
 
-const TITLE = "Peptide Concentration Calculator — Reconstitution Guide | TRL Research";
+const TITLE = "Peptide Concentration Calculator — Reconstitution Guide | True Science Lab";
 const DESCRIPTION =
   "Peptide concentration calculator: enter vial mass in mg and diluent volume in mL to get concentration in mg/mL and mcg/mL, with a full reconstitution guide, lookup chart, storage rules and FAQs. Research use only.";
 
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: `${siteUrl}/peptide-calculator`,
-    siteName: "TRL Research",
+    siteName: "True Science Lab",
     type: "website",
     images: [{ url: `${siteUrl}/assets/brand/trl-retatrutide-vial.png` }],
   },

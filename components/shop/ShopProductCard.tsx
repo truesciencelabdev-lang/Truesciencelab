@@ -163,7 +163,7 @@ export default function ShopProductCard({
           <Link
             href={`/certificates?q=${encodeURIComponent(product.name)}`}
             onClick={(e) => e.stopPropagation()}
-            className="font-ui absolute bottom-2.5 left-2.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white hover:bg-white text-trl-black text-[10px] font-bold shadow-[0_4px_14px_rgba(11,15,14,0.12)] transition-transform hover:scale-[1.03]"
+            className="font-ui absolute bottom-2.5 left-2.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white hover:bg-white text-trl-black text-[11px] font-bold shadow-[0_4px_14px_rgba(11,15,14,0.12)] transition-transform hover:scale-[1.03]"
           >
             <Check className="w-3 h-3 text-emerald-600 stroke-[2.75]" />
             <span>View COA</span>
@@ -193,13 +193,13 @@ export default function ShopProductCard({
 
             {/* Price Row: subtle "From" + bold prominent price */}
             <div className="mt-2 flex items-baseline gap-1.5">
-              <span className="text-[11px] font-medium text-slate-500">From</span>
+              <span className="text-xs font-medium text-slate-500">From</span>
               <span className="text-[17px] sm:text-[19px] font-extrabold text-trl-black tracking-tight tabular-nums leading-none">
                 {priceText}
               </span>
             </div>
 
-            {/* Full-Width Soft Mint TRL Purity Highlight Bar */}
+            {/* Full-Width Soft Mint TSL Purity Highlight Bar */}
             <div className="mt-2.5 w-full flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#E9F9EF] text-[#0E7A3E] text-[10px] sm:text-[11px] font-bold">
               <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-[#0E7A3E]" />
               <span className="truncate">{product.purity || "≥99% HPLC Verified"}</span>

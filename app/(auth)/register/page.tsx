@@ -4,8 +4,17 @@ import React, { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { AlertCircle, Eye, EyeOff, Loader2, Lock, Mail, User } from "lucide-react";
-import AuthShell from "@/components/auth/AuthShell";
+import Image from "next/image";
+import {
+  AlertCircle,
+  ArrowLeft,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  Loader2,
+  ShieldCheck,
+} from "lucide-react";
+import TSLLogo from "@/components/icons/TSLLogo";
 
 function GoogleIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
@@ -29,6 +38,12 @@ function GoogleIcon({ className = "w-4 h-4" }: { className?: string }) {
     </svg>
   );
 }
+
+const TRUST_HIGHLIGHTS = [
+  "≥99% RP-HPLC verified purity",
+  "Lot-matched Certificates of Analysis",
+  "Climate-controlled US dispatch",
+];
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -87,167 +102,247 @@ export default function RegisterPage() {
   };
 
   return (
-    <AuthShell
-      mode="signup"
-      footerText="Already have an account?"
-      footerLinkText="Sign in"
-      footerLinkHref="/login"
-    >
-      <form onSubmit={handleSubmit} className="space-y-4">
-        {error && (
-          <div className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-red-500/15 border border-red-500/30 text-red-300 text-xs font-medium">
-            <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
-            <span>{error}</span>
-          </div>
-        )}
+    <main className="relative min-h-screen w-full trl-wash-band font-sans flex items-center justify-center p-4 sm:p-8 md:p-10 overflow-x-clip">
+      {/* Top-Left Return Link */}
+      <div className="absolute top-4 sm:top-6 left-4 sm:left-8 z-30">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/95 hover:bg-white border border-trl-black/10 text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-black transition-all shadow-2xs"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>Back to site</span>
+        </Link>
+      </div>
 
-        {/* First & Last Name Fields */}
-        <div className="grid grid-cols-2 gap-3">
-          <div>
-            <label
-              htmlFor="firstName"
-              className="block text-xs font-medium text-white/70 mb-1.5"
-            >
-              First Name
-            </label>
-            <div className="relative flex items-center">
-              <User className="absolute left-3 w-3.5 h-3.5 text-white/40 pointer-events-none" />
-              <input
-                id="firstName"
-                type="text"
-                required
-                value={firstName}
-                onChange={(e) => setFirstName(e.target.value)}
-                placeholder="First"
-                className="w-full pl-8 pr-3 py-2.5 bg-white/[0.04] hover:bg-white/[0.07] focus:bg-white/[0.09] border border-white/15 focus:border-white/50 rounded-xl text-xs sm:text-sm text-white placeholder:text-white/30 focus:outline-none transition-all"
-              />
+      {/* ===================================================================== */}
+      {/* SPLIT TSL STUDIO SIGNUP CARD                                          */}
+      {/* ===================================================================== */}
+      <div className="relative z-20 w-full max-w-[980px] rounded-[30px] overflow-hidden bg-white border border-trl-black/[0.07] shadow-[0_32px_90px_-24px_rgba(10,25,48,0.2)] grid grid-cols-1 md:grid-cols-12 mt-12 md:mt-0">
+        {/* LEFT: Ocean-Teal to Midnight-Navy Showcase Panel */}
+        <div className="md:col-span-5 relative p-7 sm:p-9 bg-[radial-gradient(ellipse_at_bottom_right,_#3A8D94_0%,_#1A4B5A_48%,_#0D1F30_100%)] text-white flex flex-col justify-between gap-6 overflow-hidden">
+          {/* Top Brand Header */}
+          <div className="relative z-10 space-y-4">
+            <Link href="/" aria-label="True Science Lab — Home" className="inline-block">
+              <TSLLogo variant="light" />
+            </Link>
+
+            <div className="pt-2">
+              <span className="font-ui inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-semibold uppercase tracking-[0.16em] text-trl-teal">
+                <span className="w-1.5 h-1.5 rounded-full bg-trl-teal" />
+                Researcher Access · RUO
+              </span>
             </div>
           </div>
-          <div>
-            <label
-              htmlFor="lastName"
-              className="block text-xs font-medium text-white/70 mb-1.5"
-            >
-              Last Name
-            </label>
-            <input
-              id="lastName"
-              type="text"
-              required
-              value={lastName}
-              onChange={(e) => setLastName(e.target.value)}
-              placeholder="Last"
-              className="w-full px-3 py-2.5 bg-white/[0.04] hover:bg-white/[0.07] focus:bg-white/[0.09] border border-white/15 focus:border-white/50 rounded-xl text-xs sm:text-sm text-white placeholder:text-white/30 focus:outline-none transition-all"
-            />
+
+          {/* Center Transparent TSL Vial + Highlights */}
+          <div className="relative z-10 flex flex-col items-center text-center md:items-start md:text-left gap-5 my-auto">
+            <div className="relative w-28 sm:w-32 aspect-[591/1265] mx-auto drop-shadow-[0_24px_38px_rgba(0,0,0,0.48)]">
+              <Image
+                src="/assets/brand/tsl-hero-vial-cutout.png"
+                alt="True Science Lab Retatrutide 10 mg Vial"
+                fill
+                priority
+                sizes="128px"
+                className="object-contain"
+              />
+            </div>
+
+            <div className="w-full rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-4 space-y-2 text-left">
+              {TRUST_HIGHLIGHTS.map((item) => (
+                <div key={item} className="flex items-center gap-2 text-[11.5px] text-white/90">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-trl-teal shrink-0" />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Bottom Compliance Footer */}
+          <div className="relative z-10 flex items-center gap-2 text-[10.5px] text-white/65 pt-2 border-t border-white/10">
+            <ShieldCheck className="w-3.5 h-3.5 text-trl-teal shrink-0" />
+            <span>For in-vitro laboratory research use only.</span>
           </div>
         </div>
 
-        {/* Email Field */}
-        <div>
-          <label
-            htmlFor="email"
-            className="block text-xs font-medium text-white/70 mb-1.5"
-          >
-            Email
-          </label>
-          <div className="relative flex items-center">
-            <Mail className="absolute left-3.5 w-4 h-4 text-white/40 pointer-events-none" />
-            <input
-              id="email"
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
-              className="w-full pl-10 pr-4 py-2.5 sm:py-3 bg-white/[0.04] hover:bg-white/[0.07] focus:bg-white/[0.09] border border-white/15 focus:border-white/50 rounded-xl text-xs sm:text-sm text-white placeholder:text-white/30 focus:outline-none transition-all"
-            />
-          </div>
-        </div>
+        {/* RIGHT: Crisp White Signup Form Panel */}
+        <div className="md:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-center bg-white">
+          <div className="max-w-[400px] w-full mx-auto">
+            <div className="mb-6 space-y-1.5">
+              <span className="font-ui text-[10.5px] font-semibold uppercase tracking-[0.14em] text-trl-tealDark">
+                Laboratory Account
+              </span>
+              <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-trl-black">
+                Create your account
+              </h1>
+              <p className="text-xs sm:text-[13px] text-trl-muted">
+                Access saved compounds, order manifests, and lot-matched COAs.
+              </p>
+            </div>
 
-        {/* Password Field with Eye Toggle */}
-        <div>
-          <label
-            htmlFor="password"
-            className="block text-xs font-medium text-white/70 mb-1.5"
-          >
-            Password
-          </label>
-          <div className="relative flex items-center">
-            <Lock className="absolute left-3.5 w-4 h-4 text-white/40 pointer-events-none" />
-            <input
-              id="password"
-              type={showPassword ? "text" : "password"}
-              required
-              minLength={8}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              className="w-full pl-10 pr-10 py-2.5 sm:py-3 bg-white/[0.04] hover:bg-white/[0.07] focus:bg-white/[0.09] border border-white/15 focus:border-white/50 rounded-xl text-xs sm:text-sm text-white placeholder:text-white/30 focus:outline-none transition-all font-mono tracking-wider"
-            />
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {error && (
+                <div className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
+                  <AlertCircle className="w-4 h-4 shrink-0 text-red-500" />
+                  <span>{error}</span>
+                </div>
+              )}
+
+              {/* First & Last Name */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label
+                    htmlFor="firstName"
+                    className="font-ui block text-[11px] font-semibold text-trl-black/75 mb-1.5 ml-3"
+                  >
+                    First name
+                  </label>
+                  <input
+                    id="firstName"
+                    type="text"
+                    required
+                    autoComplete="given-name"
+                    value={firstName}
+                    onChange={(e) => setFirstName(e.target.value)}
+                    placeholder="First"
+                    className="w-full h-11 px-4 rounded-full border border-trl-black/10 bg-[#F6F8FC] focus:bg-white focus:border-trl-tealDark text-sm text-trl-black placeholder:text-trl-muted/60 focus:outline-none transition-colors"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="lastName"
+                    className="font-ui block text-[11px] font-semibold text-trl-black/75 mb-1.5 ml-3"
+                  >
+                    Last name
+                  </label>
+                  <input
+                    id="lastName"
+                    type="text"
+                    required
+                    autoComplete="family-name"
+                    value={lastName}
+                    onChange={(e) => setLastName(e.target.value)}
+                    placeholder="Last"
+                    className="w-full h-11 px-4 rounded-full border border-trl-black/10 bg-[#F6F8FC] focus:bg-white focus:border-trl-tealDark text-sm text-trl-black placeholder:text-trl-muted/60 focus:outline-none transition-colors"
+                  />
+                </div>
+              </div>
+
+              {/* Email */}
+              <div>
+                <label
+                  htmlFor="email"
+                  className="font-ui block text-[11px] font-semibold text-trl-black/75 mb-1.5 ml-3"
+                >
+                  Email address
+                </label>
+                <input
+                  id="email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="researcher@institution.edu"
+                  className="w-full h-11 px-5 rounded-full border border-trl-black/10 bg-[#F6F8FC] focus:bg-white focus:border-trl-tealDark text-sm text-trl-black placeholder:text-trl-muted/60 focus:outline-none transition-colors"
+                />
+              </div>
+
+              {/* Password */}
+              <div>
+                <label
+                  htmlFor="password"
+                  className="font-ui block text-[11px] font-semibold text-trl-black/75 mb-1.5 ml-3"
+                >
+                  Password
+                </label>
+                <div className="relative">
+                  <input
+                    id="password"
+                    type={showPassword ? "text" : "password"}
+                    required
+                    minLength={8}
+                    autoComplete="new-password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="••••••••"
+                    className="w-full h-11 pl-5 pr-11 rounded-full border border-trl-black/10 bg-[#F6F8FC] focus:bg-white focus:border-trl-tealDark text-sm text-trl-black placeholder:text-trl-muted/60 focus:outline-none transition-colors"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-trl-muted hover:text-trl-black transition-colors cursor-pointer"
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                  >
+                    {showPassword ? (
+                      <EyeOff className="w-4 h-4" />
+                    ) : (
+                      <Eye className="w-4 h-4" />
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              {/* Research Updates Checkbox */}
+              <label className="flex items-start gap-2.5 px-1 pt-0.5 text-xs text-trl-muted cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={acceptsMarketing}
+                  onChange={(e) => setAcceptsMarketing(e.target.checked)}
+                  className="mt-0.5 w-3.5 h-3.5 rounded border-trl-black/20 accent-trl-tealDark cursor-pointer"
+                />
+                <span className="leading-snug">
+                  Receive new lot releases &amp; COA filing updates.
+                </span>
+              </label>
+
+              {/* Primary Create Account Pill */}
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="trl-pill w-full h-11 mt-1 rounded-full bg-trl-black hover:bg-trl-navy disabled:opacity-60 text-white font-semibold text-xs sm:text-[13px] tracking-wide shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+              >
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Creating account...</span>
+                  </>
+                ) : (
+                  "Create account"
+                )}
+              </button>
+            </form>
+
+            {/* Divider */}
+            <div className="relative flex items-center justify-center my-5">
+              <div className="w-full border-t border-trl-black/[0.08]" />
+              <span className="px-3 text-[11px] text-trl-muted whitespace-nowrap bg-white">
+                or continue with
+              </span>
+              <div className="w-full border-t border-trl-black/[0.08]" />
+            </div>
+
+            {/* Full-Width Pill Google Button */}
             <button
               type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3.5 text-white/40 hover:text-white transition-colors p-0.5"
-              aria-label={showPassword ? "Hide password" : "Show password"}
+              onClick={() => signIn("google", { callbackUrl: "/account" })}
+              className="trl-pill w-full h-11 rounded-full border border-trl-black/12 bg-white hover:bg-[#F6F8FC] text-trl-black text-xs sm:text-[13px] font-semibold flex items-center justify-center gap-2.5 cursor-pointer"
             >
-              {showPassword ? (
-                <EyeOff className="w-4 h-4" />
-              ) : (
-                <Eye className="w-4 h-4" />
-              )}
+              <GoogleIcon className="w-4 h-4" />
+              <span>Continue with Google</span>
             </button>
+
+            {/* Sign In Link */}
+            <div className="mt-5 text-center">
+              <p className="text-xs text-trl-muted">
+                Already have an account?{" "}
+                <Link href="/login" className="font-semibold text-trl-tealDark hover:underline">
+                  Log in
+                </Link>
+              </p>
+            </div>
           </div>
         </div>
-
-        {/* Marketing Checkbox */}
-        <label className="flex items-start gap-2.5 text-xs text-white/60 cursor-pointer pt-1">
-          <input
-            type="checkbox"
-            checked={acceptsMarketing}
-            onChange={(e) => setAcceptsMarketing(e.target.checked)}
-            className="mt-0.5 w-3.5 h-3.5 rounded border-white/20 bg-white/10 text-cyan-400 focus:ring-0 focus:ring-offset-0 accent-cyan-400 cursor-pointer"
-          />
-          <span className="leading-tight">
-            Keep me updated on research peptides and batch testing releases.
-          </span>
-        </label>
-
-        {/* Primary Pill Button: "Create Account" */}
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          className="w-full py-3.5 px-6 rounded-full bg-[#E5E2DC] hover:bg-white active:scale-[0.99] disabled:opacity-60 text-[#121214] font-semibold text-sm transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer mt-4"
-        >
-          {isSubmitting ? (
-            <>
-              <Loader2 className="w-4 h-4 animate-spin text-black" />
-              <span>Creating account...</span>
-            </>
-          ) : (
-            "Create Account"
-          )}
-        </button>
-      </form>
-
-      {/* "or continue with" Divider */}
-      <div className="relative flex items-center justify-center my-5">
-        <div className="w-full border-t border-white/10" />
-        <span className="absolute bg-[#181c1e] px-3.5 py-0.5 rounded-full text-[11px] font-medium text-white/45 tracking-wider border border-white/5">
-          or continue with
-        </span>
       </div>
-
-      {/* Social Button: Google */}
-      <div>
-        <button
-          type="button"
-          onClick={() => signIn("google", { callbackUrl: "/account" })}
-          className="w-full flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/15 text-xs sm:text-sm font-medium text-white transition-all shadow-xs cursor-pointer active:scale-98"
-        >
-          <GoogleIcon className="w-4 h-4" />
-          <span>Continue with Google</span>
-        </button>
-      </div>
-    </AuthShell>
+    </main>
   );
 }

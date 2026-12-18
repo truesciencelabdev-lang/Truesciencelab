@@ -68,7 +68,7 @@ const PRODUCT_TEN_FAQS = [
   {
     question: "What is the guaranteed analytical purity threshold?",
     answer:
-      "TRL Research guarantees a minimum analytical purity threshold of ≥99.0%. Where a lot-specific certificate has been published for a product, the figure recorded on that certificate is shown on the product page.",
+      "True Science Lab guarantees a minimum analytical purity threshold of ≥99.0%. Where a lot-specific certificate has been published for a product, the figure recorded on that certificate is shown on the product page.",
   },
   {
     question: "Is a lot-specific Certificate of Analysis (COA) accessible?",
@@ -78,7 +78,7 @@ const PRODUCT_TEN_FAQS = [
   {
     question: "Is this compound approved for human, clinical, or veterinary use?",
     answer:
-      "No. All peptide formulations provided by TRL Research are strictly synthesized for laboratory research, in-vitro investigations, cell culture assays, and analytical calibration only. They are not intended for diagnostic, clinical, therapeutic, or in-vivo administration.",
+      "No. All peptide formulations provided by True Science Lab are strictly synthesized for laboratory research, in-vitro investigations, cell culture assays, and analytical calibration only. They are not intended for diagnostic, clinical, therapeutic, or in-vivo administration.",
   },
   {
     question: "What does the stated vial dosage (mg) represent?",
@@ -93,7 +93,7 @@ const PRODUCT_TEN_FAQS = [
   {
     question: "Are volume discounts and institutional purchase orders supported?",
     answer:
-      "Yes. We partner with academic departments, biotechnology firms, and contract research organizations (CROs). For volume quotes, custom lot reservations, and institutional invoicing, contact our institutional support desk at orders@trlresearch.com.",
+      "Yes. We partner with academic departments, biotechnology firms, and contract research organizations (CROs). For volume quotes, custom lot reservations, and institutional invoicing, contact our institutional support desk at orders@truesciencelab.com.",
   },
 ];
 
@@ -308,7 +308,7 @@ export default function ProductClient({
               )}
             </div>
 
-            <h1 className="mt-2 font-sans font-extrabold text-2xl sm:text-3xl tracking-tight text-trl-black leading-tight">
+            <h1 className="mt-2 font-display font-normal text-3xl sm:text-4xl lg:text-[42px] tracking-[-0.03em] text-trl-black leading-[1.08]">
               {cardProduct.name}
             </h1>
 
@@ -325,7 +325,7 @@ export default function ProductClient({
             </div>
 
             {/* Short Description */}
-            <p className="mt-4 pb-5 border-b border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p className="mt-4 pb-5 border-b border-slate-100 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
               {cardProduct.description ||
                 product.description ||
                 `${cardProduct.name} synthesized via solid-phase peptide synthesis and lyophilized for high-precision in-vitro laboratory research.`}
@@ -469,7 +469,7 @@ export default function ProductClient({
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
               Analytical Verification
             </span>
-            <h2 className="mt-2 font-display text-2xl sm:text-4xl font-semibold tracking-[-0.02em] text-trl-black leading-tight">
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] text-trl-black leading-[1.08]">
               Lot documentation, upfront.
             </h2>
             <p className="mt-2 text-xs sm:text-sm text-trl-muted leading-relaxed">
@@ -566,13 +566,13 @@ export default function ProductClient({
                   ].map((row) => (
                     <div
                       key={row.test}
-                      className="py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-[13px]"
+                      className="py-3 flex flex-wrap items-center justify-between gap-2 text-[13px] sm:text-sm"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <span className="font-semibold text-trl-black">{row.test}</span>
-                        <span className="text-trl-muted text-[11px]">{row.method}</span>
+                        <span className="text-trl-muted text-xs">{row.method}</span>
                       </div>
-                      <span className="font-ui inline-flex items-center gap-1 text-emerald-700 font-semibold text-[11.5px] tabular-nums">
+                      <span className="font-ui inline-flex items-center gap-1 text-emerald-700 font-semibold text-xs tabular-nums">
                         <Check className="w-3.5 h-3.5 stroke-[2.5]" />
                         {row.status}
                       </span>
@@ -624,7 +624,7 @@ export default function ProductClient({
             })}
           </div>
 
-          <div className="rounded-3xl border border-trl-black/8 bg-white p-6 sm:p-8 text-xs sm:text-sm text-slate-600 leading-relaxed min-h-[160px] shadow-2xs">
+          <div className="rounded-3xl border border-trl-black/8 bg-white p-6 sm:p-8 text-sm sm:text-[15px] text-slate-600 leading-relaxed min-h-[160px] shadow-2xs">
             {activeTab === "overview" && (
               <div className="space-y-4">
                 <DossierProse text={dossierDetails.detailsContent} />

@@ -19,10 +19,10 @@ export function generateAffiliateWelcomeEmail(args: {
   const referralLink = `${SITE_URL}/?ref=${encodeURIComponent(args.referralSlug)}`;
   const html = emailLayout({
     title: subject,
-    heroImage: `${SITE_URL}/email/welcome-hero-amino.jpg`,
+    heroImage: `${SITE_URL}/email/welcome-hero-tsl.jpg`,
     bodyHtml: `
       ${emailHeading(`Hi ${escapeHtml(args.displayName)},`)}
-      ${emailParagraph("Your application has been approved! We're thrilled to have you join TRL Research as an official partner. You now have a personal referral link and coupon code your audience can use for a discount, while you earn commission on every sale.", { mb: 24 })}
+      ${emailParagraph("Your application has been approved! We're thrilled to have you join True Science Lab as an official partner. You now have a personal referral link and coupon code your audience can use for a discount, while you earn commission on every sale.", { mb: 24 })}
       ${emailCard(`
         <h3 style="margin:0 0 20px 0;font-size:13px;text-transform:uppercase;letter-spacing:0.1em;color:${ACCENT};font-weight:700;">Your Partner Toolkit</h3>
         <p style="margin:0 0 8px 0;font-size:14px;font-weight:bold;color:#0A0A0A;">Your Unique Referral Link</p>

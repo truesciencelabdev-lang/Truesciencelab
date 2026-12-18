@@ -16,8 +16,8 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
       </h1>
       <p className="text-gray-500 max-w-md text-sm md:text-base leading-relaxed mb-4">
         This page couldn't load. Please try again — if it keeps happening, contact{" "}
-        <a href="mailto:orders@trlresearch.com" className="underline">
-          orders@trlresearch.com
+        <a href="mailto:orders@truesciencelab.com" className="underline">
+          orders@truesciencelab.com
         </a>
         .
       </p>

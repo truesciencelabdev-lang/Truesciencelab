@@ -1,10 +1,10 @@
 import { escapeHtml } from "./escapeHtml";
 import { SITE_URL } from "@/lib/siteUrl";
 
-const BRAND_NAME = "TRL Research";
-const NAVY = "#0B0F0E"; // TRL Deep Black
-const ACCENT = "#0F3D33"; // TRL Teal-Dark accent
-const SKY = "#2EE6B8"; // TRL teal accent on dark
+const BRAND_NAME = "True Science Lab";
+const NAVY = "#0B0F0E"; // TSL Deep Black
+const ACCENT = "#0F3D33"; // TSL Teal-Dark accent
+const SKY = "#2EE6B8"; // TSL teal accent on dark
 const CANVAS = "#E6E5E3"; // Warm Stone page canvas
 const SURFACE = "#F7F6F4"; // Warm Off-White elevated card surface
 const BORDER = "#D6D3CD"; // Warm stone border
@@ -81,7 +81,7 @@ export const emailRows = (rows: Array<[string, string]>) =>
     .join("");
 
 /**
- * Wraps email body HTML in the TRL Research branded chrome:
+ * Wraps email body HTML in the True Science Lab branded chrome:
  * RUO top bar, deep navy header, warm stone outer canvas, off-white/white card body,
  * and deep navy footer with research-use disclaimer.
  */
@@ -121,7 +121,7 @@ export function emailLayout(opts: {
               <td style="background-color:${NAVY};padding:26px 32px;text-align:center;border-bottom:3px solid ${ACCENT};">
                 <a href="${SITE_URL}" target="_blank" style="text-decoration:none;display:inline-block;">
                   <img src="${LOGO_URL}" alt="${escapeHtml(BRAND_NAME)}" width="52" height="52" style="width:52px;height:52px;object-fit:contain;border-radius:8px;display:block;margin:0 auto 10px auto;border:1px solid rgba(255,255,255,0.18);" />
-                  <span style="display:block;font-size:18px;font-weight:800;letter-spacing:0.18em;color:#ffffff;text-transform:uppercase;line-height:1.1;">TRL RESEARCH</span>
+                  <span style="display:block;font-size:18px;font-weight:800;letter-spacing:0.18em;color:#ffffff;text-transform:uppercase;line-height:1.1;">TRUE SCIENCE LAB</span>
                   <span style="display:block;font-size:9px;font-weight:700;letter-spacing:0.24em;color:${SKY};text-transform:uppercase;margin-top:4px;">Research Peptides</span>
                 </a>
               </td>

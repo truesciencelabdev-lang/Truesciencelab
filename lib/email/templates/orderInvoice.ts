@@ -96,7 +96,7 @@ function paymentInstructionsHtml(order: OrderLike, orderNumber: string): string 
           manual.qrPath
             ? `<div style="display:block;margin-bottom:16px;">
           <div style="background-color:#ffffff;border-radius:8px;padding:16px;display:inline-block;">
-            <img src="${escapeHtml(`${SITE_URL}${manual.qrPath}`)}" alt="${escapeHtml(manual.label)} payment QR code for TRL Research" width="220" height="220" style="display:block;width:220px;height:220px;border:0;outline:none;text-decoration:none;" />
+            <img src="${escapeHtml(`${SITE_URL}${manual.qrPath}`)}" alt="${escapeHtml(manual.label)} payment QR code for True Science Lab" width="220" height="220" style="display:block;width:220px;height:220px;border:0;outline:none;text-decoration:none;" />
             <p style="margin:12px 0 0 0;color:${t.text};font-size:11px;line-height:1.4;">Scan with your banking app to open ${escapeHtml(manual.label)}</p>
           </div>
         </div>`

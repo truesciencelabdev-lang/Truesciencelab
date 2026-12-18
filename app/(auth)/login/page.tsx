@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { AlertCircle, ArrowLeft, Eye, EyeOff, Loader2 } from "lucide-react";
-import TRLLogo from "@/components/icons/TRLLogo";
+import TSLLogo from "@/components/icons/TSLLogo";
 
 function GoogleIcon({ className = "w-5 h-5" }: { className?: string }) {
   return (
@@ -33,7 +33,7 @@ function GoogleIcon({ className = "w-5 h-5" }: { className?: string }) {
 
 /**
  * Multi-layered organic paper-cut wave SVG separating the white form panel
- * from the TRL Research frosted peptide vial & DNA showcase artwork.
+ * from the True Science Lab frosted peptide vial & DNA showcase artwork.
  */
 function PaperCutWaveOverlay() {
   return (
@@ -127,7 +127,7 @@ export default function LoginPage() {
 
   return (
     <main className="relative min-h-screen w-full bg-[#EEF2EF] font-sans flex items-center justify-center p-4 sm:p-8 md:p-12 overflow-hidden select-none">
-      {/* Subtle Ambient Blurred TRL Research Vial Backdrop */}
+      {/* Subtle Ambient Blurred True Science Lab Vial Backdrop */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <Image
           src="/assets/brand/trl-retatrutide-vial.png"
@@ -155,11 +155,11 @@ export default function LoginPage() {
       {/* FLOATING PAPER-CUT CARD                                               */}
       {/* ===================================================================== */}
       <div className="relative z-20 w-full max-w-[960px] min-h-[580px] rounded-[28px] overflow-hidden bg-white shadow-[0_32px_90px_-20px_rgba(24,40,32,0.22)] flex items-center justify-center md:justify-start">
-        {/* Right-Side / Full-Card TRL Research Branded Vials Showcase */}
+        {/* Right-Side / Full-Card True Science Lab Branded Vials Showcase */}
         <div className="absolute inset-0 md:left-[42%] z-0 bg-[#0B0F0E]">
           <Image
             src="/assets/brand/trl-retatrutide-vial.png"
-            alt="TRL Research Branded Peptide Vials & Molecular Helix"
+            alt="True Science Lab Branded Peptide Vials & Molecular Helix"
             fill
             priority
             sizes="(max-width: 768px) 100vw, 680px"
@@ -176,8 +176,8 @@ export default function LoginPage() {
         {/* Form Container (Left Half on Desktop, Frosted Floating Card on Mobile) */}
         <div className="relative z-20 w-full max-w-[330px] mx-4 my-8 md:my-0 md:mx-0 md:ml-10 lg:ml-12 bg-white/90 md:bg-transparent backdrop-blur-md md:backdrop-blur-none rounded-[24px] md:rounded-none p-7 sm:p-8 md:p-4 shadow-xl md:shadow-none">
           <div className="flex flex-col items-center mb-6">
-            <Link href="/" aria-label="TRL Research — Home" className="mb-3">
-              <TRLLogo showText={false} />
+            <Link href="/" aria-label="True Science Lab — Home" className="mb-3">
+              <TSLLogo showText={false} />
             </Link>
             <h1 className="text-2xl sm:text-[26px] font-semibold tracking-tight text-[#1E2B24]">
               Log in

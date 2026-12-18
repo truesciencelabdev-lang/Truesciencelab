@@ -17,9 +17,9 @@ import { DEFAULT_RESEARCH_BLOGS } from "@/lib/defaultBlogs";
 import { siteUrl } from "@/lib/siteUrl";
 import { SITE_INDEXING_ENABLED } from "@/lib/indexability";
 
-const FALLBACK_BLOG_IMAGE = "/blog-1.jpg";
+const FALLBACK_BLOG_IMAGE = "/assets/blogs/trl-blog-hplc.jpg";
 
-const TITLE = "Research Peptides | ≥99% Purity, COA Verified | TRL Research";
+const TITLE = "Research Peptides | ≥99% Purity, COA Verified | True Science Lab";
 const DESCRIPTION =
   "Buy research peptides tested by HPLC and mass spectrometry to ≥99% purity. Every lot ships with a matching Certificate of Analysis. US-made. RUO only.";
 const OG_DESCRIPTION =
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: OG_DESCRIPTION,
     url: siteUrl,
-    siteName: "TRL Research",
+    siteName: "True Science Lab",
     type: "website",
     // Was /placeholder-wide.svg — a grey "IMAGE PLACEHOLDER" graphic, and SVG, which
     // Facebook, X and LinkedIn do not render in link previews. The homepage is the most
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
         url: `${siteUrl}/og/home.jpg`,
         width: 1200,
         height: 630,
-        alt: "TRL Research Retatrutide vial, independently verified purity",
+        alt: "True Science Lab Retatrutide vial, independently verified purity",
       },
     ],
   },
@@ -77,20 +77,20 @@ function buildJsonLdGraph(products: ShopMockProduct[]) {
   const organization = {
     "@type": "Organization",
     "@id": `${siteUrl}/#organization`,
-    name: "TRL Research",
-    alternateName: "TRLResearch",
+    name: "True Science Lab",
+    alternateName: "TrueScienceLab",
     url: siteUrl,
     logo: {
       "@type": "ImageObject",
       url: `${siteUrl}/placeholder-product.svg`,
     },
     description:
-      "TRL Research is a United States supplier of research-grade peptides. Every lot is analysed by reverse-phase HPLC for purity and by mass spectrometry for molecular identity, and ships with a lot-specific Certificate of Analysis. Products are sold for laboratory research use only and are not drugs, supplements or cosmetics.",
-    email: "orders@trlresearch.com",
+      "True Science Lab is a United States supplier of research-grade peptides. Every lot is analysed by reverse-phase HPLC for purity and by mass spectrometry for molecular identity, and ships with a lot-specific Certificate of Analysis. Products are sold for laboratory research use only and are not drugs, supplements or cosmetics.",
+    email: "orders@truesciencelab.com",
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",
-      email: "orders@trlresearch.com",
+      email: "orders@truesciencelab.com",
       areaServed: "US",
       availableLanguage: "English",
     },
@@ -100,7 +100,7 @@ function buildJsonLdGraph(products: ShopMockProduct[]) {
     "@type": "WebSite",
     "@id": `${siteUrl}/#website`,
     url: siteUrl,
-    name: "TRL Research",
+    name: "True Science Lab",
     publisher: { "@id": `${siteUrl}/#organization` },
     inLanguage: "en-US",
     potentialAction: {
@@ -139,7 +139,7 @@ function buildJsonLdGraph(products: ShopMockProduct[]) {
         image: p.image.startsWith("http") ? p.image : `${siteUrl}${p.image}`,
         sku: p.id,
         description: p.description,
-        brand: { "@type": "Brand", name: "TRL Research" },
+        brand: { "@type": "Brand", name: "True Science Lab" },
         offers: {
           "@type": "Offer",
           url: `${siteUrl}/product/${p.slug}`,
@@ -301,7 +301,7 @@ export default async function Home() {
       image:
         p.featuredImage && typeof p.featuredImage === "object" && "url" in p.featuredImage && p.featuredImage.url
           ? p.featuredImage.url
-          : "/blog-1.jpg",
+          : "/assets/blogs/trl-blog-hplc.jpg",
       slug: p.slug || String(p.id),
     }));
   }

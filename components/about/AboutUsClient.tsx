@@ -22,7 +22,7 @@ const ABOUT_TABS = [
     label: "Our Mission",
     heading: "Our Research Mission",
     paragraphs: [
-      "TRL Research exists to supply qualified laboratories and independent investigators with analytically verified peptides that meet strict purity and identity thresholds. Every compound is synthesized using automated solid-phase peptide synthesis (SPPS) and lyophilized under controlled cleanroom conditions.",
+      "True Science Lab exists to supply qualified laboratories and independent investigators with analytically verified peptides that meet strict purity and identity thresholds. Every compound is synthesized using automated solid-phase peptide synthesis (SPPS) and lyophilized under controlled cleanroom conditions.",
       "By pairing every batch with independent third-party RP-HPLC and ESI-MS Certificates of Analysis, we remove sourcing uncertainty so researchers can focus on reproducible experimental protocols.",
     ],
   },
@@ -32,7 +32,7 @@ const ABOUT_TABS = [
     heading: "Our Scientific Vision",
     paragraphs: [
       "We envision a research supply standard where complete analytical transparency is the baseline, not the exception. Every vial that leaves our cold-storage facility carries lot-level traceability back to raw chromatographic integration and mass spectrometry curves.",
-      "As metabolic, cellular, and neuropeptide research evolves, TRL Research continues expanding its catalog with high-stability compounds engineered for modern in-vitro investigation.",
+      "As metabolic, cellular, and neuropeptide research evolves, True Science Lab continues expanding its catalog with high-stability compounds engineered for modern in-vitro investigation.",
     ],
   },
   {
@@ -56,7 +56,7 @@ const STATS = [
 const TESTIMONIALS = [
   {
     quote:
-      "Every lot we have ordered from TRL Research arrived cold-chain intact with matching HPLC chromatograms and mass spec confirmation. Reproducibility across our receptor assays has been rock-solid.",
+      "Every lot we have ordered from True Science Lab arrived cold-chain intact with matching HPLC chromatograms and mass spec confirmation. Reproducibility across our receptor assays has been rock-solid.",
     author: "Verified Research Partner",
     role: "In-Vitro Assay Laboratory · Northeast US",
   },
@@ -78,7 +78,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-trl-black font-sans">
-      {/* 1. Pastel Mesh Hero with Flanking TRL Vials */}
+      {/* 1. Pastel Mesh Hero with Flanking TSL Vials */}
       <section className="relative overflow-hidden pt-28 sm:pt-36 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 text-center bg-[radial-gradient(ellipse_at_top_left,_rgba(46,230,184,0.16),_transparent_52%),radial-gradient(ellipse_at_top_right,_rgba(186,230,253,0.45),_transparent_52%),linear-gradient(180deg,#FFFFFF_0%,#F8FAFC_100%)] border-b border-trl-black/8">
         <div
           aria-hidden="true"
@@ -86,7 +86,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
         >
           <Image
             src="/assets/brand/trl-retatrutide-vial.png"
-            alt="TRL Research Vial"
+            alt="True Science Lab Vial"
             fill
             priority
             sizes="208px"
@@ -111,17 +111,17 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
         <div className="relative z-10 max-w-2xl mx-auto space-y-4">
           <div className="flex items-center justify-center gap-2 text-xs font-medium text-slate-500">
             <Link href="/" className="hover:text-trl-black transition-colors">
-              TRL Research
+              True Science Lab
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
             <span className="text-trl-black font-semibold">About Us</span>
           </div>
 
-          <h1 className="font-sans text-4xl sm:text-5xl lg:text-[60px] font-extrabold tracking-[-0.03em] text-trl-black leading-[1.05]">
-            About TRL Research
+          <h1 className="font-display text-4xl sm:text-6xl lg:text-[64px] font-normal tracking-[-0.03em] text-trl-black leading-[1.05]">
+            About True Science Lab
           </h1>
 
-          <p className="text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-[15px] text-trl-muted max-w-xl mx-auto leading-relaxed">
             US-synthesized, third-party HPLC &amp; ESI-MS verified research peptides engineered for analytical precision and complete batch traceability.
           </p>
         </div>
@@ -134,8 +134,8 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
           <div className="lg:col-span-6 relative pb-12 sm:pb-16 pr-4 sm:pr-10">
             <div className="relative aspect-[4/3] w-[86%] rounded-3xl overflow-hidden border border-trl-black/8 shadow-md bg-white">
               <Image
-                src="/assets/axiom-about-lab.jpg"
-                alt="TRL Research laboratory bench"
+                src="/assets/brand/tsl-contact-left.jpg"
+                alt="True Science Lab laboratory bench"
                 fill
                 sizes="(max-width: 1024px) 85vw, 40vw"
                 className="object-cover"
@@ -154,7 +154,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
             <div className="absolute bottom-0 right-0 z-10 w-[52%] aspect-[4/3] rounded-2xl overflow-hidden border-4 border-[#F8FAFC] shadow-xl bg-trl-tealSoft">
               <Image
                 src="/assets/brand/trl-retatrutide-vial.png"
-                alt="TRL Research Retatrutide 10 mg vial"
+                alt="True Science Lab Retatrutide 10 mg vial"
                 fill
                 sizes="(max-width: 1024px) 55vw, 25vw"
                 className="object-contain p-3 mix-blend-multiply"
@@ -167,11 +167,11 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
             <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-trl-tealSoft text-trl-tealDark text-[11px] font-bold uppercase tracking-[0.14em]">
               Analytical Precision
             </span>
-            <h2 className="font-sans text-3xl sm:text-4xl font-extrabold tracking-tight text-trl-black leading-[1.12]">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] text-trl-black leading-[1.08]">
               Advancing Peptide Research With Analytical Precision
             </h2>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              TRL Research supplies US-synthesized, research-grade peptides engineered for consistency, molecular accuracy, and full batch traceability. Every vial is backed by independent RP-HPLC and ESI-MS verification before release.
+            <p className="text-sm sm:text-[15px] text-trl-muted leading-relaxed">
+              True Science Lab supplies US-synthesized, research-grade peptides engineered for consistency, molecular accuracy, and full batch traceability. Every vial is backed by independent RP-HPLC and ESI-MS verification before release.
             </p>
 
             <div>
@@ -241,7 +241,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
             <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-trl-tealDark">
               Our Commitment
             </span>
-            <h2 className="font-sans text-3xl sm:text-4xl font-extrabold tracking-tight text-trl-black leading-[1.12]">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] text-trl-black leading-[1.08]">
               Supporting Verified Laboratory Research
             </h2>
 
@@ -269,7 +269,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
             <div className="pt-2 space-y-3">
               <h3 className="text-xl font-bold text-trl-black">{activeTab.heading}</h3>
               {activeTab.paragraphs.map((p, idx) => (
-                <p key={idx} className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p key={idx} className="text-sm sm:text-[15px] text-trl-muted leading-relaxed">
                   {p}
                 </p>
               ))}
@@ -279,8 +279,8 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
           <div className="lg:col-span-6">
             <div className="relative aspect-[4/3] w-full rounded-3xl overflow-hidden border border-trl-black/8 shadow-sm bg-slate-100">
               <Image
-                src="/assets/axiom-blog-hplc.jpg"
-                alt="TRL Research HPLC analytical instrumentation"
+                src="/assets/certificates/step-02-hplc-scan.jpg"
+                alt="True Science Lab HPLC analytical instrumentation"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
@@ -297,7 +297,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
             <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-trl-tealDark">
               Researcher Experiences
             </span>
-            <h2 className="mt-2 font-sans text-3xl sm:text-4xl font-extrabold tracking-tight text-trl-black">
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] text-trl-black">
               Trusted By Research Laboratories
             </h2>
           </div>
@@ -340,7 +340,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
           </>
         }
       />
-      <Footer brandTitle="TRL Research" giantText="TRL RESEARCH" />
+      <Footer brandTitle="True Science Lab" giantText="TRUE SCIENCE LAB" />
     </div>
   );
 }

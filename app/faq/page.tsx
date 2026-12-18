@@ -5,33 +5,33 @@ import { ALL_VISIBLE_FAQS } from "@/lib/faqHubData";
 import { siteUrl } from "@/lib/siteUrl";
 
 export const metadata: Metadata = {
-  title: "Frequently Asked Questions | TRL Research",
+  title: "Frequently Asked Questions | True Science Lab",
   description:
-    "Answers on research peptide purity and COAs, shipping and tracking, payments, storage, returns, and compliance from TRL Research.",
+    "Answers on research peptide purity and COAs, shipping and tracking, payments, storage, returns, and compliance from True Science Lab.",
   alternates: {
     canonical: `${siteUrl}/faq`,
   },
   openGraph: {
-    title: "Frequently Asked Questions | TRL Research",
+    title: "Frequently Asked Questions | True Science Lab",
     description:
-      "Answers on research peptide purity and COAs, shipping and tracking, payments, storage, returns, and compliance from TRL Research.",
+      "Answers on research peptide purity and COAs, shipping and tracking, payments, storage, returns, and compliance from True Science Lab.",
     url: `${siteUrl}/faq`,
-    siteName: "TRL Research",
+    siteName: "True Science Lab",
     type: "website",
     images: [
       {
         url: `${siteUrl}/assets/brand/trl-retatrutide-vial.png`,
         width: 1200,
         height: 630,
-        alt: "Frequently Asked Questions | TRL Research",
+        alt: "Frequently Asked Questions | True Science Lab",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Frequently Asked Questions | TRL Research",
+    title: "Frequently Asked Questions | True Science Lab",
     description:
-      "Answers on research peptide purity and COAs, shipping and tracking, payments, storage, returns, and compliance from TRL Research.",
+      "Answers on research peptide purity and COAs, shipping and tracking, payments, storage, returns, and compliance from True Science Lab.",
     images: [`${siteUrl}/assets/brand/trl-retatrutide-vial.png`],
   },
 };
@@ -42,9 +42,9 @@ const JSON_LD = {
     {
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
-      name: "TRL Research",
+      name: "True Science Lab",
       url: `${siteUrl}/`,
-      email: "orders@trlresearch.com",
+      email: "orders@truesciencelab.com",
       address: {
         "@type": "PostalAddress",
         addressCountry: "US",
@@ -58,7 +58,7 @@ const JSON_LD = {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
       url: `${siteUrl}/`,
-      name: "TRL Research",
+      name: "True Science Lab",
       publisher: {
         "@id": `${siteUrl}/#organization`,
       },
@@ -88,9 +88,9 @@ const JSON_LD = {
       isPartOf: {
         "@id": `${siteUrl}/#website`,
       },
-      name: "Frequently Asked Questions | TRL Research",
+      name: "Frequently Asked Questions | True Science Lab",
       description:
-        "Answers on research peptide purity and COAs, shipping and tracking, payments, storage, returns, and compliance from TRL Research.",
+        "Answers on research peptide purity and COAs, shipping and tracking, payments, storage, returns, and compliance from True Science Lab.",
       inLanguage: "en-US",
       mainEntity: ALL_VISIBLE_FAQS.map((faq) => ({
         "@type": "Question",

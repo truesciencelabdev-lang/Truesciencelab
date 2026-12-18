@@ -28,15 +28,15 @@ const SUPPORT_FAQS = [
   },
   {
     q: "How can I track my order?",
-    a: "You can check real-time fulfillment status, carrier tracking numbers, and order history anytime from your TRL Research Account portal without waiting on email.",
+    a: "You can check real-time fulfillment status, carrier tracking numbers, and order history anytime from your True Science Lab Account portal without waiting on email.",
   },
   {
     q: "I received the wrong item or my shipment arrived damaged. What should I do?",
-    a: "Please send us a message above or email orders@trlresearch.com with your order number and a clear photo of the packaging and vial label within 48 hours of delivery so we can issue a prompt replacement.",
+    a: "Please send us a message above or email orders@truesciencelab.com with your order number and a clear photo of the packaging and vial label within 48 hours of delivery so we can issue a prompt replacement.",
   },
   {
     q: "How can I verify the quality of the compounds in my order?",
-    a: "Every TRL Research batch undergoes independent third-party HPLC and LC-MS analytical testing for ≥99% purity and identity. Visit our Certificates page to inspect lot-specific reports.",
+    a: "Every True Science Lab batch undergoes independent third-party HPLC and LC-MS analytical testing for ≥99% purity and identity. Visit our Certificates page to inspect lot-specific reports.",
   },
   {
     q: "Do you offer volume or institutional pricing?",
@@ -44,7 +44,7 @@ const SUPPORT_FAQS = [
   },
   {
     q: "Can you recommend compounds or dosing protocols?",
-    a: "All TRL Research products are strictly for in vitro and laboratory research use only—not for human or veterinary consumption. We cannot provide medical advice or dosing guidance, though we can share analytical specifications.",
+    a: "All True Science Lab products are strictly for in vitro and laboratory research use only—not for human or veterinary consumption. We cannot provide medical advice or dosing guidance, though we can share analytical specifications.",
   },
   {
     q: "How do I get a Certificate of Analysis (COA) for my lot?",
@@ -74,35 +74,35 @@ export default function ContactUsClient() {
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-trl-black font-sans">
-      {/* 1. Hero Section with Soft Mesh Gradient & Flanking TRL Research Vials */}
+      {/* 1. Hero Section with Soft Mesh Gradient & Flanking True Science Lab Vials */}
       <section className="relative overflow-hidden pt-28 sm:pt-36 pb-20 sm:pb-24 px-4 sm:px-6 lg:px-8 bg-[radial-gradient(ellipse_at_top_left,_rgba(46,230,184,0.16),_transparent_52%),radial-gradient(ellipse_at_top_right,_rgba(186,230,253,0.45),_transparent_52%),linear-gradient(180deg,#FFFFFF_0%,#F8FAFC_100%)]">
-        {/* Left Floating TRL Research Product Vial */}
+        {/* Left Floating Dedicated Non-Vial Analytical Caliper & Cuvette Card */}
         <div
           aria-hidden="true"
-          className="hidden lg:block pointer-events-none absolute left-4 xl:left-14 top-1/2 -translate-y-1/2 w-52 xl:w-64 h-64 xl:h-80 -rotate-12 opacity-90 drop-shadow-xl"
+          className="hidden lg:block pointer-events-none absolute left-6 xl:left-16 top-1/2 -translate-y-1/2 w-44 xl:w-52 aspect-square -rotate-6 rounded-[28px] overflow-hidden border-2 border-white/90 shadow-[0_24px_50px_-16px_rgba(10,25,48,0.18)]"
         >
           <Image
-            src="/assets/brand/trl-retatrutide-vial.png"
-            alt="TRL Research Retatrutide Vial"
+            src="/assets/brand/tsl-contact-left.jpg"
+            alt="True Science Lab Precision Caliper and Quartz Cuvette"
             fill
             priority
-            sizes="256px"
-            className="object-contain mix-blend-multiply"
+            sizes="208px"
+            className="object-cover"
           />
         </div>
 
-        {/* Right Floating TRL Research Product Vial */}
+        {/* Right Floating Dedicated Non-Vial Flask & Calibration Weights Card */}
         <div
           aria-hidden="true"
-          className="hidden lg:block pointer-events-none absolute right-4 xl:right-14 top-1/2 -translate-y-1/2 w-52 xl:w-64 h-64 xl:h-80 rotate-12 opacity-90 drop-shadow-xl"
+          className="hidden lg:block pointer-events-none absolute right-6 xl:right-16 top-1/2 -translate-y-1/2 w-44 xl:w-52 aspect-square rotate-6 rounded-[28px] overflow-hidden border-2 border-white/90 shadow-[0_24px_50px_-16px_rgba(10,25,48,0.18)]"
         >
           <Image
-            src="/assets/brand/trl-retatrutide-vial.png"
-            alt=""
+            src="/assets/brand/tsl-contact-right.jpg"
+            alt="True Science Lab Borosilicate Flask and Calibration Weights"
             fill
             priority
-            sizes="256px"
-            className="object-contain mix-blend-multiply"
+            sizes="208px"
+            className="object-cover"
           />
         </div>
 
@@ -124,7 +124,7 @@ export default function ContactUsClient() {
 
           <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
             <a
-              href="mailto:orders@trlresearch.com"
+              href="mailto:orders@truesciencelab.com"
               className="inline-flex items-center gap-2.5 rounded-full bg-trl-black hover:bg-trl-tealDark text-white px-7 py-3.5 text-sm font-semibold shadow-sm transition-colors"
             >
               <Mail className="w-4 h-4" />
@@ -182,7 +182,7 @@ export default function ContactUsClient() {
         </div>
       </section>
 
-      {/* 3. Direct Laboratory Inquiry Form (30% TRL Research Distinct Section) */}
+      {/* 3. Direct Laboratory Inquiry Form (30% True Science Lab Distinct Section) */}
       <section id="contact-form" className="pt-14 sm:pt-16 pb-8 px-4 sm:px-6 max-w-3xl mx-auto">
         <div className="rounded-3xl bg-white border border-trl-black/8 p-6 sm:p-10 shadow-xs">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-6 border-b border-slate-100">
@@ -205,7 +205,7 @@ export default function ContactUsClient() {
               <CheckCircle2 className="w-11 h-11 text-trl-tealDark" />
               <h3 className="text-lg font-bold text-trl-black">Message Transmitted</h3>
               <p className="text-xs sm:text-sm text-slate-600 max-w-md leading-relaxed">
-                Thank you for contacting TRL Research. Your inquiry has been routed to our
+                Thank you for contacting True Science Lab. Your inquiry has been routed to our
                 laboratory support team and we will reply within one business day.
               </p>
             </div>
@@ -264,7 +264,7 @@ export default function ContactUsClient() {
                     id="contact-order"
                     name="orderNumber"
                     type="text"
-                    placeholder="e.g. TRL-10482"
+                    placeholder="e.g. TSL-10482"
                     className="w-full rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3 text-sm text-trl-black placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-trl-tealDark transition-colors"
                   />
                 </div>
@@ -307,10 +307,10 @@ export default function ContactUsClient() {
                 <p className="text-xs text-slate-500">
                   Direct email:{" "}
                   <a
-                    href="mailto:orders@trlresearch.com"
+                    href="mailto:orders@truesciencelab.com"
                     className="font-semibold text-trl-black hover:text-trl-tealDark underline underline-offset-2"
                   >
-                    orders@trlresearch.com
+                    orders@truesciencelab.com
                   </a>
                 </p>
 
@@ -406,7 +406,7 @@ export default function ContactUsClient() {
           </p>
           <div className="pt-2">
             <a
-              href="mailto:orders@trlresearch.com"
+              href="mailto:orders@truesciencelab.com"
               className="inline-flex items-center gap-2.5 rounded-full bg-trl-black hover:bg-trl-tealDark text-white px-7 py-3.5 text-sm font-semibold shadow-xs transition-colors"
             >
               <Mail className="w-4 h-4" />
@@ -421,7 +421,7 @@ export default function ContactUsClient() {
         <div className="rounded-3xl border border-trl-black/8 p-7 sm:p-11 bg-[radial-gradient(ellipse_at_left,_rgba(46,230,184,0.20),_transparent_55%),radial-gradient(ellipse_at_right,_rgba(186,230,253,0.45),_transparent_55%),linear-gradient(135deg,#F0FDFA_0%,#F8FAFC_100%)] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <div className="max-w-lg space-y-1.5">
             <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-trl-black">
-              Lab notices from TRL Research
+              Lab notices from True Science Lab
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               Catalog additions, newly published lot Certificates of Analysis, and supply or
@@ -432,7 +432,7 @@ export default function ContactUsClient() {
           {noticeSubmitted ? (
             <div className="inline-flex items-center gap-2 rounded-full bg-white/90 border border-trl-teal/40 px-5 py-3 text-xs sm:text-sm font-semibold text-trl-tealDark shadow-2xs">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
-              <span>Subscribed to TRL Research lab notices.</span>
+              <span>Subscribed to True Science Lab lab notices.</span>
             </div>
           ) : (
             <form
@@ -459,7 +459,7 @@ export default function ContactUsClient() {
         </div>
       </section>
 
-      <Footer brandTitle="TRL Research" giantText="TRL RESEARCH" />
+      <Footer brandTitle="True Science Lab" giantText="TRUE SCIENCE LAB" />
     </div>
   );
 }

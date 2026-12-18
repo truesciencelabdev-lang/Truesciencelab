@@ -510,7 +510,7 @@ export default function SyringePistonVisualizer({
             fill="#0F172A"
             fillOpacity="0.2"
           >
-            AXIOM ONE &bull; U-100 &bull; 1.0 mL
+            TRUE SCIENCE LAB &bull; U-100 &bull; 1.0 mL
           </text>
 
           {/* REAL-TIME DYNAMIC CALIPER POINTER */}

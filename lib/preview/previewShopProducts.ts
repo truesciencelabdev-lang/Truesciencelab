@@ -40,7 +40,7 @@ import type { ShopMockProduct } from "@/lib/shopCardProduct";
  * "Research Compounds" removed, used as the small label on a card. It restates
  * the category this product is already filed under rather than adding a claim.
  *
- * This is temporary scaffolding for the redesign. Once the TRL Research database is
+ * This is temporary scaffolding for the redesign. Once the True Science Lab database is
  * configured, `IS_DESIGN_PREVIEW` turns itself off, this module stops being
  * imported, and it can be deleted.
  */

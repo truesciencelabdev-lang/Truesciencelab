@@ -27,7 +27,7 @@ export function MobileNav({ userName }: MobileNavProps) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/assets/brand/trl-logo-mark.png"
-              alt="TRL Research"
+              alt="True Science Lab"
               className="w-full h-full object-contain"
             />
           </div>

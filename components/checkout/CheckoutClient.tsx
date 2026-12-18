@@ -386,7 +386,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
         {/* EDITORIAL HEADER */}
         <div className="mb-8 sm:mb-12">
           <span className="block text-[11px] font-bold uppercase tracking-[0.2em] text-[#2EE6B8] mb-2">
-            TRL Research · Secure Dispatch
+            True Science Lab · Secure Dispatch
           </span>
           <h1 className="font-sans font-bold text-4xl sm:text-5xl md:text-6xl tracking-tight text-trl-black">
             Checkout

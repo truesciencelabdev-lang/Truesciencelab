@@ -72,15 +72,15 @@ export default function AgeGate() {
             <AnimatePresence mode="wait">
               {!isDenied ? (
                 <div className="grid grid-cols-1 md:grid-cols-[58%_42%] min-h-[480px]">
-                  {/* Left Column: TRL Research Verification Content */}
+                  {/* Left Column: True Science Lab Verification Content */}
                   <div className="p-6 sm:p-9 lg:p-12 flex flex-col justify-between text-left bg-white">
                     <div>
-                      {/* TRL Research Brand Header */}
+                      {/* True Science Lab Brand Header */}
                       <div className="flex items-center gap-2.5 mb-7">
                         <div className="w-9 h-9 rounded-lg bg-black overflow-hidden border border-trl-black/10 shadow-sm flex items-center justify-center shrink-0">
                           <Image
                             src="/assets/brand/trl-logo-mark.png"
-                            alt="TRL Research Logo"
+                            alt="True Science Lab Logo"
                             width={40}
                             height={40}
                             className="w-full h-full object-contain"
@@ -88,7 +88,7 @@ export default function AgeGate() {
                         </div>
                         <div className="flex flex-col leading-none">
                           <span className="text-[16px] font-extrabold tracking-[0.12em] text-trl-black">
-                            TRL RESEARCH
+                            TRUE SCIENCE LAB
                           </span>
                           <span className="text-[8.5px] font-semibold tracking-[0.24em] text-trl-tealDark uppercase mt-0.5">
                             Research Peptides
@@ -115,7 +115,7 @@ export default function AgeGate() {
                           <span>Laboratory Research Use Only</span>
                         </div>
                         <p className="text-xs text-trl-black/60 leading-relaxed">
-                          All compounds offered by TRL Research are strictly for in-vitro
+                          All compounds offered by True Science Lab are strictly for in-vitro
                           laboratory research and scientific investigation. Not for human
                           consumption, supplements, or diagnostic use.
                         </p>
@@ -167,11 +167,11 @@ export default function AgeGate() {
                     </p>
                   </div>
 
-                  {/* Right Column: TRL Research Laboratory Visual */}
+                  {/* Right Column: True Science Lab Laboratory Visual */}
                   <div className="relative min-h-[300px] md:min-h-[480px] bg-trl-black overflow-hidden flex flex-col justify-end">
                     <Image
                       src="/assets/brand/trl-retatrutide-vial.png"
-                      alt="TRL Research Retatrutide 10 MG laboratory vial"
+                      alt="True Science Lab Retatrutide 10 MG laboratory vial"
                       fill
                       priority
                       sizes="(max-width: 768px) 100vw, 420px"
@@ -210,7 +210,7 @@ export default function AgeGate() {
                   </h3>
 
                   <p className="text-xs sm:text-sm text-trl-black/60 leading-relaxed mb-6">
-                    You must be at least 21 years of age to access TRL Research and order
+                    You must be at least 21 years of age to access True Science Lab and order
                     laboratory research compounds.
                   </p>
 

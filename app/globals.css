@@ -37,6 +37,7 @@
 html {
   width: 100%;
   max-width: 100%;
+  font-size: 18px;
   overflow-x: hidden;
   overflow-x: clip;
   -webkit-text-size-adjust: 100%;
@@ -48,6 +49,9 @@ body {
   min-height: 100%;
   overflow-x: hidden;
   overflow-x: clip;
+  font-family: var(--font-home-body), system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.55;
   color: var(--foreground);
   background: var(--background);
   -webkit-font-smoothing: antialiased;
@@ -136,7 +140,7 @@ body {
 }
 
 .trl-pill {
-  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-family: var(--font-home-body), system-ui, sans-serif;
   transition: transform 0.22s var(--trl-spring), background-color 0.2s var(--trl-ease),
     color 0.2s var(--trl-ease), box-shadow 0.2s var(--trl-ease);
 }

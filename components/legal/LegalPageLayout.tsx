@@ -31,61 +31,49 @@ export default function LegalPageLayout({
   const pathname = usePathname();
 
   return (
-    <main className="min-h-screen bg-[#F8FAFC] text-trl-black font-sans selection:bg-trl-teal/20 selection:text-trl-black">
+    <main className="min-h-screen bg-white text-trl-black font-sans selection:bg-trl-teal/20 selection:text-trl-black overflow-x-clip">
       {/* ========================================================= */}
-      {/* 1. PASTEL MESH HERO WITH FLANKING TRL RESEARCH VIALS      */}
+      {/* 1. OCEAN-TEAL TO NAVY HERO BAND (MATCHING HOMEPAGE THEME) */}
       {/* ========================================================= */}
-      <section className="relative overflow-hidden pt-28 sm:pt-32 pb-14 sm:pb-18 px-4 sm:px-6 text-center bg-[radial-gradient(ellipse_at_top_left,_rgba(46,230,184,0.16),_transparent_52%),radial-gradient(ellipse_at_top_right,_rgba(186,230,253,0.45),_transparent_52%),linear-gradient(180deg,#FFFFFF_0%,#F8FAFC_100%)] border-b border-trl-black/8">
+      <section className="relative -mt-[86px] sm:-mt-[96px] pt-[126px] sm:pt-[148px] pb-14 sm:pb-18 px-4 sm:px-6 bg-[radial-gradient(ellipse_at_bottom_right,_#3A8D94_0%,_#1A4B5A_48%,_#0D1F30_100%)] text-white overflow-hidden">
+        {/* Subtle Floating Transparent TSL Vial Accent */}
         <div
           aria-hidden="true"
-          className="hidden lg:block pointer-events-none absolute left-8 xl:left-16 top-1/2 -translate-y-1/2 w-40 xl:w-48 h-52 xl:h-60 -rotate-12 opacity-85 drop-shadow-lg"
+          className="hidden lg:block pointer-events-none absolute right-10 xl:right-20 bottom-2 w-28 xl:w-32 aspect-[466/940] rotate-[10deg] opacity-25 drop-shadow-2xl"
         >
           <Image
-            src="/assets/brand/trl-retatrutide-vial.png"
-            alt="TRL Research Vial"
-            fill
-            sizes="192px"
-            className="object-contain mix-blend-multiply"
-          />
-        </div>
-
-        <div
-          aria-hidden="true"
-          className="hidden lg:block pointer-events-none absolute right-8 xl:right-16 top-1/2 -translate-y-1/2 w-40 xl:w-48 h-52 xl:h-60 rotate-12 opacity-85 drop-shadow-lg"
-        >
-          <Image
-            src="/assets/brand/trl-retatrutide-vial.png"
+            src="/assets/brand/tsl-hero-vial-cutout-v2.png"
             alt=""
             fill
-            sizes="192px"
-            className="object-contain mix-blend-multiply"
+            sizes="128px"
+            className="object-contain"
           />
         </div>
 
-        <div className="relative z-10 max-w-3xl mx-auto space-y-4">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-trl-black/10 shadow-2xs text-[11px] font-semibold uppercase tracking-[0.16em] text-trl-tealDark">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+        <div className="relative z-10 max-w-4xl mx-auto text-center space-y-4">
+          <span className="font-ui inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold uppercase tracking-[0.16em] text-trl-teal backdrop-blur-md">
+            <span className="w-1.5 h-1.5 rounded-full bg-trl-teal" />
             {eyebrow || "Legal & Compliance"}
           </span>
 
-          <h1 className="font-sans text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-trl-black tracking-[-0.03em] leading-[1.06]">
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-semibold text-white tracking-[-0.025em] leading-[1.06]">
             {title}
           </h1>
 
           {lastUpdated && (
-            <p className="text-xs sm:text-sm text-slate-500 font-medium">
-              Last updated on {lastUpdated}
+            <p className="text-xs sm:text-sm text-white/70 font-medium">
+              Effective &amp; updated {lastUpdated}
             </p>
           )}
         </div>
       </section>
 
       {/* ========================================================= */}
-      {/* 2. STICKY PILL POLICY SWITCHER                            */}
+      {/* 2. CLEAN PILL POLICY SWITCHER                             */}
       {/* ========================================================= */}
       <nav
         aria-label="Legal documents navigation"
-        className="sticky top-16 sm:top-[72px] z-20 bg-white/95 backdrop-blur-md border-b border-trl-black/8 px-4 sm:px-6 py-3 overflow-x-auto no-scrollbar"
+        className="relative bg-white/95 border-b border-trl-black/[0.06] px-4 sm:px-6 py-3.5 overflow-x-auto no-scrollbar"
       >
         <div className="max-w-4xl mx-auto flex items-center justify-start sm:justify-center gap-2">
           {LEGAL_TABS.map((tab) => {
@@ -108,38 +96,38 @@ export default function LegalPageLayout({
       </nav>
 
       {/* ========================================================= */}
-      {/* 3. CLEAN WHITE PROSE CONTAINER                            */}
+      {/* 3. PASTEL WASH BAND + CRISP TRL-CARD PROSE DOCUMENT       */}
       {/* ========================================================= */}
-      <section className="py-12 sm:py-16 pb-20 sm:pb-24 px-4 sm:px-6 md:px-12">
-        <div className="max-w-3xl lg:max-w-4xl mx-auto bg-white border border-trl-black/8 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xs">
+      <section className="trl-wash-band py-12 sm:py-16 pb-20 sm:pb-24 px-4 sm:px-6">
+        <div className="max-w-3xl lg:max-w-4xl mx-auto trl-card bg-white rounded-[28px] p-6 sm:p-10 lg:p-12 shadow-[0_20px_50px_-28px_rgba(10,25,48,0.16)]">
           {intro && (
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-10 pb-8 border-b border-slate-100">
+            <p className="text-sm sm:text-base text-trl-muted leading-relaxed mb-9 pb-7 border-b border-trl-black/[0.07]">
               {intro}
             </p>
           )}
 
-          <div className="prose max-w-none space-y-7 prose-headings:font-sans prose-headings:font-extrabold prose-headings:text-trl-black prose-headings:tracking-tight prose-h2:text-xl sm:prose-h2:text-2xl prose-h2:mt-10 first:prose-h2:mt-0 prose-h2:mb-3 prose-h3:font-sans prose-h3:text-base sm:prose-h3:text-lg prose-h3:font-bold prose-h3:text-trl-black prose-p:text-slate-600 prose-p:leading-[1.75] prose-p:text-xs sm:prose-p:text-sm prose-li:text-slate-600 prose-li:text-xs sm:prose-li:text-sm prose-li:leading-[1.7] prose-strong:text-trl-black prose-strong:font-semibold prose-a:text-trl-tealDark prose-a:font-semibold prose-a:underline underline-offset-2 hover:prose-a:text-trl-black">
+          <div className="prose max-w-none space-y-7 prose-headings:font-display prose-headings:font-semibold prose-headings:text-trl-black prose-headings:tracking-[-0.015em] prose-h2:text-xl sm:prose-h2:text-2xl prose-h2:mt-10 first:prose-h2:mt-0 prose-h2:mb-3 prose-h3:font-display prose-h3:text-base sm:prose-h3:text-lg prose-h3:font-semibold prose-h3:text-trl-black prose-p:text-slate-600 prose-p:leading-[1.78] prose-p:text-xs sm:prose-p:text-[14px] prose-li:text-slate-600 prose-li:text-xs sm:prose-li:text-[14px] prose-li:leading-[1.72] prose-strong:text-trl-black prose-strong:font-semibold prose-a:text-trl-tealDark prose-a:font-semibold prose-a:underline underline-offset-2 hover:prose-a:text-trl-black">
             {children}
           </div>
 
-          {/* Institutional Support Callout */}
-          <div className="mt-14 pt-8 border-t border-slate-100">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-slate-50 rounded-2xl p-6 border border-trl-black/8">
-              <div>
-                <h4 className="text-xs sm:text-sm font-bold text-trl-black flex items-center gap-2">
-                  <ShieldAlert className="w-4 h-4 text-trl-tealDark" />
-                  <span>Compliance &amp; Laboratory Support Inquiries</span>
+          {/* Midnight Navy Support & Compliance Callout */}
+          <div className="mt-14 pt-8 border-t border-trl-black/[0.07]">
+            <div className="trl-night-surface rounded-[22px] p-6 sm:p-7 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 shadow-[0_18px_40px_-22px_rgba(10,25,48,0.4)]">
+              <div className="space-y-1.5">
+                <h4 className="font-display text-sm sm:text-base font-semibold text-white flex items-center gap-2">
+                  <ShieldAlert className="w-4 h-4 text-trl-teal shrink-0" />
+                  <span>Documentation &amp; Compliance Desk</span>
                 </h4>
-                <p className="text-xs text-slate-500 mt-1">
-                  Questions regarding analytical documentation, COA verification, or institutional accounts?
+                <p className="text-xs text-white/70 leading-relaxed max-w-md">
+                  Need batch certificates, institutional account onboarding, or policy clarification?
                 </p>
               </div>
               <Link
                 href="/contact-us"
-                className="inline-flex items-center gap-2 bg-trl-black hover:bg-trl-tealDark text-white px-5 py-2.5 rounded-full text-xs font-semibold transition-colors shrink-0"
+                className="trl-pill inline-flex items-center gap-2 bg-white hover:bg-trl-tealSoft text-trl-navy px-5 py-2.5 rounded-full text-xs font-semibold shrink-0"
               >
                 <Mail className="w-3.5 h-3.5" />
-                <span>Contact Team</span>
+                <span>Reach Support</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -147,7 +135,7 @@ export default function LegalPageLayout({
         </div>
       </section>
 
-      <Footer giantText="TRL RESEARCH" brandTitle="TRL Research" scrollReveal={true} />
+      <Footer giantText="TRUE SCIENCE LAB" brandTitle="True Science Lab" scrollReveal={true} />
     </main>
   );
 }

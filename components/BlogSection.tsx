@@ -26,7 +26,7 @@ const DEFAULT_FEATURED_POST: BlogPostCardData = {
     "An analytical review of incretin receptor co-agonism, examining how synergistic GLP-1 and GIP signaling pathways modulate cellular glucose kinetics and lipid turnover in vitro.",
   image: "/assets/heramino-blog-1.jpg",
   slug: "glp1-gip-dual-agonist-metabolic-mechanisms",
-  author: "TRL Research",
+  author: "True Science Lab",
 };
 
 const DEFAULT_GRID_POSTS: BlogPostCardData[] = [
@@ -77,7 +77,7 @@ export default function BlogSection({ posts }: BlogSectionProps) {
           ...DEFAULT_FEATURED_POST,
           ...posts[0],
           image: resolveBlogBanner(posts[0].image, DEFAULT_FEATURED_POST.image),
-          author: "TRL Research",
+          author: "True Science Lab",
         }
       : DEFAULT_FEATURED_POST;
 
@@ -178,12 +178,12 @@ export default function BlogSection({ posts }: BlogSectionProps) {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src="/icon.png"
-                      alt="TRL Research"
+                      alt="True Science Lab"
                       className="w-3 h-3 sm:w-4 sm:h-4 object-contain invert"
                     />
                   </div>
                   <span style={{ color: "#0B0F0E" }} className="text-[10px] sm:text-xs font-medium truncate">
-                    {featured.author || "TRL Research"}
+                    {featured.author || "True Science Lab"}
                   </span>
                 </div>
 

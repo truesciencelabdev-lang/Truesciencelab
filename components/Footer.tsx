@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { AlertTriangle, Lock, Mail, PackageCheck, ShieldCheck } from "lucide-react";
-import TRLLogo from "@/components/icons/TRLLogo";
+import TSLLogo from "@/components/icons/TSLLogo";
 
 interface FooterProps {
   giantText?: string;
@@ -69,7 +69,7 @@ export default function Footer(_props: FooterProps = {}) {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-10 lg:gap-8">
           {/* Brand Column */}
           <div className="col-span-2 lg:col-span-4 space-y-4">
-            <TRLLogo variant="light" />
+            <TSLLogo variant="light" />
             <p className="text-xs sm:text-sm text-white/65 leading-relaxed max-w-xs">
               Research-grade peptides independently tested via RP-HPLC and ESI-MS, with lot-matched documentation.
             </p>
@@ -83,11 +83,11 @@ export default function Footer(_props: FooterProps = {}) {
               </Link>
             </div>
             <a
-              href="mailto:orders@trlresearch.com"
+              href="mailto:orders@truesciencelab.com"
               className="inline-flex items-center gap-2 text-xs text-white/65 hover:text-white transition-colors pt-1"
             >
               <Mail className="w-3.5 h-3.5 text-trl-teal" />
-              <span>orders@trlresearch.com</span>
+              <span>orders@truesciencelab.com</span>
             </a>
           </div>
 
@@ -96,7 +96,7 @@ export default function Footer(_props: FooterProps = {}) {
             <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-white/90">
               Library
             </h3>
-            <ul className="mt-4 space-y-2.5 text-xs sm:text-[13px] text-white/65">
+            <ul className="mt-4 space-y-2.5 text-[13px] sm:text-sm text-white/70">
               <li>
                 <Link href="/shop" className="hover:text-white transition-colors">
                   Research compounds
@@ -125,7 +125,7 @@ export default function Footer(_props: FooterProps = {}) {
             <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-white/90">
               Support
             </h3>
-            <ul className="mt-4 space-y-2.5 text-xs sm:text-[13px] text-white/65">
+            <ul className="mt-4 space-y-2.5 text-[13px] sm:text-sm text-white/70">
               <li>
                 <Link href="/contact-us" className="hover:text-white transition-colors">
                   Contact
@@ -151,6 +151,16 @@ export default function Footer(_props: FooterProps = {}) {
                   Account &amp; Orders
                 </Link>
               </li>
+              <li>
+                <Link href="/affiliates" className="hover:text-white transition-colors">
+                  Affiliate Program
+                </Link>
+              </li>
+              <li>
+                <Link href="/military-discount" className="hover:text-white transition-colors">
+                  Military Discount
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -159,7 +169,7 @@ export default function Footer(_props: FooterProps = {}) {
             <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-white/90">
               Legal
             </h3>
-            <ul className="mt-3 sm:mt-4 flex flex-wrap gap-x-6 gap-y-2 lg:block lg:space-y-2.5 text-xs sm:text-[13px] text-white/65">
+            <ul className="mt-3 sm:mt-4 flex flex-wrap gap-x-6 gap-y-2 lg:block lg:space-y-2.5 text-[13px] sm:text-sm text-white/70">
               <li>
                 <Link href="/about-us" className="hover:text-white transition-colors">
                   About Us
@@ -190,7 +200,7 @@ export default function Footer(_props: FooterProps = {}) {
             <AlertTriangle className="w-4 h-4 text-trl-teal shrink-0" />
             <span>FDA Disclaimer</span>
           </div>
-          <p className="mt-2 text-[11px] sm:text-xs text-white/55 leading-relaxed">
+          <p className="mt-2 text-xs leading-relaxed text-white/60">
             Statements regarding our products have not been evaluated by the U.S. Food and Drug
             Administration. These products are not intended to diagnose, treat, cure, or prevent
             any disease. All products sold on this website are intended strictly for laboratory
@@ -233,7 +243,7 @@ export default function Footer(_props: FooterProps = {}) {
 
         {/* Bottom Copyright Row */}
         <div className="mt-6 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-center text-[11px] text-white/45">
-          <span>© 2026 TRL Research. All rights reserved.</span>
+          <span>© 2026 True Science Lab. All rights reserved.</span>
           <span>
             Designed by{" "}
             <a

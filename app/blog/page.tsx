@@ -6,9 +6,9 @@ import { DEFAULT_FAQS } from "@/lib/defaultFaqs";
 import BlogListingClient from "@/components/blog/BlogListingClient";
 import { siteUrl } from "@/lib/siteUrl";
 
-const TITLE = "Research & Scientific Insights | TRL Research";
+const TITLE = "Research Journal & Scientific Notes | TRL Research";
 const DESCRIPTION =
-  "In-depth peer-reviewed articles on peptide synthesis, analytical testing, and cellular mechanisms from the TRL Research team.";
+  "In-depth laboratory guides on peptide synthesis, RP-HPLC and ESI-MS verification, reconstitution protocols, and pathway modeling from TRL Research.";
 
 export const metadata = {
   title: TITLE,
@@ -18,15 +18,15 @@ export const metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: `${siteUrl}/blog`,
-    siteName: "TRL Research",
+    siteName: "True Science Lab",
     type: "website",
-    images: [{ url: `${siteUrl}/assets/axiom-blog-banner.png` }],
+    images: [{ url: `${siteUrl}/og/home.jpg` }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [`${siteUrl}/assets/axiom-blog-banner.png`],
+    images: [`${siteUrl}/og/home.jpg`],
   },
 };
 

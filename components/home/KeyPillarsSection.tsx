@@ -25,7 +25,7 @@ const PILLARS: PillarItem[] = [
     label: "PEPTIDE SCIENCE",
     headline: "Peptides that\nperform",
     description:
-      "Each TRL Research compound is synthesized using automated solid-phase peptide synthesis (SPPS) in US laboratories for reproducible in-vitro and analytical results.",
+      "Each True Science Lab compound is synthesized using automated solid-phase peptide synthesis (SPPS) in US laboratories for reproducible in-vitro and analytical results.",
     ctaLabel: "Shop Research Peptides",
     ctaHref: "/shop",
     angleOffset: 0,

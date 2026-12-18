@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
-const BRAND_LETTERS = "TRL Research".split("");
+const BRAND_LETTERS = "True Science Lab".split("");
 // Letters stagger-reveal within the ~1.15s window before the curtain exits (below).
 // Spread the reveal across the whole word regardless of its length, instead of a
 // fixed per-letter delay that only fit the old 8-letter wordmark.
@@ -77,7 +77,7 @@ export default function SitePreloader() {
       className={`fixed inset-0 h-[100dvh] w-screen z-[99999] flex items-center justify-center select-none touch-none ${
         phase === "exit" ? "pointer-events-none" : "pointer-events-auto cursor-pointer"
       }`}
-      aria-label="TRL Research Loading"
+      aria-label="True Science Lab Loading"
     >
       {/* Centered Minimal Wordmark with Left-to-Right Ink Reveal */}
       <motion.div

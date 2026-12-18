@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/nav/Breadcrumbs";
 import { siteUrl } from "@/lib/siteUrl";
 
-const TITLE = "Military & Veteran Discount | TRL Research";
+const TITLE = "Military & Veteran Discount | True Science Lab";
 const DESCRIPTION =
   "Active duty, reserve, and veteran researchers get 30% off with a verified Military ID. Submit your verification to receive a one-time discount code.";
 
@@ -17,15 +17,15 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: `${siteUrl}/military-discount`,
-    siteName: "TRL Research",
+    siteName: "True Science Lab",
     type: "website",
-    images: [{ url: `${siteUrl}/email/welcome-hero-amino.jpg` }],
+    images: [{ url: `${siteUrl}/assets/brand/tsl-military-flag.jpg` }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [`${siteUrl}/email/welcome-hero-amino.jpg`],
+    images: [`${siteUrl}/assets/brand/tsl-military-flag.jpg`],
   },
 };
 

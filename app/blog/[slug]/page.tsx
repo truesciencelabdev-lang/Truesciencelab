@@ -83,24 +83,24 @@ const getPost = cache(async (slug: string): Promise<BlogPost | null> => {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = await getPost(slug);
-  if (!post) return { title: "Article Not Found | TRL Research" };
+  if (!post) return { title: "Article Not Found | True Science Lab" };
 
   const cleanSlug = slug.replace(/^\/+/, "");
   // Strict rule: Title max 60 characters
-  let title = `${post.title} | TRL Research`;
+  let title = `${post.title} | True Science Lab`;
   if (title.length > 60) {
-    const maxTitleLen = 60 - " | TRL Research".length;
-    title = `${post.title.slice(0, maxTitleLen).trim()} | TRL Research`;
+    const maxTitleLen = 60 - " | True Science Lab".length;
+    title = `${post.title.slice(0, maxTitleLen).trim()} | True Science Lab`;
   }
 
   // Strict rule: Meta description max 155 characters
-  let description = post.excerpt || "Technical peptide research monograph by the TRL Research research team.";
+  let description = post.excerpt || "Technical peptide research monograph by the True Science Lab research team.";
   if (description.length > 155) {
     description = description.slice(0, 152).trim() + "...";
   }
 
   const url = `${SITE_URL}/blog/${cleanSlug}`;
-  const imageUrl = resolveBlogMediaUrl(post.featuredImage) ?? `${SITE_URL}/blog-1.jpg`;
+  const imageUrl = resolveBlogMediaUrl(post.featuredImage) ?? `${SITE_URL}/assets/blogs/trl-blog-hplc.jpg`;
 
   return {
     title,
@@ -133,7 +133,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   const cleanSlug = slug.replace(/^\/+/, "");
   const pageUrl = `${SITE_URL}/blog/${cleanSlug}`;
-  const imageUrl = resolveBlogMediaUrl(post.featuredImage) || `${SITE_URL}/blog-1.jpg`;
+  const imageUrl = resolveBlogMediaUrl(post.featuredImage) || `${SITE_URL}/assets/blogs/trl-blog-hplc.jpg`;
   const absoluteImageUrl = imageUrl.startsWith("http") ? imageUrl : `${SITE_URL}${imageUrl.startsWith("/") ? "" : "/"}${imageUrl}`;
 
   const wordCount = estimateWordCount(post);
@@ -151,12 +151,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         dateModified: post.updatedAt ?? post.publishedAt ?? undefined,
         author: {
           "@type": "Organization",
-          name: "TRL Research Team",
+          name: "True Science Lab Team",
         },
         publisher: {
           "@type": "Organization",
           "@id": `${SITE_URL}/#organization`,
-          name: "TRL Research",
+          name: "True Science Lab",
           logo: { "@type": "ImageObject", url: `${SITE_URL}/assets/brand/trl-logo-mark.png` },
         },
         articleSection: post.category ?? undefined,

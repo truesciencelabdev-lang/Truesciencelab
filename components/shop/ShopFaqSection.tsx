@@ -35,7 +35,7 @@ export const DEFAULT_SHOP_FAQS: ShopFaqItem[] = [
   {
     question: "How do I retrieve the Certificate of Analysis (COA) for a specific vial?",
     answer:
-      "Every TRL Research vial features a unique lot batch number printed on the bottle label. You can enter this batch number in our online Certificate of Analysis portal (/certificates) to instantly inspect the matching HPLC chromatogram, mass spectrometry readouts, and batch release data. A printed copy is also enclosed in your parcel.",
+      "Every True Science Lab vial features a unique lot batch number printed on the bottle label. You can enter this batch number in our online Certificate of Analysis portal (/certificates) to instantly inspect the matching HPLC chromatogram, mass spectrometry readouts, and batch release data. A printed copy is also enclosed in your parcel.",
   },
   {
     question: "Are catalog compounds cleared for in-vivo or human administration?",
@@ -50,7 +50,7 @@ export const DEFAULT_SHOP_FAQS: ShopFaqItem[] = [
   {
     question: "Can academic institutions or biotechnology facilities place custom or bulk orders?",
     answer:
-      "Yes. We support custom milligram-to-gram synthesis, tailored vial aliquot sizes, and institutional purchase orders. Please contact our scientific support team via our contact portal or email orders@trlresearch.com with your target sequence and volume requirements to receive an official formal quote within 24 hours.",
+      "Yes. We support custom milligram-to-gram synthesis, tailored vial aliquot sizes, and institutional purchase orders. Please contact our scientific support team via our contact portal or email orders@truesciencelab.com with your target sequence and volume requirements to receive an official formal quote within 24 hours.",
   },
   {
     question: "How do I interpret the HPLC purity percentage and mass spectrometry peak?",

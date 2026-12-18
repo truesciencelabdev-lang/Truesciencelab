@@ -2,12 +2,12 @@ export const DEFAULT_FAQS = [
   {
     question: "What is the purity of your research peptides?",
     answer:
-      "An independent laboratory tests every TRL Research peptide to a minimum of 99% purity by high-performance liquid chromatography. Mass spectrometry then confirms identity. Both results appear on the Certificate of Analysis that ships with the batch, alongside the chromatogram and the batch number. Batches below that threshold never reach inventory.",
+      "An independent laboratory tests every True Science Lab peptide to a minimum of 99% purity by high-performance liquid chromatography. Mass spectrometry then confirms identity. Both results appear on the Certificate of Analysis that ships with the batch, alongside the chromatogram and the batch number. Batches below that threshold never reach inventory.",
   },
   {
     question: "Are these products intended for human consumption?",
     answer:
-      "No. TRL Research supplies every product strictly for laboratory and in-vitro research by qualified professionals. These compounds are not drugs, dietary supplements or cosmetics. They are not intended for human or animal consumption, and they are not for diagnostic or therapeutic use of any kind.",
+      "No. True Science Lab supplies every product strictly for laboratory and in-vitro research by qualified professionals. These compounds are not drugs, dietary supplements or cosmetics. They are not intended for human or animal consumption, and they are not for diagnostic or therapeutic use of any kind.",
   },
   {
     question: "What is a Certificate of Analysis, and do you provide one?",

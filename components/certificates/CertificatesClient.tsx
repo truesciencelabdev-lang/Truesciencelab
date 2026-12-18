@@ -85,7 +85,7 @@ const COA_FAQS: FAQItem[] = [
   {
     question: "How do I find the certificate that matches my vial?",
     answer:
-      "Every vial label carries a batch number (for example TRL-2026-9912). Drop that exact code into the search bar above and the matching certificate, chromatogram, and test date load immediately — no account or order number needed.",
+      "Every vial label carries a batch number (for example TSL-2026-9912). Drop that exact code into the search bar above and the matching certificate, chromatogram, and test date load immediately — no account or order number needed.",
   },
   {
     question: "How do I actually read the HPLC chromatogram?",
@@ -125,7 +125,7 @@ export default function CertificatesClient({
           name: p.name,
           slug: card.slug,
           category: card.category || "Research Peptides",
-          batchNumber: p.coaBatchNumber || `TRL-${p.id}-2026`,
+          batchNumber: p.coaBatchNumber || `TSL-${p.id}-2026`,
           purity: p.coaPurity ?? 99.3,
           analyzedDate: p.coaAnalyzedDate
             ? new Date(p.coaAnalyzedDate).toLocaleDateString("en-US", {
@@ -177,35 +177,35 @@ export default function CertificatesClient({
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-trl-black font-sans">
-      {/* 1. CENTERED PASTEL MESH HERO WITH FLANKING TRL VIALS & PILL SEARCH */}
+      {/* 1. CENTERED PASTEL MESH HERO WITH FLANKING TSL VIALS & PILL SEARCH */}
       <section className="relative overflow-hidden pt-24 sm:pt-32 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 bg-[radial-gradient(ellipse_at_top_left,_rgba(46,230,184,0.18),_transparent_52%),radial-gradient(ellipse_at_top_right,_rgba(186,230,253,0.45),_transparent_52%),linear-gradient(180deg,#FFFFFF_0%,#F8FAFC_100%)] border-b border-trl-black/8">
-        {/* Left Floating TRL Vial */}
+        {/* Left Floating Analytical HPLC Injector & Prism Card */}
         <div
           aria-hidden="true"
-          className="hidden lg:block pointer-events-none absolute left-4 xl:left-16 top-1/2 -translate-y-1/2 w-48 xl:w-56 h-60 xl:h-72 -rotate-12 opacity-90 drop-shadow-xl"
+          className="hidden lg:block pointer-events-none absolute left-6 xl:left-16 top-1/2 -translate-y-1/2 w-44 xl:w-52 aspect-square -rotate-6 rounded-[28px] overflow-hidden border-2 border-white/90 shadow-[0_24px_50px_-16px_rgba(10,25,48,0.18)]"
         >
           <Image
-            src="/assets/brand/trl-retatrutide-vial.png"
-            alt="TRL Research Peptide Vial"
+            src="/assets/brand/tsl-coa-left.jpg"
+            alt="True Science Lab HPLC Chromatography Injector and Optical Prism"
             fill
             priority
-            sizes="224px"
-            className="object-contain mix-blend-multiply"
+            sizes="208px"
+            className="object-cover"
           />
         </div>
 
-        {/* Right Floating TRL Vial */}
+        {/* Right Floating Microscope Objective & Slide Card */}
         <div
           aria-hidden="true"
-          className="hidden lg:block pointer-events-none absolute right-4 xl:right-16 top-1/2 -translate-y-1/2 w-48 xl:w-56 h-60 xl:h-72 rotate-12 opacity-90 drop-shadow-xl"
+          className="hidden lg:block pointer-events-none absolute right-6 xl:right-16 top-1/2 -translate-y-1/2 w-44 xl:w-52 aspect-square rotate-6 rounded-[28px] overflow-hidden border-2 border-white/90 shadow-[0_24px_50px_-16px_rgba(10,25,48,0.18)]"
         >
           <Image
-            src="/assets/brand/trl-retatrutide-vial.png"
-            alt=""
+            src="/assets/brand/tsl-coa-right.jpg"
+            alt="True Science Lab Microscope Objective Lens and Glass Slide"
             fill
             priority
-            sizes="224px"
-            className="object-contain mix-blend-multiply"
+            sizes="208px"
+            className="object-cover"
           />
         </div>
 
@@ -231,7 +231,7 @@ export default function CertificatesClient({
           <p className="text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed">
             {allCoaItems.length > 0
               ? `${allCoaItems.length} published batch certificates. Independently verified via RP-HPLC and ESI-MS before release.`
-              : "Every TRL Research batch is independently tested via RP-HPLC and ESI-MS before reaching a vial label."}
+              : "Every True Science Lab batch is independently tested via RP-HPLC and ESI-MS before reaching a vial label."}
           </p>
 
           {/* Centered Pill Search Bar */}
@@ -242,7 +242,7 @@ export default function CertificatesClient({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Compound or lot number (e.g. TRL-2026)"
+                placeholder="Compound or lot number (e.g. TSL-2026)"
                 aria-label="Search compound or lot number"
                 className="w-full pl-11 pr-11 py-3.5 rounded-full bg-white border border-trl-black/12 focus:border-trl-tealDark text-sm text-trl-black placeholder:text-slate-400 shadow-sm outline-none transition-colors"
               />

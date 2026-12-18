@@ -2,14 +2,14 @@ import type { FAQItem } from "@/components/FAQSection";
 
 export const BLOG_FAQS: FAQItem[] = [
   {
-    question: "What scientific topics does the TRL Research Research Blog cover?",
+    question: "What scientific topics does the True Science Lab Research Blog cover?",
     answer:
       "Our research blog publishes rigorous, peer-reviewed technical overviews covering peptide synthesis chemistry (Fmoc/tBu solid-phase peptide synthesis), analytical quality verification (RP-HPLC and ESI-MS), receptor binding kinetics (such as GLP-1/GIP incretin co-agonism), cellular tissue repair signaling cascades (BPC-157 and TB-500), and lyophilization stability protocols.",
   },
   {
     question: "Who authors and reviews the scientific publications on this blog?",
     answer:
-      "Articles are authored and peer-reviewed by the TRL Research scientific team, PhD peptide biochemists, and analytical laboratory specialists with extensive backgrounds in solid-phase peptide synthesis, high-performance liquid chromatography, and in vitro cellular research.",
+      "Articles are authored and peer-reviewed by the True Science Lab scientific team, PhD peptide biochemists, and analytical laboratory specialists with extensive backgrounds in solid-phase peptide synthesis, high-performance liquid chromatography, and in vitro cellular research.",
   },
   {
     question: "How often are new research monographs and articles published?",
@@ -27,14 +27,14 @@ export const BLOG_FAQS: FAQItem[] = [
       "Batch-specific analytical records—including reverse-phase HPLC chromatograms demonstrating ≥99% purity and MALDI-TOF/ESI mass spectrometry readouts—are accessible via our dedicated Certificates of Analysis portal at /certificates by entering the lot number located on the vial label.",
   },
   {
-    question: "How does TRL Research verify the accuracy of peptide stability and storage findings?",
+    question: "How does True Science Lab verify the accuracy of peptide stability and storage findings?",
     answer:
       "Our storage recommendations are derived from empirical accelerated degradation studies, real-time refrigeration benchmarks (2°C–8°C in bacteriostatic diluent), and cryogenic preservation data (-20°C and -80°C lyophilized state), ensuring researchers can design reproducible, contamination-free protocols.",
   },
   {
-    question: "Can researchers cite TRL Research blog articles in academic papers or presentations?",
+    question: "Can researchers cite True Science Lab blog articles in academic papers or presentations?",
     answer:
-      "Yes. Researchers are welcome to cite our analyses and reference lists using standard academic citation formats (e.g., 'TRL Research Research Team, [Article Title], [Year]'). Each article provides direct digital object identifiers (DOIs) and PubMed citations for all underlying peer-reviewed literature.",
+      "Yes. Researchers are welcome to cite our analyses and reference lists using standard academic citation formats (e.g., 'True Science Lab Research Team, [Article Title], [Year]'). Each article provides direct digital object identifiers (DOIs) and PubMed citations for all underlying peer-reviewed literature.",
   },
   {
     question: "What is the difference between research literature and reconstitution guidelines?",
@@ -44,10 +44,10 @@ export const BLOG_FAQS: FAQItem[] = [
   {
     question: "Can academic institutions or biotechnology researchers suggest topics for upcoming articles?",
     answer:
-      "Absolutely. We collaborate frequently with university researchers, contract research organizations (CROs), and biotech laboratories. If your team requires an in-depth analytical breakdown of a specific peptide sequence or synthesis mechanism, contact our science team at orders@trlresearch.com.",
+      "Absolutely. We collaborate frequently with university researchers, contract research organizations (CROs), and biotech laboratories. If your team requires an in-depth analytical breakdown of a specific peptide sequence or synthesis mechanism, contact our science team at orders@truesciencelab.com.",
   },
   {
-    question: "How do I stay updated on the latest peptide research publications from TRL Research?",
+    question: "How do I stay updated on the latest peptide research publications from True Science Lab?",
     answer:
       "You can subscribe to our scientific newsletter at the bottom of the page or follow our research RSS feed to receive immediate notifications when new peer-reviewed summaries, synthesis whitepapers, and laboratory monographs are released.",
   },

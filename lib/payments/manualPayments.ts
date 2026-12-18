@@ -6,7 +6,7 @@
  * The QR code images that previously accompanied these methods were inherited from a different
  * business and encoded unverified payment destinations, so they were removed from the checkout
  * page, the order-confirmation page and the order emails. Do not add a `qrPath` back without
- * first confirming that the destination account belongs to TRL Research.
+ * first confirming that the destination account belongs to True Science Lab.
  */
 export type ManualPaymentMethod = "zelle" | "venmo" | "cashapp";
 
@@ -18,7 +18,7 @@ export const MANUAL_PAYMENT_INFO: Record<
     /**
      * Path under `public/` to a QR code for this method, or "" when there isn't one.
      *
-     * Must point at an account that belongs to TRL Research — see the warning above. The
+     * Must point at an account that belongs to True Science Lab — see the warning above. The
      * renderers turn this into an absolute URL, because a relative path does not resolve in
      * an email client.
      *

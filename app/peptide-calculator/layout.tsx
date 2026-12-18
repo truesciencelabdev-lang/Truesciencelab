@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { siteUrl } from "@/lib/siteUrl";
 
-const TITLE = "Peptide Reconstitution Calculator | TRL Research";
+const TITLE = "Peptide Reconstitution Calculator | True Science Lab";
 const DESCRIPTION =
   "Calculate concentration in mg/mL and mcg/mL from vial mass and diluent volume. Includes the reconstitution formula and a vial size chart. Research use only.";
 const PAGE_URL = `${siteUrl}/peptide-calculator`;
@@ -14,15 +14,15 @@ export const metadata: Metadata = {
     title: "Peptide Reconstitution Calculator",
     description: DESCRIPTION,
     url: PAGE_URL,
-    siteName: "TRL Research",
+    siteName: "True Science Lab",
     type: "website",
-    images: [{ url: `${siteUrl}/email/welcome-hero-amino.jpg` }],
+    images: [{ url: `${siteUrl}/og/home.jpg` }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [`${siteUrl}/email/welcome-hero-amino.jpg`],
+    images: [`${siteUrl}/og/home.jpg`],
   },
 };
 
@@ -123,7 +123,7 @@ const jsonLd = {
       isPartOf: { "@id": `${siteUrl}/#website` },
       author: {
         "@type": "Organization",
-        name: "TRL Research",
+        name: "True Science Lab",
         url: `${siteUrl}/about-us`,
       },
       dateModified: "2026-09-29",

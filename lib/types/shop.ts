@@ -135,7 +135,7 @@ export function resolveMediaUrl(
  *
  * Delegates to lib/products/productImage.ts, which rejects inherited Prime Time Bio Labs
  * photography, prefers a stored CMS image when one exists, and otherwise falls back to a
- * verified TRL Research asset or the neutral placeholder. Pass `dosage` when the caller knows
+ * verified True Science Lab asset or the neutral placeholder. Pass `dosage` when the caller knows
  * which variant is on screen — the local fallbacks are dosage-specific.
  */
 export function getProductPrimaryImageUrl(product: ShopProduct, dosage?: string | null): string {

@@ -29,7 +29,7 @@ export interface CardVariant {
   /**
    * The vial photograph for THIS dosage, resolved on the server.
    *
-   * The TRL Research photographs carry a printed dosage, so a 5 mg variant must not show the
+   * The True Science Lab photographs carry a printed dosage, so a 5 mg variant must not show the
    * 10 mg vial. Resolving it per variant here means the detail page can swap the image on
    * selection without re-querying, and keeps every image decision inside
    * `resolveProductImageUrl` as that module requires.
@@ -168,7 +168,7 @@ export function getProductDisplayDetails(
   const variant = resolveCardVariant(product, selectedDosage);
   const price = variant ? getEffectivePrice(variant.price, variant.salePrice) : product.price;
 
-  // The image IS dosage-dependent: the TRL Research vial photographs carry a printed dosage, so
+  // The image IS dosage-dependent: the True Science Lab vial photographs carry a printed dosage, so
   // the 10 mg photo must not stand in for a 5 mg variant. The resolved per-variant image wins
   // when one exists; otherwise re-resolve from the product's own image rather than trusting
   // whatever the caller already held.

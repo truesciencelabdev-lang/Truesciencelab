@@ -1,9 +1,17 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { ArrowRight, Search, X, Calendar, Clock, FlaskConical, Check } from "lucide-react";
+import {
+  ArrowRight,
+  Calendar,
+  CheckCircle2,
+  Clock,
+  FlaskConical,
+  Mail,
+  Search,
+  X,
+} from "lucide-react";
 import type { BlogPost } from "@/lib/types/blog";
 import { formatBlogDate, resolveBlogMediaUrl } from "@/lib/types/blog";
 import Footer from "@/components/Footer";
@@ -19,9 +27,8 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [visibleCount, setVisibleCount] = useState<number>(6);
   const [newsletterEmail, setNewsletterEmail] = useState("");
-  const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
+  const [subState, setSubState] = useState<"idle" | "loading" | "success" | "error">("idle");
 
-  // Extract distinct categories
   const categories = useMemo(() => {
     const set = new Set<string>();
     initialPosts.forEach((p) => {
@@ -30,15 +37,14 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
     return ["All", ...Array.from(set)];
   }, [initialPosts]);
 
-  // First post is featured
   const featuredPost = initialPosts[0];
   const gridPool = initialPosts.slice(1);
 
-  // Filter gridPool by category and live search query (featured post is NEVER in the grid)
   const filteredGridPosts = useMemo(() => {
     return gridPool.filter((p) => {
       const matchesCategory =
-        selectedCategory === "All" || p.category?.toLowerCase() === selectedCategory.toLowerCase();
+        selectedCategory === "All" ||
+        p.category?.toLowerCase() === selectedCategory.toLowerCase();
       const query = searchQuery.trim().toLowerCase();
       const matchesSearch =
         !query ||
@@ -52,414 +58,320 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
   const visiblePosts = filteredGridPosts.slice(0, visibleCount);
   const hasMore = visibleCount < filteredGridPosts.length;
 
-  const handleNewsletterSubmit = (e: React.FormEvent) => {
+  const handleNewsletterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (newsletterEmail.trim()) {
-      setNewsletterSubscribed(true);
+    if (!newsletterEmail.trim()) return;
+    setSubState("loading");
+    try {
+      const res = await fetch("/api/newsletter/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: newsletterEmail.trim() }),
+      });
+      if (!res.ok) throw new Error("Failed");
+      setSubState("success");
       setNewsletterEmail("");
-      setTimeout(() => setNewsletterSubscribed(false), 5000);
+    } catch {
+      setSubState("error");
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0F0E] text-white font-sans">
-      
-      {/* =========================================================================
-          HERO SECTION
-          ========================================================================= */}
-      <section className="relative pt-8 sm:pt-12 pb-8 sm:pb-12 px-4 sm:px-6 lg:px-8 bg-[#0B0F0E] border-b border-white/10 overflow-hidden">
-        
-        <div className="relative max-w-7xl lg:max-w-[1380px] mx-auto">
-          
-          {/* Wayfinding Breadcrumbs */}
-          <Breadcrumbs
-            items={[
-              { label: "Home", href: "/" },
-              { label: "Research Archive" },
-            ]}
-            className="mb-4"
-          />
-
-          {/* Bond-line kicker */}
-          <div className="flex items-center gap-2.5 text-xs font-bold tracking-[0.2em] uppercase text-[#2EE6B8] mb-4">
-            <svg className="w-4 h-4 stroke-[#2EE6B8] fill-none shrink-0" viewBox="0 0 24 24" strokeWidth="2">
-              <circle cx="4" cy="12" r="2" fill="#2EE6B8" />
-              <line x1="6" y1="12" x2="18" y2="12" />
-              <circle cx="20" cy="12" r="2" fill="#2EE6B8" />
-            </svg>
-            <span>TRL Research Archive</span>
-          </div>
-
-          {/* Headline */}
-          <h1 className="font-sans text-3xl sm:text-5xl lg:text-[56px] font-normal text-white tracking-tight leading-[1.08] mb-4 max-w-4xl">
-            Peptide Science &amp; <span className="italic text-[#2EE6B8]">Research Protocols</span>
-          </h1>
-
-          <p className="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed mb-8 sm:mb-10 font-normal">
-            Technical monographs on solid-phase peptide synthesis, class-B GPCR receptor kinetics, analytical HPLC standards, and laboratory stability protocols written by in-house research chemists.
-          </p>
-
-          {/* Wide Rounded Lab Photo */}
-          <div className="relative w-full aspect-[16/10] sm:aspect-[24/8] lg:aspect-[32/9] rounded-xl overflow-hidden border border-white/10 shadow-sm bg-[#0B0F0E] group">
-            <Image
-              src="/assets/brand/trl-retatrutide-vial.png"
-              alt="TRL Research scholarly chemistry study desk and peptide research documentation"
-              fill
-              priority
-              sizes="(max-width: 1400px) 100vw, 1400px"
-              className="object-cover object-[center_62%] group-hover:scale-101 transition-transform duration-700 ease-out"
+    <div className="min-h-screen bg-[#FAFBFD] text-trl-black font-sans">
+      {/* =================================================================== */}
+      {/* 1. PASTEL ATMOSPHERIC HEADER                                        */}
+      {/* =================================================================== */}
+      <section className="trl-wash-page border-b border-trl-black/[0.06] pt-10 sm:pt-14 pb-10 sm:pb-12">
+        <div className="max-w-[1392px] mx-auto px-4 sm:px-6">
+          <div className="mb-5">
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Research Journal" },
+              ]}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F0E]/60 via-transparent to-transparent pointer-events-none" />
-
-            <div className="absolute top-4 left-4 sm:top-6 sm:left-6 z-10">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[4px] bg-[#0B0F0E]/90 backdrop-blur-md text-[11px] font-bold uppercase tracking-wider text-white border border-white/15">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#2EE6B8]" />
-                <span>Knowledge Base &bull; Peer-Reviewed Standards</span>
-              </span>
-            </div>
-
-            <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 z-10 flex items-center justify-between text-white text-xs font-bold uppercase tracking-wider">
-              <span className="hidden sm:inline-block px-3 py-1 rounded-[4px] bg-[#0B0F0E]/80 backdrop-blur-md border border-white/15">
-                RUO Analytical Monographs
-              </span>
-              <span className="px-3 py-1 rounded-[4px] bg-[#0B0F0E]/80 backdrop-blur-md border border-white/15">
-                Strictly Research Use Only
-              </span>
-            </div>
           </div>
 
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <span className="font-ui inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-trl-black/10 text-trl-tealDark text-xs font-semibold shadow-2xs">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
+                TRL Research Journal
+              </span>
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-normal tracking-[-0.03em] leading-[1.06] text-trl-black">
+                Research briefs &amp; analytical notes.
+              </h1>
+              <p className="text-sm sm:text-[15px] text-trl-muted leading-relaxed max-w-xl">
+                Technical guides on RP-HPLC and ESI-MS verification, cold-chain lyophilization, and
+                reproducible in-vitro assay design.
+              </p>
+            </div>
+
+            {/* Pill Search */}
+            <div className="relative w-full lg:w-72 shrink-0">
+              <Search className="w-4 h-4 text-trl-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search articles..."
+                aria-label="Search research articles"
+                className="w-full rounded-full bg-white border border-trl-black/12 pl-10 pr-9 py-2.5 text-sm text-trl-black placeholder:text-trl-muted/70 focus:outline-none focus:border-trl-tealDark shadow-2xs"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  aria-label="Clear search"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-trl-muted hover:text-trl-black cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* =========================================================================
-          FEATURED LATEST ARTICLE CARD
-          ========================================================================= */}
+      {/* =================================================================== */}
+      {/* 2. FEATURED BRIEF CARD                                              */}
+      {/* =================================================================== */}
       {featuredPost && (
-        <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-[#121917] border-b border-white/10">
-          <div className="max-w-7xl lg:max-w-[1380px] mx-auto">
-            
-            <div className="flex items-center gap-2 text-xs font-bold tracking-[0.18em] uppercase text-[#2EE6B8] mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#2EE6B8]" />
-              <span>Latest Research Feature</span>
+        <section className="max-w-[1392px] mx-auto px-4 sm:px-6 pt-10 sm:pt-12 pb-4">
+          <Link
+            href={`/blog/${featuredPost.slug ?? featuredPost.id}`}
+            className="group trl-card rounded-[28px] p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center hover:-translate-y-0.5 transition-all duration-300"
+          >
+            <div className="lg:col-span-6 relative aspect-[16/10] w-full rounded-[20px] overflow-hidden bg-slate-100">
+              <img
+                src={
+                  resolveBlogMediaUrl(featuredPost.featuredImage) ||
+                  "/assets/blogs/trl-blog-hplc.jpg"
+                }
+                alt={featuredPost.title}
+                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              />
             </div>
 
-            <Link
-              href={`/blog/${featuredPost.slug ?? featuredPost.id}`}
-              className="group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-6 sm:p-8 lg:p-10 rounded-xl bg-white border border-white/10 shadow-2xs hover:shadow-md hover:border-[#0B0F0E]/35 transition-all duration-300"
-            >
-              <div className="lg:col-span-6 relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-lg overflow-hidden bg-stone-200">
-                <img
-                  src={resolveBlogMediaUrl(featuredPost.featuredImage) || "/blog-1.jpg"}
-                  alt={featuredPost.title}
-                  className="w-full h-full object-cover group-hover:scale-104 transition-transform duration-700 ease-out"
-                />
-              </div>
-
-              <div className="lg:col-span-6 space-y-4">
+            <div className="lg:col-span-6 space-y-4">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="font-ui inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-trl-navy text-white text-[11px] font-semibold">
+                  Featured Brief
+                </span>
                 {featuredPost.category && (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[4px] text-xs font-bold uppercase tracking-wider text-white bg-[#0B0F0E]">
-                    <span>{featuredPost.category}</span>
+                  <span className="font-ui px-3 py-1 rounded-full bg-trl-tealSoft text-trl-tealDark text-[11px] font-semibold">
+                    {featuredPost.category}
                   </span>
                 )}
-
-                <div className="flex items-center gap-3 text-xs text-slate-400">
-                  {featuredPost.publishedAt && (
-                    <span className="flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5" />
-                      {formatBlogDate(featuredPost.publishedAt)}
-                    </span>
-                  )}
-                  {featuredPost.readTime && (
-                    <span className="flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5" />
-                      {featuredPost.readTime}
-                    </span>
-                  )}
-                </div>
-
-                <h2 className="font-sans text-2xl sm:text-3xl lg:text-4xl font-normal text-white leading-tight group-hover:text-[#2EE6B8] transition-colors">
-                  {featuredPost.title}
-                </h2>
-
-                {featuredPost.excerpt && (
-                  <p className="text-sm sm:text-base text-slate-300 leading-relaxed line-clamp-3">
-                    {featuredPost.excerpt}
-                  </p>
-                )}
-
-                <div className="pt-2">
-                  <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white group-hover:text-[#2EE6B8] transition-colors">
-                    <span>Read Full Research Article</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </span>
-                </div>
               </div>
-            </Link>
 
-          </div>
+              <h2 className="font-display text-2xl sm:text-3xl lg:text-[36px] font-normal tracking-[-0.025em] leading-[1.12] text-trl-black group-hover:text-trl-tealDark transition-colors">
+                {featuredPost.title}
+              </h2>
+
+              {featuredPost.excerpt && (
+                <p className="text-sm sm:text-[15px] text-trl-muted leading-relaxed line-clamp-3">
+                  {featuredPost.excerpt}
+                </p>
+              )}
+
+              <div className="flex flex-wrap items-center gap-4 text-xs text-trl-muted pt-1">
+                {featuredPost.publishedAt && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <Calendar className="w-3.5 h-3.5 text-trl-tealDark" />
+                    {formatBlogDate(featuredPost.publishedAt)}
+                  </span>
+                )}
+                {featuredPost.readTime && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5 text-trl-tealDark" />
+                    {featuredPost.readTime}
+                  </span>
+                )}
+              </div>
+
+              <div className="pt-2">
+                <span className="trl-pill inline-flex items-center gap-2 rounded-full bg-trl-black group-hover:bg-trl-navy text-white px-6 py-2.5 text-xs sm:text-sm font-semibold">
+                  <span>Read brief</span>
+                  <ArrowRight className="w-4 h-4" />
+                </span>
+              </div>
+            </div>
+          </Link>
         </section>
       )}
 
-      {/* =========================================================================
-          FILTER PILLS & LIVE SEARCH BAR
-          ========================================================================= */}
-      <section className="py-5 px-4 sm:px-6 lg:px-8 bg-[#121917]/95 border-b border-white/10 sticky top-16 sm:top-[72px] z-20 backdrop-blur-md">
-        <div className="max-w-7xl lg:max-w-[1380px] mx-auto flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
-          
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+      {/* =================================================================== */}
+      {/* 3. CATEGORY FILTER BAR + ARTICLE GRID                               */}
+      {/* =================================================================== */}
+      <section className="max-w-[1392px] mx-auto px-4 sm:px-6 py-10 sm:py-14">
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-trl-black/[0.08]">
+          <div className="flex flex-wrap items-center gap-2">
             {categories.map((cat) => {
-              const isSelected = selectedCategory.toLowerCase() === cat.toLowerCase();
+              const active = selectedCategory === cat;
               return (
                 <button
                   key={cat}
                   type="button"
-                  onClick={() => {
-                    setSelectedCategory(cat);
-                    setVisibleCount(6);
-                  }}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[4px] text-xs uppercase tracking-wider font-bold transition-all whitespace-nowrap cursor-pointer ${
-                    isSelected
-                      ? "bg-[#0B0F0E] text-white shadow-2xs"
-                      : "bg-white text-gray-600 hover:text-trl-black border border-gray-200"
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`font-ui px-4 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                    active
+                      ? "bg-trl-black text-white shadow-2xs"
+                      : "bg-white border border-trl-black/10 text-trl-muted hover:text-trl-black hover:bg-trl-tealSoft/50"
                   }`}
                 >
-                  <span>{cat}</span>
+                  {cat}
                 </button>
               );
             })}
           </div>
 
-          <div className="relative w-full md:w-72 shrink-0">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => {
-                setSearchQuery(e.target.value);
-                setVisibleCount(6);
-              }}
-              placeholder="Search research monographs..."
-              className="w-full pl-9 pr-8 py-2 rounded-[4px] bg-white border border-gray-200 focus:border-trl-teal text-xs sm:text-sm text-trl-black placeholder-slate-400 outline-none transition-all"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery("")}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
-                aria-label="Clear search"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
-            )}
-          </div>
-
+          <span className="text-xs font-medium text-trl-muted">
+            Showing <strong className="text-trl-black">{filteredGridPosts.length}</strong>{" "}
+            {filteredGridPosts.length === 1 ? "article" : "articles"}
+          </span>
         </div>
-      </section>
 
-      {/* =========================================================================
-          3-COLUMN GRID OF POST CARDS
-          ========================================================================= */}
-      <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#0B0F0E]">
-        <div className="max-w-7xl lg:max-w-[1380px] mx-auto">
-          
-          <div className="flex items-center justify-between mb-8 pb-3 border-b border-white/10">
-            <h2 className="font-sans text-xl sm:text-2xl font-normal text-white">
-              Research Monographs ({filteredGridPosts.length})
-            </h2>
-            {selectedCategory !== "All" && (
-              <span className="text-xs font-bold text-[#2EE6B8]">
-                Filtered by: {selectedCategory}
-              </span>
-            )}
+        {filteredGridPosts.length === 0 ? (
+          <div className="trl-card rounded-[24px] flex flex-col items-center justify-center text-center py-16 px-4">
+            <FlaskConical className="w-10 h-10 text-trl-muted mb-3" strokeWidth={1.5} />
+            <h3 className="font-display text-2xl font-normal text-trl-black mb-1.5">
+              No matching articles
+            </h3>
+            <p className="text-sm text-trl-muted max-w-sm mb-5">
+              No briefs match your current filter in {selectedCategory}.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedCategory("All");
+                setSearchQuery("");
+              }}
+              className="trl-pill rounded-full bg-trl-black hover:bg-trl-navy text-white px-5 py-2.5 text-xs font-semibold cursor-pointer"
+            >
+              Reset filters
+            </button>
           </div>
-
-          {filteredGridPosts.length === 0 ? (
-            <div className="flex flex-col items-center justify-center text-center py-20 px-4 rounded-xl bg-[#121917] border border-dashed border-white/10">
-              <FlaskConical className="w-10 h-10 text-slate-400 mb-3" strokeWidth={1.5} />
-              <h3 className="font-sans text-xl text-white mb-1">
-                No matching monographs found
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-300 max-w-sm mb-4">
-                No articles match your current search query &quot;{searchQuery}&quot; in {selectedCategory}.
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedCategory("All");
-                  setSearchQuery("");
-                }}
-                className="px-5 py-2.5 rounded-[4px] bg-[#0B0F0E] text-white text-xs font-bold uppercase tracking-wider"
-              >
-                Reset Filters
-              </button>
-            </div>
-          ) : (
-            <>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                {visiblePosts.map((post) => {
-                  const postImageUrl = resolveBlogMediaUrl(post.featuredImage) || "/blog-1.jpg";
-                  return (
-                    <Link
-                      key={post.id}
-                      href={`/blog/${post.slug ?? post.id}`}
-                      className="group flex flex-col p-5 sm:p-6 rounded-lg bg-[#121917] border border-white/10 shadow-2xs hover:shadow-md hover:border-[#0B0F0E]/35 hover:-translate-y-0.5 transition-all duration-300"
-                    >
-                      <div className="relative w-full aspect-[16/9] rounded-[4px] overflow-hidden mb-4 bg-stone-200">
-                        <img
-                          src={postImageUrl}
-                          alt={post.title}
-                          className="w-full h-full object-cover group-hover:scale-104 transition-transform duration-700 ease-out"
-                        />
-                        {post.category && (
-                          <div className="absolute top-2.5 left-2.5 bg-[#0B0F0E]/90 backdrop-blur-md px-2.5 py-1 rounded-[4px] text-[10px] font-bold tracking-wider text-white uppercase">
-                            {post.category}
-                          </div>
+        ) : (
+          <>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {visiblePosts.map((post) => {
+                const postImageUrl =
+                  resolveBlogMediaUrl(post.featuredImage) || "/assets/blogs/trl-blog-hplc.jpg";
+                return (
+                  <Link
+                    key={post.id}
+                    href={`/blog/${post.slug ?? post.id}`}
+                    className="group trl-card rounded-[24px] overflow-hidden flex flex-col hover:-translate-y-0.5 transition-all duration-300"
+                  >
+                    <div className="relative aspect-[16/10] bg-slate-100 overflow-hidden">
+                      <img
+                        src={postImageUrl}
+                        alt={post.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                    <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between space-y-3">
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2 text-xs text-trl-muted">
+                          {post.category && (
+                            <span className="font-ui font-semibold text-trl-tealDark">
+                              {post.category}
+                            </span>
+                          )}
+                          {post.readTime && <span>· {post.readTime}</span>}
+                        </div>
+                        <h3 className="font-display text-xl font-normal tracking-[-0.02em] text-trl-black leading-snug line-clamp-2 group-hover:text-trl-tealDark transition-colors">
+                          {post.title}
+                        </h3>
+                        {post.excerpt && (
+                          <p className="text-sm text-trl-muted leading-relaxed line-clamp-2">
+                            {post.excerpt}
+                          </p>
                         )}
                       </div>
+                      <span className="font-ui inline-flex items-center gap-1.5 text-xs font-semibold text-trl-black pt-2">
+                        <span>Read brief</span>
+                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
 
-                      <div className="flex flex-col flex-1 justify-between">
-                        <div>
-                          <div className="flex items-center gap-3 text-xs text-slate-400 mb-2.5">
-                            {post.publishedAt && (
-                              <span className="flex items-center gap-1">
-                                <Calendar className="w-3 h-3" />
-                                {formatBlogDate(post.publishedAt)}
-                              </span>
-                            )}
-                            {post.readTime && (
-                              <span className="flex items-center gap-1">
-                                <Clock className="w-3 h-3" />
-                                {post.readTime}
-                              </span>
-                            )}
-                          </div>
-
-                          <h3 className="font-sans text-xl sm:text-[22px] font-normal text-white leading-snug group-hover:text-[#2EE6B8] transition-colors mb-2.5">
-                            {post.title}
-                          </h3>
-
-                          {post.excerpt && (
-                            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-3 mb-5 font-normal">
-                              {post.excerpt}
-                            </p>
-                          )}
-                        </div>
-
-                        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white group-hover:text-[#2EE6B8] transition-colors mt-auto pt-3 border-t border-white/10">
-                          <span>Read Full Article</span>
-                          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                        </span>
-                      </div>
-                    </Link>
-                  );
-                })}
+            {hasMore && (
+              <div className="text-center mt-12">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((prev) => prev + 6)}
+                  className="trl-pill rounded-full border border-trl-black/12 bg-white hover:bg-trl-tealSoft/50 px-7 py-3 text-sm font-semibold text-trl-black cursor-pointer"
+                >
+                  Load more briefs
+                </button>
               </div>
-
-              {hasMore && (
-                <div className="text-center mt-12 sm:mt-16">
-                  <button
-                    type="button"
-                    onClick={() => setVisibleCount((prev) => prev + 6)}
-                    className="inline-flex items-center gap-2 px-8 py-3 rounded-[4px] bg-[#0B0F0E] hover:bg-[#0F3D33] text-xs font-bold uppercase tracking-wider text-white shadow-2xs transition-all cursor-pointer"
-                  >
-                    <span>Load More Monographs</span>
-                    <span className="text-xs text-[#2EE6B8]">
-                      ({filteredGridPosts.length - visibleCount} remaining)
-                    </span>
-                  </button>
-                </div>
-              )}
-            </>
-          )}
-
-        </div>
+            )}
+          </>
+        )}
       </section>
 
-      {/* =========================================================================
-          NEWSLETTER CTA
-          ========================================================================= */}
-      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#121917] border-t border-white/10">
-        <div className="max-w-4xl mx-auto rounded-xl bg-[#0B0F0E] text-white p-8 sm:p-12 text-center relative overflow-hidden shadow-[0_18px_45px_rgba(7,20,43,0.16)]">
-          
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-[4px] bg-white/10 border border-white/15 text-[#2EE6B8] text-xs uppercase tracking-wider font-bold mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#2EE6B8]" />
-            <span>TRL Research Dispatch</span>
+      {/* =================================================================== */}
+      {/* 4. LAB NOTICES EMAIL CAPTURE (PASTEL WASH CARD)                     */}
+      {/* =================================================================== */}
+      <section className="max-w-[1392px] mx-auto px-4 sm:px-6 pb-16 sm:pb-20">
+        <div className="trl-wash-x rounded-[28px] p-7 sm:p-10 lg:p-12 border border-trl-black/[0.05] grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-6 space-y-2">
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-[34px] font-normal tracking-[-0.03em] text-trl-black">
+              Lab notices from TRL Research
+            </h2>
+            <p className="text-sm sm:text-[15px] text-trl-muted leading-relaxed max-w-md">
+              New analytical notes, batch COA filings, and catalog additions sent sparingly.
+            </p>
           </div>
 
-          <h2 className="font-sans text-3xl sm:text-4xl font-normal text-white tracking-tight mb-3">
-            Receive Peer-Reviewed Peptide Monographs
-          </h2>
-
-          <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto mb-8 leading-relaxed font-normal">
-            Subscribe to our scientific bulletin for in-depth syntheses analyses, HPLC purity benchmarks, and analytical protocols delivered directly to your inbox.
-          </p>
-
-          <form onSubmit={handleNewsletterSubmit} className="max-w-md mx-auto flex items-center relative">
-            <input
-              type="email"
-              value={newsletterEmail}
-              onChange={(e) => setNewsletterEmail(e.target.value)}
-              placeholder="researcher@institution.edu"
-              required
-              className="w-full pl-5 pr-28 py-3.5 rounded-[4px] bg-white border border-gray-200 text-xs sm:text-sm text-trl-black placeholder-slate-400 outline-none shadow-xs transition-all"
-            />
-            <button
-              type="submit"
-              className="absolute right-1.5 px-5 py-2 rounded-[4px] bg-[#2EE6B8] hover:bg-[#0F3D33] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
-            >
-              Subscribe
-            </button>
-          </form>
-
-          {newsletterSubscribed && (
-            <div className="mt-3 flex items-center justify-center gap-1.5 text-xs text-emerald-400 font-semibold">
-              <Check className="w-4 h-4" />
-              <span>Thank you. You have been added to the research dispatch.</span>
-            </div>
-          )}
-
-          <p className="text-[11px] text-slate-400 mt-4">
-            Strictly Research Use Only &bull; No marketing spam &bull; Unsubscribe anytime
-          </p>
+          <div className="lg:col-span-6">
+            {subState === "success" ? (
+              <div className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-emerald-700 shadow-sm">
+                <CheckCircle2 className="w-4 h-4" />
+                <span>Subscribed to lab notices.</span>
+              </div>
+            ) : (
+              <form
+                onSubmit={handleNewsletterSubmit}
+                className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 lg:justify-end"
+              >
+                <div className="relative flex-1 sm:max-w-xs">
+                  <Mail className="w-4 h-4 text-trl-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="email"
+                    required
+                    value={newsletterEmail}
+                    onChange={(e) => setNewsletterEmail(e.target.value)}
+                    placeholder="Work email"
+                    aria-label="Email address"
+                    className="w-full rounded-full bg-white/95 border border-trl-black/10 pl-10 pr-4 py-3 text-sm text-trl-black placeholder:text-trl-muted/70 focus:outline-none focus:border-trl-tealDark shadow-sm"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={subState === "loading"}
+                  className="trl-pill rounded-full bg-trl-black hover:bg-trl-navy text-white px-6 py-3 text-sm font-semibold whitespace-nowrap cursor-pointer disabled:opacity-60"
+                >
+                  {subState === "loading" ? "Sending..." : "Subscribe"}
+                </button>
+              </form>
+            )}
+            {subState === "error" && (
+              <p className="mt-2 text-xs text-red-600 lg:text-right">
+                Could not subscribe right now. Please try again shortly.
+              </p>
+            )}
+          </div>
         </div>
       </section>
 
-      {/* =========================================================================
-          BLOG RESEARCH & METHODOLOGY FAQ SECTION
-          ========================================================================= */}
-      <FAQSection
-        id="blog-faq"
-        badgeText="Scientific & Literature FAQ"
-        title={
-          <>
-            Research Inquiries & <br />
-            Methodology
-          </>
-        }
-        subtitle="Key scientific guidance regarding peptide analytical literature, HPLC chromatogram interpretation, and laboratory compliance standards."
-        calloutTitle="Have a Specific Literature Question?"
-        calloutText="Can't find the citation or synthesis protocol you need? Send an inquiry directly to our scientific writing and technical review team."
-        calloutButtonText="Contact Science Team"
-        calloutButtonLink="/contact-us"
-      />
-
-      {/* =========================================================================
-          RUO FOOTER DISCLAIMER
-          ========================================================================= */}
-      <section className="py-8 px-4 sm:px-6 lg:px-8 bg-[#0B0F0E] border-t border-white/10">
-        <div className="max-w-7xl lg:max-w-[1380px] mx-auto rounded-lg bg-[#121917] border border-white/10 p-5 sm:p-6 text-xs text-slate-300 leading-relaxed">
-          <p>
-            <strong className="text-white font-bold uppercase mr-1.5">
-              Research Use Only (RUO) Notice:
-            </strong>
-            The educational materials, biochemical pathways, and analytical monographs published in the TRL Research Knowledge Base are prepared solely for qualified scientific researchers and academic institutions. Products referenced are designated strictly for in vitro laboratory research and are not approved for human or veterinary diagnostic or therapeutic applications.
-          </p>
-        </div>
-      </section>
-
-      {/* MASTER SITE FOOTER */}
+      <FAQSection showMarqueeStrip={false} />
       <Footer />
-
     </div>
   );
 }

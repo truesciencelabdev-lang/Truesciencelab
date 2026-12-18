@@ -58,11 +58,11 @@ export default function FAQSection({
                 {badgeText}
               </span>
             )}
-            <h2 className="font-sans text-3xl sm:text-4xl font-extrabold tracking-tight text-trl-black leading-tight">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] text-trl-black leading-tight">
               {title ?? "Frequently Asked Questions"}
             </h2>
             {subtitle && (
-              <p className="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto leading-relaxed">
+              <p className="text-sm sm:text-[15px] text-trl-muted max-w-xl mx-auto leading-relaxed">
                 {subtitle}
               </p>
             )}
@@ -83,7 +83,7 @@ export default function FAQSection({
                     aria-expanded={isOpen}
                     className="w-full px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
                   >
-                    <span className="text-sm sm:text-[15px] font-bold text-trl-black leading-snug">
+                    <span className="font-sans text-base sm:text-[18px] font-semibold text-trl-black leading-snug">
                       {faq.question}
                     </span>
                     <span
@@ -101,7 +101,7 @@ export default function FAQSection({
                     </span>
                   </button>
                   {isOpen && (
-                    <div className="px-5 sm:px-6 pb-5 pt-0 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    <div className="px-5 sm:px-6 pb-5 pt-0 text-[15px] sm:text-base text-trl-muted leading-relaxed">
                       {faq.answer}
                     </div>
                   )}

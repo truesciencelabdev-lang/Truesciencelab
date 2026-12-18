@@ -32,7 +32,7 @@ import Breadcrumbs from "@/components/nav/Breadcrumbs";
 import { siteUrl } from "@/lib/siteUrl";
 
 const PAGE_URL = `${siteUrl}/affiliates`;
-const TITLE = "Peptide Affiliate Program | 10% Commission | TRL Research";
+const TITLE = "Peptide Affiliate Program | 10% Commission | True Science Lab";
 const DESCRIPTION =
   "Earn 10% commission promoting research-grade peptides. 30-day cookie, dual link and code tracking, $50 minimum payout, paid monthly. Apply free in minutes.";
 
@@ -45,15 +45,15 @@ export const metadata = {
     description:
       "Earn 10% commission with a 30-day cookie, dual link and code attribution, a $50 minimum payout and monthly payments. Research use only positioning throughout.",
     url: PAGE_URL,
-    siteName: "TRL Research",
+    siteName: "True Science Lab",
     type: "website",
-    images: [{ url: `${siteUrl}/email/welcome-hero-amino.jpg` }],
+    images: [{ url: `${siteUrl}/assets/brand/tsl-affiliate-banner.png` }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [`${siteUrl}/email/welcome-hero-amino.jpg`],
+    images: [`${siteUrl}/assets/brand/tsl-affiliate-banner.png`],
   },
 };
 
@@ -131,8 +131,8 @@ const purposeFeatures = [
 const prohibitedPractices = [
   "No medical, therapeutic, diagnostic, or human-use claims regarding any research peptide",
   "No athletic performance enhancement, cosmetic, or weight-loss outcome framing",
-  "No PPC bidding on “TRL Research” or trademarked brand terms in paid search",
-  "No unauthorized alteration of the TRL Research seal, logos, or Certificate of Analysis files",
+  "No PPC bidding on “True Science Lab” or trademarked brand terms in paid search",
+  "No unauthorized alteration of the True Science Lab seal, logos, or Certificate of Analysis files",
   "No therapeutic promises, health claims, or consumer ingestion recommendations",
   "No deceptive income representations or multi-tier recruitment tactics",
 ];
@@ -175,9 +175,9 @@ function buildJsonLd(
       {
         "@type": "HowTo",
         "@id": `${PAGE_URL}#howto`,
-        name: "How to join the TRL Research affiliate program",
+        name: "How to join the True Science Lab affiliate program",
         description:
-          "The four steps to join the TRL Research research peptide affiliate program, from application through to monthly commission payout.",
+          "The four steps to join the True Science Lab research peptide affiliate program, from application through to monthly commission payout.",
         step: processSteps.map((step, i) => ({
           "@type": "HowToStep",
           position: i + 1,
@@ -191,7 +191,7 @@ function buildJsonLd(
         mainEntity: [
           {
             "@type": "Question",
-            name: "What commission rate does the TRL Research affiliate program pay?",
+            name: "What commission rate does the True Science Lab affiliate program pay?",
             acceptedAnswer: {
               "@type": "Answer",
               text: `${commissionLabel} of order value on every qualifying sale, with no cap and no tiering. We track referrals through both your referral link, which carries a ${settings.defaultCookieDurationDays}-day cookie, and your personal discount code, which has no expiry.`,
@@ -229,7 +229,7 @@ export default async function AffiliatesPage() {
 
   const faqs = [
     {
-      question: "How does the TRL Research partner program work?",
+      question: "How does the True Science Lab partner program work?",
       answer: `You apply, undergo content review, and receive your verified tracking link and custom coupon code. When researchers order within your ${settings.defaultCookieDurationDays}-day cookie window, you earn ${commissionLabel} commission.`,
     },
     {
@@ -275,7 +275,7 @@ export default async function AffiliatesPage() {
 
       <AboutPageAnimator>
         {/* ========================================================= */}
-        {/* 1. HERO SECTION (TRL Research Editorial Header)            */}
+        {/* 1. HERO SECTION (True Science Lab Editorial Header)            */}
         {/* ========================================================= */}
         <section className="px-4 sm:px-6 md:px-12 lg:px-24 pb-14 sm:pb-18 text-center">
           <div className="max-w-3xl mx-auto">
@@ -291,7 +291,7 @@ export default async function AffiliatesPage() {
 
             <div className="about-fade inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-800 text-xs font-bold uppercase tracking-wider mb-6">
               <ShieldCheck className="w-4 h-4 text-cyan-600 shrink-0" />
-              <span>TRL Research Research Partner Network</span>
+              <span>True Science Lab Research Partner Network</span>
             </div>
 
             <h1 className="about-fade font-serif text-4xl sm:text-5xl lg:text-6xl text-white font-normal tracking-tight leading-[1.12] mb-5">
@@ -353,8 +353,8 @@ export default async function AffiliatesPage() {
         <section className="pb-20 sm:pb-24">
           <div className="about-fade w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] lg:w-[calc(100%-6rem)] mx-auto rounded-3xl overflow-hidden border border-white/10 shadow-sm">
             <img
-              src="/email/welcome-hero-amino.jpg"
-              alt="TRL Research peptide research affiliate program"
+              src="/assets/brand/tsl-affiliate-banner.png"
+              alt="True Science Lab peptide research affiliate program"
               className="w-full h-[280px] sm:h-[360px] md:h-[440px] object-cover object-center"
             />
           </div>
@@ -469,7 +469,7 @@ export default async function AffiliatesPage() {
         </section>
 
         {/* ========================================================= */}
-        {/* 5. BENEFITS SECTION (TRL Research design system)         */}
+        {/* 5. BENEFITS SECTION (True Science Lab design system)         */}
         {/* ========================================================= */}
         <AffiliateBenefitsSection
           cookieDurationDays={settings.defaultCookieDurationDays}
@@ -634,7 +634,7 @@ export default async function AffiliatesPage() {
                 Content Standards &amp; RUO Governance
               </h2>
               <p className="about-fade font-inter text-slate-400 text-sm md:text-base leading-relaxed">
-                All compounds synthesized by TRL Research are sold exclusively for laboratory in-vitro and biochemical
+                All compounds synthesized by True Science Lab are sold exclusively for laboratory in-vitro and biochemical
                 investigation. Affiliate content must strictly adhere to these compliance parameters.
               </p>
             </div>
@@ -882,7 +882,7 @@ export default async function AffiliatesPage() {
           <div className="max-w-4xl mx-auto text-center">
             <p className="about-fade font-inter text-xs leading-relaxed">
               <strong className="text-white font-bold">Research Use Only (RUO):</strong> All peptide formulations
-              synthesized and distributed by TRL Research are intended solely for in-vitro laboratory research, cellular
+              synthesized and distributed by True Science Lab are intended solely for in-vitro laboratory research, cellular
               assays, and analytical calibration. They are not pharmaceuticals, medical treatments, dietary supplements,
               or food additives, and are not intended for human or animal administration under any circumstances.
               Partners must fully abide by FTC disclosure guidelines and maintain accurate scientific attribution.

@@ -186,17 +186,17 @@ function ShopClientInner({
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-trl-black/10 text-trl-tealDark text-[11px] font-semibold">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                  TRL Research · {activeProducts.length} Compounds
+                  True Science Lab · {activeProducts.length} Compounds
                 </span>
                 <span className="px-3 py-1 rounded-full bg-trl-black text-white text-[10px] font-bold uppercase tracking-[0.12em]">
                   ≥99% HPLC Verified
                 </span>
               </div>
 
-              <h1 className="font-sans text-3xl sm:text-5xl font-extrabold leading-[1.05] tracking-[-0.03em] text-trl-black">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-normal leading-[1.04] tracking-[-0.03em] text-trl-black">
                 {activeCategory ? formatCategoryTab(activeCategory) : "Research compounds"}
               </h1>
-              <p className="text-xs sm:text-sm leading-relaxed text-slate-600 max-w-xl">
+              <p className="text-sm sm:text-[15px] leading-relaxed text-trl-muted max-w-xl">
                 US-synthesized lyophilized peptides and analytical reagents, independently verified for identity and purity with lot-matched Certificates of Analysis.
               </p>
             </div>
@@ -461,7 +461,7 @@ function ShopClientInner({
         faqs={DEFAULT_SHOP_FAQS}
       />
 
-      {/* Unified TRL Research Footer */}
+      {/* Unified True Science Lab Footer */}
       <Footer />
     </main>
   );

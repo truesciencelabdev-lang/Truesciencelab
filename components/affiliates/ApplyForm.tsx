@@ -19,7 +19,7 @@ export default function ApplyForm() {
           Application Submitted Successfully
         </h3>
         <p className="text-sm text-slate-300 max-w-md leading-relaxed">
-          Thank you for applying to the TRL Research Partner Network. Our scientific partnership team will review your application against our content standards and follow up by email shortly.
+          Thank you for applying to the True Science Lab Partner Network. Our scientific partnership team will review your application against our content standards and follow up by email shortly.
         </p>
       </div>
     );
@@ -108,7 +108,7 @@ export default function ApplyForm() {
 
       <div>
         <label htmlFor="whyJoin" className="block text-xs font-semibold uppercase tracking-wider text-white mb-1.5">
-          Why Partner With TRL Research?
+          Why Partner With True Science Lab?
         </label>
         <textarea
           id="whyJoin"

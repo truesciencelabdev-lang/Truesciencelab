@@ -1,9 +1,9 @@
 import LegalPageLayout from "@/components/legal/LegalPageLayout";
 import { siteUrl } from "@/lib/siteUrl";
 
-const TITLE = "Shipping & Cold-Chain Logistics Policy | TRL Research";
+const TITLE = "Shipping & Handling Policy | True Science Lab";
 const DESCRIPTION =
-  "TRL Research US dispatch schedules, temperature-buffered cold-chain packaging, discreet mailers, and delivery tracking guidelines.";
+  "True Science Lab US fulfillment timelines, temperature-buffered packaging, courier tracking, and discreet laboratory delivery standards.";
 
 export const metadata = {
   title: TITLE,
@@ -13,15 +13,15 @@ export const metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: `${siteUrl}/shipping-policy`,
-    siteName: "TRL Research",
+    siteName: "True Science Lab",
     type: "website",
-    images: [{ url: `${siteUrl}/assets/axiom-about-lab.jpg` }],
+    images: [{ url: `${siteUrl}/assets/brand/trl-retatrutide-vial.png` }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [`${siteUrl}/assets/axiom-about-lab.jpg`],
+    images: [`${siteUrl}/assets/brand/trl-retatrutide-vial.png`],
   },
 };
 
@@ -30,103 +30,108 @@ export default function ShippingPolicyPage() {
     <LegalPageLayout
       eyebrow="Cold-Chain Logistics"
       title="Shipping & Handling Policy"
-      intro="Every TRL Research order is assembled under controlled laboratory packaging standards to protect peptide sequence integrity, lyophilized stability, and vacuum-seal quality from our US facility to your bench."
+      intro="Every True Science Lab parcel is packed under strict laboratory handling protocols to preserve lyophilized stability, vacuum seals, and sequence integrity from our US storage facility to your lab."
       lastUpdated="November 14, 2026"
     >
       <div>
-        <h2>1. Fulfillment &amp; Dispatch Cadence</h2>
+        <h2>1. Processing &amp; Dispatch Schedule</h2>
         <p>
-          In-stock catalog compounds are stored in climate-controlled cryogenic vaults in the United States. Once payment
-          clears and destination verification is complete, orders are packed and tendered to our courier partners within{" "}
-          <strong>1 to 3 business days</strong> (Monday through Friday, excluding US federal holidays).
+          In-stock catalog peptides are held in climate-controlled US storage. Once payment clears and address checks
+          finish, orders are packed and handed to our courier partners within <strong>1 to 3 business days</strong>{" "}
+          (Monday–Friday, excluding US federal holidays).
         </p>
         <p>
-          Custom synthesis requests and large institutional reservations follow dedicated production lead times provided during
-          quote confirmation.
+          Custom synthesis batches and bulk institutional allocations follow dedicated production timelines confirmed
+          with your quote.
         </p>
       </div>
 
       <div>
-        <h2>2. Temperature-Buffered Packaging</h2>
+        <h2>2. Insulated Protective Packaging</h2>
         <p>
-          While vacuum-lyophilized peptides remain stable in solid form during short transit windows, TRL Research protects every
-          shipment against heat exposure and UV light:
+          Although lyophilized solids remain stable across brief transit windows, True Science Lab shields every parcel
+          from thermal swings and UV exposure:
         </p>
         <ul>
-          <li>Type-1 borosilicate vials sealed with PTFE-lined butyl stoppers and tamper-evident aluminum crimp caps.</li>
-          <li>Insulated thermal liners or expanded polystyrene protective enclosures.</li>
-          <li>Refrigerated gel coolants to moderate ambient temperature spikes during transit.</li>
+          <li>Type-1 borosilicate glass vials closed with PTFE-lined butyl stoppers and tamper-evident crimp caps.</li>
+          <li>Thermal-insulated liners or rigid protective foam inserts.</li>
+          <li>Cooling gel packs to buffer ambient temperature spikes in transit.</li>
           <li>
-            <strong>Upon-Arrival Storage:</strong> Transfer vials immediately upon receipt into a laboratory freezer at{" "}
-            <strong>-20&deg;C</strong> (or <strong>-80&deg;C</strong> for extended archival storage). Do not leave parcels
-            exposed to direct sunlight or warm loading docks.
+            <strong>Immediate Cold Storage:</strong> Upon delivery, transfer vials promptly into a laboratory freezer
+            at <strong>-20&deg;C</strong> (or <strong>-80&deg;C</strong> for long-term archiving). Do not leave
+            parcels in sunlight or warm receiving docks.
           </li>
         </ul>
       </div>
 
       <div>
-        <h2>3. Carrier Options &amp; Transit Windows</h2>
-        <p>We ship exclusively via tracked national couriers (such as FedEx and UPS) to shorten transit duration:</p>
+        <h2>3. Courier Services &amp; Transit Estimates</h2>
+        <p>We ship exclusively via tracked national carriers (such as FedEx and UPS) to minimize time in transit:</p>
         <ul>
-          <li><strong>Standard Tracked Ground / Air:</strong> Typically 2 to 4 business days across the continental US.</li>
-          <li><strong>Priority Express:</strong> 1 to 2 business days expedited transit for time-critical assays.</li>
           <li>
-            <strong>Dynamic Checkout Rates:</strong> Exact shipping options, carrier fees, and arrival estimates are calculated
-            at checkout based on your delivery destination.
+            <strong>Standard Tracked Ground / Air:</strong> Generally 2 to 4 business days across the contiguous US.
+          </li>
+          <li>
+            <strong>Priority Express:</strong> 1 to 2 business days expedited service for time-sensitive assays.
+          </li>
+          <li>
+            <strong>Checkout Rate Calculation:</strong> Live shipping tiers, fees, and estimated arrival dates appear at
+            checkout based on your destination.
           </li>
         </ul>
       </div>
 
       <div>
-        <h2>4. Domestic &amp; International Destinations</h2>
+        <h2>4. Domestic &amp; International Coverage</h2>
         <p>
-          TRL Research delivers across all 50 US states and to eligible international research jurisdictions where permitted by
-          export rules:
+          True Science Lab ships across all 50 US states and to select international research destinations where
+          permitted by export regulations:
         </p>
         <ul>
           <li>
-            <strong>Domestic US Orders:</strong> Shipped directly from our US facility without customs delays. We do not deliver
-            to P.O. Boxes or unattended drop lockers where cold-chain custody cannot be maintained.
+            <strong>US Domestic Orders:</strong> Dispatched directly from our US facility with no customs clearance
+            delays. We cannot ship to P.O. Boxes or unstaffed drop lockers where thermal custody cannot be ensured.
           </li>
           <li>
-            <strong>International Orders:</strong> Recipients are solely responsible for confirming local import permissibility
-            and paying any applicable customs duties, VAT, tariffs, or clearance fees.
+            <strong>International Orders:</strong> Purchasers are solely responsible for verifying local import rules
+            and settling any customs duties, VAT, tariffs, or brokerage fees.
           </li>
           <li>
-            TRL Research cannot assume liability for parcels held, delayed, or confiscated by foreign customs agencies.
+            True Science Lab assumes no liability for shipments held, delayed, or seized by foreign customs
+            authorities.
           </li>
         </ul>
       </div>
 
       <div>
-        <h2>5. Tracking &amp; Batch Documentation</h2>
+        <h2>5. Live Tracking &amp; Order Records</h2>
         <p>
-          As soon as your parcel is scanned by the carrier, an automated confirmation email with your live tracking link is sent
-          to your inbox. You can also inspect order status, manifests, and lot details inside your{" "}
+          As soon as the carrier scans your parcel, an automated email with your tracking link is dispatched. You can
+          also review fulfillment status, manifests, and lot references inside your{" "}
           <a href="/account">Account Portal</a>.
         </p>
       </div>
 
       <div>
-        <h2>6. Lost or Stalled Shipments</h2>
-        <p>If a parcel encounters an unexpected transit exception, our logistics team will step in promptly:</p>
+        <h2>6. Delayed or Lost Parcels</h2>
+        <p>Should a shipment stall unexpectedly in transit, our logistics team will intervene quickly:</p>
         <ul>
           <li>
-            If tracking shows zero movement for 5 consecutive business days, reach out via our{" "}
-            <a href="/contact-us">Contact page</a> so we can open a formal carrier investigation.
+            If tracking shows no movement for 5 consecutive business days, contact us via our{" "}
+            <a href="/contact-us">Contact page</a> to initiate a formal carrier trace.
           </li>
           <li>
-            If a shipment is confirmed lost in transit or arrives structurally damaged, TRL Research will dispatch a replacement
-            order at no additional charge.
+            If a parcel is verified lost or arrives structurally compromised, True Science Lab will dispatch a
+            replacement shipment at zero additional cost.
           </li>
         </ul>
       </div>
 
       <div>
-        <h2>7. Plain Exterior Packaging</h2>
+        <h2>7. Discreet Exterior Labeling</h2>
         <p>
-          To protect institutional privacy and safeguard valuable reagents in transit, all parcels ship in unmarked, reinforced
-          outer cartons with no compound names or chemical descriptions printed on the exterior label.
+          To safeguard institutional privacy and protect sensitive reagents during delivery, all orders ship in plain,
+          reinforced outer cartons bearing no compound names or chemical descriptions on the outside.
         </p>
       </div>
     </LegalPageLayout>

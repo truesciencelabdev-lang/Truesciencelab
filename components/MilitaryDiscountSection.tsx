@@ -31,7 +31,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
       >
         {/* Full-Bleed Military Helmet, US Flag, Sunrise & Olive-Gold Corner Backdrop */}
         <Image
-          src="/assets/heramino-military-backdrop.jpg"
+          src="/assets/brand/tsl-military-backdrop.jpg"
           alt="Honoring Military, Veterans, and First Responders"
           fill
           sizes="100vw"
@@ -324,8 +324,8 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
             </div>
 
             <Image
-              src="/assets/heramino-military-flag.jpg"
-              alt="Military & Veteran Research Discount at TRL Research"
+              src="/assets/brand/tsl-military-flag.jpg"
+              alt="Military & Veteran Research Discount at True Science Lab"
               fill
               priority
               className="object-cover transition-transform duration-1000 group-hover:scale-105"

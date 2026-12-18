@@ -7,7 +7,7 @@ import { useSession } from "next-auth/react";
 import { Menu, Search, User, X } from "lucide-react";
 import CartTriggerButton from "@/components/cart/CartTriggerButton";
 import SearchOverlay from "@/components/nav/SearchOverlay";
-import TRLLogo from "@/components/icons/TRLLogo";
+import TSLLogo from "@/components/icons/TSLLogo";
 import { useWishlistStore } from "@/lib/wishlist/store";
 
 const NAV_LINKS: Array<{
@@ -95,35 +95,35 @@ export default function SiteNav({
                 position: 1,
                 name: "Research Compounds",
                 description: "High-purity research peptides verified by third-party HPLC testing.",
-                url: "https://trlresearch.com/shop",
+                url: "https://truesciencelab.com/shop",
               },
               {
                 "@type": "SiteNavigationElement",
                 position: 2,
                 name: "Peptide Reconstitution Calculator",
                 description: "Interactive dosage and bacteriostatic water reconstitution calculator.",
-                url: "https://trlresearch.com/peptide-calculator",
+                url: "https://truesciencelab.com/peptide-calculator",
               },
               {
                 "@type": "SiteNavigationElement",
                 position: 3,
                 name: "COAs",
                 description: "Batch-specific HPLC and mass spectrometry lab testing certificates.",
-                url: "https://trlresearch.com/certificates",
+                url: "https://truesciencelab.com/certificates",
               },
               {
                 "@type": "SiteNavigationElement",
                 position: 4,
                 name: "About",
                 description: "American research peptide supplier committed to verified analytical purity.",
-                url: "https://trlresearch.com/about-us",
+                url: "https://truesciencelab.com/about-us",
               },
               {
                 "@type": "SiteNavigationElement",
                 position: 5,
                 name: "Contact",
-                description: "Contact TRL Research customer and laboratory support.",
-                url: "https://trlresearch.com/contact-us",
+                description: "Contact True Science Lab customer and laboratory support.",
+                url: "https://truesciencelab.com/contact-us",
               },
             ],
           }),
@@ -157,9 +157,9 @@ export default function SiteNav({
             href="/"
             onClick={() => setMobileMenuOpen(false)}
             className="shrink-0 pl-1"
-            aria-label="TRL Research — Home"
+            aria-label="True Science Lab — Home"
           >
-            <TRLLogo variant="dark" />
+            <TSLLogo variant="dark" />
           </Link>
 
           {/* Center: Clean Pill Navigation Links */}

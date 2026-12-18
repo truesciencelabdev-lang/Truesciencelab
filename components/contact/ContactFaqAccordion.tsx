@@ -13,12 +13,12 @@ const DEFAULT_CONTACT_FAQS: ContactFaqItem[] = [
   {
     question: "What is the typical turnaround time for laboratory inquiries?",
     answer:
-      "All inquiries submitted via our contact portal or sent to orders@trlresearch.com receive a direct, detailed response from our technical team within 24 hours during standard laboratory operating hours (Monday through Friday, 8:00 AM – 6:00 PM EST).",
+      "All inquiries submitted via our contact portal or sent to orders@truesciencelab.com receive a direct, detailed response from our technical team within 24 hours during standard laboratory operating hours (Monday through Friday, 8:00 AM – 6:00 PM EST).",
   },
   {
     question: "How do I request institutional quotes or volume purchase terms?",
     answer:
-      "Select 'Institutional & Bulk Quote' in the contact form or email orders@trlresearch.com with the compound names, desired vial quantities or milligrams, and target procurement timeline. Volume quotes and institutional invoicing terms are processed within one business day.",
+      "Select 'Institutional & Bulk Quote' in the contact form or email orders@truesciencelab.com with the compound names, desired vial quantities or milligrams, and target procurement timeline. Volume quotes and institutional invoicing terms are processed within one business day.",
   },
   {
     question: "Do you support custom peptide synthesis for proprietary sequences?",
@@ -31,14 +31,14 @@ const DEFAULT_CONTACT_FAQS: ContactFaqItem[] = [
       "Every shipment is keyed to a unique batch number printed on the vial label. You can enter your batch number on our online Lot Verification portal (/certificates) to instantly inspect the matching reverse-phase HPLC chromatogram and mass spectrometry report, or request a digital copy from our team.",
   },
   {
-    question: "Why does TRL Research provide written support rather than telephone support?",
+    question: "Why does True Science Lab provide written support rather than telephone support?",
     answer:
       "Managing inquiries in writing ensures absolute precision when referencing chemical formulations, batch lot codes, molecular sequences, and laboratory shipping addresses. Written records protect both researchers and our facility against transcription errors.",
   },
   {
     question: "Can your support team provide dosage or in-vivo administration guidance?",
     answer:
-      "No. In strict compliance with regulatory standards, all peptide compounds synthesized by TRL Research are exclusively for in-vitro laboratory research, cell culture investigations, and analytical assay calibration. We cannot provide instructions for human, veterinary, or clinical use.",
+      "No. In strict compliance with regulatory standards, all peptide compounds synthesized by True Science Lab are exclusively for in-vitro laboratory research, cell culture investigations, and analytical assay calibration. We cannot provide instructions for human, veterinary, or clinical use.",
   },
 ];
 
@@ -61,7 +61,7 @@ export default function ContactFaqAccordion({
             Can&apos;t find the answer to your question? Send us an inquiry and our scientific support team will get back to you promptly.
           </p>
           <a
-            href="mailto:orders@trlresearch.com"
+            href="mailto:orders@truesciencelab.com"
             className="mt-4 sm:mt-6 inline-flex items-center justify-center bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold uppercase tracking-[0.12em] px-5 py-2.5 rounded-[4px] transition-colors shadow-[0_4px_14px_rgba(37,99,235,0.35)]"
           >
             Send Email

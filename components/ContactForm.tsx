@@ -21,7 +21,7 @@ export default function ContactForm({ className = "" }: ContactFormProps) {
           Message Transmitted
         </h3>
         <p className="text-xs sm:text-sm text-[#64748B] max-w-md leading-relaxed">
-          Thank you for reaching out to TRL Research. Your inquiry has been routed directly to our laboratory support specialists. We will follow up within 24 hours.
+          Thank you for reaching out to True Science Lab. Your inquiry has been routed directly to our laboratory support specialists. We will follow up within 24 hours.
         </p>
       </div>
     );
