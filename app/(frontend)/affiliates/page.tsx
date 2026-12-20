@@ -868,7 +868,7 @@ export default async function AffiliatesPage() {
           badgeText="Affiliate Program FAQ"
           title={
             <>
-              Frequently Asked <span className="text-white italic font-normal">Questions</span>
+              Frequently Asked <span className="text-trl-tealDark italic font-normal">Questions</span>
             </>
           }
           subtitle="Key details regarding commission attribution, monthly disbursements, and content compliance."

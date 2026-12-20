@@ -130,26 +130,7 @@ export default function SiteNav({
         }}
       />
 
-      {/* 1. Calm Announcement Bar */}
-      <div className="w-full trl-night-surface text-white py-2.5 px-4 text-center border-b border-white/10 font-ui">
-        <div className="max-w-[1392px] mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] font-medium tracking-[0.02em] text-white/85">
-          <span className="inline-flex items-center gap-1.5 font-semibold text-white">
-            <span className="w-1.5 h-1.5 rounded-full bg-trl-teal" />
-            Research Use Only
-          </span>
-          <span className="text-white/30">·</span>
-          <span>HPLC &amp; ESI-MS verified lots</span>
-          <span className="hidden sm:inline text-white/30">·</span>
-          <Link
-            href="/certificates"
-            className="hidden sm:inline text-trl-teal hover:text-white underline-offset-4 hover:underline transition-colors font-semibold"
-          >
-            View COA Portal &rsaquo;
-          </Link>
-        </div>
-      </div>
-
-      {/* 2. Floating Frosted-Glass Pill Header */}
+      {/* 1. Floating Frosted-Glass Pill Header */}
       <div className="sticky top-2.5 sm:top-3.5 z-50 w-full px-2.5 sm:px-6 pointer-events-none">
         <header className="pointer-events-auto max-w-[1392px] mx-auto rounded-full trl-glass-nav px-3 sm:px-6 h-[58px] sm:h-[70px] flex items-center justify-between gap-1.5 sm:gap-3">
           {/* Left: Brand Logo */}
@@ -257,6 +238,60 @@ export default function SiteNav({
             })}
           </div>
         )}
+      </div>
+
+      {/* 2. Below-Navbar Left-to-Right Research Ticker Strip */}
+      <div
+        aria-label="Laboratory standards ticker"
+        className="relative z-30 mt-2.5 sm:mt-3.5 w-full trl-night-surface text-white border-y border-white/10 shadow-[0_6px_20px_-6px_rgba(10,25,48,0.35)] overflow-hidden font-ui"
+      >
+        <div className="flex items-stretch">
+          {/* Scrolling Track (Left -> Right) */}
+          <div className="flex-1 min-w-0 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_2.5%,black_97.5%,transparent)]">
+            <div className="animate-marquee-reverse hover:[animation-play-state:paused] py-2 sm:py-2.5 items-center">
+              {[0, 1].map((half) => (
+                <div key={half} className="flex items-center shrink-0">
+                  {[
+                    { label: "≥99% HPLC Purity", accent: true },
+                    { label: "ESI-MS Verified Lots", accent: false },
+                    { label: "Batch-Level COAs", accent: false },
+                    { label: "Same-Day US Dispatch", accent: true },
+                    { label: "Vacuum-Sealed Lyophilized", accent: false },
+                    { label: "Research Use Only", accent: false },
+                  ].map((item, idx) => (
+                    <React.Fragment key={`${half}-${idx}`}>
+                      <span
+                        className={`inline-flex items-center gap-2 px-4 sm:px-5 text-[11.5px] sm:text-[12.5px] font-semibold tracking-[0.02em] whitespace-nowrap ${
+                          item.accent ? "text-trl-teal" : "text-white/95"
+                        }`}
+                      >
+                        {item.accent && (
+                          <span className="w-1.5 h-1.5 rounded-full bg-trl-teal shadow-[0_0_8px_rgba(46,230,184,0.85)]" />
+                        )}
+                        {item.label}
+                      </span>
+                      <span aria-hidden="true" className="text-white/25 text-xs select-none">
+                        |
+                      </span>
+                    </React.Fragment>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Pinned Right Status / COA Link */}
+          <Link
+            href="/certificates"
+            className="shrink-0 flex items-center gap-2 px-3.5 sm:px-5 bg-[#0a1930]/95 hover:bg-[#0f2647] border-l border-white/15 text-[11px] sm:text-xs font-semibold tracking-[0.02em] transition-colors whitespace-nowrap"
+          >
+            <span className="hidden md:inline text-white/60 font-medium">Lot Lookup</span>
+            <span className="inline-flex items-center gap-1.5 text-trl-teal">
+              <span className="w-1.5 h-1.5 rounded-full bg-trl-teal animate-pulse" />
+              Verify COA &rsaquo;
+            </span>
+          </Link>
+        </div>
       </div>
 
       {/* Global Search Overlay */}

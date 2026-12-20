@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 export interface TrlVial3DProps {
   compoundName?: string;
@@ -17,121 +16,37 @@ export interface TrlVial3DProps {
   baseTiltZ?: number;
   /** Base Y-axis rotation in radians */
   baseSpinY?: number;
-  /** Enable click-and-drag manual orbit (for PDP 3D view) */
+  /** Enable click-and-drag manual orbit */
   interactive?: boolean;
+  /** Continuous slow Y-axis revolution speed in radians/sec (0 = off) */
+  autoRotateSpeed?: number;
+  /** Which 3D compound label to render */
+  labelVariant?: "retatrutide" | "glow70";
   className?: string;
 }
 
-function buildLabelCanvas(
-  compoundName: string,
-  dosage: string,
-  accentColor: string
-): HTMLCanvasElement {
-  const canvas = document.createElement("canvas");
-  canvas.width = 1024;
-  canvas.height = 512;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return canvas;
-
-  // Matte obsidian label stock
-  const bgGrad = ctx.createLinearGradient(0, 0, 1024, 512);
-  bgGrad.addColorStop(0, "#121518");
-  bgGrad.addColorStop(0.5, "#171B20");
-  bgGrad.addColorStop(1, "#101316");
-  ctx.fillStyle = bgGrad;
-  ctx.fillRect(0, 0, 1024, 512);
-
-  // Subtle top & bottom matte edge sheen
-  ctx.fillStyle = "rgba(255,255,255,0.035)";
-  ctx.fillRect(0, 0, 1024, 6);
-  ctx.fillRect(0, 506, 1024, 6);
-
-  // Subtle micro-dot wave texture on right side (matching TRL vial label)
-  ctx.fillStyle = accentColor;
-  for (let i = 0; i < 160; i++) {
-    const px = 640 + ((i * 37) % 340);
-    const wave = Math.sin((px - 640) * 0.02) * 52;
-    const py = 330 + wave + (((i * 53) % 70) - 35);
-    const alpha = Math.max(0.06, 0.36 - Math.abs(py - (330 + wave)) * 0.006);
-    ctx.globalAlpha = alpha;
-    ctx.beginPath();
-    ctx.arc(px, py, (i % 3) + 1.4, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  ctx.globalAlpha = 1;
-
-  // Front face centered at x = 512
-  const cx = 512;
-
-  // Circular True Science Lab emblem
-  ctx.strokeStyle = accentColor;
-  ctx.lineWidth = 6;
-  ctx.beginPath();
-  ctx.arc(cx, 128, 62, 0, Math.PI * 2);
-  ctx.stroke();
-
-  ctx.fillStyle = "#FFFFFF";
-  ctx.textAlign = "center";
-  ctx.font = "700 44px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-  ctx.fillText("TRL", cx, 134);
-
-  ctx.fillStyle = "#E2E8F0";
-  ctx.font = "600 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-  ctx.fillText("R E S E A R C H", cx, 158);
-
-  // Compound Name
-  const upperName = compoundName.toUpperCase();
-  const nameSize = upperName.length > 14 ? 38 : upperName.length > 10 ? 44 : 50;
-  ctx.fillStyle = "#FFFFFF";
-  ctx.font = `700 ${nameSize}px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`;
-  ctx.fillText(upperName, cx, 268);
-
-  // Dosage pill
-  const pillW = 190;
-  const pillH = 50;
-  const pillX = cx - pillW / 2;
-  const pillY = 294;
-  ctx.strokeStyle = accentColor;
-  ctx.lineWidth = 4;
-  ctx.beginPath();
-  ctx.roundRect(pillX, pillY, pillW, pillH, 25);
-  ctx.stroke();
-
-  ctx.fillStyle = "#FFFFFF";
-  ctx.font = "600 28px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-  ctx.fillText(dosage, cx, pillY + 35);
-
-  // Accent bar + Research Use Only
-  ctx.fillStyle = accentColor;
-  ctx.fillRect(cx - 56, 378, 112, 4);
-
-  ctx.fillStyle = "#CBD5E1";
-  ctx.font = "500 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-  ctx.fillText("Research Use Only", cx, 428);
-
-  // Back side subtle lot / purity micro-specs (visible as vial rotates in 3D!)
-  ctx.fillStyle = "#94A3B8";
-  ctx.font = "600 15px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-  ctx.fillText("≥99.0% RP-HPLC  ·  ESI-MS", 145, 238);
-  ctx.fillText("LYOPHILIZED  ·  -20°C", 145, 268);
-  ctx.fillText("TYPE-1 BOROSILICATE", 880, 252);
-
-  return canvas;
-}
-
+/**
+ * Exact hyper-real 3D TSL Retatrutide 10 mg Vial ported from TSL Retatrutide 3D Vial(2).html:
+ * - Painted studio reflection map with dark window mullions
+ * - Custom Fresnel edge shader + clear glass shoulder & vertical reflection streaks
+ * - Thick glass base + dark edge ring
+ * - Full 360° supplied label (/assets/brand/tsl-retatrutide-3d-label.jpg) with teal-boost pass
+ * - Slim seal groove, crimped silver ring, and wide brushed-silver flip cap
+ */
 export default function TrlVial3D({
   compoundName = "RETATRUTIDE",
   dosage = "10 mg",
-  accentColor = "#2EE6B8",
   scrollProgress = 0,
   pointerX = 0,
   pointerY = 0,
-  baseTiltZ = -0.22,
-  baseSpinY = -0.28,
+  baseTiltZ = 0,
+  baseSpinY = 0,
   interactive = false,
+  autoRotateSpeed = 0,
+  labelVariant = "retatrutide",
   className = "",
 }: TrlVial3DProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const [webglFailed, setWebglFailed] = useState(false);
 
   const stateRef = useRef({
@@ -145,9 +60,11 @@ export default function TrlVial3D({
     lastY: 0,
   });
 
-  stateRef.current.scrollProgress = scrollProgress;
-  stateRef.current.pointerX = pointerX;
-  stateRef.current.pointerY = pointerY;
+  useEffect(() => {
+    stateRef.current.scrollProgress = scrollProgress;
+    stateRef.current.pointerX = pointerX;
+    stateRef.current.pointerY = pointerY;
+  }, [scrollProgress, pointerX, pointerY]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -167,121 +84,559 @@ export default function TrlVial3D({
 
     const width = Math.max(120, container.clientWidth);
     const height = Math.max(180, container.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(width, height);
+    renderer.setClearColor(0x000000, 0);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 1.06;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     container.innerHTML = "";
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(32, width / height, 0.1, 50);
-    camera.position.set(0, 0.08, 6.2);
+    camera.position.set(0, 0.12, 8.6);
+    camera.lookAt(0, 0, 0);
 
-    // Studio RoomEnvironment reflections (creates realistic glass & brushed aluminum highlights)
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    const disposables: Array<{ dispose: () => void }> = [];
+
+    // Painted studio reflections (bright ceiling, soft windows, dark mullions)
+    const envCanvas = document.createElement("canvas");
+    envCanvas.width = 512;
+    envCanvas.height = 256;
+    const ectx = envCanvas.getContext("2d")!;
+    const grad = ectx.createLinearGradient(0, 0, 0, 256);
+    grad.addColorStop(0, "#ccd1d6");
+    grad.addColorStop(0.38, "#aeb6be");
+    grad.addColorStop(0.56, "#8a939c");
+    grad.addColorStop(1, "#646c74");
+    ectx.fillStyle = grad;
+    ectx.fillRect(0, 0, 512, 256);
+    ectx.fillStyle = "rgba(255,255,255,0.88)";
+    ectx.fillRect(52, 18, 74, 150);
+    ectx.fillRect(372, 26, 40, 118);
+    ectx.fillStyle = "rgba(255,255,255,0.45)";
+    ectx.fillRect(196, 40, 26, 104);
+    ectx.fillStyle = "rgba(16,22,28,0.36)";
+    ectx.fillRect(156, 14, 24, 190);
+    ectx.fillRect(436, 14, 30, 190);
+    ectx.fillRect(0, 14, 18, 190);
+    ectx.fillStyle = "rgba(16,22,28,0.24)";
+    ectx.fillRect(262, 20, 16, 170);
+    const envTex = new THREE.CanvasTexture(envCanvas);
+    envTex.mapping = THREE.EquirectangularReflectionMapping;
+    envTex.colorSpace = THREE.SRGBColorSpace;
     scene.environment = envTex;
+    disposables.push(envTex);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
-    keyLight.position.set(3.5, 4.5, 5);
-    scene.add(keyLight);
+    // Lights: key, cool fill, rim, subtle ambient
+    const key = new THREE.DirectionalLight(0xffffff, 2.15);
+    key.position.set(-2.2, 9, 7);
+    scene.add(key);
 
-    const rimLight = new THREE.DirectionalLight(0xcbe5fc, 0.85);
-    rimLight.position.set(-4, 2, -3);
-    scene.add(rimLight);
+    const fill = new THREE.DirectionalLight(0xdfe9f2, 0.7);
+    fill.position.set(-5, 3.5, 4);
+    scene.add(fill);
 
-    const fillLight = new THREE.AmbientLight(0xf8fafc, 0.45);
-    scene.add(fillLight);
+    const rim = new THREE.DirectionalLight(0xffffff, 2.0);
+    rim.position.set(-2.5, 6, -5.5);
+    scene.add(rim);
 
-    // Vial Group
+    scene.add(new THREE.AmbientLight(0xffffff, 0.16));
+
+    function canvasTexture(
+      w: number,
+      h: number,
+      draw: (ctx: CanvasRenderingContext2D, w: number, h: number) => void
+    ) {
+      const c = document.createElement("canvas");
+      c.width = w;
+      c.height = h;
+      draw(c.getContext("2d")!, w, h);
+      const t = new THREE.CanvasTexture(c);
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      disposables.push(t);
+      return t;
+    }
+
+    const brushed = canvasTexture(512, 256, (ctx, w, h) => {
+      ctx.fillStyle = "#a6a6a6";
+      ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 5200; i++) {
+        const v = 142 + Math.random() * 42;
+        ctx.fillStyle = `rgb(${v},${v},${v})`;
+        ctx.fillRect(0, Math.random() * h, w, 1);
+      }
+    });
+
+    const crimp = canvasTexture(256, 64, (ctx, w, h) => {
+      for (let x = 0; x < w; x++) {
+        const v = 128 + Math.round(90 * Math.sin((x / w) * Math.PI * 2 * 32));
+        ctx.fillStyle = `rgb(${v},${v},${v})`;
+        ctx.fillRect(x, 0, 1, h);
+      }
+    });
+
+    const grain = canvasTexture(256, 256, (ctx, w, h) => {
+      ctx.fillStyle = "#808080";
+      ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 9000; i++) {
+        const v = 100 + Math.random() * 80;
+        ctx.fillStyle = `rgb(${v},${v},${v})`;
+        ctx.fillRect(Math.random() * w, Math.random() * h, 1.6, 1.6);
+      }
+    });
+    grain.repeat.set(3, 3);
+
+    const streakTex = canvasTexture(512, 128, (ctx, w, h) => {
+      ctx.clearRect(0, 0, w, h);
+      let x = 0;
+      while (x < w) {
+        const bw = 6 + Math.random() * 26;
+        const dark = Math.random() < 0.62;
+        const a = dark ? 0.3 + Math.random() * 0.34 : 0.26 + Math.random() * 0.36;
+        ctx.fillStyle = dark ? `rgba(8,14,18,${a})` : `rgba(255,255,255,${a})`;
+        ctx.fillRect(x, 0, bw, h);
+        x += bw + 4 + Math.random() * 16;
+      }
+      const fade = ctx.createLinearGradient(0, 0, 0, h);
+      fade.addColorStop(0, "rgba(0,0,0,0)");
+      fade.addColorStop(0.72, "rgba(0,0,0,0)");
+      fade.addColorStop(1, "rgba(0,0,0,1)");
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.fillStyle = fade;
+      ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = "source-over";
+    });
+    streakTex.repeat.set(2, 1);
+
+    // Pivot group centered at vial midpoint (y = 2.08)
+    const pivot = new THREE.Group();
+    scene.add(pivot);
+
     const vial = new THREE.Group();
-    scene.add(vial);
+    vial.position.y = -2.08;
+    pivot.add(vial);
 
-    // 1. Borosilicate Glass Body (Lathe profile matching 10mL serum vial)
-    const glassPoints: THREE.Vector2[] = [
-      new THREE.Vector2(0.0, -1.25),
-      new THREE.Vector2(0.62, -1.25),
-      new THREE.Vector2(0.76, -1.20),
-      new THREE.Vector2(0.82, -1.08),
-      new THREE.Vector2(0.82, 0.42),
-      new THREE.Vector2(0.78, 0.56),
-      new THREE.Vector2(0.56, 0.72),
-      new THREE.Vector2(0.49, 0.82),
-      new THREE.Vector2(0.49, 1.02),
-      new THREE.Vector2(0.56, 1.06),
-      new THREE.Vector2(0.56, 1.15),
-      new THREE.Vector2(0.44, 1.15),
-    ];
-    const glassGeo = new THREE.LatheGeometry(glassPoints, 64);
+    function lathe(
+      points: Array<[number, number]>,
+      material: THREE.Material,
+      segments = 72
+    ) {
+      const pts = points.map((p) => new THREE.Vector2(p[0], p[1]));
+      const geo = new THREE.LatheGeometry(pts, segments);
+      disposables.push(geo);
+      const mesh = new THREE.Mesh(geo, material);
+      vial.add(mesh);
+      return mesh;
+    }
+
+    // 0. Full-body white lyophilized powder cake (visible at base AND just above the label below the glass neck)
+    const powderMat = new THREE.MeshStandardMaterial({
+      color: 0xf4f5f6,
+      roughness: 0.94,
+      metalness: 0,
+      bumpMap: grain,
+      bumpScale: 0.55,
+      envMapIntensity: 0.4,
+    });
+    disposables.push(powderMat);
+    const powderCake = lathe(
+      [
+        [0.001, 0.05],
+        [0.62, 0.05],
+        [0.84, 0.07],
+        [0.9, 0.12],
+        [0.905, 0.3],
+        [0.905, 2.74],
+        [0.88, 2.81],
+        [0.74, 2.84],
+        [0.45, 2.85],
+        [0.001, 2.85],
+      ],
+      powderMat,
+      72
+    );
+    powderCake.renderOrder = 1;
+
+    // 1. Glass body
     const glassMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color("#f5fbfa"),
-      metalness: 0.0,
-      roughness: 0.06,
-      transmission: 0.9,
-      ior: 1.47,
-      thickness: 0.45,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.05,
-      envMapIntensity: 1.25,
+      color: 0xc9d6dd,
+      metalness: 0,
+      roughness: 0.03,
+      transparent: true,
+      opacity: 0.07,
+      clearcoat: 1,
+      clearcoatRoughness: 0.03,
+      envMapIntensity: 1.5,
+      specularIntensity: 1.0,
+      side: THREE.FrontSide,
+      depthWrite: false,
     });
-    const glassMesh = new THREE.Mesh(glassGeo, glassMat);
-    vial.add(glassMesh);
+    disposables.push(glassMat);
+    const glass = lathe(
+      [
+        [0.001, 0.03],
+        [0.52, 0.03],
+        [0.8, 0.04],
+        [0.925, 0.08],
+        [0.965, 0.15],
+        [0.97, 0.3],
+        [0.97, 2.8],
+        [0.955, 2.87],
+        [0.89, 2.94],
+        [0.78, 3.0],
+        [0.68, 3.04],
+        [0.625, 3.08],
+        [0.61, 3.14],
+        [0.61, 3.3],
+      ],
+      glassMat,
+      72
+    );
+    glass.renderOrder = 4;
 
-    // 2. Lyophilized White Powder Cake inside base
-    const cakeGeo = new THREE.CylinderGeometry(0.72, 0.70, 0.36, 48);
-    const cakeMat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color("#f6f7f9"),
-      roughness: 0.88,
-      metalness: 0.02,
+    // Fresnel edge definition (keeps shoulder bright & clear)
+    const fresnelMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      vertexShader:
+        "varying vec3 vN; varying vec3 vV; varying float vY;" +
+        "void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0);" +
+        " vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); vY = position.y;" +
+        " gl_Position = projectionMatrix * mv; }",
+      fragmentShader:
+        "varying vec3 vN; varying vec3 vV; varying float vY;" +
+        "void main(){ float raw = 1.0 - abs(dot(normalize(vN), normalize(vV)));" +
+        " float body = pow(raw, 1.35) * 0.92;" +
+        " float edgeOnly = smoothstep(0.36, 0.92, raw) * 0.85;" +
+        " float shoulder = smoothstep(2.58, 2.78, vY);" +
+        " gl_FragColor = vec4(vec3(0.03,0.05,0.07), mix(body, edgeOnly, shoulder)); }",
     });
-    const cakeMesh = new THREE.Mesh(cakeGeo, cakeMat);
-    cakeMesh.position.y = -0.96;
-    vial.add(cakeMesh);
+    disposables.push(fresnelMat);
+    const fresnelShell = new THREE.Mesh(glass.geometry, fresnelMat);
+    fresnelShell.scale.set(1.012, 1.0, 1.012);
+    fresnelShell.renderOrder = 5;
+    vial.add(fresnelShell);
 
-    // 3. Matte True Science Lab Label Wrap
-    const labelCanvas = buildLabelCanvas(compoundName, dosage, accentColor);
-    const labelTex = new THREE.CanvasTexture(labelCanvas);
-    labelTex.colorSpace = THREE.SRGBColorSpace;
-    labelTex.anisotropy = 8;
-    const labelGeo = new THREE.CylinderGeometry(0.826, 0.826, 1.34, 64, 1, true);
-    const labelMat = new THREE.MeshStandardMaterial({
-      map: labelTex,
-      roughness: 0.62,
-      metalness: 0.05,
+    // 2. Thick glass base + dark edge ring
+    const baseMat = new THREE.MeshPhysicalMaterial({
+      color: 0x2e3a42,
+      metalness: 0,
+      roughness: 0.03,
+      transparent: true,
+      opacity: 0.66,
+      clearcoat: 1,
+      envMapIntensity: 2.7,
+      depthWrite: false,
     });
-    const labelMesh = new THREE.Mesh(labelGeo, labelMat);
-    labelMesh.position.y = -0.34;
-    labelMesh.rotation.y = -Math.PI / 2;
-    vial.add(labelMesh);
+    disposables.push(baseMat);
+    const base = lathe(
+      [
+        [0.001, 0.015],
+        [0.6, 0.015],
+        [0.85, 0.03],
+        [0.945, 0.07],
+        [0.965, 0.14],
+        [0.955, 0.2],
+        [0.9, 0.24],
+      ],
+      baseMat,
+      72
+    );
+    base.renderOrder = 3;
 
-    // 4. Brushed Aluminum 2-Tier Crimp Cap
-    const capLowerGeo = new THREE.CylinderGeometry(0.66, 0.65, 0.34, 64);
+    const baseEdgeMat = new THREE.MeshPhysicalMaterial({
+      color: 0x1d252c,
+      metalness: 0,
+      roughness: 0.05,
+      transparent: true,
+      opacity: 0.92,
+      clearcoat: 1,
+      envMapIntensity: 2.2,
+      depthWrite: false,
+    });
+    disposables.push(baseEdgeMat);
+    const baseEdge = lathe(
+      [
+        [0.86, 0.012],
+        [0.94, 0.03],
+        [0.968, 0.075],
+        [0.955, 0.115],
+        [0.9, 0.1],
+      ],
+      baseEdgeMat,
+      72
+    );
+    baseEdge.renderOrder = 3;
+
+    // 3. Clear neck/shoulder wash + vertical reflection streaks
+    const clearMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      side: THREE.FrontSide,
+      vertexShader:
+        "varying vec3 vN; varying vec3 vV; varying float vY;" +
+        "void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0);" +
+        " vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); vY = position.y;" +
+        " gl_Position = projectionMatrix * mv; }",
+      fragmentShader:
+        "varying vec3 vN; varying vec3 vV; varying float vY;" +
+        "void main(){ float facing = abs(dot(normalize(vN), normalize(vV)));" +
+        " float vfade = smoothstep(2.66, 2.84, vY) * (1.0 - smoothstep(3.18, 3.30, vY) * 0.55);" +
+        " float a = pow(facing, 3.0) * 0.13 * vfade;" +
+        " gl_FragColor = vec4(vec3(0.94, 0.98, 1.0), a); }",
+    });
+    disposables.push(clearMat);
+    const clearShell = lathe(
+      [
+        [0.945, 2.66],
+        [0.952, 2.8],
+        [0.935, 2.87],
+        [0.87, 2.94],
+        [0.76, 3.0],
+        [0.66, 3.04],
+        [0.605, 3.08],
+        [0.59, 3.14],
+        [0.59, 3.3],
+      ],
+      clearMat,
+      72
+    );
+    clearShell.renderOrder = 3;
+
+    const streakMat = new THREE.ShaderMaterial({
+      uniforms: { map: { value: streakTex } },
+      transparent: true,
+      depthWrite: false,
+      side: THREE.FrontSide,
+      vertexShader:
+        "varying vec2 vUv; varying vec3 vN; varying vec3 vV;" +
+        "void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position,1.0);" +
+        " vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz);" +
+        " gl_Position = projectionMatrix * mv; }",
+      fragmentShader:
+        "uniform sampler2D map; varying vec2 vUv; varying vec3 vN; varying vec3 vV;" +
+        "void main(){ vec4 t = texture2D(map, vUv);" +
+        " float raw = 1.0 - abs(dot(normalize(vN), normalize(vV)));" +
+        " float edge = smoothstep(0.30, 0.85, raw);" +
+        " gl_FragColor = vec4(t.rgb, t.a * edge); }",
+    });
+    disposables.push(streakMat);
+    const streakShell = lathe(
+      [
+        [0.9, 2.64],
+        [0.945, 2.8],
+        [0.925, 2.88],
+        [0.855, 2.95],
+        [0.73, 3.01],
+        [0.635, 3.06],
+        [0.595, 3.14],
+        [0.595, 3.3],
+      ],
+      streakMat,
+      72
+    );
+    streakShell.renderOrder = 3;
+
+    // 4. Exact supplied 360° label with teal-boost pass
+    const labelMat = new THREE.MeshPhysicalMaterial({
+      color: 0x11181a,
+      roughness: 0.82,
+      metalness: 0,
+      specularIntensity: 0.12,
+      envMapIntensity: 0.0,
+    });
+    const labelGeo = new THREE.CylinderGeometry(0.982, 0.982, 2.29, 96, 1, true);
+    disposables.push(labelGeo, labelMat);
+    const label = new THREE.Mesh(labelGeo, labelMat);
+    label.position.y = 1.515;
+    label.rotation.y = Math.PI;
+    vial.add(label);
+
+    const labelImg = new window.Image();
+    labelImg.onload = () => {
+      const lc = document.createElement("canvas");
+      const lx = lc.getContext("2d");
+      if (lx) {
+        if (labelVariant === "glow70") {
+          const wrapAspect = (2 * Math.PI * 0.982) / 2.29;
+          const cw = Math.round(labelImg.height * wrapAspect);
+          lc.width = cw;
+          lc.height = labelImg.height;
+          lx.fillStyle = "#04080a";
+          lx.fillRect(0, 0, cw, lc.height);
+
+          const iw = labelImg.width;
+          const ih = labelImg.height;
+          const K = iw / 1600;
+          const S = 1.14;
+          const topCrop = 14 * K;
+          const botCrop = ih - 14 * K;
+          const panelH = (botCrop - topCrop) * S;
+          const panelY = -11 * K;
+          const drawPanel = (
+            srcX0: number,
+            srcX1: number,
+            destX: number,
+            scaleX: number
+          ) => {
+            lx.drawImage(
+              labelImg,
+              srcX0,
+              topCrop,
+              srcX1 - srcX0,
+              botCrop - topCrop,
+              destX,
+              panelY,
+              (srcX1 - srcX0) * scaleX,
+              panelH
+            );
+          };
+
+          const centreX = Math.round(cw / 2 - (798 - 478) * K * S);
+          const centreW = (1195 - 478) * K * S;
+          const splitY = 313 * K;
+          lx.drawImage(
+            labelImg,
+            478 * K,
+            topCrop,
+            (1195 - 478) * K,
+            splitY - topCrop,
+            centreX,
+            panelY,
+            centreW,
+            (splitY - topCrop) * S
+          );
+          lx.save();
+          lx.beginPath();
+          lx.rect(centreX, panelY + (splitY - topCrop) * S, centreW, ih);
+          lx.clip();
+          lx.drawImage(
+            labelImg,
+            478 * K,
+            splitY,
+            (1195 - 478) * K,
+            botCrop - splitY,
+            centreX + 132 * K * S,
+            panelY + (splitY - topCrop) * S,
+            centreW,
+            (botCrop - splitY) * S
+          );
+          lx.restore();
+          lx.fillStyle = "#04080a";
+          lx.fillRect(centreX + (1127 - 478) * K * S, 0, 20 * K * S, ih);
+
+          const storageW = (462 - 14) * K;
+          const detailsW = (1586 - 1146) * K;
+          const storageX = centreX - 135 * K - storageW;
+          const detailsX = centreX + (1195 - 478) * K * S + 115 * K;
+          drawPanel(14 * K, 462 * K, storageX, 1);
+          drawPanel(1146 * K, 1586 * K, detailsX, 1);
+        } else {
+          lc.width = labelImg.naturalWidth || labelImg.width;
+          lc.height = labelImg.naturalHeight || labelImg.height;
+          lx.drawImage(labelImg, 0, 0, lc.width, lc.height);
+        }
+
+        const imgData = lx.getImageData(0, 0, lc.width, lc.height);
+        const px = imgData.data;
+        for (let i = 0; i < px.length; i += 4) {
+          if (px[i + 1] - px[i] > 40) {
+            px[i] = px[i] * 0.03;
+            px[i + 1] = Math.min(255, px[i + 1] * 1.04);
+            px[i + 2] = Math.min(255, px[i + 2] * 1.02);
+          }
+        }
+        lx.putImageData(imgData, 0, 0);
+        const tex = new THREE.Texture(lc);
+        tex.minFilter = THREE.LinearFilter;
+        tex.magFilter = THREE.LinearFilter;
+        tex.generateMipmaps = false;
+        tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.needsUpdate = true;
+        disposables.push(tex);
+        labelMat.map = tex;
+        labelMat.color.setRGB(0.92, 0.92, 0.92);
+        labelMat.needsUpdate = true;
+      }
+    };
+    labelImg.src =
+      labelVariant === "glow70"
+        ? "/assets/brand/tsl-glow-70mg-3d-label.png"
+        : "/assets/brand/tsl-retatrutide-3d-label.jpg";
+
+    // 5. Crimped silver seal ring & slim seal groove
+    const ringMat = new THREE.MeshStandardMaterial({
+      color: 0xa8adb3,
+      metalness: 0.88,
+      roughness: 0.48,
+      bumpMap: crimp,
+      bumpScale: 0.07,
+      envMapIntensity: 0.8,
+    });
+    disposables.push(ringMat);
+    lathe(
+      [
+        [0.6, 3.17],
+        [0.74, 3.18],
+        [0.785, 3.21],
+        [0.79, 3.25],
+        [0.79, 3.47],
+        [0.785, 3.51],
+        [0.74, 3.54],
+        [0.6, 3.54],
+      ],
+      ringMat,
+      72
+    );
+
+    const grooveMat = new THREE.MeshStandardMaterial({
+      color: 0x59636c,
+      metalness: 0.85,
+      roughness: 0.42,
+      envMapIntensity: 0.9,
+    });
+    disposables.push(grooveMat);
+    lathe(
+      [
+        [0.62, 3.125],
+        [0.675, 3.135],
+        [0.685, 3.155],
+        [0.675, 3.18],
+        [0.62, 3.185],
+      ],
+      grooveMat,
+      72
+    );
+
+    // 6. Wide brushed-silver flip cap
     const capMat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color("#d5dae0"),
-      metalness: 0.9,
-      roughness: 0.26,
-      envMapIntensity: 1.15,
+      color: 0xb7bbc0,
+      metalness: 0.88,
+      roughness: 0.5,
+      roughnessMap: brushed,
+      bumpMap: brushed,
+      bumpScale: 0.008,
+      envMapIntensity: 0.88,
     });
-    const capLower = new THREE.Mesh(capLowerGeo, capMat);
-    capLower.position.y = 0.98;
-    vial.add(capLower);
-
-    const capUpperPoints: THREE.Vector2[] = [
-      new THREE.Vector2(0.0, 1.48),
-      new THREE.Vector2(0.68, 1.48),
-      new THREE.Vector2(0.75, 1.44),
-      new THREE.Vector2(0.76, 1.15),
-      new THREE.Vector2(0.66, 1.12),
-      new THREE.Vector2(0.0, 1.12),
-    ];
-    const capUpperGeo = new THREE.LatheGeometry(capUpperPoints, 64);
-    const capUpper = new THREE.Mesh(capUpperGeo, capMat);
-    vial.add(capUpper);
-
-    // Center vertically
-    vial.position.y = -0.08;
+    disposables.push(capMat);
+    lathe(
+      [
+        [0.78, 3.54],
+        [0.93, 3.56],
+        [0.985, 3.61],
+        [1.0, 3.67],
+        [1.0, 4.075],
+        [0.998, 4.115],
+        [0.972, 4.136],
+        [0.92, 4.14],
+        [0.001, 4.14],
+      ],
+      capMat,
+      96
+    );
 
     const resizeObserver = new ResizeObserver(() => {
       if (!container) return;
@@ -308,11 +663,13 @@ export default function TrlVial3D({
       const t = clock.getElapsedTime();
       const s = stateRef.current;
 
-      const idleFloat = prefersReduced ? 0 : Math.sin(t * 1.15) * 0.045;
-      const idleSway = prefersReduced ? 0 : Math.sin(t * 0.85) * 0.05;
+      const idleFloat = prefersReduced ? 0 : Math.sin(t * 1.15) * 0.05;
+      const idleSway = prefersReduced || autoRotateSpeed !== 0 ? 0 : Math.sin(t * 0.85) * 0.05;
+      const autoSpin = prefersReduced ? 0 : t * autoRotateSpeed;
 
       const targetY =
         baseSpinY +
+        autoSpin +
         s.scrollProgress * Math.PI * 1.35 +
         s.pointerX * 0.24 +
         s.dragSpinY +
@@ -324,8 +681,8 @@ export default function TrlVial3D({
       currentRotX += (targetX - currentRotX) * 0.08;
       currentRotZ += (targetZ - currentRotZ) * 0.08;
 
-      vial.rotation.set(currentRotX, currentRotY, currentRotZ);
-      vial.position.y = -0.08 + idleFloat;
+      pivot.rotation.set(currentRotX, currentRotY, currentRotZ);
+      pivot.position.y = idleFloat;
 
       renderer.render(scene, camera);
     };
@@ -335,21 +692,10 @@ export default function TrlVial3D({
     return () => {
       cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
-      labelTex.dispose();
-      glassGeo.dispose();
-      glassMat.dispose();
-      cakeGeo.dispose();
-      cakeMat.dispose();
-      labelGeo.dispose();
-      labelMat.dispose();
-      capLowerGeo.dispose();
-      capUpperGeo.dispose();
-      capMat.dispose();
-      envTex.dispose();
-      pmrem.dispose();
+      disposables.forEach((d) => d.dispose());
       renderer.dispose();
     };
-  }, [compoundName, dosage, accentColor, baseTiltZ, baseSpinY]);
+  }, [baseTiltZ, baseSpinY, autoRotateSpeed, labelVariant]);
 
   const handlePointerDown = (e: React.PointerEvent) => {
     if (!interactive) return;
@@ -366,7 +712,10 @@ export default function TrlVial3D({
     stateRef.current.lastX = e.clientX;
     stateRef.current.lastY = e.clientY;
     stateRef.current.dragSpinY += dx * 0.01;
-    stateRef.current.dragTiltX = Math.max(-0.45, Math.min(0.45, stateRef.current.dragTiltX + dy * 0.006));
+    stateRef.current.dragTiltX = Math.max(
+      -0.45,
+      Math.min(0.45, stateRef.current.dragTiltX + dy * 0.006)
+    );
   };
 
   const handlePointerUp = () => {
@@ -377,7 +726,7 @@ export default function TrlVial3D({
     return (
       <div className={`flex items-center justify-center ${className}`}>
         <img
-          src="/assets/brand/tsl-hero-retatrutide-cutout.png"
+          src="/assets/brand/tsl-hero-vial-3d.png"
           alt={`${compoundName} ${dosage}`}
           className="w-3/4 h-auto object-contain drop-shadow-xl"
         />
@@ -392,7 +741,9 @@ export default function TrlVial3D({
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
-      className={`select-none ${interactive ? "cursor-grab active:cursor-grabbing touch-none" : "pointer-events-none"} ${className}`}
+      className={`select-none ${
+        interactive ? "cursor-grab active:cursor-grabbing touch-none" : "pointer-events-none"
+      } ${className}`}
       aria-label={interactive ? `Interactive 3D ${compoundName} ${dosage} vial` : undefined}
     />
   );

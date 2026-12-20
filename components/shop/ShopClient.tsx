@@ -13,7 +13,6 @@ import {
   Truck,
   RotateCcw,
   ArrowRight,
-  Layers,
   ArrowUpDown,
 } from "lucide-react";
 import Footer from "@/components/Footer";
@@ -123,18 +122,6 @@ function ShopClientInner({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchText]);
 
-  // Compute live counts per category for the UI
-  const categoryCounts = useMemo(() => {
-    const counts: Record<string, number> = {};
-    for (const cat of activeCategoryList) {
-      const catSlug = slugify(cat);
-      counts[cat] = activeProducts.filter(
-        (p) => slugify(p.category || "") === catSlug || slugify(p.type || "") === catSlug
-      ).length;
-    }
-    return counts;
-  }, [activeProducts, activeCategoryList]);
-
   const filteredProducts = useMemo(() => {
     let list = activeCategory
       ? activeProducts.filter(
@@ -161,15 +148,19 @@ function ShopClientInner({
   }, [activeProducts, activeCategory, queryParam, sort]);
 
   return (
-    <main ref={sectionRef} className="min-h-screen bg-[#FAFBFD] text-trl-black font-sans">
-      <div className="w-full">
+    <main ref={sectionRef} className="relative min-h-screen bg-[#FAFBFD] text-trl-black font-sans">
+      {/* Seamless Top Atmospheric Teal-Ice Wash (Website Palette) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(65%_70%_at_12%_10%,rgba(210,242,234,0.75)_0%,transparent_70%),radial-gradient(60%_70%_at_52%_5%,rgba(214,232,251,0.68)_0%,transparent_72%),radial-gradient(55%_70%_at_90%_8%,rgba(46,230,184,0.16)_0%,transparent_68%),linear-gradient(180deg,rgba(230,250,243,0.45)_0%,rgba(250,251,253,0)_100%)]"
+      />
+      <div className="relative z-10 w-full">
 
       {/* ========================================================================= */}
-      {/* 1. SHOP HERO HEADER — PASTEL ATMOSPHERIC WASH + CONTROLS                  */}
+      {/* 1. SHOP HERO HEADER — CLEAN MINIMAL HEADER + CONTROLS                     */}
       {/* ========================================================================= */}
-      <section className="pt-10 sm:pt-14 pb-8 sm:pb-10 trl-wash-page border-b border-trl-black/[0.06]">
+      <section className="pt-10 sm:pt-14 pb-6 sm:pb-8">
         <div className="max-w-[1392px] mx-auto px-4 sm:px-6">
-
           {/* Wayfinding Breadcrumbs */}
           <div className="mb-4">
             <Breadcrumbs
@@ -181,25 +172,10 @@ function ShopClientInner({
             />
           </div>
 
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="space-y-3 max-w-2xl">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-trl-black/10 text-trl-tealDark text-[11px] font-semibold">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                  True Science Lab · {activeProducts.length} Compounds
-                </span>
-                <span className="px-3 py-1 rounded-full bg-trl-black text-white text-[10px] font-bold uppercase tracking-[0.12em]">
-                  ≥99% HPLC Verified
-                </span>
-              </div>
-
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-normal leading-[1.04] tracking-[-0.03em] text-trl-black">
-                {activeCategory ? formatCategoryTab(activeCategory) : "Research compounds"}
-              </h1>
-              <p className="text-sm sm:text-[15px] leading-relaxed text-trl-muted max-w-xl">
-                US-synthesized lyophilized peptides and analytical reagents, independently verified for identity and purity with lot-matched Certificates of Analysis.
-              </p>
-            </div>
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-normal leading-[1.04] tracking-[-0.03em] text-trl-black">
+              {activeCategory ? formatCategoryTab(activeCategory) : "Research compounds"}
+            </h1>
 
             {/* Right Controls: Pill Search & Sort */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
@@ -233,84 +209,16 @@ function ShopClientInner({
               </div>
             </div>
           </div>
-
         </div>
       </section>
-
-      {/* ========================================================================= */}
-      {/* 2. CATEGORY NAVIGATION PILL BAR                                           */}
-      {/* ========================================================================= */}
-      <div className="relative bg-white/85 backdrop-blur-xl border-b border-trl-black/[0.06]">
-        <div className="max-w-[1392px] mx-auto px-4 sm:px-6">
-          <nav className="flex items-center gap-2 overflow-x-auto no-scrollbar py-3 overscroll-x-contain">
-            <button
-              type="button"
-              onClick={() => setActiveCategory(null)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
-                activeCategory === null
-                  ? "bg-trl-black text-white shadow-2xs"
-                  : "bg-slate-100 text-slate-600 hover:bg-trl-tealSoft hover:text-trl-tealDark"
-              }`}
-            >
-              <span>All Compounds</span>
-              <span className={`text-[10px] ${activeCategory === null ? "text-trl-teal" : "text-slate-400"}`}>
-                {activeProducts.length}
-              </span>
-            </button>
-
-            {activeCategoryList.map((category) => {
-              const isActive = activeCategory === category;
-              const count = categoryCounts[category] || 0;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => setActiveCategory(category)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
-                    isActive
-                      ? "bg-trl-black text-white shadow-2xs"
-                      : "bg-slate-100 text-slate-600 hover:bg-trl-tealSoft hover:text-trl-tealDark"
-                  }`}
-                >
-                  <span>{formatCategoryTab(category)}</span>
-                  <span className={`text-[10px] ${isActive ? "text-trl-teal" : "text-slate-400"}`}>
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
-          </nav>
-        </div>
-      </div>
 
       {/* ========================================================================= */}
       {/* 3. PRODUCT CATALOG GRID                                                   */}
       {/* ========================================================================= */}
       <section className="max-w-[1392px] mx-auto px-4 sm:px-6 py-10 sm:py-14">
 
-        {/* Results Counter / Category Status */}
-        <div className="flex items-center justify-between mb-5 sm:mb-6 pb-2.5 sm:pb-3 border-b border-trl-black/10">
-          <div className="text-xs sm:text-sm font-medium text-trl-black/60 flex items-center gap-2">
-            <Layers className="w-4 h-4 text-trl-tealDark shrink-0" />
-            <span>
-              Found <span className="font-bold text-trl-black">{filteredProducts.length}</span>{" "}
-              {filteredProducts.length === 1 ? "Compound" : "Compounds"}
-              {activeCategory && (
-                <span>
-                  {" "}
-                  in <span className="text-trl-black font-semibold">&ldquo;{activeCategory}&rdquo;</span>
-                </span>
-              )}
-              {queryParam && (
-                <span>
-                  {" "}
-                  matching <span className="text-trl-black font-semibold">&ldquo;{queryParam}&rdquo;</span>
-                </span>
-              )}
-            </span>
-          </div>
-
-          {(activeCategory || queryParam) && (
+        {(activeCategory || queryParam) && (
+          <div className="flex items-center justify-end mb-5 sm:mb-6">
             <button
               type="button"
               onClick={() => {
@@ -322,8 +230,8 @@ function ShopClientInner({
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset Filters</span>
             </button>
-          )}
-        </div>
+          </div>
+        )}
 
         {/* Database error state */}
         {loadError ? (

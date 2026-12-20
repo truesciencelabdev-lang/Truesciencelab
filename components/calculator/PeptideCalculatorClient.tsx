@@ -68,7 +68,7 @@ export default function PeptideCalculatorClient() {
       {/* ===================================================================== */}
       {/* 1. HERO BAND (MATCHING HOMEPAGE OCEAN-TEAL TO NAVY STUDIO GRADIENT)   */}
       {/* ===================================================================== */}
-      <section className="relative -mt-[86px] sm:-mt-[96px] pt-[124px] sm:pt-[144px] pb-14 sm:pb-20 bg-[radial-gradient(ellipse_at_bottom_right,_#3A8D94_0%,_#1A4B5A_48%,_#0D1F30_100%)] text-white overflow-hidden">
+      <section className="relative -mt-[114px] sm:-mt-[138px] pt-[154px] sm:pt-[186px] pb-14 sm:pb-20 bg-[radial-gradient(ellipse_at_bottom_right,_#3A8D94_0%,_#1A4B5A_48%,_#0D1F30_100%)] text-white overflow-hidden">
         <div className="max-w-[1392px] mx-auto px-4 sm:px-6">
           <div className="mb-6 flex justify-center sm:justify-start [&_a]:text-white/70 [&_a:hover]:text-white [&_span]:text-white/90 [&_svg]:text-white/40">
             <Breadcrumbs

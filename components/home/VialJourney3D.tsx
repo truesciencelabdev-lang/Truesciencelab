@@ -383,11 +383,10 @@ export default function VialJourney3D({
       alpha: true,
       powerPreference: "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(width, height);
     renderer.setClearColor(0x000000, 0);
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.enabled = false;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.06;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -676,8 +675,22 @@ export default function VialJourney3D({
     const _startQuat1 = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.12, 0.14, 0.08));
     const _startQuat2 = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.12, -0.14, -0.08));
 
+    let lastBp = -1;
+    let lastB1Y = -99999;
+    let lastBoxY = -99999;
+    let needsRender = true;
+    let frameCount = 0;
+
+    // Pre-compile WebGL shaders on idle right after mount so scrolling into
+    // "Shop by pathway" never stalls the main thread with first-frame compilation.
+    const warmupTimer = window.setTimeout(() => {
+      renderer.compile(scene, camera);
+      needsRender = true;
+    }, 120);
+
     let rafId = 0;
     const renderFrame = () => {
+      frameCount++;
       const b1 = banner1Ref.current?.getBoundingClientRect();
       const b2 = banner2Ref.current?.getBoundingClientRect();
       const boxRect = boxVisualRef.current?.getBoundingClientRect();
@@ -697,6 +710,26 @@ export default function VialJourney3D({
         return;
       }
 
+      const bp =
+        width < 1024
+          ? clamp((height * 0.88 - boxRect.top) / (height * 0.72), 0, 1)
+          : progressRef.current.get();
+
+      if (
+        !needsRender &&
+        frameCount > 30 &&
+        Math.abs(bp - lastBp) < 0.0002 &&
+        Math.abs(b1.top - lastB1Y) < 0.25 &&
+        Math.abs(boxRect.top - lastBoxY) < 0.25
+      ) {
+        rafId = requestAnimationFrame(renderFrame);
+        return;
+      }
+      needsRender = false;
+      lastBp = bp;
+      lastB1Y = b1.top;
+      lastBoxY = boxRect.top;
+
       const boxScale = clamp(
         boxRect.width / ((width < 640 ? 4.9 : 4.4) * pxPerUnit),
         0.48,
@@ -711,13 +744,6 @@ export default function VialJourney3D({
       );
       boxWorldGroup.position.copy(_boxPos);
 
-      // On desktop (>=1024px) use the sticky 210vh `boxProgress`; on mobile (<1024px)
-      // derive progress directly from `boxRect.top` so the vials fly in while the box
-      // enters the screen and the lid closes cleanly while the box is centered on screen.
-      const bp =
-        width < 1024
-          ? clamp((height * 0.88 - boxRect.top) / (height * 0.72), 0, 1)
-          : progressRef.current.get();
       const lidT = smoothstep(0.42, 0.84, bp);
       lidGroup.position.z = THREE.MathUtils.lerp(-2.95, 0, lidT);
       lidGroup.position.y = 0;
@@ -782,10 +808,12 @@ export default function VialJourney3D({
       camera.updateProjectionMatrix();
       renderer.setSize(width, height);
       pxPerUnit = getPxPerUnitAtZ(0);
+      needsRender = true;
     };
     window.addEventListener("resize", handleResize, { passive: true });
 
     return () => {
+      window.clearTimeout(warmupTimer);
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", handleResize);
       vial1.dispose();

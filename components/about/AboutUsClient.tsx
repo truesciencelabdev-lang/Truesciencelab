@@ -3,8 +3,10 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import {
   ArrowRight,
+  ArrowUpRight,
   Award,
   CheckCircle2,
   ChevronRight,
@@ -15,6 +17,10 @@ import {
 } from "lucide-react";
 import Footer from "@/components/Footer";
 import FAQSection, { type FAQItem } from "@/components/FAQSection";
+
+const TrlVial3D = dynamic(() => import("@/components/three/TrlVial3D"), {
+  ssr: false,
+});
 
 const ABOUT_TABS = [
   {
@@ -78,38 +84,11 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-trl-black font-sans">
-      {/* 1. Pastel Mesh Hero with Flanking TSL Vials */}
-      <section className="relative overflow-hidden pt-28 sm:pt-36 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 text-center bg-[radial-gradient(ellipse_at_top_left,_rgba(46,230,184,0.16),_transparent_52%),radial-gradient(ellipse_at_top_right,_rgba(186,230,253,0.45),_transparent_52%),linear-gradient(180deg,#FFFFFF_0%,#F8FAFC_100%)] border-b border-trl-black/8">
-        <div
-          aria-hidden="true"
-          className="hidden lg:block pointer-events-none absolute left-4 xl:left-16 top-1/2 -translate-y-1/2 w-44 xl:w-52 h-56 xl:h-64 -rotate-12 opacity-90 drop-shadow-lg"
-        >
-          <Image
-            src="/assets/brand/tsl-retatrutide-vial.png"
-            alt="True Science Lab Vial"
-            fill
-            priority
-            sizes="208px"
-            className="object-contain mix-blend-multiply"
-          />
-        </div>
-
-        <div
-          aria-hidden="true"
-          className="hidden lg:block pointer-events-none absolute right-4 xl:right-16 top-1/2 -translate-y-1/2 w-44 xl:w-52 h-56 xl:h-64 rotate-12 opacity-90 drop-shadow-lg"
-        >
-          <Image
-            src="/assets/brand/tsl-retatrutide-vial.png"
-            alt=""
-            fill
-            priority
-            sizes="208px"
-            className="object-contain mix-blend-multiply"
-          />
-        </div>
-
-        <div className="relative z-10 max-w-2xl mx-auto space-y-4">
-          <div className="flex items-center justify-center gap-2 text-xs font-medium text-slate-500">
+      {/* 1. Editorial Split Showcase Hero */}
+      <section className="pt-24 sm:pt-28 pb-12 sm:pb-16 bg-white border-b border-trl-black/8">
+        <div className="max-w-[1392px] mx-auto px-4 sm:px-6">
+          {/* Wayfinding Breadcrumbs */}
+          <div className="flex items-center gap-2 text-xs font-medium text-slate-500 mb-6">
             <Link href="/" className="hover:text-trl-black transition-colors">
               True Science Lab
             </Link>
@@ -117,13 +96,130 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
             <span className="text-trl-black font-semibold">About Us</span>
           </div>
 
-          <h1 className="font-display text-4xl sm:text-6xl lg:text-[64px] font-normal tracking-[-0.03em] text-trl-black leading-[1.05]">
-            About True Science Lab
-          </h1>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+            {/* Left Column: Editorial Intro + CTA + Dark Teal Brand Card */}
+            <div className="lg:col-span-5 flex flex-col justify-between gap-7">
+              <div className="space-y-4">
+                <div className="inline-flex items-center gap-2 text-xs font-medium text-trl-black">
+                  <span className="w-1.5 h-1.5 rounded-full bg-trl-black" />
+                  <span>True Science Lab &middot; Analytical Supply</span>
+                </div>
 
-          <p className="text-sm sm:text-[15px] text-trl-muted max-w-xl mx-auto leading-relaxed">
-            US-synthesized, third-party HPLC &amp; ESI-MS verified research peptides engineered for analytical precision and complete batch traceability.
-          </p>
+                <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-normal leading-[1.03] tracking-[-0.03em] text-trl-black">
+                  Built on verified purity.
+                </h1>
+
+                <p className="text-sm sm:text-[15px] leading-relaxed text-trl-muted max-w-md">
+                  US-synthesized, third-party HPLC &amp; ESI-MS verified research
+                  peptides engineered for analytical precision and complete batch
+                  traceability.
+                </p>
+
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <Link
+                    href="/shop"
+                    className="inline-flex items-center gap-2 rounded-lg bg-trl-black hover:bg-trl-tealDark text-white px-5 py-3 text-xs font-semibold transition-colors"
+                  >
+                    <span>Explore catalog</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </div>
+
+              {/* Bottom-Left Dark Teal Brand Mark Card */}
+              <div className="hidden sm:flex items-center justify-center rounded-[20px] bg-[#062C2B] w-60 h-36 shadow-[0_18px_40px_-18px_rgba(6,44,43,0.45)] relative overflow-hidden">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgba(20,184,166,0.22),transparent_65%)]"
+                />
+                <svg
+                  viewBox="0 0 120 90"
+                  className="w-20 h-16 relative z-10"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M22 18C44 26 70 42 96 62C72 64 50 70 34 78C44 58 40 36 22 18Z"
+                    fill="#14B8A6"
+                    fillOpacity="0.9"
+                  />
+                  <path
+                    d="M34 78C50 62 66 56 96 62C74 72 54 78 34 78Z"
+                    fill="#0D9488"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            {/* Right Column: Featured Arch Vial Showcase + Caption */}
+            <div className="lg:col-span-7 flex flex-col">
+              <div className="relative flex-1 min-h-[340px] sm:min-h-[420px] lg:min-h-[460px] rounded-[24px] bg-[#EAE6E1] overflow-hidden flex items-end justify-center pt-8 px-6">
+                {/* Dark Semi-Circular Arch Behind Vial */}
+                <div
+                  aria-hidden="true"
+                  className="relative w-[88%] max-w-[540px] h-[76%] rounded-t-full overflow-hidden bg-[radial-gradient(circle_at_50%_35%,#0C3D3B_0%,#062625_65%,#041A1A_100%)] flex items-start justify-center shadow-inner"
+                >
+                  <svg
+                    viewBox="0 0 400 220"
+                    className="w-full h-full overflow-visible pointer-events-none select-none"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <path
+                        id="about-arch-text-path"
+                        d="M 38,210 A 162,162 0 1,1 362,210 A 162,162 0 1,1 38,210"
+                      />
+                    </defs>
+                    <g>
+                      <animateTransform
+                        attributeName="transform"
+                        type="rotate"
+                        from="0 200 210"
+                        to="360 200 210"
+                        dur="28s"
+                        repeatCount="indefinite"
+                      />
+                      <text
+                        fill="#14B8A6"
+                        fillOpacity="0.88"
+                        fontSize="16"
+                        fontWeight="700"
+                        letterSpacing="5.5"
+                      >
+                        <textPath href="#about-arch-text-path" startOffset="0%">
+                          HPLC VERIFIED &bull; &ge;99% PURITY &bull; LOT COA &bull; HPLC VERIFIED &bull; &ge;99% PURITY &bull; LOT COA &bull;
+                        </textPath>
+                      </text>
+                    </g>
+                  </svg>
+                </div>
+
+                {/* Centered 3D GLOW 70 mg Vial Revolving Slowly in Front of Arch */}
+                <div className="absolute inset-x-0 bottom-0 h-[90%] flex items-end justify-center">
+                  <div className="relative w-[240px] sm:w-[290px] lg:w-[320px] h-full">
+                    <TrlVial3D
+                      compoundName="GLOW"
+                      dosage="70 mg"
+                      labelVariant="glow70"
+                      autoRotateSpeed={0.32}
+                      interactive
+                      className="w-full h-full"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Clean Caption Row Below Showcase */}
+              <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1 pt-3.5 px-1">
+                <span className="font-display text-xl sm:text-2xl font-normal tracking-[-0.02em] text-trl-black">
+                  GLOW 70 mg
+                </span>
+                <span className="text-xs sm:text-sm text-trl-muted">
+                  RP-HPLC &amp; ESI-MS batch verified &middot; Lyophilized in US
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

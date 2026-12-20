@@ -230,28 +230,42 @@ export default function FaqHubClient() {
                 </div>
 
                 <div className="space-y-3">
-                  {category.items.map((item) => {
+                  {category.items.map((item, itemIdx) => {
                     const isOpen = !!openItems[item.id];
+                    const num = String(itemIdx + 1).padStart(2, "0");
                     return (
                       <div
                         key={item.id}
                         id={item.id}
-                        className="rounded-2xl bg-white border border-trl-black/8 shadow-2xs overflow-hidden"
+                        className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
+                          isOpen
+                            ? "bg-[#F4FBF9] border-trl-tealDark/30 shadow-[0_12px_28px_-16px_rgba(15,61,51,0.2)]"
+                            : "bg-white border-trl-black/[0.08] hover:border-trl-tealDark/25 hover:bg-[#FAFCFC]"
+                        }`}
                       >
                         <button
                           type="button"
                           onClick={() => toggleItem(item.id)}
-                          className="w-full text-left px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 cursor-pointer select-none"
+                          className="w-full text-left px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 cursor-pointer select-none group"
                           aria-expanded={isOpen}
                         >
-                          <span className="text-sm sm:text-[15px] font-bold text-trl-black leading-snug">
-                            {item.question}
-                          </span>
+                          <div className="flex items-start gap-3 min-w-0">
+                            <span
+                              className={`font-ui text-[11px] font-semibold tracking-[0.06em] mt-0.5 shrink-0 transition-colors ${
+                                isOpen ? "text-trl-tealDark" : "text-trl-muted/65 group-hover:text-trl-tealDark"
+                              }`}
+                            >
+                              {num}
+                            </span>
+                            <span className="text-sm sm:text-[15px] font-bold text-trl-black group-hover:text-trl-tealDark leading-snug transition-colors">
+                              {item.question}
+                            </span>
+                          </div>
                           <span
                             className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${
                               isOpen
-                                ? "bg-trl-black text-white"
-                                : "bg-slate-100 text-trl-black"
+                                ? "bg-trl-tealDark text-white"
+                                : "bg-slate-100 text-trl-black group-hover:bg-trl-tealSoft group-hover:text-trl-tealDark"
                             }`}
                           >
                             <ChevronDown
@@ -263,7 +277,7 @@ export default function FaqHubClient() {
                         </button>
 
                         {isOpen && (
-                          <div className="px-5 sm:px-6 pb-5 pt-0 space-y-3">
+                          <div className="px-5 sm:px-6 pl-12 sm:pl-14 pb-5 pt-0 space-y-3">
                             {item.paragraphs.map((p, pIdx) => renderParagraph(p, pIdx))}
                           </div>
                         )}

@@ -12,13 +12,12 @@ import {
   Clock,
   ExternalLink,
   FlaskConical,
-  Minus,
-  Plus,
   ShieldCheck,
 } from "lucide-react";
 import type { BlogPost } from "@/lib/types/blog";
 import { formatBlogDate, resolveBlogMediaUrl } from "@/lib/types/blog";
 import Footer from "@/components/Footer";
+import { FaqAccordionGrid } from "@/components/FAQSection";
 import Breadcrumbs from "@/components/nav/Breadcrumbs";
 
 interface ModernBlogArticleProps {
@@ -29,7 +28,6 @@ interface ModernBlogArticleProps {
 
 export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogArticleProps) {
   const [activeSectionId, setActiveSectionId] = useState<string>("");
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [readProgress, setReadProgress] = useState<number>(0);
 
   const tocItems = useMemo(() => {
@@ -321,36 +319,15 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
             {/* Article FAQs */}
             {post.faqs && post.faqs.length > 0 && (
               <section id="section-faqs" className="pt-4 scroll-mt-28">
-                <h2 className="font-display text-2xl sm:text-3xl lg:text-[36px] font-normal tracking-[-0.03em] text-trl-black mb-6">
-                  Frequently asked questions
-                </h2>
-                <div className="border-b border-trl-black/[0.09]">
-                  {post.faqs.map((faq, idx) => {
-                    const isOpen = openFaqIndex === idx;
-                    return (
-                      <div key={idx} className="border-t border-trl-black/[0.09]">
-                        <button
-                          type="button"
-                          onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                          aria-expanded={isOpen}
-                          className="w-full py-5 flex items-start justify-between gap-4 text-left cursor-pointer group"
-                        >
-                          <span className="font-sans text-base sm:text-[18px] font-semibold text-trl-black group-hover:text-trl-tealDark transition-colors">
-                            {faq.question}
-                          </span>
-                          <span className="shrink-0 mt-1 text-trl-muted group-hover:text-trl-black">
-                            {isOpen ? <Minus className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
-                          </span>
-                        </button>
-                        {isOpen && (
-                          <p className="pb-5 pr-8 text-[15px] sm:text-base text-trl-muted leading-relaxed">
-                            {faq.answer}
-                          </p>
-                        )}
-                      </div>
-                    );
-                  })}
+                <div className="space-y-1.5 mb-6">
+                  <span className="font-ui block text-[11px] font-semibold uppercase tracking-[0.14em] text-trl-tealDark">
+                    Article FAQ
+                  </span>
+                  <h2 className="font-display text-2xl sm:text-3xl lg:text-[36px] font-normal tracking-[-0.03em] text-trl-black">
+                    Frequently asked questions
+                  </h2>
                 </div>
+                <FaqAccordionGrid faqs={post.faqs} columns={1} defaultOpenIndex={0} />
               </section>
             )}
 

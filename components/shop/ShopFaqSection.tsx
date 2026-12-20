@@ -157,40 +157,40 @@ export default function ShopFaqSection({
           <div className="lg:col-span-5 lg:self-start flex flex-col space-y-6">
             <div>
               {/* Category Pill Badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1C1410]/5 border border-[#1C1410]/15 mb-4 sm:mb-5">
-                <span className="w-2 h-2 rounded-full bg-[#9A7B56] animate-pulse" />
-                <span className="text-[11px] font-bold tracking-wider text-[#1C1410] uppercase">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-trl-tealSoft/80 border border-trl-tealDark/15 mb-4 sm:mb-5">
+                <span className="w-2 h-2 rounded-full bg-trl-tealDark animate-pulse" />
+                <span className="font-ui text-[11px] font-semibold tracking-wider text-trl-tealDark uppercase">
                   Catalog &amp; Ordering FAQ
                 </span>
               </div>
 
               {/* Main Display Heading */}
-              <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-serif font-normal tracking-tight text-white leading-[1.12] mb-4">
+              <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-display font-normal tracking-tight text-trl-black leading-[1.12] mb-4">
                 Frequently Asked <br className="hidden sm:inline" />
                 Questions
               </h2>
 
-              <p className="text-xs sm:text-sm text-[#6E655D] leading-relaxed max-w-md mb-6 sm:mb-8">
+              <p className="text-xs sm:text-sm text-trl-muted leading-relaxed max-w-md mb-6 sm:mb-8">
                 Key laboratory information regarding compound purity, cold-chain handling, vial reconstitution guidelines, and compliance standards for all research compounds.
               </p>
             </div>
 
             {/* Scientific Support & Bulk Orders Card */}
-            <div className="bg-white/90 border border-[#0B162C]/10 rounded-2xl p-6 sm:p-7 relative overflow-hidden shadow-2xs">
+            <div className="bg-white border border-trl-black/[0.08] rounded-2xl p-6 sm:p-7 relative overflow-hidden shadow-2xs">
               <div className="flex items-center gap-2.5 mb-2.5">
-                <div className="w-7 h-7 rounded-full bg-[#9A7B56]/15 flex items-center justify-center text-[#9A7B56]">
+                <div className="w-7 h-7 rounded-full bg-trl-tealSoft flex items-center justify-center text-trl-tealDark">
                   <HelpCircle className="w-4 h-4" />
                 </div>
-                <h3 className="text-base sm:text-lg font-semibold text-white tracking-tight">
+                <h3 className="text-base sm:text-lg font-semibold text-trl-black tracking-tight">
                   Need Custom Synthesis or Bulk Quote?
                 </h3>
               </div>
-              <p className="text-xs text-[#6E655D] leading-relaxed mb-5 max-w-xs">
+              <p className="text-xs text-trl-muted leading-relaxed mb-5 max-w-xs">
                 Our synthesis chemists and laboratory procurement team provide custom aliquot batches, specialized peptide blends, and institutional invoicing.
               </p>
               <Link
                 href="/contact-us"
-                className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-[#1C1410] hover:bg-[#2E221C] text-[#F5F1EB] text-xs font-semibold uppercase tracking-wider shadow-xs hover:shadow-md transition-all active:scale-95"
+                className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-trl-black hover:bg-trl-tealDark text-white text-xs font-semibold uppercase tracking-wider shadow-xs hover:shadow-md transition-all active:scale-95"
               >
                 <span>Contact Lab Team</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -200,21 +200,21 @@ export default function ShopFaqSection({
 
           {/* Right Column: Scroll-Pinned FAQ Accordion List */}
           <div className="lg:col-span-7 flex flex-col">
-            <div className="flex items-center justify-between pb-2 px-1 text-xs text-[#6E655D]">
-              <span className="font-semibold uppercase tracking-wider text-[11px] text-[#1C1410] flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#9A7B56]" />
+            <div className="flex items-center justify-between pb-2 px-1 text-xs text-trl-muted">
+              <span className="font-ui font-semibold uppercase tracking-wider text-[11px] text-trl-black flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-trl-tealDark" />
                 {faqs.length} Reference Inquiries
               </span>
-              <span className="text-[11px] text-[#8C7B68] font-medium hidden sm:inline-flex items-center gap-1">
+              <span className="text-[11px] text-trl-muted font-medium hidden sm:inline-flex items-center gap-1">
                 <span>Scroll to browse inquiries</span>
-                <span className="text-[#9A7B56] font-bold">({Math.round(scrollProgress * 100)}%)</span>
+                <span className="text-trl-tealDark font-bold">({Math.round(scrollProgress * 100)}%)</span>
               </span>
             </div>
 
             {/* Subtle Progress Bar */}
-            <div className="h-0.5 w-full bg-[#0B162C]/10 rounded-full mb-4 overflow-hidden hidden lg:block">
+            <div className="h-0.5 w-full bg-trl-black/10 rounded-full mb-4 overflow-hidden hidden lg:block">
               <div
-                className="h-full bg-[#9A7B56] transition-[width] duration-150 ease-out rounded-full"
+                className="h-full bg-trl-tealDark transition-[width] duration-150 ease-out rounded-full"
                 style={{ width: `${Math.max(6, Math.min(100, Math.round(scrollProgress * 100)))}%` }}
               />
             </div>
@@ -230,34 +230,44 @@ export default function ShopFaqSection({
               >
                 {faqs.map((item, idx) => {
                   const isOpen = openIndex === idx;
+                  const num = String(idx + 1).padStart(2, "0");
                   return (
                     <div
                       key={idx}
-                      className={`rounded-xl sm:rounded-2xl transition-colors duration-200 border ${
+                      className={`rounded-xl sm:rounded-2xl transition-all duration-200 border ${
                         isOpen
-                          ? "bg-white border-[#9A7B56]/45 shadow-sm"
-                          : "bg-white/90 hover:bg-white border-[#0B162C]/10 shadow-2xs"
+                          ? "bg-[#F4FBF9] border-trl-tealDark/30 shadow-[0_12px_28px_-16px_rgba(15,61,51,0.2)]"
+                          : "bg-white hover:bg-[#FAFCFC] border-trl-black/[0.08] hover:border-trl-tealDark/25"
                       }`}
                     >
                       <button
                         type="button"
                         onClick={() => toggleItem(idx)}
                         aria-expanded={isOpen}
-                        className="w-full text-left py-4 sm:py-5 px-5 sm:px-6 flex items-center justify-between gap-4 cursor-pointer focus:outline-none"
+                        className="w-full text-left py-4 sm:py-5 px-5 sm:px-6 flex items-center justify-between gap-4 cursor-pointer focus:outline-none group"
                       >
-                        <span
-                          className={`text-sm sm:text-base font-semibold tracking-tight transition-colors pr-2 leading-snug ${
-                            isOpen ? "text-[#60A5FA]" : "text-white"
-                          }`}
-                        >
-                          {item.question}
-                        </span>
+                        <div className="flex items-start gap-3 min-w-0">
+                          <span
+                            className={`font-ui text-[11px] font-semibold tracking-[0.06em] mt-1 shrink-0 transition-colors ${
+                              isOpen ? "text-trl-tealDark" : "text-trl-muted/65 group-hover:text-trl-tealDark"
+                            }`}
+                          >
+                            {num}
+                          </span>
+                          <span
+                            className={`text-sm sm:text-base font-semibold tracking-tight transition-colors pr-2 leading-snug ${
+                              isOpen ? "text-trl-tealDark" : "text-trl-black group-hover:text-trl-tealDark"
+                            }`}
+                          >
+                            {item.question}
+                          </span>
+                        </div>
 
                         <span
-                          className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                          className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${
                             isOpen
-                              ? "bg-[#1C1410] text-[#F5F1EB] rotate-180"
-                              : "bg-[#060B18] text-[#6E655D] hover:bg-[#EFE7DB]"
+                              ? "bg-trl-tealDark text-white rotate-180"
+                              : "bg-slate-100 text-trl-black group-hover:bg-trl-tealSoft group-hover:text-trl-tealDark"
                           }`}
                         >
                           <ChevronDown className="w-3.5 h-3.5" />
@@ -270,7 +280,7 @@ export default function ShopFaqSection({
                         }`}
                       >
                         <div className={isOpen ? "overflow-visible min-h-0" : "overflow-hidden min-h-0"}>
-                          <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-3 text-xs sm:text-[13px] text-[#5C544D] leading-relaxed border-t border-[#0B162C]/8">
+                          <div className="px-5 sm:px-6 pl-12 sm:pl-14 pb-5 sm:pb-6 pt-1 text-xs sm:text-[13.5px] text-trl-muted leading-relaxed">
                             {item.answer}
                           </div>
                         </div>

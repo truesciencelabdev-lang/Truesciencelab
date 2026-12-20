@@ -13,6 +13,8 @@ import {
   HelpCircle,
   Loader2,
   Mail,
+  Minus,
+  Plus,
   Search,
   Send,
   ShieldCheck,
@@ -87,9 +89,6 @@ export default function ContactUsClient() {
     setVialScroll(latest);
   });
 
-  // Differential scroll-driven parallax matching the reference's --sy / --rate / --drift mechanics
-  const leftTopY = useTransform(smoothScroll, [0, 1], [0, -56]);
-  const leftBottomY = useTransform(smoothScroll, [0, 1], [0, 42]);
   const rightTopY = useTransform(smoothScroll, [0, 1], [0, -48]);
   const rightBottomY = useTransform(smoothScroll, [0, 1], [0, 52]);
 
@@ -135,85 +134,9 @@ export default function ContactUsClient() {
         onPointerLeave={handleHeroPointerLeave}
         className="relative trl-wash-page pt-16 sm:pt-24 pb-24 sm:pb-28 px-4 sm:px-6 overflow-hidden border-b border-trl-black/[0.06]"
       >
-        <div className="relative max-w-[1392px] mx-auto">
-          {/* Left-Top 3D TRL Vial */}
-          <motion.div
-            aria-hidden="true"
-            style={{ y: leftTopY }}
-            className="hidden lg:block pointer-events-none absolute -left-2 xl:left-6 -top-8 w-44 xl:w-52 h-60 xl:h-72 z-10"
-          >
-            <TrlVial3D
-              compoundName="RETATRUTIDE"
-              dosage="10 mg"
-              accentColor="#2EE6B8"
-              scrollProgress={vialScroll}
-              pointerX={pointer.x}
-              pointerY={pointer.y}
-              baseTiltZ={0.22}
-              baseSpinY={0.34}
-              className="w-full h-full"
-            />
-          </motion.div>
-
-          {/* Left-Bottom 3D TRL Vial */}
-          <motion.div
-            aria-hidden="true"
-            style={{ y: leftBottomY }}
-            className="hidden lg:block pointer-events-none absolute left-14 xl:left-32 bottom-[-56px] w-36 xl:w-44 h-52 xl:h-60 z-10"
-          >
-            <TrlVial3D
-              compoundName="BPC-157"
-              dosage="5 mg"
-              accentColor="#38BDF8"
-              scrollProgress={vialScroll * 1.15}
-              pointerX={pointer.x * 1.1}
-              pointerY={pointer.y}
-              baseTiltZ={-0.18}
-              baseSpinY={-0.25}
-              className="w-full h-full"
-            />
-          </motion.div>
-
-          {/* Right-Top 3D TRL Vial */}
-          <motion.div
-            aria-hidden="true"
-            style={{ y: rightTopY }}
-            className="hidden lg:block pointer-events-none absolute -right-2 xl:right-6 -top-6 w-44 xl:w-52 h-60 xl:h-72 z-10"
-          >
-            <TrlVial3D
-              compoundName="TB-500"
-              dosage="10 mg"
-              accentColor="#818CF8"
-              scrollProgress={-vialScroll}
-              pointerX={pointer.x}
-              pointerY={pointer.y}
-              baseTiltZ={-0.22}
-              baseSpinY={-0.36}
-              className="w-full h-full"
-            />
-          </motion.div>
-
-          {/* Right-Bottom 3D TRL Vial */}
-          <motion.div
-            aria-hidden="true"
-            style={{ y: rightBottomY }}
-            className="hidden lg:block pointer-events-none absolute right-14 xl:right-32 bottom-[-52px] w-36 xl:w-44 h-52 xl:h-60 z-10"
-          >
-            <TrlVial3D
-              compoundName="GHK-Cu"
-              dosage="50 mg"
-              accentColor="#34D399"
-              scrollProgress={-vialScroll * 1.1}
-              pointerX={pointer.x * 1.1}
-              pointerY={pointer.y}
-              baseTiltZ={0.14}
-              baseSpinY={0.22}
-              className="w-full h-full"
-            />
-          </motion.div>
-
-          {/* Centered Hero Copy */}
-          <div className="relative z-20 max-w-2xl mx-auto text-center space-y-5">
+        <div className="relative max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+          {/* Left Side on Desktop / Centered on Mobile: Hero Copy */}
+          <div className="relative z-20 lg:col-span-7 text-center lg:text-left space-y-5">
             <div className="font-ui inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-trl-black/10 shadow-2xs text-xs font-medium text-trl-black/85">
               <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
               Typically respond within 24 hours
@@ -223,12 +146,12 @@ export default function ContactUsClient() {
               How can we help?
             </h1>
 
-            <p className="text-[15px] sm:text-[17px] text-trl-muted max-w-xl mx-auto leading-relaxed">
+            <p className="text-[15px] sm:text-[17px] text-trl-muted max-w-xl mx-auto lg:mx-0 leading-relaxed">
               Our laboratory support team is here to assist your facility with orders, batch
               Certificates of Analysis, compound questions, and institutional quotes.
             </p>
 
-            <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+            <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
               <a
                 href="mailto:orders@truesciencelab.com"
                 className="trl-pill inline-flex items-center gap-2.5 rounded-full bg-trl-black hover:bg-trl-navy text-white px-7 py-3.5 text-sm font-semibold shadow-sm"
@@ -244,6 +167,43 @@ export default function ContactUsClient() {
                 <ChevronRight className="w-4 h-4 text-trl-muted" />
               </a>
             </div>
+          </div>
+
+          {/* Right Side: Balanced 3D Vial Duo */}
+          <div className="hidden lg:flex lg:col-span-5 relative items-center justify-center min-h-[340px]">
+            <motion.div
+              aria-hidden="true"
+              style={{ y: rightBottomY }}
+              className="pointer-events-none relative -mr-4 mt-10 w-44 xl:w-48 h-60 xl:h-64 z-20"
+            >
+              <TrlVial3D
+                compoundName="RETATRUTIDE"
+                dosage="10 mg"
+                scrollProgress={-vialScroll * 1.1}
+                pointerX={pointer.x * 1.1}
+                pointerY={pointer.y}
+                baseTiltZ={0.14}
+                baseSpinY={0.22}
+                className="w-full h-full"
+              />
+            </motion.div>
+
+            <motion.div
+              aria-hidden="true"
+              style={{ y: rightTopY }}
+              className="pointer-events-none relative -ml-4 -mt-8 w-52 xl:w-56 h-72 xl:h-76 z-10"
+            >
+              <TrlVial3D
+                compoundName="RETATRUTIDE"
+                dosage="10 mg"
+                scrollProgress={-vialScroll}
+                pointerX={pointer.x}
+                pointerY={pointer.y}
+                baseTiltZ={-0.18}
+                baseSpinY={-0.28}
+                className="w-full h-full"
+              />
+            </motion.div>
           </div>
         </div>
       </section>
@@ -451,54 +411,51 @@ export default function ContactUsClient() {
       </section>
 
       {/* =================================================================== */}
-      {/* 4. SUPPORT FAQ ACCORDION (CLEAN REFERENCE-STYLE CARDS)              */}
+      {/* 4. SUPPORT FAQ ACCORDION (HOMEPAGE 2-COLUMN HAIRLINE STYLE)         */}
       {/* =================================================================== */}
-      <section className="py-14 sm:py-20 px-4 sm:px-6 max-w-3xl mx-auto">
-        <div className="text-center mb-10">
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] text-trl-black">
-            Support FAQ
+      <section className="max-w-[1392px] mx-auto px-4 sm:px-6 py-10 sm:py-16 border-t border-trl-black/[0.06]">
+        <div className="flex items-end justify-between gap-4 mb-6 sm:mb-8">
+          <h2 className="font-display text-[28px] sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] text-trl-black">
+            Common questions
           </h2>
-          <p className="text-sm sm:text-[15px] text-trl-muted mt-2">
-            Quick answers to common questions
-          </p>
+          <Link
+            href="/faq"
+            className="text-xs sm:text-sm font-semibold text-trl-tealDark hover:underline underline-offset-4 whitespace-nowrap"
+          >
+            Full FAQ &rarr;
+          </Link>
         </div>
 
-        <div className="space-y-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12">
           {SUPPORT_FAQS.map((item, idx) => {
             const isOpen = openFaq === idx;
             return (
               <div
                 key={item.q}
-                className="trl-card rounded-[20px] overflow-hidden transition-colors"
+                className="border-t border-trl-black/[0.09]"
               >
                 <button
                   type="button"
                   onClick={() => setOpenFaq(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-left cursor-pointer"
+                  className="w-full py-4 sm:py-6 flex items-start justify-between gap-4 text-left cursor-pointer group"
                 >
-                  <span className="font-sans text-base sm:text-[17px] font-semibold text-trl-black leading-snug">
+                  <span className="font-sans text-[15px] sm:text-[18px] font-semibold leading-snug text-trl-black group-hover:text-trl-tealDark transition-colors">
                     {item.q}
                   </span>
-                  <span
-                    className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${
-                      isOpen
-                        ? "bg-trl-black text-white"
-                        : "bg-slate-100 text-trl-black"
-                    }`}
-                  >
-                    <ChevronDown
-                      className={`w-4 h-4 transition-transform duration-200 ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
-                    />
+                  <span className="shrink-0 mt-0.5 sm:mt-1 text-trl-muted group-hover:text-trl-black">
+                    {isOpen ? (
+                      <Minus className="w-4 h-4 sm:w-5 sm:h-5" />
+                    ) : (
+                      <Plus className="w-4 h-4 sm:w-5 sm:h-5" />
+                    )}
                   </span>
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 sm:px-6 pb-5 pt-0 text-sm sm:text-[15px] text-trl-muted leading-relaxed">
+                  <p className="pb-5 sm:pb-6 pr-4 sm:pr-8 text-[13.5px] sm:text-base text-trl-muted leading-relaxed">
                     {item.a}
-                  </div>
+                  </p>
                 )}
               </div>
             );

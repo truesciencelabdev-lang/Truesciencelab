@@ -39,7 +39,7 @@ export default function LegalPageLayout({
       {/* ========================================================= */}
       {/* 1. OCEAN-TEAL TO NAVY HERO BAND (MATCHING HOMEPAGE THEME) */}
       {/* ========================================================= */}
-      <section className="relative -mt-[86px] sm:-mt-[96px] pt-[126px] sm:pt-[148px] pb-14 sm:pb-18 px-4 sm:px-6 bg-[radial-gradient(ellipse_at_bottom_right,_#3A8D94_0%,_#1A4B5A_48%,_#0D1F30_100%)] text-white overflow-hidden">
+      <section className="relative -mt-[114px] sm:-mt-[138px] pt-[156px] sm:pt-[190px] pb-14 sm:pb-18 px-4 sm:px-6 bg-[radial-gradient(ellipse_at_bottom_right,_#3A8D94_0%,_#1A4B5A_48%,_#0D1F30_100%)] text-white overflow-hidden">
         {/* 3D TSL Vial (revolves 360° in place on scroll to reveal front & back, slow vibration at rest) */}
         <div
           aria-hidden="true"

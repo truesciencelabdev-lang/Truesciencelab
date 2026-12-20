@@ -22,8 +22,6 @@ import {
   Mail,
   Microscope,
   PackageCheck,
-  Plus,
-  Minus,
   ShieldCheck,
   Snowflake,
   Truck,
@@ -34,6 +32,7 @@ import type { BlogPostCardData } from "@/components/BlogSection";
 import ShopProductCard from "@/components/shop/ShopProductCard";
 import type { VialLandingFraction } from "@/components/home/VialBox3DShowcase";
 import Footer from "@/components/Footer";
+import { FaqAccordionGrid } from "@/components/FAQSection";
 import { DEFAULT_FAQS } from "@/lib/defaultFaqs";
 import { submitContactMessage } from "@/app/(frontend)/contact-us/actions";
 
@@ -76,12 +75,14 @@ const FULFILLMENT_STEPS = [
 ];
 
 const FALLBACK_CATEGORIES: CategoryCardData[] = [
-  { id: "glp-1", name: "GLP-1 & Metabolic", slug: "glp-1-metabolic-research-compounds", image: "/assets/categories/pathway-water-dish.jpg" },
-  { id: "healing", name: "Healing & Recovery", slug: "healing-recovery-research-compounds", image: "/assets/categories/pathway-frosted-ribbons.jpg" },
-  { id: "longevity", name: "Longevity & Cellular", slug: "longevity-anti-aging-research-compounds", image: "/assets/categories/pathway-glass-helix.jpg" },
-  { id: "cognitive", name: "Cognitive & Nootropic", slug: "cognitive-nootropic-research-compounds", image: "/assets/categories/pathway-glass-dendrite.jpg" },
-  { id: "gh", name: "GH Secretagogues", slug: "growth-hormone-secretagogue-research-compounds", image: "/assets/categories/pathway-crystal-prism.jpg" },
-  { id: "supplies", name: "Lab Supplies", slug: "reconstitution-lab-supplies", image: "/assets/categories/pathway-borosilicate-glassware.jpg" },
+  { id: "glp-1", name: "GLP-1 & Metabolic", slug: "glp-1-metabolic-research-compounds", image: "/assets/categories/pathway-01-metabolic.jpg" },
+  { id: "healing", name: "Healing & Recovery", slug: "healing-recovery-research-compounds", image: "/assets/categories/pathway-02-healing.jpg" },
+  { id: "longevity", name: "Longevity & Cellular", slug: "longevity-anti-aging-research-compounds", image: "/assets/categories/pathway-03-longevity.jpg" },
+  { id: "cognitive", name: "Cognitive & Nootropic", slug: "cognitive-nootropic-research-compounds", image: "/assets/categories/pathway-04-cognitive.jpg" },
+  { id: "gh", name: "GH Secretagogues", slug: "growth-hormone-secretagogue-research-compounds", image: "/assets/categories/pathway-05-gh.jpg" },
+  { id: "hormonal", name: "Sexual & Hormonal", slug: "sexual-hormonal-research-compounds", image: "/assets/categories/pathway-06-hormonal.jpg" },
+  { id: "cosmetic", name: "Cosmetic & Dermal", slug: "cosmetic-skin-research-compounds", image: "/assets/categories/pathway-07-cosmetic.jpg" },
+  { id: "supplies", name: "Lab Supplies", slug: "reconstitution-lab-supplies", image: "/assets/categories/pathway-08-supplies.jpg" },
 ];
 
 const CATEGORY_TILE_STYLES = [
@@ -90,46 +91,76 @@ const CATEGORY_TILE_STYLES = [
     iconColor: "text-emerald-800",
     code: "01",
     subtitle: "Metabolic signaling",
+    badge: "Incretin & GLP",
+    description: "Multi-receptor agonists assayed for metabolic and glycemic pathway studies.",
   },
   {
     bg: "bg-[linear-gradient(145deg,#EBF4FD_0%,#D6E8FB_58%,#F5F9FE_100%)]",
     iconColor: "text-sky-900",
     code: "02",
     subtitle: "Tissue signaling",
+    badge: "Repair & Recovery",
+    description: "Lyophilized peptides formulated for cellular repair and angiogenesis research.",
   },
   {
     bg: "bg-[linear-gradient(145deg,#EFECFD_0%,#DFD9FA_58%,#F8F7FE_100%)]",
     iconColor: "text-indigo-900",
     code: "03",
     subtitle: "Mitochondrial focus",
+    badge: "NAD+ & Longevity",
+    description: "Compounds targeting sirtuin activation, telomere, and redox balance.",
   },
   {
     bg: "bg-[linear-gradient(145deg,#EEF2F7_0%,#DCE4EE_58%,#F7F9FB_100%)]",
     iconColor: "text-slate-800",
     code: "04",
     subtitle: "Neural pathways",
+    badge: "Neuropeptides",
+    description: "High-purity neuropeptide sequences for synaptic and cognitive assays.",
   },
   {
     bg: "bg-[linear-gradient(145deg,#E7F4F6_0%,#D0E8EC_58%,#F3FAFB_100%)]",
     iconColor: "text-teal-900",
     code: "05",
     subtitle: "Pituitary axis",
+    badge: "GH Secretagogues",
+    description: "GHRH and ghrelin-mimetic analogs verified by mass spectrometry.",
+  },
+  {
+    bg: "bg-[linear-gradient(145deg,#F6EEF2_0%,#EADCE4_58%,#FBF7F9_100%)]",
+    iconColor: "text-rose-900",
+    code: "06",
+    subtitle: "Endocrine axis",
+    badge: "Hormonal Signaling",
+    description: "Melanocortin and hypothalamic analogs for neuroendocrine receptor studies.",
+  },
+  {
+    bg: "bg-[linear-gradient(145deg,#EAF6F5_0%,#D4ECE9_58%,#F4FBFA_100%)]",
+    iconColor: "text-teal-900",
+    code: "07",
+    subtitle: "Dermal matrix",
+    badge: "Copper Tripeptides",
+    description: "Matrikine and copper-chelated sequences for extracellular matrix assays.",
   },
   {
     bg: "bg-[linear-gradient(145deg,#F0F2F5_0%,#E0E5EC_58%,#F8F9FB_100%)]",
     iconColor: "text-trl-navy",
-    code: "06",
+    code: "08",
     subtitle: "Diluents & vials",
+    badge: "Lab Supplies",
+    description: "Sterile bacteriostatic diluents and borosilicate accessories for prep.",
   },
 ];
 
 const PATHWAY_IMAGES = [
-  "/assets/categories/pathway-water-dish.jpg",
-  "/assets/categories/pathway-frosted-ribbons.jpg",
-  "/assets/categories/pathway-glass-helix.jpg",
-  "/assets/categories/pathway-glass-dendrite.jpg",
-  "/assets/categories/pathway-crystal-prism.jpg",
-  "/assets/categories/pathway-borosilicate-glassware.jpg",
+  "/assets/categories/pathway-01-metabolic.jpg",
+  "/assets/categories/pathway-02-healing.jpg",
+  "/assets/categories/pathway-03-longevity.jpg",
+  "/assets/categories/pathway-04-cognitive.jpg",
+  "/assets/categories/pathway-05-gh.jpg",
+  "/assets/categories/pathway-06-hormonal.jpg",
+  "/assets/categories/pathway-07-cosmetic.jpg",
+  "/assets/categories/pathway-08-supplies.jpg",
 ];
 
 function getPathwayImage(name: string, idx: number): string {
@@ -139,7 +170,9 @@ function getPathwayImage(name: string, idx: number): string {
   if (n.includes("longev") || n.includes("cell")) return PATHWAY_IMAGES[2];
   if (n.includes("cognit") || n.includes("nootrop") || n.includes("brain")) return PATHWAY_IMAGES[3];
   if (n.includes("gh") || n.includes("growth") || n.includes("secretag")) return PATHWAY_IMAGES[4];
-  if (n.includes("suppl") || n.includes("diluent") || n.includes("lab")) return PATHWAY_IMAGES[5];
+  if (n.includes("sex") || n.includes("hormon") || n.includes("endocr")) return PATHWAY_IMAGES[5];
+  if (n.includes("cosmet") || n.includes("skin") || n.includes("dermal")) return PATHWAY_IMAGES[6];
+  if (n.includes("suppl") || n.includes("diluent") || n.includes("lab") || n.includes("nasal")) return PATHWAY_IMAGES[7];
   return PATHWAY_IMAGES[idx % PATHWAY_IMAGES.length];
 }
 
@@ -206,7 +239,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
   const fulfillmentRef = useRef<HTMLElement>(null);
   const { scrollYProgress: fulfillmentScrollRaw } = useScroll({
     target: fulfillmentRef,
-    offset: ["start start", "end end"],
+    offset: ["start 0.85", "end 0.35"],
   });
   const fulfillmentProgress = useSpring(fulfillmentScrollRaw, {
     stiffness: 420,
@@ -294,14 +327,14 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
     return () => clearInterval(timer);
   }, []);
 
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [activeCategoryIdx, setActiveCategoryIdx] = useState<number>(0);
   const [email, setEmail] = useState("");
   const [subState, setSubState] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [contactState, setContactState] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [contactError, setContactError] = useState("");
 
   const displayCategories =
-    categories && categories.length > 0 ? categories.slice(0, 6) : FALLBACK_CATEGORIES;
+    categories && categories.length > 0 ? categories.slice(0, 8) : FALLBACK_CATEGORIES;
   const displayProducts = products && products.length > 0 ? products.slice(0, 4) : [];
   const displayPosts = posts && posts.length > 0 ? posts.slice(0, 3) : [];
   const displayFaqs = DEFAULT_FAQS.slice(0, 8);
@@ -367,11 +400,11 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
         ref={heroRef}
         onPointerMove={handleHeroPointerMove}
         onPointerLeave={handleHeroPointerLeave}
-        className="relative -mt-[86px] sm:-mt-[96px] pt-[112px] sm:pt-[128px] pb-14 sm:pb-20 bg-[radial-gradient(ellipse_at_bottom_right,_#3A8D94_0%,_#1A4B5A_48%,_#0D1F30_100%)] text-white overflow-hidden"
+        className="relative -mt-[114px] sm:-mt-[138px] pt-[156px] sm:pt-[176px] pb-14 sm:pb-20 bg-[radial-gradient(ellipse_at_bottom_right,_#3A8D94_0%,_#1A4B5A_48%,_#0D1F30_100%)] text-white overflow-hidden"
       >
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
-          {/* Left Copy */}
-          <div className="lg:col-span-5 space-y-5 lg:self-end lg:pb-0 lg:translate-y-5 lg:pl-2">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-center">
+          {/* Left Copy (below vial & centered on mobile; left column on desktop) */}
+          <div className="order-2 lg:order-1 lg:col-span-5 space-y-4 sm:space-y-5 text-center lg:text-left lg:self-end lg:pb-0 lg:translate-y-5 lg:pl-2">
             <AnimatePresence mode="wait">
               <motion.div
                 key={HERO_SLIDES[activeHeroSlide].id}
@@ -379,81 +412,38 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.45, ease: "easeOut" }}
-                className="space-y-4"
+                className="space-y-3.5 sm:space-y-4"
               >
-                <p className="text-[11px] font-medium tracking-[0.2em] uppercase text-white/75">
+                <p className="text-[10.5px] sm:text-[11px] font-medium tracking-[0.2em] uppercase text-white/75">
                   {HERO_SLIDES[activeHeroSlide].eyebrow}
                 </p>
 
-                <h1 className="font-display text-4xl sm:text-6xl lg:text-[68px] font-normal tracking-[-0.03em] leading-[1.04] text-white">
+                <h1 className="font-display text-[36px] sm:text-6xl lg:text-[68px] font-normal tracking-[-0.03em] leading-[1.04] text-white">
                   <span className="block">{HERO_SLIDES[activeHeroSlide].titleLine1}</span>
                   <span className="block text-white/95">{HERO_SLIDES[activeHeroSlide].titleLine2}</span>
                 </h1>
 
-                <p className="text-[15px] sm:text-base text-white/75 max-w-md leading-[1.6]">
+                <p className="text-[14px] sm:text-base text-white/75 max-w-md mx-auto lg:mx-0 leading-[1.6]">
                   {HERO_SLIDES[activeHeroSlide].description}
                 </p>
 
-                <div className="pt-2 hidden lg:flex flex-wrap items-center gap-3">
-                  <Link
-                    href={HERO_SLIDES[activeHeroSlide].primaryHref}
-                    className="inline-flex items-center justify-center rounded-full bg-[#1C3548]/95 hover:bg-trl-teal hover:text-trl-black border border-white/15 text-white text-xs sm:text-[13px] font-medium px-6 py-3 shadow-lg transition-all"
-                  >
-                    {HERO_SLIDES[activeHeroSlide].primaryLabel}
-                  </Link>
-                  <Link
-                    href={HERO_SLIDES[activeHeroSlide].secondaryHref}
-                    className="inline-flex items-center justify-center rounded-full border border-white/40 bg-white/5 hover:bg-white/15 text-white text-xs sm:text-[13px] font-medium px-6 py-3 transition-colors"
-                  >
-                    {HERO_SLIDES[activeHeroSlide].secondaryLabel}
-                  </Link>
-                </div>
               </motion.div>
             </AnimatePresence>
 
-            {/* Subtle Hero Slider Controls */}
-            <div className="pt-3 flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() =>
-                  setActiveHeroSlide((prev) =>
-                    prev === 0 ? HERO_SLIDES.length - 1 : prev - 1
-                  )
-                }
-                aria-label="Previous hero slide"
-                className="w-7 h-7 rounded-full border border-white/20 bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+            <div className="pt-2 flex items-center justify-center lg:justify-start">
+              <Link
+                href="/shop"
+                className="trl-pill inline-flex items-center gap-2.5 rounded-full bg-black hover:bg-neutral-900 text-white text-[13.5px] sm:text-sm font-medium px-7 py-3.5 shadow-lg transition-all"
               >
-                <ChevronLeft className="w-3.5 h-3.5" />
-              </button>
-              {HERO_SLIDES.map((s, idx) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => setActiveHeroSlide(idx)}
-                  aria-label={`Go to slide ${idx + 1}`}
-                  className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                    activeHeroSlide === idx
-                      ? "w-6 bg-trl-teal"
-                      : "w-2 bg-white/25 hover:bg-white/45"
-                  }`}
-                />
-              ))}
-              <button
-                type="button"
-                onClick={() =>
-                  setActiveHeroSlide((prev) => (prev + 1) % HERO_SLIDES.length)
-                }
-                aria-label="Next hero slide"
-                className="w-7 h-7 rounded-full border border-white/20 bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <ChevronRight className="w-3.5 h-3.5" />
-              </button>
+                <span>Browse the library</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           </div>
 
-          {/* Right Visual: Studio True Science Lab Vial + Floating Glassmorphism Cards */}
-          <div className="lg:col-span-7 relative flex flex-col items-center justify-center sm:min-h-[440px] lg:min-h-[480px]">
-            <div className="relative w-full min-h-[290px] sm:min-h-[440px] lg:min-h-[480px] flex items-center justify-center">
+          {/* Right Visual: Studio True Science Lab Vial + Floating Glassmorphism Cards (first on mobile) */}
+          <div className="order-1 lg:order-2 lg:col-span-7 relative flex flex-col items-center justify-center min-h-[340px] sm:min-h-[440px] lg:min-h-[480px]">
+            <div className="relative w-full min-h-[340px] sm:min-h-[440px] lg:min-h-[480px] flex items-center justify-center">
               {/* Stationary Studio Background Card */}
               <div className="relative w-full max-w-[560px] aspect-[4/3] rounded-3xl overflow-hidden">
                 <Image
@@ -483,7 +473,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                   }}
                   className="will-change-transform"
                 >
-                  <div className="relative w-[165px] sm:w-[215px] lg:w-[228px] -translate-x-6 sm:translate-x-0 aspect-[408/933] trl-vial-drift drop-shadow-[0_24px_40px_rgba(0,0,0,0.5)]">
+                  <div className="relative w-[136px] min-[400px]:w-[148px] sm:w-[215px] lg:w-[228px] -translate-x-14 min-[400px]:-translate-x-12 sm:translate-x-0 aspect-[408/933] trl-vial-drift drop-shadow-[0_24px_40px_rgba(0,0,0,0.5)]">
                     <Image
                       src="/assets/brand/tsl-hero-vial-3d.png"
                       alt="True Science Lab Retatrutide 10 mg Peptide Vial"
@@ -513,64 +503,48 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
               </div>
             </div>
 
-            {/* Floating Glass Batch Verification Card (Tucked over bottom-right of vial on mobile & sm+) */}
-            <div className="relative sm:absolute sm:right-2 sm:bottom-4 z-20 -mt-12 self-end sm:mt-0 sm:self-auto w-[288px] sm:w-[325px] rounded-2xl bg-white/18 backdrop-blur-xl border border-white/30 p-3.5 sm:p-5 text-white shadow-2xl">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/80">
+            {/* Floating Glass Batch Verification Card (Proportionally scaled across all screen sizes) */}
+            <div className="absolute right-0 sm:right-2 bottom-2 sm:bottom-4 z-20 w-[184px] min-[400px]:w-[204px] sm:w-[300px] lg:w-[325px] rounded-xl sm:rounded-2xl bg-white/18 backdrop-blur-xl border border-white/30 p-2.5 sm:p-4 lg:p-5 text-white shadow-2xl">
+              <div className="flex items-center justify-between gap-1 sm:gap-2">
+                <span className="text-[8px] sm:text-[10.5px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.14em] text-white/80 whitespace-nowrap">
                   Lot Documentation
                 </span>
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-100 text-[10px] font-semibold">
-                  <ShieldCheck className="w-3 h-3" />
+                <span className="inline-flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-100 text-[8px] sm:text-[10px] font-semibold shrink-0">
+                  <ShieldCheck className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
                   Passed
                 </span>
               </div>
 
-              <div className="mt-1.5 flex items-center gap-2 flex-nowrap">
-                <span className="text-[13px] sm:text-base font-bold text-white whitespace-nowrap">
+              <div className="mt-1 sm:mt-1.5 flex items-center gap-1 sm:gap-2 flex-nowrap">
+                <span className="text-[11px] sm:text-sm lg:text-base font-bold text-white whitespace-nowrap">
                   Retatrutide 10 mg
                 </span>
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/15 text-[9.5px] sm:text-[10px] font-medium text-white/90 whitespace-nowrap">
-                  <span className="w-1.5 h-1.5 rounded-full bg-trl-teal" />
+                <span className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full bg-white/15 text-[7.5px] sm:text-[10px] font-medium text-white/90 whitespace-nowrap shrink-0">
+                  <span className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-trl-teal" />
                   Current Lot
                 </span>
               </div>
 
-              <div className="mt-3 space-y-1 text-xs text-white/85">
-                <div className="flex items-center justify-between">
+              <div className="mt-1.5 sm:mt-3 space-y-0.5 sm:space-y-1 text-[9.5px] sm:text-xs text-white/85">
+                <div className="flex items-center justify-between gap-1.5 sm:gap-2">
                   <span>Test Method</span>
-                  <span className="font-semibold text-white">RP-HPLC &amp; LC-MS</span>
+                  <span className="font-semibold text-white whitespace-nowrap">RP-HPLC &amp; LC-MS</span>
                 </div>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-1.5 sm:gap-2">
                   <span>Assay Result</span>
-                  <span className="font-semibold text-trl-teal">99.4% Purity</span>
+                  <span className="font-semibold text-trl-teal whitespace-nowrap">99.4% Purity</span>
                 </div>
               </div>
 
-              <div className="mt-3.5 h-1.5 w-full rounded-full bg-white/25 overflow-hidden">
+              <div className="mt-2 sm:mt-3.5 h-1 sm:h-1.5 w-full rounded-full bg-white/25 overflow-hidden">
                 <div className="h-full w-[94%] rounded-full bg-gradient-to-r from-sky-200 to-trl-teal" />
               </div>
 
-              <div className="mt-2 flex items-center justify-between text-[11px] text-white/80">
+              <div className="mt-1.5 sm:mt-2 flex items-center justify-between text-[8.5px] sm:text-[11px] text-white/80">
                 <span>Lyophilized</span>
                 <span>Lab Tested</span>
                 <span>Lot Archived</span>
               </div>
-            </div>
-
-            {/* Mobile-Only Hero CTAs placed just below the vial */}
-            <div className="flex lg:hidden flex-wrap items-center justify-center gap-3 pt-5 w-full">
-              <Link
-                href={HERO_SLIDES[activeHeroSlide].primaryHref}
-                className="inline-flex items-center justify-center rounded-full bg-[#1C3548]/95 hover:bg-trl-teal hover:text-trl-black border border-white/15 text-white text-xs font-medium px-6 py-3 shadow-lg transition-all"
-              >
-                {HERO_SLIDES[activeHeroSlide].primaryLabel}
-              </Link>
-              <Link
-                href={HERO_SLIDES[activeHeroSlide].secondaryHref}
-                className="inline-flex items-center justify-center rounded-full border border-white/40 bg-white/5 hover:bg-white/15 text-white text-xs font-medium px-6 py-3 transition-colors"
-              >
-                {HERO_SLIDES[activeHeroSlide].secondaryLabel}
-              </Link>
             </div>
           </div>
         </div>
@@ -596,7 +570,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
               </p>
             </div>
 
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4">
+            <div className="lg:col-span-7 grid grid-cols-2 gap-3 sm:gap-4">
               {[
                 {
                   icon: Microscope,
@@ -615,26 +589,21 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                 return (
                   <div
                     key={method.title}
-                    className="trl-card rounded-2xl sm:rounded-[24px] p-3.5 sm:p-6 flex sm:block items-start gap-3 sm:space-y-3"
+                    className="trl-card rounded-2xl sm:rounded-[24px] p-3.5 sm:p-6 space-y-2.5 sm:space-y-3 flex flex-col justify-between"
                   >
-                    <div className="flex items-center justify-between gap-2 shrink-0">
-                      <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-trl-tealSoft flex items-center justify-center text-trl-tealDark shrink-0">
-                        <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
-                      </span>
-                      <span className="hidden sm:inline-block font-ui text-[11.5px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-trl-muted whitespace-nowrap">
-                        {method.tag}
-                      </span>
-                    </div>
-                    <div className="min-w-0 flex-1 space-y-1 sm:space-y-2">
-                      <div className="flex items-center justify-between gap-2">
-                        <h3 className="font-display text-[15px] sm:text-xl font-semibold text-trl-black leading-snug">
-                          {method.title}
-                        </h3>
-                        <span className="sm:hidden font-ui text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-trl-muted whitespace-nowrap shrink-0">
+                    <div className="space-y-2.5 sm:space-y-3">
+                      <div className="flex items-center justify-between gap-1.5">
+                        <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-trl-tealSoft flex items-center justify-center text-trl-tealDark shrink-0">
+                          <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+                        </span>
+                        <span className="font-ui text-[9.5px] sm:text-[11.5px] font-semibold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-slate-100 text-trl-muted whitespace-nowrap">
                           {method.tag}
                         </span>
                       </div>
-                      <p className="text-xs sm:text-sm text-trl-muted leading-relaxed">
+                      <h3 className="font-display text-[15px] sm:text-xl font-semibold text-trl-black leading-snug">
+                        {method.title}
+                      </h3>
+                      <p className="text-[11.5px] sm:text-sm text-trl-muted leading-relaxed">
                         {method.desc}
                       </p>
                     </div>
@@ -728,9 +697,9 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
       {/* ===================================================================== */}
       <section
         ref={fulfillmentRef}
-        className="relative bg-[#F6F8FC] border-y border-trl-black/[0.05] lg:h-[135vh]"
+        className="relative bg-[radial-gradient(65%_55%_at_88%_14%,rgba(227,251,244,0.78)_0%,transparent_68%),radial-gradient(60%_60%_at_12%_84%,rgba(203,229,252,0.62)_0%,transparent_70%),linear-gradient(180deg,rgba(232,229,255,0.34)_0%,#F5F9FD_55%,#FAFBFD_100%)] border-b border-trl-black/[0.05] py-12 sm:py-20"
       >
-        <div className="lg:sticky lg:top-24 lg:min-h-[calc(100vh-6rem)] flex items-center py-12 sm:py-20">
+        <div className="w-full">
           <div className="w-full max-w-[1392px] mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
               <div className="lg:col-span-6 space-y-5 sm:space-y-6">
@@ -831,65 +800,161 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
       {/* ===================================================================== */}
       {/* 5. RESEARCH CATEGORIES                                                */}
       {/* ===================================================================== */}
-      <section className="max-w-[1392px] mx-auto px-4 sm:px-6 py-12 sm:py-20">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
-          <div className="space-y-2">
-            <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
-              Compound Classes
-            </span>
-            <h2 className="font-display text-[28px] sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] text-trl-black">
-              Shop by pathway
-            </h2>
-          </div>
+      <section className="max-w-[1392px] mx-auto px-4 sm:px-6 py-14 sm:py-22 overflow-hidden">
+        <div className="text-center max-w-2xl mx-auto space-y-3 mb-10 sm:mb-14">
+          <span className="font-ui text-xs font-semibold uppercase tracking-[0.14em] text-trl-tealDark block">
+            Compound Classes
+          </span>
+          <h2 className="font-display text-3xl sm:text-5xl lg:text-[52px] font-normal tracking-[-0.03em] text-trl-black leading-[1.06]">
+            Shop by pathway
+          </h2>
+          <p className="text-sm sm:text-base text-trl-muted leading-relaxed">
+            Explore our HPLC-verified compound classes across metabolic, cellular, and neuroendocrine research.
+          </p>
         </div>
 
-        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3.5 sm:gap-4 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 lg:grid lg:grid-cols-6 lg:overflow-visible [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {displayCategories.map((cat, idx) => {
-            const tile = CATEGORY_TILE_STYLES[idx % CATEGORY_TILE_STYLES.length];
-            const pathwayImage = getPathwayImage(cat.name, idx);
-            return (
-              <Link
-                key={cat.id}
-                href={`/shop?category=${encodeURIComponent(cat.slug)}`}
-                className="group shrink-0 w-[168px] sm:w-[200px] lg:w-auto snap-start trl-card rounded-[24px] p-3 hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between"
+        {(() => {
+          const total = displayCategories.length;
+          const activeIdx = ((activeCategoryIdx % total) + total) % total;
+
+          return (
+            <div className="relative w-full h-[460px] sm:h-[520px] lg:h-[550px] flex items-center justify-center select-none">
+              {/* Subtle radial ambient glow matching homepage palette */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-[36px] bg-[radial-gradient(ellipse_at_center,#F1F8F7_0%,#F6F8FC_45%,transparent_78%)]"
+              />
+
+              {/* Left / Right Circular Navigation Arrows */}
+              <button
+                type="button"
+                onClick={() => setActiveCategoryIdx((prev) => (prev - 1 + total) % total)}
+                aria-label="Previous pathway"
+                className="absolute left-1 sm:left-6 lg:left-12 top-1/2 -translate-y-1/2 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white hover:bg-trl-black text-trl-black hover:text-white border border-trl-black/10 shadow-[0_10px_28px_-8px_rgba(12,24,41,0.22)] flex items-center justify-center transition-all duration-200"
               >
-                <div
-                  className={`relative aspect-square rounded-[18px] overflow-hidden p-3 flex flex-col justify-between border border-trl-black/[0.05] ${tile.bg}`}
-                >
-                  <Image
-                    src={pathwayImage}
-                    alt={cat.name}
-                    fill
-                    sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 16vw"
-                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  />
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveCategoryIdx((prev) => (prev + 1) % total)}
+                aria-label="Next pathway"
+                className="absolute right-1 sm:right-6 lg:right-12 top-1/2 -translate-y-1/2 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white hover:bg-trl-black text-trl-black hover:text-white border border-trl-black/10 shadow-[0_10px_28px_-8px_rgba(12,24,41,0.22)] flex items-center justify-center transition-all duration-200"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+
+              {/* 3D Depth Coverflow Stage */}
+              {displayCategories.map((cat, idx) => {
+                const tile = CATEGORY_TILE_STYLES[idx % CATEGORY_TILE_STYLES.length];
+                const img = getPathwayImage(cat.name, idx);
+
+                let offset = idx - activeIdx;
+                if (offset > total / 2) offset -= total;
+                if (offset < -total / 2) offset += total;
+
+                const absOffset = Math.abs(offset);
+                const isCenter = offset === 0;
+
+                let scale = 1;
+                let tx = 0;
+                let zIndex = 30;
+                let opacity = 1;
+
+                if (absOffset === 1) {
+                  scale = 0.74;
+                  tx = offset * 265;
+                  zIndex = 20;
+                  opacity = 0.92;
+                } else if (absOffset === 2) {
+                  scale = 0.46;
+                  tx = offset * 235;
+                  zIndex = 10;
+                  opacity = 0.72;
+                } else if (absOffset === 3) {
+                  scale = 0.22;
+                  tx = offset * 205;
+                  zIndex = 5;
+                  opacity = 0.45;
+                } else if (absOffset >= 4) {
+                  scale = 0.08;
+                  tx = 0;
+                  zIndex = 0;
+                  opacity = 0;
+                }
+
+                return (
                   <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/25 via-transparent to-trl-black/25"
-                  />
-                  <div className="relative z-10 flex items-center justify-between">
-                    <span className="font-ui text-[11px] font-semibold tracking-[0.08em] text-trl-black/80 bg-white/85 backdrop-blur-md px-2.5 py-0.5 rounded-full tabular-nums shadow-2xs">
-                      {tile.code}
-                    </span>
-                    <span className="w-6 h-6 rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center shadow-2xs">
-                      <ArrowRight className="w-3 h-3 text-trl-black/70 group-hover:text-trl-black group-hover:translate-x-0.5 transition-all" />
-                    </span>
+                    key={cat.id}
+                    onMouseEnter={() => {
+                      if (!isCenter) setActiveCategoryIdx(idx);
+                    }}
+                    style={{
+                      transform: `translate(calc(-50% + ${tx}px), -50%) scale(${scale})`,
+                      zIndex,
+                      opacity,
+                    }}
+                    className={`absolute left-1/2 top-1/2 w-[290px] sm:w-[360px] lg:w-[400px] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      absOffset >= 4 ? "pointer-events-none" : ""
+                    }`}
+                  >
+                    <Link
+                      href={`/shop?category=${encodeURIComponent(cat.slug)}`}
+                      onClick={(e) => {
+                        if (!isCenter) {
+                          e.preventDefault();
+                          setActiveCategoryIdx(idx);
+                        }
+                      }}
+                      className={`group block bg-white border border-trl-black/15 overflow-hidden transition-shadow duration-500 ${
+                        isCenter
+                          ? "shadow-[0_28px_70px_-18px_rgba(12,24,41,0.28)]"
+                          : "shadow-[0_14px_34px_-12px_rgba(12,24,41,0.18)]"
+                      }`}
+                    >
+                      {/* Top Clean Image */}
+                      <div className={`relative w-full h-[210px] sm:h-[250px] lg:h-[270px] overflow-hidden ${tile.bg}`}>
+                        <Image
+                          src={img}
+                          alt={cat.name}
+                          fill
+                          unoptimized
+                          loading="eager"
+                          sizes="(max-width: 640px) 290px, 400px"
+                          className={`object-cover object-center transition-transform duration-700 ${
+                            isCenter ? "group-hover:scale-105" : ""
+                          }`}
+                        />
+                        {!isCenter && (
+                          <div className="absolute inset-0 bg-trl-navy/10 transition-opacity duration-300 group-hover:opacity-0" />
+                        )}
+                      </div>
+
+                      {/* Bottom Content Panel */}
+                      <div
+                        className={`p-5 sm:p-7 transition-colors duration-300 ${
+                          isCenter ? "bg-white" : "bg-[#F4F5F7]"
+                        }`}
+                      >
+                        <h3 className="font-display text-2xl sm:text-[28px] font-normal tracking-[-0.02em] text-trl-black leading-tight">
+                          {cat.name}
+                        </h3>
+                        <p className="mt-2.5 text-xs sm:text-[13.5px] text-trl-muted leading-relaxed line-clamp-3 min-h-[54px]">
+                          {tile.description}
+                        </p>
+                        <div className="mt-5">
+                          <span className="inline-flex items-center justify-center bg-trl-black group-hover:bg-trl-tealDark text-white font-ui text-[11px] font-semibold uppercase tracking-[0.1em] px-5 py-3 transition-colors">
+                            See in details
+                          </span>
+                        </div>
+                      </div>
+                    </Link>
                   </div>
-
-                  <span className="relative z-10 self-start font-ui text-[11px] font-semibold text-trl-black/85 bg-white/85 backdrop-blur-md px-2.5 py-1 rounded-full truncate max-w-full shadow-2xs">
-                    {tile.subtitle}
-                  </span>
-                </div>
-
-                <div className="pt-3 pb-1 px-1">
-                  <h3 className="font-display text-sm font-semibold text-trl-black line-clamp-1 group-hover:text-trl-tealDark transition-colors">
-                    {cat.name}
-                  </h3>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
+                );
+              })}
+            </div>
+          );
+        })()}
       </section>
 
       {/* ===================================================================== */}
@@ -1220,48 +1285,27 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
       </section>
 
       {/* ===================================================================== */}
-      {/* 8. QUESTIONS — CLEAN 2-COLUMN HAIRLINE ACCORDION                      */}
+      {/* 8. QUESTIONS — NUMBERED 2-COLUMN TRL ACCORDION                        */}
       {/* ===================================================================== */}
       <section className="max-w-[1392px] mx-auto px-4 sm:px-6 py-10 sm:py-16 border-t border-trl-black/[0.06]">
         <div className="flex items-end justify-between gap-4 mb-6 sm:mb-8">
-          <h2 className="font-display text-[28px] sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] text-trl-black">
-            Common questions
-          </h2>
+          <div className="space-y-1.5">
+            <span className="font-ui block text-[11px] font-semibold uppercase tracking-[0.14em] text-trl-tealDark">
+              Laboratory FAQ
+            </span>
+            <h2 className="font-display text-[28px] sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] text-trl-black">
+              Common questions
+            </h2>
+          </div>
           <Link
             href="/faq"
-            className="text-xs sm:text-sm font-semibold text-trl-tealDark hover:underline underline-offset-4 whitespace-nowrap"
+            className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full border border-trl-black/10 bg-slate-50 hover:bg-trl-tealSoft text-xs sm:text-sm font-semibold text-trl-tealDark transition-colors whitespace-nowrap"
           >
             Full FAQ &rarr;
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12">
-          {displayFaqs.map((faq, idx) => {
-            const isOpen = openFaq === idx;
-            return (
-              <div key={faq.question} className="border-t border-trl-black/[0.09]">
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(isOpen ? null : idx)}
-                  aria-expanded={isOpen}
-                  className="w-full py-4 sm:py-6 flex items-start justify-between gap-4 text-left cursor-pointer group"
-                >
-                  <span className="font-sans text-[15px] sm:text-[18px] font-semibold leading-snug text-trl-black group-hover:text-trl-tealDark transition-colors">
-                    {faq.question}
-                  </span>
-                  <span className="shrink-0 mt-0.5 sm:mt-1 text-trl-muted group-hover:text-trl-black">
-                    {isOpen ? <Minus className="w-4 h-4 sm:w-5 sm:h-5" /> : <Plus className="w-4 h-4 sm:w-5 sm:h-5" />}
-                  </span>
-                </button>
-                {isOpen && (
-                  <p className="pb-5 sm:pb-6 pr-4 sm:pr-8 text-[13.5px] sm:text-base text-trl-muted leading-relaxed">
-                    {faq.answer}
-                  </p>
-                )}
-              </div>
-            );
-          })}
-        </div>
+        <FaqAccordionGrid faqs={displayFaqs} columns={2} defaultOpenIndex={0} />
       </section>
 
       {/* ===================================================================== */}

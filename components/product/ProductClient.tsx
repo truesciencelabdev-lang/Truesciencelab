@@ -3,27 +3,21 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import dynamic from "next/dynamic";
 import {
-  Box,
   Check,
+  ChevronRight,
+  Clock,
   Copy,
   FileDown,
   FlaskConical,
   Heart,
-  Image as ImageIcon,
   Minus,
   Plus,
   ShieldCheck,
   ShoppingBag,
   Snowflake,
-  X,
-  ZoomIn,
+  Truck,
 } from "lucide-react";
-
-const TrlVial3D = dynamic(() => import("@/components/three/TrlVial3D"), {
-  ssr: false,
-});
 import { useCartStore } from "@/lib/cart/store";
 import { useWishlistToggle } from "@/components/wishlist/useWishlistToggle";
 import { getProductDisplayDetails, getMultiVariantConfig } from "@/lib/shopCardProduct";
@@ -130,19 +124,28 @@ export default function ProductClient({
   const [addedMessage, setAddedMessage] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const [activeTab, setActiveTab] = useState<DossierTab>("overview");
-  const [zoomOpen, setZoomOpen] = useState(false);
-  const [view3D, setView3D] = useState(false);
 
   const mvConfig = getMultiVariantConfig(cardProduct.slug || cardProduct.name);
   const displayDetails = getProductDisplayDetails(cardProduct, selectedDosage);
   const activePrice = displayDetails.price;
 
-  const activeImage = resolveProductImageUrl({
+  const resolvedCardImage = resolveProductImageUrl({
     name: cardProduct.name,
     slug: cardProduct.slug,
     dosage: selectedDosage,
     dbImageUrl: displayDetails.image || cardProduct.image,
   });
+
+  const isBpc157 =
+    (cardProduct.slug || "").toLowerCase().includes("bpc-157") ||
+    (cardProduct.name || "").toLowerCase().includes("bpc-157");
+
+  const activeImage =
+    isBpc157 && !cardProduct.name.toLowerCase().includes("spray") && !cardProduct.name.toLowerCase().includes("blend")
+      ? "/assets/brand/tsl-bpc157-5mg-cutout.png"
+      : resolvedCardImage === "/assets/brand/tsl-bpc157-5mg-v4.jpg"
+      ? "/assets/brand/tsl-bpc157-5mg-cutout.png"
+      : resolvedCardImage;
 
   const {
     isWishlisted,
@@ -156,8 +159,12 @@ export default function ProductClient({
   });
 
   const galleryImages =
-    displayDetails.galleryImages && displayDetails.galleryImages.length > 0
-      ? displayDetails.galleryImages
+    !isBpc157 && displayDetails.galleryImages && displayDetails.galleryImages.length > 0
+      ? displayDetails.galleryImages.map((img) =>
+          img === "/assets/brand/tsl-bpc157-5mg-v4.jpg"
+            ? "/assets/brand/tsl-bpc157-5mg-cutout.png"
+            : img
+        )
       : [activeImage];
 
   const currentMainImage = galleryImages[selectedImageIndex] || activeImage;
@@ -223,14 +230,15 @@ export default function ProductClient({
 
   return (
     <main className="min-h-screen bg-[#FAFBFD] text-trl-black font-sans">
-      <div className="pt-10 sm:pt-14 pb-16 sm:pb-20 px-4 sm:px-6 max-w-[1392px] mx-auto">
+      <div className="trl-wash-page pt-7 sm:pt-10 pb-6">
+        <div className="px-4 sm:px-6 max-w-[1320px] mx-auto">
         {/* ===================================================================== */}
         {/* 1. CLEAN BREADCRUMB BAR                                               */}
         {/* ===================================================================== */}
-        <header className="mb-6 sm:mb-8">
+        <header className="mb-5 sm:mb-7">
           <nav
             aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-2 text-xs text-slate-500"
+            className="flex flex-wrap items-center gap-2 text-xs text-trl-muted"
           >
             <Link href="/" className="hover:text-trl-black transition-colors">
               Home
@@ -245,67 +253,45 @@ export default function ProductClient({
         </header>
 
         {/* ===================================================================== */}
-        {/* 2. 60/40 SPLIT PRODUCT HERO                                           */}
+        {/* 2. REFERENCE-STYLE 60/40 SPLIT PRODUCT HERO                           */}
         {/* ===================================================================== */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* LEFT COLUMN: Rounded Studio Card + Thumbnail Strip */}
-          <div className="lg:col-span-7">
-            <div className="relative w-full aspect-square trl-card rounded-[32px] overflow-hidden group">
-              <div className="absolute inset-0 trl-wash-page opacity-60 pointer-events-none" />
-              <span className="font-ui absolute top-5 left-5 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-trl-navy/90 backdrop-blur-md text-white text-[10.5px] font-semibold shadow-sm">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.65fr_1fr] gap-5 lg:gap-6 items-stretch">
+          {/* LEFT COLUMN: Pure White Rounded Studio Stage + RUO Footnote */}
+          <div className="flex flex-col">
+            <div className="relative w-full flex-1 min-h-[360px] sm:min-h-[420px] lg:min-h-[470px] bg-white trl-card rounded-[26px] overflow-hidden group flex items-center justify-center">
+              <span className="font-ui absolute top-5 left-5 z-10 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-trl-navy text-white text-[11px] font-semibold shadow-sm">
                 <span className="w-1.5 h-1.5 rounded-full bg-trl-teal" />
-                {coaPurity !== null ? `${coaPurity}% Verified Purity` : "Research Grade · HPLC"}
+                {coaPurity !== null ? `${coaPurity}% Purity` : "≥99% HPLC"}
               </span>
-              {view3D ? (
-                <div className="relative z-10 w-full h-full flex flex-col items-center justify-center">
-                  <TrlVial3D
-                    compoundName={cardProduct.name}
-                    dosage={selectedDosage}
-                    accentColor="#2EE6B8"
-                    interactive
-                    baseTiltZ={-0.08}
-                    baseSpinY={-0.2}
-                    className="w-full h-full"
-                  />
-                  <span className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 font-ui text-[11px] font-medium text-trl-muted bg-white/85 backdrop-blur-md px-3 py-1 rounded-full border border-trl-black/8 shadow-2xs">
-                    Drag to rotate 3D vial
-                  </span>
-                </div>
-              ) : (
-                <Image
-                  src={currentMainImage}
-                  alt={cardProduct.name}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 600px"
-                  className="object-contain p-8 sm:p-14 mix-blend-multiply group-hover:scale-[1.03] transition-transform duration-500"
-                />
-              )}
-              <div className="absolute top-4 right-4 z-20 flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setView3D((v) => !v)}
-                  className={`font-ui h-9 px-3.5 rounded-full border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs ${
-                    view3D
-                      ? "bg-trl-black text-white border-trl-black"
-                      : "bg-white/95 text-trl-black border-trl-black/10 hover:bg-trl-tealSoft"
-                  }`}
-                >
-                  {view3D ? <ImageIcon className="w-3.5 h-3.5" /> : <Box className="w-3.5 h-3.5" />}
-                  <span>{view3D ? "Photo" : "3D View"}</span>
-                </button>
-                {!view3D && (
-                  <button
-                    type="button"
-                    onClick={() => setZoomOpen(true)}
-                    aria-label="Zoom product image"
-                    className="w-9 h-9 bg-white/90 border border-trl-black/10 text-trl-black flex items-center justify-center rounded-full hover:bg-trl-black hover:text-white transition-colors cursor-pointer shadow-2xs"
-                  >
-                    <ZoomIn className="w-4 h-4" />
-                  </button>
-                )}
-              </div>
+
+              {/* Studio floor shadow beneath upright vial (outer soft ambient + inner contact core) */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-[6%] sm:bottom-[7%] left-1/2 -translate-x-1/2 w-44 sm:w-56 h-8 sm:h-10 rounded-full blur-xl opacity-90"
+                style={{
+                  background:
+                    "radial-gradient(ellipse at center, rgba(16, 28, 56, 0.42) 0%, rgba(16, 28, 56, 0.16) 55%, rgba(16, 28, 56, 0) 100%)",
+                }}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-[8.5%] sm:bottom-[9.5%] left-1/2 -translate-x-1/2 w-28 sm:w-36 h-3.5 rounded-full bg-[#101C38]/24 blur-md"
+              />
+              <Image
+                src={currentMainImage}
+                alt={cardProduct.name}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 640px"
+                className={`object-contain py-10 sm:py-12 px-8 group-hover:scale-[1.03] transition-transform duration-500 ${
+                  currentMainImage.endsWith("-cutout.png") ? "" : "mix-blend-multiply"
+                }`}
+              />
             </div>
+
+            <p className="mt-2.5 px-1 text-[11px] text-trl-muted leading-snug">
+              <strong className="font-semibold text-trl-black">For research use only.</strong> This compound is not FDA approved and is supplied strictly for in-vitro laboratory evaluation.
+            </p>
 
             {galleryImages.length > 1 && (
               <div className="mt-3 sm:mt-4 grid grid-cols-3 gap-2.5 sm:gap-3.5">
@@ -336,49 +322,47 @@ export default function ProductClient({
             )}
           </div>
 
-          {/* RIGHT COLUMN: Rounded White Purchase Card */}
-          <div className="lg:col-span-5 trl-card rounded-[32px] p-6 sm:p-8 flex flex-col">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-trl-tealDark">
-                Research Use Only
-              </span>
-              {coaBatchNumber && (
-                <span className="text-[11px] font-mono text-slate-500">
-                  Lot {coaBatchNumber}
-                </span>
-              )}
-            </div>
+          {/* RIGHT COLUMN: Reference-Style Clean White Buy Box */}
+          <div className="bg-white trl-card rounded-[26px] p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h1 className="font-display font-normal text-2xl sm:text-3xl lg:text-[34px] tracking-[-0.03em] text-trl-black leading-[1.08]">
+                    {cardProduct.name}
+                  </h1>
+                  <p className="mt-0.5 text-xs text-trl-muted">
+                    Research use only
+                  </p>
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => toggleWishlist()}
+                    disabled={wishlistPending}
+                    aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
+                    className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
+                      isWishlisted
+                        ? "border-red-500 bg-red-50 text-red-600"
+                        : "border-trl-black/10 bg-white text-trl-muted hover:text-trl-black"
+                    }`}
+                  >
+                    <Heart className={`w-4 h-4 ${isWishlisted ? "fill-current" : ""}`} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleCopyLink}
+                    aria-label="Share product link"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-trl-black/10 bg-white hover:bg-slate-50 h-9 px-3 text-[11px] font-medium text-trl-muted transition-colors cursor-pointer"
+                  >
+                    <Copy className="w-3 h-3 text-trl-tealDark" />
+                    <span>{copiedLink ? "Copied" : "Share"}</span>
+                  </button>
+                </div>
+              </div>
 
-            <h1 className="mt-2 font-display font-normal text-3xl sm:text-4xl lg:text-[42px] tracking-[-0.03em] text-trl-black leading-[1.08]">
-              {cardProduct.name}
-            </h1>
-
-            {/* Price & Purity */}
-            <div className="mt-3 flex items-baseline gap-3">
-              <span className="text-2xl sm:text-3xl font-extrabold text-trl-black">
-                ${activePrice.toFixed(2)}
-              </span>
-              {coaPurity !== null && (
-                <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
-                  {coaPurity}% Purity
-                </span>
-              )}
-            </div>
-
-            {/* Short Description */}
-            <p className="mt-4 pb-5 border-b border-slate-100 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
-              {cardProduct.description ||
-                product.description ||
-                `${cardProduct.name} synthesized via solid-phase peptide synthesis and lyophilized for high-precision in-vitro laboratory research.`}
-            </p>
-
-            {/* Dosage / Strength Selector Pills */}
-            {dosageChoices.length > 0 && !(dosageChoices.length === 1 && dosageChoices[0] === "Standard") && (
-              <div className="mt-5">
-                <span className="block text-xs font-semibold text-slate-700 mb-2.5">
-                  Strength / Vial Size
-                </span>
-                <div className="flex flex-wrap gap-2">
+              {/* Strength / Vial Size Selector Pills */}
+              {dosageChoices.length > 0 && !(dosageChoices.length === 1 && dosageChoices[0] === "Standard") && (
+                <div className="mt-4 flex flex-wrap gap-2">
                   {dosageChoices.map((dosage: string) => {
                     const active = selectedDosage === dosage;
                     return (
@@ -386,10 +370,10 @@ export default function ProductClient({
                         key={dosage}
                         type="button"
                         onClick={() => setSelectedDosage(dosage)}
-                        className={`px-4 py-2 rounded-full border text-xs font-semibold transition-colors cursor-pointer ${
+                        className={`font-ui px-4 py-1.5 rounded-full border text-xs font-semibold uppercase transition-colors cursor-pointer ${
                           active
                             ? "border-trl-black bg-trl-black text-white"
-                            : "border-slate-200 bg-white text-slate-700 hover:border-trl-black/40"
+                            : "border-trl-black/15 bg-white text-trl-black hover:border-trl-black/40"
                         }`}
                       >
                         {dosage}
@@ -397,106 +381,126 @@ export default function ProductClient({
                     );
                   })}
                 </div>
-              </div>
-            )}
+              )}
 
-            {/* QTY Stepper + Primary Pill CTA + Wishlist */}
-            <div className="mt-6 flex items-center gap-3">
-              <div className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 h-11 px-1 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  aria-label="Decrease quantity"
-                  className="w-8 h-full flex items-center justify-center text-slate-500 hover:text-trl-black cursor-pointer"
-                >
-                  <Minus className="w-3.5 h-3.5" />
-                </button>
-                <span className="w-8 text-center text-xs font-bold text-trl-black">
-                  {quantity}
+              {/* Prominent Price */}
+              <div className="mt-3.5 flex items-baseline gap-2.5">
+                <span className="font-sans text-[24px] sm:text-[26px] font-bold tracking-[-0.02em] text-trl-black tabular-nums leading-none">
+                  ${activePrice.toFixed(2)}
                 </span>
+              </div>
+
+              {/* Soft Mint Feature Strip (Reference Green Box) */}
+              <div className="mt-3.5 rounded-2xl bg-[#E8F8ED] px-4 py-2.5">
+                <div className="text-[14px] font-bold text-[#15803D]">
+                  {coaPurity !== null ? `${coaPurity}% Verified Purity` : "≥99.0% HPLC Verified"}
+                </div>
+                <div className="mt-0.5 text-[11.5px] text-trl-black/80">
+                  Lyophilized Type-1 borosilicate vial · Batch COA tracked
+                </div>
+              </div>
+
+              {/* QTY Stepper + Full-Width Black Pill CTA */}
+              <div className="mt-4 flex items-center gap-2.5">
+                <div className="inline-flex items-center rounded-full border border-trl-black/12 bg-white h-11 px-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                    aria-label="Decrease quantity"
+                    className="w-8 h-full flex items-center justify-center text-trl-muted hover:text-trl-black cursor-pointer"
+                  >
+                    <Minus className="w-3.5 h-3.5" />
+                  </button>
+                  <span className="w-8 text-center text-sm font-semibold text-trl-black tabular-nums">
+                    {quantity}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setQuantity((q) => q + 1)}
+                    aria-label="Increase quantity"
+                    className="w-8 h-full flex items-center justify-center text-trl-muted hover:text-trl-black cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+
                 <button
                   type="button"
-                  onClick={() => setQuantity((q) => q + 1)}
-                  aria-label="Increase quantity"
-                  className="w-8 h-full flex items-center justify-center text-slate-500 hover:text-trl-black cursor-pointer"
+                  onClick={handleAddToCart}
+                  className={`trl-pill flex-1 h-11 px-5 rounded-full text-[13px] font-semibold inline-flex items-center justify-center gap-2 cursor-pointer ${
+                    addedMessage
+                      ? "bg-trl-tealDark text-white"
+                      : "bg-trl-black text-white hover:bg-trl-navy"
+                  }`}
                 >
-                  <Plus className="w-3.5 h-3.5" />
+                  {addedMessage ? (
+                    <>
+                      <Check className="w-4 h-4" />
+                      <span>Added</span>
+                    </>
+                  ) : (
+                    <span>Add to cart &nbsp;${(activePrice * quantity).toFixed(2)}</span>
+                  )}
                 </button>
               </div>
 
-              <button
-                type="button"
-                onClick={handleAddToCart}
-                className={`flex-1 h-11 px-6 rounded-full transition-colors text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer ${
-                  addedMessage
-                    ? "bg-trl-tealDark text-white"
-                    : "bg-trl-black text-white hover:bg-trl-tealDark"
-                }`}
+              {/* Reference-Style 2-Column Bordered Purity & Lot Card */}
+              <a
+                href="#qc-verification"
+                className="mt-3.5 flex items-center justify-between gap-3 rounded-2xl border border-trl-black/10 bg-white hover:bg-slate-50/70 px-3.5 py-2.5 transition-colors group"
               >
-                {addedMessage ? (
-                  <>
-                    <Check className="w-4 h-4" />
-                    <span>Added to Cart</span>
-                  </>
-                ) : (
-                  <>
-                    <ShoppingBag className="w-4 h-4" />
-                    <span>Add to Cart · ${(activePrice * quantity).toFixed(2)}</span>
-                  </>
-                )}
-              </button>
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="pr-3.5 border-r border-trl-black/10 shrink-0 text-center">
+                    <div className="font-sans text-lg font-bold text-trl-black leading-none tabular-nums">
+                      {coaPurity !== null ? `${coaPurity}%` : "≥99%"}
+                    </div>
+                    <div className="text-[10.5px] text-trl-muted mt-0.5">purity</div>
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xs sm:text-[13px] font-semibold text-trl-black truncate">
+                      RP-HPLC &amp; ESI-MS verified
+                    </div>
+                    <div className="text-[11px] text-trl-muted truncate">
+                      {coaBatchNumber ? `Shipping now: lot ${coaBatchNumber}` : "Lot-matched Certificate of Analysis"}
+                    </div>
+                  </div>
+                </div>
+                <ChevronRight className="w-4 h-4 text-trl-muted group-hover:translate-x-0.5 group-hover:text-trl-black transition-all shrink-0" />
+              </a>
 
-              <button
-                type="button"
-                onClick={() => toggleWishlist()}
-                disabled={wishlistPending}
-                aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
-                className={`w-11 h-11 rounded-full border flex items-center justify-center transition-colors cursor-pointer shrink-0 ${
-                  isWishlisted
-                    ? "border-red-500 bg-red-50 text-red-600"
-                    : "border-slate-200 bg-white text-trl-black hover:border-trl-black/40"
-                }`}
-              >
-                <Heart className={`w-4 h-4 ${isWishlisted ? "fill-current" : ""}`} />
-              </button>
+              {/* 3-Line Shipping & Handling Micro-List */}
+              <div className="mt-4 space-y-1.5 text-[11.5px] text-trl-black/85">
+                <div className="flex items-center gap-2.5">
+                  <Truck className="w-3.5 h-3.5 text-trl-muted shrink-0" />
+                  <span>
+                    <strong className="font-semibold text-trl-black">Free 2-day shipping at $100+</strong>{" "}
+                    <span className="text-trl-muted">· Tracked US dispatch</span>
+                  </span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-trl-muted shrink-0" />
+                  <span>Cold-chain insulated protective packaging</span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <Clock className="w-3.5 h-3.5 text-trl-muted shrink-0" />
+                  <span>Stored at -20°C prior to dispatch</span>
+                </div>
+              </div>
             </div>
 
-            {/* Clickable COA Summary Row */}
-            <a
-              href="#qc-verification"
-              className="mt-5 flex items-center justify-between gap-3 rounded-2xl bg-slate-50 hover:bg-trl-tealSoft/60 border border-slate-200/80 px-4 py-3 text-xs transition-colors"
-            >
-              <div className="flex items-center gap-2.5 min-w-0">
-                <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
-                <span className="font-semibold text-trl-black truncate">
-                  {coaPurity !== null ? `${coaPurity}% purity · ` : "Batch tested · "}
-                  {coaBatchNumber ? `Lot ${coaBatchNumber}` : "RP-HPLC & ESI-MS"}
-                </span>
-              </div>
-              <span className="font-ui text-[11px] font-semibold text-trl-tealDark shrink-0">View QC &darr;</span>
-            </a>
-
-            {/* Minimal Spec & Share Pills */}
-            <div className="mt-5 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] text-slate-600">
-                <FlaskConical className="w-3 h-3 text-trl-tealDark" />
-                Lyophilized Vial
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] text-slate-600">
-                <Snowflake className="w-3 h-3 text-trl-tealDark" />
-                Cold-Chain US
-              </span>
-              <button
-                type="button"
-                onClick={handleCopyLink}
-                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white hover:border-trl-tealDark px-3 py-1 text-[11px] text-slate-600 transition-colors cursor-pointer"
-              >
-                <Copy className="w-3 h-3 text-trl-tealDark" />
-                {copiedLink ? "Copied" : "Share"}
-              </button>
+            {/* Monochrome Payment Strip */}
+            <div className="mt-4 pt-3 flex flex-wrap items-center gap-2 text-[10px] font-bold text-trl-black/75">
+              <span className="tracking-wider">VISA</span>
+              <span className="px-1.5 py-0.5 rounded bg-trl-black/80 text-white text-[9px] tracking-tight">AMEX</span>
+              <span className="px-2 py-0.5 rounded border border-trl-black/20 text-trl-black/80">Apple Pay</span>
+              <span className="text-trl-black/80">G Pay</span>
             </div>
           </div>
         </div>
+        </div>
+      </div>
+
+      <div className="pb-16 sm:pb-20 px-4 sm:px-6 max-w-[1392px] mx-auto">
 
         {/* ===================================================================== */}
         {/* 2.5 VISIBLE QC & LOT VERIFICATION PANEL (PASTEL + MIDNIGHT NAVY)      */}
@@ -806,39 +810,6 @@ export default function ProductClient({
       />
 
       <Footer />
-
-      {/* ======================================================================= */}
-      {/* LIGHTBOX MODAL FOR ZOOM BUTTON                                          */}
-      {/* ======================================================================= */}
-      {zoomOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setZoomOpen(false)}
-          className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-xl aspect-square bg-white overflow-hidden shadow-2xl"
-          >
-            <button
-              type="button"
-              onClick={() => setZoomOpen(false)}
-              aria-label="Close zoom preview"
-              className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-trl-black text-white flex items-center justify-center cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
-            <Image
-              src={currentMainImage}
-              alt={cardProduct.name}
-              fill
-              sizes="640px"
-              className="object-contain p-8"
-            />
-          </div>
-        </div>
-      )}
     </main>
   );
 }
