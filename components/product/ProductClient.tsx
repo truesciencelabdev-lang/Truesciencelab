@@ -3,12 +3,15 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import {
+  Box,
   Check,
   Copy,
   FileDown,
   FlaskConical,
   Heart,
+  Image as ImageIcon,
   Minus,
   Plus,
   ShieldCheck,
@@ -17,6 +20,10 @@ import {
   X,
   ZoomIn,
 } from "lucide-react";
+
+const TrlVial3D = dynamic(() => import("@/components/three/TrlVial3D"), {
+  ssr: false,
+});
 import { useCartStore } from "@/lib/cart/store";
 import { useWishlistToggle } from "@/components/wishlist/useWishlistToggle";
 import { getProductDisplayDetails, getMultiVariantConfig } from "@/lib/shopCardProduct";
@@ -124,6 +131,7 @@ export default function ProductClient({
   const [copiedLink, setCopiedLink] = useState(false);
   const [activeTab, setActiveTab] = useState<DossierTab>("overview");
   const [zoomOpen, setZoomOpen] = useState(false);
+  const [view3D, setView3D] = useState(false);
 
   const mvConfig = getMultiVariantConfig(cardProduct.slug || cardProduct.name);
   const displayDetails = getProductDisplayDetails(cardProduct, selectedDosage);
@@ -248,26 +256,59 @@ export default function ProductClient({
                 <span className="w-1.5 h-1.5 rounded-full bg-trl-teal" />
                 {coaPurity !== null ? `${coaPurity}% Verified Purity` : "Research Grade · HPLC"}
               </span>
-              <Image
-                src={currentMainImage}
-                alt={cardProduct.name}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 600px"
-                className="object-contain p-8 sm:p-14 mix-blend-multiply group-hover:scale-[1.03] transition-transform duration-500"
-              />
-              <button
-                type="button"
-                onClick={() => setZoomOpen(true)}
-                aria-label="Zoom product image"
-                className="absolute top-4 right-4 w-9 h-9 bg-white/90 border border-trl-black/10 text-trl-black flex items-center justify-center rounded-full hover:bg-trl-black hover:text-white transition-colors cursor-pointer shadow-2xs"
-              >
-                <ZoomIn className="w-4 h-4" />
-              </button>
+              {view3D ? (
+                <div className="relative z-10 w-full h-full flex flex-col items-center justify-center">
+                  <TrlVial3D
+                    compoundName={cardProduct.name}
+                    dosage={selectedDosage}
+                    accentColor="#2EE6B8"
+                    interactive
+                    baseTiltZ={-0.08}
+                    baseSpinY={-0.2}
+                    className="w-full h-full"
+                  />
+                  <span className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 font-ui text-[11px] font-medium text-trl-muted bg-white/85 backdrop-blur-md px-3 py-1 rounded-full border border-trl-black/8 shadow-2xs">
+                    Drag to rotate 3D vial
+                  </span>
+                </div>
+              ) : (
+                <Image
+                  src={currentMainImage}
+                  alt={cardProduct.name}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 600px"
+                  className="object-contain p-8 sm:p-14 mix-blend-multiply group-hover:scale-[1.03] transition-transform duration-500"
+                />
+              )}
+              <div className="absolute top-4 right-4 z-20 flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setView3D((v) => !v)}
+                  className={`font-ui h-9 px-3.5 rounded-full border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs ${
+                    view3D
+                      ? "bg-trl-black text-white border-trl-black"
+                      : "bg-white/95 text-trl-black border-trl-black/10 hover:bg-trl-tealSoft"
+                  }`}
+                >
+                  {view3D ? <ImageIcon className="w-3.5 h-3.5" /> : <Box className="w-3.5 h-3.5" />}
+                  <span>{view3D ? "Photo" : "3D View"}</span>
+                </button>
+                {!view3D && (
+                  <button
+                    type="button"
+                    onClick={() => setZoomOpen(true)}
+                    aria-label="Zoom product image"
+                    className="w-9 h-9 bg-white/90 border border-trl-black/10 text-trl-black flex items-center justify-center rounded-full hover:bg-trl-black hover:text-white transition-colors cursor-pointer shadow-2xs"
+                  >
+                    <ZoomIn className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
             </div>
 
             {galleryImages.length > 1 && (
-              <div className="mt-4 grid grid-cols-3 gap-3.5">
+              <div className="mt-3 sm:mt-4 grid grid-cols-3 gap-2.5 sm:gap-3.5">
                 {galleryImages.slice(0, 3).map((img, idx) => {
                   const isSelected = selectedImageIndex === idx;
                   return (
@@ -703,13 +744,13 @@ export default function ProductClient({
             You May Also Like
           </h2>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {relatedProducts.slice(0, 4).map((item, idx) => {
               const tint = ["bg-trl-tealSoft", "bg-[#F4F2EC]", "bg-[#EDF1F0]", "bg-[#F2ECE3]"][idx % 4];
               return (
                 <div
                   key={item.id}
-                  className="group relative bg-white border border-gray-200 rounded-2xl p-4 flex flex-col justify-between transition-colors hover:border-trl-teal"
+                  className="group relative bg-white border border-gray-200 rounded-2xl p-3 sm:p-4 flex flex-col justify-between transition-colors hover:border-trl-teal"
                 >
                   {/* Top Title */}
                   <div>

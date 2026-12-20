@@ -3,8 +3,8 @@ import { sql } from "@payloadcms/db-postgres/drizzle";
 
 /**
  * Next order number, allocated with a single atomic upsert so concurrent checkouts can never
- * receive the same number (the old read-then-update could, and fell back to 7001 on any error).
- * The order number is 7000 + counter (counter 13 → order #7013).
+ * receive the same number (the old read-then-update could, and fell back to 1001 on any error).
+ * The order number is 1000 + counter (counter 13 → order #1013).
  */
 export async function getNextOrderNumber(payload: Payload): Promise<string> {
   const db = (payload.db as any).drizzle;
@@ -17,5 +17,5 @@ export async function getNextOrderNumber(payload: Payload): Promise<string> {
   `);
   const counter = Number(result.rows?.[0]?.counter);
   if (!Number.isFinite(counter)) throw new Error("Could not allocate an order number.");
-  return String(7000 + counter);
+  return String(1000 + counter);
 }

@@ -2,7 +2,7 @@ import { SITE_URL } from "@/lib/siteUrl";
 import { escapeHtml } from "../escapeHtml";
 
 const ADMIN_EMAIL = process.env.SUPPORT_EMAIL ?? "";
-const LOGO_URL = `${SITE_URL}/assets/brand/trl-logo-mark.png`;
+const LOGO_URL = `${SITE_URL}/assets/brand/tsl-logo-mark.png`;
 
 const featureRow = (badgeBg: string, badgeColor: string, symbol: string, title: string, desc: string) => `
   <tr>
@@ -24,7 +24,7 @@ const featureRow = (badgeBg: string, badgeColor: string, symbol: string, title: 
 export function generateWelcomeEmail(firstName: string): { subject: string; html: string } {
   const safeName = firstName ? escapeHtml(firstName.trim()) : "";
   const greetingName = safeName || "Researcher";
-  const subject = "Welcome to TRL Research";
+  const subject = "Welcome to True Science Lab";
 
   const supportLine = ADMIN_EMAIL
     ? `Questions? Reply to this email or contact <a href="mailto:${escapeHtml(ADMIN_EMAIL)}" style="color:#2EE6B8;text-decoration:underline;">${escapeHtml(ADMIN_EMAIL)}</a>.`
@@ -51,8 +51,8 @@ export function generateWelcomeEmail(firstName: string): { subject: string; html
                   <tr>
                     <td style="vertical-align:middle;">
                       <a href="${SITE_URL}" target="_blank" style="text-decoration:none;display:inline-flex;align-items:center;">
-                        <img src="${LOGO_URL}" alt="TRL Research" width="28" height="28" style="width:28px;height:28px;object-fit:contain;border-radius:7px;vertical-align:middle;background-color:#0A1930;padding:3px;" />
-                        <span style="margin-left:9px;font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#111518;vertical-align:middle;">TRL Research</span>
+                        <img src="${LOGO_URL}" alt="True Science Lab" width="28" height="28" style="width:28px;height:28px;object-fit:contain;border-radius:7px;vertical-align:middle;background-color:#0A1930;padding:3px;" />
+                        <span style="margin-left:9px;font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#111518;vertical-align:middle;">True Science Lab</span>
                       </a>
                     </td>
                     <td align="right" style="vertical-align:middle;">
@@ -70,7 +70,7 @@ export function generateWelcomeEmail(firstName: string): { subject: string; html
                   <tr>
                     <td align="center" style="padding:34px 20px;">
                       <div style="display:inline-block;width:68px;height:68px;border-radius:20px;background-color:#0A1930;box-shadow:0 12px 28px rgba(10,25,48,0.22);text-align:center;line-height:68px;">
-                        <img src="${LOGO_URL}" alt="TRL Research" width="42" height="42" style="width:42px;height:42px;object-fit:contain;vertical-align:middle;" />
+                        <img src="${LOGO_URL}" alt="True Science Lab" width="42" height="42" style="width:42px;height:42px;object-fit:contain;vertical-align:middle;" />
                       </div>
                     </td>
                   </tr>
@@ -85,7 +85,7 @@ export function generateWelcomeEmail(firstName: string): { subject: string; html
                   Welcome${safeName ? `, ${safeName}` : ""}
                 </h1>
                 <p style="margin:0;font-size:15px;color:#55606E;line-height:1.6;max-width:420px;">
-                  We&apos;re glad to have you at TRL Research—your workspace for verified peptides and lot-level analytical documentation.
+                  We&apos;re glad to have you at True Science Lab—your workspace for verified peptides and lot-level analytical documentation.
                 </p>
               </td>
             </tr>
@@ -105,7 +105,7 @@ export function generateWelcomeEmail(firstName: string): { subject: string; html
                 </p>
 
                 <p style="margin:0 0 22px 0;font-size:15px;color:#334155;line-height:1.7;">
-                  Your TRL Research account is now active. Everything is set up so your laboratory can browse lyophilized compounds, inspect batch Certificates of Analysis, and manage orders from one clean portal.
+                  Your True Science Lab account is now active. Everything is set up so your laboratory can browse lyophilized compounds, inspect batch Certificates of Analysis, and manage orders from one clean portal.
                 </p>
 
                 <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:14px;">
@@ -148,7 +148,7 @@ export function generateWelcomeEmail(firstName: string): { subject: string; html
             <tr>
               <td style="background-color:#0A1930;padding:26px 32px;text-align:center;">
                 <p style="margin:0 0 6px 0;font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#ffffff;">
-                  TRL Research
+                  True Science Lab
                 </p>
                 <p style="margin:0 0 12px 0;font-size:12px;color:#CBD5E1;line-height:1.5;">
                   ${supportLine}

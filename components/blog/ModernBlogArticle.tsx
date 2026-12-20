@@ -93,10 +93,10 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
     return [...matching, ...fallbacks].slice(0, 3);
   }, [allPosts, post.category, slug]);
 
-  const imageUrl = resolveBlogMediaUrl(post.featuredImage) || "/assets/blogs/trl-blog-hplc.jpg";
+  const imageUrl = resolveBlogMediaUrl(post.featuredImage) || "/assets/blogs/hplc-autosampler-carousel.jpg";
   const ruoText =
     post.ruoStatement ||
-    "All compounds and analytical documentation provided by TRL Research are supplied strictly for qualified in-vitro laboratory research and reference calibration only. Not for human, clinical, or veterinary use.";
+    "All compounds and analytical documentation provided by True Science Lab are supplied strictly for qualified in-vitro laboratory research and reference calibration only. Not for human, clinical, or veterinary use.";
 
   return (
     <div className="min-h-screen bg-[#FAFBFD] text-trl-black font-sans">
@@ -171,7 +171,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                 )}
                 <span className="inline-flex items-center gap-1.5">
                   <FlaskConical className="w-4 h-4 text-trl-tealDark" />
-                  TRL Research Editorial
+                  True Science Lab Editorial
                 </span>
               </div>
             </div>
@@ -440,7 +440,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
             <div className="trl-wash-x rounded-[24px] p-6 border border-trl-black/[0.06] space-y-4">
               <span className="font-ui inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
-                TRL Verification
+                TSL Verification
               </span>
               <h3 className="font-display text-2xl font-normal tracking-[-0.025em] text-trl-black leading-tight">
                 Inspect batch COAs &amp; research compounds.
@@ -500,7 +500,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
               >
                 <div className="relative aspect-[16/10] bg-slate-100 overflow-hidden">
                   <img
-                    src={resolveBlogMediaUrl(rel.featuredImage) || "/assets/blogs/trl-blog-hplc.jpg"}
+                    src={resolveBlogMediaUrl(rel.featuredImage) || "/assets/blogs/hplc-autosampler-carousel.jpg"}
                     alt={rel.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />

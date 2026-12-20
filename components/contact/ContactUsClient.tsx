@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useActionState, useState } from "react";
+import React, { useActionState, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import dynamic from "next/dynamic";
+import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion";
 import {
   AlertCircle,
   CheckCircle2,
@@ -17,7 +18,11 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import Footer from "@/components/Footer";
-import { submitContactMessage, type ContactFormState } from "@/app/contact-us/actions";
+import { submitContactMessage, type ContactFormState } from "@/app/(frontend)/contact-us/actions";
+
+const TrlVial3D = dynamic(() => import("@/components/three/TrlVial3D"), {
+  ssr: false,
+});
 
 const INITIAL_FORM_STATE: ContactFormState = { success: false };
 
@@ -44,7 +49,7 @@ const SUPPORT_FAQS = [
   },
   {
     q: "Can you recommend compounds or dosing protocols?",
-    a: "All True Science Lab products are strictly for in vitro and laboratory research use only—not for human or veterinary consumption. We cannot provide medical advice or dosing guidance, though we can share analytical specifications.",
+    a: "All True Science Lab products are strictly for in-vitro and laboratory research use only—not for human or veterinary consumption. We cannot provide medical advice or dosing guidance, though we can share analytical specifications.",
   },
   {
     q: "How do I get a Certificate of Analysis (COA) for my lot?",
@@ -57,154 +62,262 @@ const SUPPORT_FAQS = [
 ] as const;
 
 export default function ContactUsClient() {
+  const heroRef = useRef<HTMLElement>(null);
   const [formState, formAction, isPending] = useActionState(
     submitContactMessage,
     INITIAL_FORM_STATE
   );
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [noticeEmail, setNoticeEmail] = useState("");
-  const [noticeSubmitted, setNoticeSubmitted] = useState(false);
+  const [noticeState, setNoticeState] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [pointer, setPointer] = useState({ x: 0, y: 0 });
+  const [vialScroll, setVialScroll] = useState(0);
 
-  const handleNoticeSubmit = (e: React.FormEvent) => {
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const smoothScroll = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 24,
+    restDelta: 0.001,
+  });
+
+  useMotionValueEvent(smoothScroll, "change", (latest) => {
+    setVialScroll(latest);
+  });
+
+  // Differential scroll-driven parallax matching the reference's --sy / --rate / --drift mechanics
+  const leftTopY = useTransform(smoothScroll, [0, 1], [0, -56]);
+  const leftBottomY = useTransform(smoothScroll, [0, 1], [0, 42]);
+  const rightTopY = useTransform(smoothScroll, [0, 1], [0, -48]);
+  const rightBottomY = useTransform(smoothScroll, [0, 1], [0, 52]);
+
+  const handleHeroPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    setPointer({
+      x: ((e.clientX - rect.left) / rect.width - 0.5) * 2,
+      y: ((e.clientY - rect.top) / rect.height - 0.5) * 2,
+    });
+  };
+
+  const handleHeroPointerLeave = () => {
+    setPointer({ x: 0, y: 0 });
+  };
+
+  const handleNoticeSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!noticeEmail.trim()) return;
-    setNoticeSubmitted(true);
-    setNoticeEmail("");
+    setNoticeState("loading");
+    try {
+      const res = await fetch("/api/newsletter/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: noticeEmail.trim() }),
+      });
+      if (!res.ok) throw new Error("Failed");
+      setNoticeState("success");
+      setNoticeEmail("");
+    } catch {
+      setNoticeState("error");
+    }
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-trl-black font-sans">
-      {/* 1. Hero Section with Soft Mesh Gradient & Flanking True Science Lab Vials */}
-      <section className="relative overflow-hidden pt-28 sm:pt-36 pb-20 sm:pb-24 px-4 sm:px-6 lg:px-8 bg-[radial-gradient(ellipse_at_top_left,_rgba(46,230,184,0.16),_transparent_52%),radial-gradient(ellipse_at_top_right,_rgba(186,230,253,0.45),_transparent_52%),linear-gradient(180deg,#FFFFFF_0%,#F8FAFC_100%)]">
-        {/* Left Floating Dedicated Non-Vial Analytical Caliper & Cuvette Card */}
-        <div
-          aria-hidden="true"
-          className="hidden lg:block pointer-events-none absolute left-6 xl:left-16 top-1/2 -translate-y-1/2 w-44 xl:w-52 aspect-square -rotate-6 rounded-[28px] overflow-hidden border-2 border-white/90 shadow-[0_24px_50px_-16px_rgba(10,25,48,0.18)]"
-        >
-          <Image
-            src="/assets/brand/tsl-contact-left.jpg"
-            alt="True Science Lab Precision Caliper and Quartz Cuvette"
-            fill
-            priority
-            sizes="208px"
-            className="object-cover"
-          />
-        </div>
+    <div className="min-h-screen bg-[#FAFBFD] text-trl-black font-sans overflow-x-clip">
+      {/* =================================================================== */}
+      {/* 1. PASTEL HERO WITH 4 FLANKING SCROLL-LINKED 3D TRL VIALS           */}
+      {/* =================================================================== */}
+      <section
+        ref={heroRef}
+        onPointerMove={handleHeroPointerMove}
+        onPointerLeave={handleHeroPointerLeave}
+        className="relative trl-wash-page pt-16 sm:pt-24 pb-24 sm:pb-28 px-4 sm:px-6 overflow-hidden border-b border-trl-black/[0.06]"
+      >
+        <div className="relative max-w-[1392px] mx-auto">
+          {/* Left-Top 3D TRL Vial */}
+          <motion.div
+            aria-hidden="true"
+            style={{ y: leftTopY }}
+            className="hidden lg:block pointer-events-none absolute -left-2 xl:left-6 -top-8 w-44 xl:w-52 h-60 xl:h-72 z-10"
+          >
+            <TrlVial3D
+              compoundName="RETATRUTIDE"
+              dosage="10 mg"
+              accentColor="#2EE6B8"
+              scrollProgress={vialScroll}
+              pointerX={pointer.x}
+              pointerY={pointer.y}
+              baseTiltZ={0.22}
+              baseSpinY={0.34}
+              className="w-full h-full"
+            />
+          </motion.div>
 
-        {/* Right Floating Dedicated Non-Vial Flask & Calibration Weights Card */}
-        <div
-          aria-hidden="true"
-          className="hidden lg:block pointer-events-none absolute right-6 xl:right-16 top-1/2 -translate-y-1/2 w-44 xl:w-52 aspect-square rotate-6 rounded-[28px] overflow-hidden border-2 border-white/90 shadow-[0_24px_50px_-16px_rgba(10,25,48,0.18)]"
-        >
-          <Image
-            src="/assets/brand/tsl-contact-right.jpg"
-            alt="True Science Lab Borosilicate Flask and Calibration Weights"
-            fill
-            priority
-            sizes="208px"
-            className="object-cover"
-          />
-        </div>
+          {/* Left-Bottom 3D TRL Vial */}
+          <motion.div
+            aria-hidden="true"
+            style={{ y: leftBottomY }}
+            className="hidden lg:block pointer-events-none absolute left-14 xl:left-32 bottom-[-56px] w-36 xl:w-44 h-52 xl:h-60 z-10"
+          >
+            <TrlVial3D
+              compoundName="BPC-157"
+              dosage="5 mg"
+              accentColor="#38BDF8"
+              scrollProgress={vialScroll * 1.15}
+              pointerX={pointer.x * 1.1}
+              pointerY={pointer.y}
+              baseTiltZ={-0.18}
+              baseSpinY={-0.25}
+              className="w-full h-full"
+            />
+          </motion.div>
 
-        {/* Centered Hero Content */}
-        <div className="relative z-10 max-w-2xl mx-auto text-center space-y-5">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-xs border border-trl-black/10 shadow-2xs text-xs font-medium text-trl-black/80">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            Typically respond within 24 hours
-          </div>
+          {/* Right-Top 3D TRL Vial */}
+          <motion.div
+            aria-hidden="true"
+            style={{ y: rightTopY }}
+            className="hidden lg:block pointer-events-none absolute -right-2 xl:right-6 -top-6 w-44 xl:w-52 h-60 xl:h-72 z-10"
+          >
+            <TrlVial3D
+              compoundName="TB-500"
+              dosage="10 mg"
+              accentColor="#818CF8"
+              scrollProgress={-vialScroll}
+              pointerX={pointer.x}
+              pointerY={pointer.y}
+              baseTiltZ={-0.22}
+              baseSpinY={-0.36}
+              className="w-full h-full"
+            />
+          </motion.div>
 
-          <h1 className="font-sans text-4xl sm:text-6xl lg:text-[64px] font-extrabold tracking-[-0.03em] text-trl-black leading-[1.04]">
-            How can we help?
-          </h1>
+          {/* Right-Bottom 3D TRL Vial */}
+          <motion.div
+            aria-hidden="true"
+            style={{ y: rightBottomY }}
+            className="hidden lg:block pointer-events-none absolute right-14 xl:right-32 bottom-[-52px] w-36 xl:w-44 h-52 xl:h-60 z-10"
+          >
+            <TrlVial3D
+              compoundName="GHK-Cu"
+              dosage="50 mg"
+              accentColor="#34D399"
+              scrollProgress={-vialScroll * 1.1}
+              pointerX={pointer.x * 1.1}
+              pointerY={pointer.y}
+              baseTiltZ={0.14}
+              baseSpinY={0.22}
+              className="w-full h-full"
+            />
+          </motion.div>
 
-          <p className="text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed">
-            Our laboratory support team is here to assist your research facility with
-            orders, batch Certificates of Analysis, compound inquiries, and institutional quotes.
-          </p>
+          {/* Centered Hero Copy */}
+          <div className="relative z-20 max-w-2xl mx-auto text-center space-y-5">
+            <div className="font-ui inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-trl-black/10 shadow-2xs text-xs font-medium text-trl-black/85">
+              <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
+              Typically respond within 24 hours
+            </div>
 
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href="mailto:orders@truesciencelab.com"
-              className="inline-flex items-center gap-2.5 rounded-full bg-trl-black hover:bg-trl-tealDark text-white px-7 py-3.5 text-sm font-semibold shadow-sm transition-colors"
-            >
-              <Mail className="w-4 h-4" />
-              <span>Email us</span>
-            </a>
-            <a
-              href="#contact-form"
-              className="inline-flex items-center gap-2 rounded-full bg-white hover:bg-trl-tealSoft text-trl-black border border-trl-black/12 px-7 py-3.5 text-sm font-semibold shadow-2xs transition-colors"
-            >
-              <span>Send a message</span>
-              <ChevronRight className="w-4 h-4 text-slate-500" />
-            </a>
+            <h1 className="font-display text-4xl sm:text-6xl lg:text-[64px] font-normal tracking-[-0.03em] text-trl-black leading-[1.04]">
+              How can we help?
+            </h1>
+
+            <p className="text-[15px] sm:text-[17px] text-trl-muted max-w-xl mx-auto leading-relaxed">
+              Our laboratory support team is here to assist your facility with orders, batch
+              Certificates of Analysis, compound questions, and institutional quotes.
+            </p>
+
+            <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="mailto:orders@truesciencelab.com"
+                className="trl-pill inline-flex items-center gap-2.5 rounded-full bg-trl-black hover:bg-trl-navy text-white px-7 py-3.5 text-sm font-semibold shadow-sm"
+              >
+                <Mail className="w-4 h-4" />
+                <span>Email us</span>
+              </a>
+              <a
+                href="#contact-form"
+                className="trl-pill inline-flex items-center gap-2 rounded-full bg-white hover:bg-trl-tealSoft/60 text-trl-black border border-trl-black/12 px-7 py-3.5 text-sm font-semibold shadow-2xs"
+              >
+                <span>Send a message</span>
+                <ChevronRight className="w-4 h-4 text-trl-muted" />
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Quick-Action Cards (Order Tracking + Batch COA Lookup) */}
-      <section className="relative z-20 -mt-8 px-4 sm:px-6 max-w-3xl mx-auto">
+      {/* =================================================================== */}
+      {/* 2. QUICK-ACTION ROUTING CARDS                                       */}
+      {/* =================================================================== */}
+      <section className="relative z-20 -mt-9 px-4 sm:px-6 max-w-3xl mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Link
             href="/account"
-            className="group flex items-center gap-4 rounded-2xl bg-white/95 backdrop-blur-xs border border-trl-black/8 p-4 sm:p-5 shadow-sm hover:shadow-md hover:border-trl-teal/50 transition-all"
+            className="group trl-card rounded-[22px] flex items-center gap-4 p-4 sm:p-5 hover:-translate-y-0.5 transition-all"
           >
-            <div className="w-11 h-11 rounded-full bg-trl-tealSoft text-trl-tealDark flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-2xl bg-trl-tealSoft text-trl-tealDark flex items-center justify-center shrink-0">
               <Search className="w-5 h-5" />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-bold text-trl-black group-hover:text-trl-tealDark transition-colors">
+              <p className="text-sm font-semibold text-trl-black group-hover:text-trl-tealDark transition-colors">
                 Looking for your order?
               </p>
-              <p className="text-xs text-slate-500 mt-0.5 line-clamp-2">
-                Track order status, shipping updates, and carrier tracking numbers.
+              <p className="text-xs sm:text-[13px] text-trl-muted mt-0.5 line-clamp-2">
+                Track order status, shipping updates, and tracking numbers.
               </p>
             </div>
-            <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 group-hover:text-trl-black transition-all shrink-0" />
+            <ChevronRight className="w-4 h-4 text-trl-muted group-hover:translate-x-0.5 group-hover:text-trl-black transition-all shrink-0" />
           </Link>
 
           <Link
             href="/certificates"
-            className="group flex items-center gap-4 rounded-2xl bg-white/95 backdrop-blur-xs border border-trl-black/8 p-4 sm:p-5 shadow-sm hover:shadow-md hover:border-trl-teal/50 transition-all"
+            className="group trl-card rounded-[22px] flex items-center gap-4 p-4 sm:p-5 hover:-translate-y-0.5 transition-all"
           >
-            <div className="w-11 h-11 rounded-full bg-sky-50 text-sky-700 flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-2xl bg-[#EAF2FE] text-sky-800 flex items-center justify-center shrink-0">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-bold text-trl-black group-hover:text-trl-tealDark transition-colors">
+              <p className="text-sm font-semibold text-trl-black group-hover:text-trl-tealDark transition-colors">
                 Verify a batch COA
               </p>
-              <p className="text-xs text-slate-500 mt-0.5 line-clamp-2">
-                Inspect third-party HPLC &amp; LC-MS purity reports by lot.
+              <p className="text-xs sm:text-[13px] text-trl-muted mt-0.5 line-clamp-2">
+                Inspect third-party HPLC &amp; ESI-MS purity reports by lot.
               </p>
             </div>
-            <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 group-hover:text-trl-black transition-all shrink-0" />
+            <ChevronRight className="w-4 h-4 text-trl-muted group-hover:translate-x-0.5 group-hover:text-trl-black transition-all shrink-0" />
           </Link>
         </div>
       </section>
 
-      {/* 3. Direct Laboratory Inquiry Form (30% True Science Lab Distinct Section) */}
-      <section id="contact-form" className="pt-14 sm:pt-16 pb-8 px-4 sm:px-6 max-w-3xl mx-auto">
-        <div className="rounded-3xl bg-white border border-trl-black/8 p-6 sm:p-10 shadow-xs">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-6 border-b border-slate-100">
+      {/* =================================================================== */}
+      {/* 3. DIRECT LABORATORY INQUIRY FORM                                   */}
+      {/* =================================================================== */}
+      <section id="contact-form" className="pt-14 sm:pt-16 pb-8 px-4 sm:px-6 max-w-3xl mx-auto scroll-mt-24">
+        <div className="trl-card rounded-[28px] p-6 sm:p-10">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-6 border-b border-trl-black/[0.07]">
             <div>
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-trl-black">
+              <h2 className="font-display text-2xl sm:text-3xl font-normal tracking-[-0.025em] text-trl-black">
                 Send a direct inquiry
               </h2>
-              <p className="text-xs sm:text-sm text-slate-500 mt-1">
+              <p className="text-sm text-trl-muted mt-1">
                 Submit a message directly to our laboratory support desk.
               </p>
             </div>
-            <div className="inline-flex items-center gap-2 text-xs font-medium text-slate-600 bg-slate-50 border border-slate-200/70 rounded-full px-3.5 py-1.5 self-start sm:self-auto">
+            <div className="font-ui inline-flex items-center gap-2 text-xs font-medium text-trl-muted bg-[#F6F8FC] border border-trl-black/[0.08] rounded-full px-3.5 py-1.5 self-start sm:self-auto">
               <Clock className="w-3.5 h-3.5 text-trl-tealDark" />
               <span>Mon–Fri · 09:00–18:00 EST</span>
             </div>
           </div>
 
           {formState.success ? (
-            <div className="mt-8 flex flex-col items-center text-center gap-3 py-10 px-6 rounded-2xl bg-trl-tealSoft/60 border border-trl-teal/30">
+            <div className="mt-8 flex flex-col items-center text-center gap-3 py-10 px-6 rounded-[22px] bg-trl-tealSoft/60 border border-trl-teal/30">
               <CheckCircle2 className="w-11 h-11 text-trl-tealDark" />
-              <h3 className="text-lg font-bold text-trl-black">Message Transmitted</h3>
-              <p className="text-xs sm:text-sm text-slate-600 max-w-md leading-relaxed">
+              <h3 className="font-display text-2xl font-normal text-trl-black">
+                Message Transmitted
+              </h3>
+              <p className="text-sm text-trl-muted max-w-md leading-relaxed">
                 Thank you for contacting True Science Lab. Your inquiry has been routed to our
                 laboratory support team and we will reply within one business day.
               </p>
@@ -212,7 +325,7 @@ export default function ContactUsClient() {
           ) : (
             <form action={formAction} className="mt-6 space-y-5">
               {formState.error && (
-                <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
+                <div className="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm font-medium">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{formState.error}</span>
                 </div>
@@ -222,7 +335,7 @@ export default function ContactUsClient() {
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block text-xs font-semibold text-slate-700 mb-1.5"
+                    className="font-ui block text-xs sm:text-[13px] font-semibold text-trl-black mb-1.5"
                   >
                     Full name
                   </label>
@@ -232,14 +345,14 @@ export default function ContactUsClient() {
                     type="text"
                     required
                     placeholder="Dr. Jane Doe"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3 text-sm text-trl-black placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-trl-tealDark transition-colors"
+                    className="w-full rounded-2xl border border-trl-black/[0.08] bg-[#F6F8FC] px-4 py-3 text-sm text-trl-black placeholder:text-trl-muted/65 focus:bg-white focus:outline-none focus:border-trl-tealDark transition-colors"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block text-xs font-semibold text-slate-700 mb-1.5"
+                    className="font-ui block text-xs sm:text-[13px] font-semibold text-trl-black mb-1.5"
                   >
                     Email address
                   </label>
@@ -249,30 +362,30 @@ export default function ContactUsClient() {
                     type="email"
                     required
                     placeholder="researcher@lab.org"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3 text-sm text-trl-black placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-trl-tealDark transition-colors"
+                    className="w-full rounded-2xl border border-trl-black/[0.08] bg-[#F6F8FC] px-4 py-3 text-sm text-trl-black placeholder:text-trl-muted/65 focus:bg-white focus:outline-none focus:border-trl-tealDark transition-colors"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-order"
-                    className="block text-xs font-semibold text-slate-700 mb-1.5"
+                    className="font-ui block text-xs sm:text-[13px] font-semibold text-trl-black mb-1.5"
                   >
-                    Order or lot number <span className="text-slate-400 font-normal">(optional)</span>
+                    Order or lot number <span className="text-trl-muted font-normal">(optional)</span>
                   </label>
                   <input
                     id="contact-order"
                     name="orderNumber"
                     type="text"
                     placeholder="e.g. TSL-10482"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3 text-sm text-trl-black placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-trl-tealDark transition-colors"
+                    className="w-full rounded-2xl border border-trl-black/[0.08] bg-[#F6F8FC] px-4 py-3 text-sm text-trl-black placeholder:text-trl-muted/65 focus:bg-white focus:outline-none focus:border-trl-tealDark transition-colors"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-subject"
-                    className="block text-xs font-semibold text-slate-700 mb-1.5"
+                    className="font-ui block text-xs sm:text-[13px] font-semibold text-trl-black mb-1.5"
                   >
                     Subject
                   </label>
@@ -281,7 +394,7 @@ export default function ContactUsClient() {
                     name="subject"
                     type="text"
                     placeholder="COA request, order support, bulk quote..."
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3 text-sm text-trl-black placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-trl-tealDark transition-colors"
+                    className="w-full rounded-2xl border border-trl-black/[0.08] bg-[#F6F8FC] px-4 py-3 text-sm text-trl-black placeholder:text-trl-muted/65 focus:bg-white focus:outline-none focus:border-trl-tealDark transition-colors"
                   />
                 </div>
               </div>
@@ -289,7 +402,7 @@ export default function ContactUsClient() {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-xs font-semibold text-slate-700 mb-1.5"
+                  className="font-ui block text-xs sm:text-[13px] font-semibold text-trl-black mb-1.5"
                 >
                   Message
                 </label>
@@ -299,12 +412,12 @@ export default function ContactUsClient() {
                   required
                   rows={4}
                   placeholder="Share details about your inquiry, compound lot number, or institutional requirements..."
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3 text-sm text-trl-black placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-trl-tealDark transition-colors resize-none"
+                  className="w-full rounded-2xl border border-trl-black/[0.08] bg-[#F6F8FC] px-4 py-3 text-sm text-trl-black placeholder:text-trl-muted/65 focus:bg-white focus:outline-none focus:border-trl-tealDark transition-colors resize-none"
                 />
               </div>
 
               <div className="pt-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <p className="text-xs text-slate-500">
+                <p className="text-xs sm:text-[13px] text-trl-muted">
                   Direct email:{" "}
                   <a
                     href="mailto:orders@truesciencelab.com"
@@ -317,7 +430,7 @@ export default function ContactUsClient() {
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-trl-black hover:bg-trl-tealDark text-white px-7 py-3.5 text-sm font-semibold shadow-xs transition-colors disabled:opacity-50"
+                  className="trl-pill inline-flex items-center justify-center gap-2 rounded-full bg-trl-black hover:bg-trl-navy text-white px-7 py-3.5 text-sm font-semibold shadow-sm cursor-pointer disabled:opacity-50"
                 >
                   {isPending ? (
                     <>
@@ -337,13 +450,15 @@ export default function ContactUsClient() {
         </div>
       </section>
 
-      {/* 4. Support FAQ Accordion */}
+      {/* =================================================================== */}
+      {/* 4. SUPPORT FAQ ACCORDION (CLEAN REFERENCE-STYLE CARDS)              */}
+      {/* =================================================================== */}
       <section className="py-14 sm:py-20 px-4 sm:px-6 max-w-3xl mx-auto">
         <div className="text-center mb-10">
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-trl-black">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] text-trl-black">
             Support FAQ
           </h2>
-          <p className="text-sm text-slate-500 mt-2">
+          <p className="text-sm sm:text-[15px] text-trl-muted mt-2">
             Quick answers to common questions
           </p>
         </div>
@@ -354,15 +469,15 @@ export default function ContactUsClient() {
             return (
               <div
                 key={item.q}
-                className="rounded-2xl bg-white border border-trl-black/8 shadow-2xs overflow-hidden transition-colors"
+                className="trl-card rounded-[20px] overflow-hidden transition-colors"
               >
                 <button
                   type="button"
                   onClick={() => setOpenFaq(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-left"
+                  className="w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-left cursor-pointer"
                 >
-                  <span className="text-sm sm:text-[15px] font-bold text-trl-black leading-snug">
+                  <span className="font-sans text-base sm:text-[17px] font-semibold text-trl-black leading-snug">
                     {item.q}
                   </span>
                   <span
@@ -381,7 +496,7 @@ export default function ContactUsClient() {
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 sm:px-6 pb-5 pt-0 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  <div className="px-5 sm:px-6 pb-5 pt-0 text-sm sm:text-[15px] text-trl-muted leading-relaxed">
                     {item.a}
                   </div>
                 )}
@@ -391,23 +506,25 @@ export default function ContactUsClient() {
         </div>
       </section>
 
-      {/* 5. "Still have questions?" Escalation Card */}
+      {/* =================================================================== */}
+      {/* 5. "STILL HAVE QUESTIONS?" ESCALATION CARD                          */}
+      {/* =================================================================== */}
       <section className="pb-16 px-4 sm:px-6 max-w-xl mx-auto">
-        <div className="rounded-3xl bg-white border border-trl-black/8 p-8 sm:p-10 text-center shadow-xs space-y-4">
-          <div className="w-12 h-12 rounded-full bg-trl-tealSoft text-trl-tealDark flex items-center justify-center mx-auto">
+        <div className="trl-card rounded-[28px] p-8 sm:p-10 text-center space-y-4">
+          <div className="w-12 h-12 rounded-full bg-[#EFEBFD] text-indigo-800 flex items-center justify-center mx-auto">
             <HelpCircle className="w-6 h-6" />
           </div>
-          <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-trl-black">
+          <h3 className="font-display text-2xl sm:text-3xl font-normal tracking-[-0.025em] text-trl-black">
             Still have questions?
           </h3>
-          <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto leading-relaxed">
+          <p className="text-sm text-trl-muted max-w-md mx-auto leading-relaxed">
             Need lot-specific documentation, bulk pricing, or order assistance? Reach our
             laboratory support team directly by email.
           </p>
           <div className="pt-2">
             <a
               href="mailto:orders@truesciencelab.com"
-              className="inline-flex items-center gap-2.5 rounded-full bg-trl-black hover:bg-trl-tealDark text-white px-7 py-3.5 text-sm font-semibold shadow-xs transition-colors"
+              className="trl-pill inline-flex items-center gap-2.5 rounded-full bg-trl-black hover:bg-trl-navy text-white px-7 py-3.5 text-sm font-semibold shadow-sm"
             >
               <Mail className="w-4 h-4" />
               <span>Email Support</span>
@@ -416,50 +533,63 @@ export default function ContactUsClient() {
         </div>
       </section>
 
-      {/* 6. Lab Notices Banner above Footer */}
-      <section className="pb-20 px-4 sm:px-6 max-w-6xl mx-auto">
-        <div className="rounded-3xl border border-trl-black/8 p-7 sm:p-11 bg-[radial-gradient(ellipse_at_left,_rgba(46,230,184,0.20),_transparent_55%),radial-gradient(ellipse_at_right,_rgba(186,230,253,0.45),_transparent_55%),linear-gradient(135deg,#F0FDFA_0%,#F8FAFC_100%)] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-          <div className="max-w-lg space-y-1.5">
-            <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-trl-black">
+      {/* =================================================================== */}
+      {/* 6. LAB NOTICES BANNER ABOVE FOOTER (PASTEL WASH-X CARD)             */}
+      {/* =================================================================== */}
+      <section className="pb-20 px-4 sm:px-6 max-w-[1392px] mx-auto">
+        <div className="trl-wash-x rounded-[28px] p-7 sm:p-10 lg:p-12 border border-trl-black/[0.05] grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-6 space-y-2">
+            <h3 className="font-display text-2xl sm:text-3xl lg:text-[34px] font-normal tracking-[-0.03em] text-trl-black">
               Lab notices from True Science Lab
             </h3>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p className="text-sm sm:text-[15px] text-trl-muted leading-relaxed max-w-md">
               Catalog additions, newly published lot Certificates of Analysis, and supply or
               lead-time notices for your lab.
             </p>
           </div>
 
-          {noticeSubmitted ? (
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/90 border border-trl-teal/40 px-5 py-3 text-xs sm:text-sm font-semibold text-trl-tealDark shadow-2xs">
-              <CheckCircle2 className="w-4 h-4 shrink-0" />
-              <span>Subscribed to True Science Lab lab notices.</span>
-            </div>
-          ) : (
-            <form
-              onSubmit={handleNoticeSubmit}
-              className="flex items-center w-full lg:w-auto lg:min-w-[380px] rounded-full bg-white border border-trl-black/10 p-1.5 shadow-2xs"
-            >
-              <input
-                type="email"
-                required
-                value={noticeEmail}
-                onChange={(e) => setNoticeEmail(e.target.value)}
-                placeholder="Email"
-                aria-label="Email for lab notices"
-                className="flex-1 min-w-0 bg-transparent px-4 py-2 text-sm text-trl-black placeholder:text-slate-400 focus:outline-none"
-              />
-              <button
-                type="submit"
-                className="shrink-0 rounded-full bg-trl-black hover:bg-trl-tealDark text-white px-5 py-2.5 text-xs sm:text-sm font-semibold transition-colors"
+          <div className="lg:col-span-6">
+            {noticeState === "success" ? (
+              <div className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-emerald-700 shadow-sm">
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
+                <span>Subscribed to True Science Lab lab notices.</span>
+              </div>
+            ) : (
+              <form
+                onSubmit={handleNoticeSubmit}
+                className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 lg:justify-end"
               >
-                Notify me
-              </button>
-            </form>
-          )}
+                <div className="relative flex-1 sm:max-w-xs">
+                  <Mail className="w-4 h-4 text-trl-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="email"
+                    required
+                    value={noticeEmail}
+                    onChange={(e) => setNoticeEmail(e.target.value)}
+                    placeholder="Email"
+                    aria-label="Email for lab notices"
+                    className="w-full rounded-full bg-white/95 border border-trl-black/10 pl-10 pr-4 py-3 text-sm text-trl-black placeholder:text-trl-muted/70 focus:outline-none focus:border-trl-tealDark shadow-sm"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={noticeState === "loading"}
+                  className="trl-pill rounded-full bg-trl-black hover:bg-trl-navy text-white px-6 py-3 text-sm font-semibold whitespace-nowrap cursor-pointer disabled:opacity-60"
+                >
+                  {noticeState === "loading" ? "Sending..." : "Notify me"}
+                </button>
+              </form>
+            )}
+            {noticeState === "error" && (
+              <p className="mt-2 text-xs text-red-600 lg:text-right">
+                Could not subscribe right now. Please try again shortly.
+              </p>
+            )}
+          </div>
         </div>
       </section>
 
-      <Footer brandTitle="True Science Lab" giantText="TRUE SCIENCE LAB" />
+      <Footer />
     </div>
   );
 }

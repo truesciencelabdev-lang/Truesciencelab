@@ -42,7 +42,7 @@ export default function SitePreloader() {
       setPhase("done");
       document.body.style.overflow = "";
       try {
-        window.sessionStorage?.setItem("amino_preloader_seen", "true");
+        window.sessionStorage?.setItem("tsl_preloader_seen", "true");
       } catch {}
     }, 2050);
 
@@ -57,7 +57,7 @@ export default function SitePreloader() {
     setPhase("done");
     document.body.style.overflow = "";
     try {
-      window.sessionStorage?.setItem("amino_preloader_seen", "true");
+      window.sessionStorage?.setItem("tsl_preloader_seen", "true");
     } catch {}
   };
 

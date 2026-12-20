@@ -169,19 +169,30 @@ export default function ShopProductCard({
             <span>View COA</span>
           </Link>
 
-          {/* Right-of-Center Tall Vial Positioned on Shelf */}
-          <div className="pointer-events-none absolute inset-x-0 top-[4%] bottom-[11%] flex items-end justify-end pr-[4%] sm:pr-[5%]">
-            <div className="relative w-[72%] h-full">
-              <Image
-                src={displayImage}
-                alt={product.name}
-                fill
-                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-                priority={index < 4}
-                className="object-contain object-bottom drop-shadow-[0_10px_14px_rgba(11,15,14,0.18)] group-hover:scale-105 transition-transform duration-300"
-              />
+          {/* Full-bleed 1:1 square store-card scene */}
+          {displayImage === "/assets/brand/tsl-bpc157-5mg-v4.jpg" ? (
+            <Image
+              src={displayImage}
+              alt={product.name}
+              fill
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+              priority={index < 4}
+              className="object-cover object-center group-hover:scale-[1.04] transition-transform duration-300 pointer-events-none"
+            />
+          ) : (
+            <div className="pointer-events-none absolute inset-x-0 top-[4%] bottom-[11%] flex items-end justify-end pr-[4%] sm:pr-[5%]">
+              <div className="relative w-[72%] h-full">
+                <Image
+                  src={displayImage}
+                  alt={product.name}
+                  fill
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                  priority={index < 4}
+                  className="object-contain object-bottom drop-shadow-[0_10px_14px_rgba(11,15,14,0.18)] group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
         {/* Crisp White Content Body */}

@@ -52,7 +52,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 77.0
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -73,7 +73,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 84.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -100,7 +100,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 59.99
           }
     ],
-    image: "/assets/brand/trl-bpc157-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -127,7 +127,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 74.99
           }
     ],
-    image: "/assets/brand/trl-bpc157-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -154,7 +154,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 59.99
           }
     ],
-    image: "/assets/brand/trl-glp3rta-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -181,7 +181,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 84.99
           }
     ],
-    image: "/assets/brand/trl-glp3rta-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -202,7 +202,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 44.99
           }
     ],
-    image: "/assets/brand/trl-tb500-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -223,7 +223,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 59.99
           }
     ],
-    image: "/assets/brand/trl-tb500-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -256,7 +256,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 28.0
           }
     ],
-    image: "/assets/brand/trl-tb500-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -283,7 +283,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 69.99
           }
     ],
-    image: "/assets/brand/trl-bpc157-vial.jpg",
+    image: "/assets/brand/tsl-bpc157-5mg-v4.jpg",
     isSpray: false,
     featured: true,
   },
@@ -310,7 +310,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 94.99
           }
     ],
-    image: "/assets/brand/trl-bpc157-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: true,
   },
@@ -337,7 +337,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 109.99
           }
     ],
-    image: "/assets/brand/trl-bpc157-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -364,7 +364,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 74.99
           }
     ],
-    image: "/assets/brand/trl-bpc157-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -385,7 +385,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 74.99
           }
     ],
-    image: "/assets/brand/trl-glp3rta-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -406,7 +406,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 89.99
           }
     ],
-    image: "/assets/brand/trl-glp3rta-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -427,7 +427,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 81.0
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -448,7 +448,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 84.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -469,7 +469,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 79.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -490,7 +490,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 94.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -511,7 +511,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 69.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -532,7 +532,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 84.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -553,7 +553,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 70.0
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -574,7 +574,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 65.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -595,7 +595,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 69.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -616,7 +616,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 49.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -637,7 +637,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 64.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -664,7 +664,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 79.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -691,7 +691,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 94.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -718,7 +718,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 80.0
           }
     ],
-    image: "/assets/brand/trl-bpc157-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -745,7 +745,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 74.99
           }
     ],
-    image: "/assets/brand/trl-bpc157-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -766,7 +766,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 44.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -787,7 +787,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 59.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -808,7 +808,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 44.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -829,7 +829,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 59.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -850,7 +850,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 94.99
           }
     ],
-    image: "/assets/brand/trl-bpc157-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -871,7 +871,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 109.99
           }
     ],
-    image: "/assets/brand/trl-bpc157-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -910,7 +910,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 159.99
           }
     ],
-    image: "/assets/brand/trl-glp1trz-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: true,
   },
@@ -949,7 +949,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 174.99
           }
     ],
-    image: "/assets/brand/trl-glp1trz-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -988,7 +988,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 249.99
           }
     ],
-    image: "/assets/brand/trl-glp3rta-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: true,
   },
@@ -1027,7 +1027,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 264.99
           }
     ],
-    image: "/assets/brand/trl-glp3rta-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -1054,7 +1054,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 69.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -1081,7 +1081,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 84.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -1102,7 +1102,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 49.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -1123,7 +1123,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 64.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -1150,7 +1150,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 69.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -1177,7 +1177,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 84.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -1198,7 +1198,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 69.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -1219,7 +1219,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 84.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -1246,7 +1246,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 59.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -1273,7 +1273,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 74.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -1294,7 +1294,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 59.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -1315,7 +1315,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 94.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -1336,7 +1336,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 109.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -1357,7 +1357,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 124.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -1378,7 +1378,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 59.99
           }
     ],
-    image: "/assets/brand/trl-tb500-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -1399,7 +1399,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 85.0
           }
     ],
-    image: "/assets/brand/trl-tb500-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -1420,7 +1420,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 25.0
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -1441,7 +1441,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 74.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -1462,7 +1462,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 39.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -1483,7 +1483,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 54.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -1504,7 +1504,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 49.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -1525,7 +1525,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 64.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -1546,7 +1546,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 59.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -1567,7 +1567,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 59.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -1588,7 +1588,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 44.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -1609,7 +1609,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 44.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -1636,7 +1636,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 89.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -1663,7 +1663,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 104.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -1690,7 +1690,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 89.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -1717,7 +1717,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 94.0
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -1738,7 +1738,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 71.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -1759,7 +1759,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 74.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -1780,7 +1780,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 59.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -1801,7 +1801,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 74.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -1822,7 +1822,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 44.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -1849,7 +1849,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 85.0
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -1888,7 +1888,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 119.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: true,
   },
@@ -1927,7 +1927,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 134.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -1954,7 +1954,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 79.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -1975,7 +1975,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 69.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -1996,7 +1996,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 120.0
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -2017,7 +2017,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 75.0
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -2044,7 +2044,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 99.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -2071,7 +2071,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 114.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -2098,7 +2098,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 59.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -2125,7 +2125,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 74.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -2152,7 +2152,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 119.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -2179,7 +2179,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 134.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -2206,7 +2206,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 74.99
           }
     ],
-    image: "/assets/brand/trl-tb500-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: true,
   },
@@ -2233,7 +2233,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 94.99
           }
     ],
-    image: "/assets/brand/trl-tb500-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -2260,7 +2260,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 109.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -2287,7 +2287,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 129.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -2314,7 +2314,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 144.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -2341,7 +2341,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 124.99
           }
     ],
-    image: "/assets/brand/trl-semaglutide-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -2362,7 +2362,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 69.99
           }
     ],
-    image: "/assets/brand/trl-tb500-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -2383,7 +2383,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 84.99
           }
     ],
-    image: "/assets/brand/trl-tb500-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },
@@ -2404,7 +2404,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 74.99
           }
     ],
-    image: "/assets/brand/trl-tb500-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: false,
     featured: false,
   },
@@ -2425,7 +2425,7 @@ export const MASTER_PRODUCTS: MasterCatalogProduct[] = [
                 "price": 89.99
           }
     ],
-    image: "/assets/brand/trl-tb500-vial.jpg",
+    image: "/assets/brand/tsl-retatrutide-vial.jpg",
     isSpray: true,
     featured: false,
   },

@@ -79,7 +79,7 @@ export default function AgeGate() {
                       <div className="flex items-center gap-2.5 mb-7">
                         <div className="w-9 h-9 rounded-lg bg-black overflow-hidden border border-trl-black/10 shadow-sm flex items-center justify-center shrink-0">
                           <Image
-                            src="/assets/brand/trl-logo-mark.png"
+                            src="/assets/brand/tsl-logo-mark.png"
                             alt="True Science Lab Logo"
                             width={40}
                             height={40}
@@ -170,7 +170,7 @@ export default function AgeGate() {
                   {/* Right Column: True Science Lab Laboratory Visual */}
                   <div className="relative min-h-[300px] md:min-h-[480px] bg-trl-black overflow-hidden flex flex-col justify-end">
                     <Image
-                      src="/assets/brand/trl-retatrutide-vial.png"
+                      src="/assets/brand/tsl-retatrutide-vial.png"
                       alt="True Science Lab Retatrutide 10 MG laboratory vial"
                       fill
                       priority

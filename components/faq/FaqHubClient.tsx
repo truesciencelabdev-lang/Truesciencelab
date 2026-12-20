@@ -112,7 +112,7 @@ export default function FaqHubClient() {
           className="hidden lg:block pointer-events-none absolute left-4 xl:left-14 top-1/2 -translate-y-1/2 w-44 xl:w-52 h-56 xl:h-64 -rotate-12 opacity-90 drop-shadow-lg"
         >
           <Image
-            src="/assets/brand/trl-retatrutide-vial.png"
+            src="/assets/brand/tsl-retatrutide-vial.png"
             alt="True Science Lab Vial"
             fill
             priority
@@ -126,7 +126,7 @@ export default function FaqHubClient() {
           className="hidden lg:block pointer-events-none absolute right-4 xl:right-14 top-1/2 -translate-y-1/2 w-44 xl:w-52 h-56 xl:h-64 rotate-12 opacity-90 drop-shadow-lg"
         >
           <Image
-            src="/assets/brand/trl-retatrutide-vial.png"
+            src="/assets/brand/tsl-retatrutide-vial.png"
             alt=""
             fill
             priority

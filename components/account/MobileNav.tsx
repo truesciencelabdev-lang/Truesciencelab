@@ -26,7 +26,7 @@ export function MobileNav({ userName }: MobileNavProps) {
           <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center shrink-0 overflow-hidden p-1">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/assets/brand/trl-logo-mark.png"
+              src="/assets/brand/tsl-logo-mark.png"
               alt="True Science Lab"
               className="w-full h-full object-contain"
             />

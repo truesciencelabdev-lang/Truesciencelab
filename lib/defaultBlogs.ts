@@ -12,7 +12,7 @@ export const DEFAULT_RESEARCH_BLOGS: BlogPost[] = [
     readTime: "5 min read",
     featuredImage: {
       id: "media-trl-blog-hplc",
-      url: "/assets/blogs/trl-blog-hplc.jpg",
+      url: "/assets/blogs/hplc-autosampler-carousel.jpg",
       alt: "Stainless steel HPLC autosampler carousel with clear and amber analytical vials",
     },
     excerpt:
@@ -34,7 +34,7 @@ export const DEFAULT_RESEARCH_BLOGS: BlogPost[] = [
     shortAnswer:
       "To verify a peptide COA, confirm three elements in order: (1) the lot ID matches your physical vial, (2) the RP-HPLC chromatogram reports ≥99.0% area-under-curve purity for the main peak, and (3) the deconvoluted ESI-MS mass matches the theoretical molecular weight within ±0.5 Da.",
     introScope:
-      "This laboratory reference explains how investigators can independently interpret TRL Research Certificates of Analysis prior to assay setup.",
+      "This laboratory reference explains how investigators can independently interpret True Science Lab Certificates of Analysis prior to assay setup.",
     structuredSections: [
       {
         id: "section-lot-matching",
@@ -43,7 +43,7 @@ export const DEFAULT_RESEARCH_BLOGS: BlogPost[] = [
           {
             heading: "Vial-to-Report Traceability",
             content:
-              "Every TRL Research lyophilized vial carries a printed lot identifier. Before preparing stock solutions, match that lot code in our online Certificates Portal so the analytical data you rely on corresponds to your exact synthesis batch.",
+              "Every True Science Lab lyophilized vial carries a printed lot identifier. Before preparing stock solutions, match that lot code in our online Certificates Portal so the analytical data you rely on corresponds to your exact synthesis batch.",
           },
           {
             heading: "Appearance & Physical State",
@@ -75,7 +75,7 @@ export const DEFAULT_RESEARCH_BLOGS: BlogPost[] = [
     ],
     faqs: [
       {
-        question: "Where do I look up a TRL Research Certificate of Analysis?",
+        question: "Where do I look up a True Science Lab Certificate of Analysis?",
         answer:
           "Visit our Certificates Portal (/certificates) and search by compound name or the lot code printed on your vial label.",
       },
@@ -97,7 +97,7 @@ export const DEFAULT_RESEARCH_BLOGS: BlogPost[] = [
     readTime: "5 min read",
     featuredImage: {
       id: "media-trl-blog-reconstitution",
-      url: "/assets/blogs/trl-blog-reconstitution.jpg",
+      url: "/assets/blogs/pipette-lyophilized-rack.jpg",
       alt: "Gloved researcher pipetting into sterile borosilicate vials containing lyophilized peptide cakes",
     },
     excerpt:
@@ -163,7 +163,7 @@ export const DEFAULT_RESEARCH_BLOGS: BlogPost[] = [
     readTime: "6 min read",
     featuredImage: {
       id: "media-trl-blog-microscopy",
-      url: "/assets/blogs/trl-blog-microscopy.jpg",
+      url: "/assets/blogs/microscope-assay-plate.jpg",
       alt: "Precision optical microscope objective lenses positioned over a clear multi-well assay plate",
     },
     excerpt:
@@ -212,7 +212,7 @@ export const DEFAULT_RESEARCH_BLOGS: BlogPost[] = [
           "Higher chromatographic purity minimizes competitive interference from deletion sequences, improving dose-response reproducibility.",
       },
       {
-        question: "Where can I browse TRL Research compounds by pathway?",
+        question: "Where can I browse True Science Lab compounds by pathway?",
         answer:
           "Explore our full catalog filtered by research area on the Research Compounds page (/shop).",
       },

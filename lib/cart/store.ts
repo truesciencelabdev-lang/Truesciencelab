@@ -101,7 +101,7 @@ export const useCartStore = create<CartState>()(
     {
       // Renamed off the source project's key: both apps run on localhost:3000 in dev, which is one
       // localStorage origin, so the two storefronts were sharing a single persisted cart.
-      name: "amino-based-cart-storage",
+      name: "tsl-cart-storage",
       // isOpen is transient UI state, not cart contents — never persist it, or a page
       // refreshed while the drawer was open would incorrectly reopen it on next visit.
       partialize: (state) => ({

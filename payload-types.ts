@@ -222,7 +222,7 @@ export interface Order {
   isFinalized?: boolean | null;
   circoflowsTransactionId?: string | null;
   /**
-   * Auto-generated order identifier (e.g., 7000).
+   * Auto-generated order identifier (e.g., 1000).
    */
   orderNumber?: string | null;
   /**

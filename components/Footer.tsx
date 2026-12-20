@@ -62,7 +62,7 @@ export default function Footer(_props: FooterProps = {}) {
   return (
     <footer
       id="footer"
-      className="relative trl-night-surface text-white pt-16 pb-10 border-t border-white/10"
+      className="relative trl-night-surface text-white pt-16 pb-24 md:pb-10 border-t border-white/10"
     >
       <div className="relative z-10 max-w-[1392px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top 4-Column Grid */}

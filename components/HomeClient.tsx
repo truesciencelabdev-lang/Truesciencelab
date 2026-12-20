@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Playfair_Display, Inter } from "next/font/google";
+import dynamic from "next/dynamic";
 import {
   AnimatePresence,
   motion,
@@ -32,20 +32,23 @@ import type { ShopMockProduct } from "@/lib/shopCardProduct";
 import type { CategoryCardData } from "@/components/CategoriesSection";
 import type { BlogPostCardData } from "@/components/BlogSection";
 import ShopProductCard from "@/components/shop/ShopProductCard";
+import type { VialLandingFraction } from "@/components/home/VialBox3DShowcase";
 import Footer from "@/components/Footer";
 import { DEFAULT_FAQS } from "@/lib/defaultFaqs";
-import { submitContactMessage } from "@/app/contact-us/actions";
+import { submitContactMessage } from "@/app/(frontend)/contact-us/actions";
 
-const playfairHeadingFont = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-home-display",
-});
+const VialBox3DShowcase = dynamic(
+  () => import("@/components/home/VialBox3DShowcase"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="w-full h-[360px] sm:h-[440px] lg:h-[500px] rounded-[28px] bg-[#F6F8FC] animate-pulse" />
+    ),
+  }
+);
 
-const interBodyFont = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-home-body",
+const VialJourney3D = dynamic(() => import("@/components/home/VialJourney3D"), {
+  ssr: false,
 });
 
 interface HomeClientProps {
@@ -73,12 +76,12 @@ const FULFILLMENT_STEPS = [
 ];
 
 const FALLBACK_CATEGORIES: CategoryCardData[] = [
-  { id: "glp-1", name: "GLP-1 & Metabolic", slug: "glp-1-metabolic-research-compounds", image: "/assets/categories/trl-pathway-01-metabolic.jpg" },
-  { id: "healing", name: "Healing & Recovery", slug: "healing-recovery-research-compounds", image: "/assets/categories/trl-pathway-02-healing.jpg" },
-  { id: "longevity", name: "Longevity & Cellular", slug: "longevity-anti-aging-research-compounds", image: "/assets/categories/trl-pathway-03-longevity.jpg" },
-  { id: "cognitive", name: "Cognitive & Nootropic", slug: "cognitive-nootropic-research-compounds", image: "/assets/categories/trl-pathway-04-cognitive.jpg" },
-  { id: "gh", name: "GH Secretagogues", slug: "growth-hormone-secretagogue-research-compounds", image: "/assets/categories/trl-pathway-05-gh.jpg" },
-  { id: "supplies", name: "Lab Supplies", slug: "reconstitution-lab-supplies", image: "/assets/categories/trl-pathway-06-supplies.jpg" },
+  { id: "glp-1", name: "GLP-1 & Metabolic", slug: "glp-1-metabolic-research-compounds", image: "/assets/categories/pathway-water-dish.jpg" },
+  { id: "healing", name: "Healing & Recovery", slug: "healing-recovery-research-compounds", image: "/assets/categories/pathway-frosted-ribbons.jpg" },
+  { id: "longevity", name: "Longevity & Cellular", slug: "longevity-anti-aging-research-compounds", image: "/assets/categories/pathway-glass-helix.jpg" },
+  { id: "cognitive", name: "Cognitive & Nootropic", slug: "cognitive-nootropic-research-compounds", image: "/assets/categories/pathway-glass-dendrite.jpg" },
+  { id: "gh", name: "GH Secretagogues", slug: "growth-hormone-secretagogue-research-compounds", image: "/assets/categories/pathway-crystal-prism.jpg" },
+  { id: "supplies", name: "Lab Supplies", slug: "reconstitution-lab-supplies", image: "/assets/categories/pathway-borosilicate-glassware.jpg" },
 ];
 
 const CATEGORY_TILE_STYLES = [
@@ -121,12 +124,12 @@ const CATEGORY_TILE_STYLES = [
 ];
 
 const PATHWAY_IMAGES = [
-  "/assets/categories/trl-pathway-01-metabolic.jpg",
-  "/assets/categories/trl-pathway-02-healing.jpg",
-  "/assets/categories/trl-pathway-03-longevity.jpg",
-  "/assets/categories/trl-pathway-04-cognitive.jpg",
-  "/assets/categories/trl-pathway-05-gh.jpg",
-  "/assets/categories/trl-pathway-06-supplies.jpg",
+  "/assets/categories/pathway-water-dish.jpg",
+  "/assets/categories/pathway-frosted-ribbons.jpg",
+  "/assets/categories/pathway-glass-helix.jpg",
+  "/assets/categories/pathway-glass-dendrite.jpg",
+  "/assets/categories/pathway-crystal-prism.jpg",
+  "/assets/categories/pathway-borosilicate-glassware.jpg",
 ];
 
 function getPathwayImage(name: string, idx: number): string {
@@ -143,7 +146,7 @@ function getPathwayImage(name: string, idx: number): string {
 const HERO_SLIDES = [
   {
     id: "retatrutide",
-    image: "/assets/brand/trl-retatrutide-vial.png",
+    image: "/assets/brand/tsl-retatrutide-vial.png",
     alt: "True Science Lab Retatrutide 10 MG vial, independently verified purity",
     eyebrow: "PEPTIDE SUPPLY · LOT VERIFIED",
     titleLine1: "Pure research peptides,",
@@ -158,7 +161,7 @@ const HERO_SLIDES = [
   },
   {
     id: "molecular-rigor",
-    image: "/assets/brand/trl-retatrutide-vial.png",
+    image: "/assets/brand/tsl-retatrutide-vial.png",
     alt: "True Science Lab vial under independent HPLC and mass spectrometry analysis",
     eyebrow: "DUAL TESTING · HPLC & LC-MS",
     titleLine1: "Verified purity.",
@@ -173,7 +176,7 @@ const HERO_SLIDES = [
   },
   {
     id: "cold-chain",
-    image: "/assets/brand/trl-retatrutide-vial.png",
+    image: "/assets/brand/tsl-retatrutide-vial.png",
     alt: "True Science Lab cold-chain sealed research vial",
     eyebrow: "VACUUM SEALED · COLD STORED",
     titleLine1: "Lyophilized vials.",
@@ -206,21 +209,68 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
     offset: ["start start", "end end"],
   });
   const fulfillmentProgress = useSpring(fulfillmentScrollRaw, {
-    stiffness: 160,
-    damping: 26,
-    restDelta: 0.001,
+    stiffness: 420,
+    damping: 34,
+    restDelta: 0.005,
   });
-  const seg1Scale = useTransform(fulfillmentProgress, [0.06, 0.35], [0, 1]);
-  const seg2Scale = useTransform(fulfillmentProgress, [0.35, 0.64], [0, 1]);
-  const seg3Scale = useTransform(fulfillmentProgress, [0.64, 0.92], [0, 1]);
+  const seg1Scale = useTransform(fulfillmentProgress, [0.02, 0.28], [0, 1]);
+  const seg2Scale = useTransform(fulfillmentProgress, [0.28, 0.54], [0, 1]);
+  const seg3Scale = useTransform(fulfillmentProgress, [0.54, 0.8], [0, 1]);
   const [activeFulfillmentStep, setActiveFulfillmentStep] = useState(0);
 
   useMotionValueEvent(fulfillmentProgress, "change", (latest) => {
-    if (latest >= 0.9) setActiveFulfillmentStep(3);
-    else if (latest >= 0.62) setActiveFulfillmentStep(2);
-    else if (latest >= 0.33) setActiveFulfillmentStep(1);
+    if (latest >= 0.78) setActiveFulfillmentStep(3);
+    else if (latest >= 0.52) setActiveFulfillmentStep(2);
+    else if (latest >= 0.26) setActiveFulfillmentStep(1);
     else setActiveFulfillmentStep(0);
   });
+
+  // Triggers earlier (top of box section at 95% down the viewport, vs. the old 72%) so
+  // there's room for the flying-vial hand-off to play out at the very start of this same
+  // timeline, while the calculator card above is still fully on screen.
+  const boxSectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: boxScrollRaw } = useScroll({
+    target: boxSectionRef,
+    offset: ["start 0.95", "end end"],
+  });
+  const boxProgress = useSpring(boxScrollRaw, {
+    stiffness: 320,
+    damping: 32,
+    restDelta: 0.005,
+  });
+  const badgeRevealOpacity = useTransform(boxProgress, [0.85, 0.97], [0, 1]);
+  const badgeRevealY = useTransform(boxProgress, [0.85, 0.97], [10, 0]);
+  const [activeBoxStage, setActiveBoxStage] = useState(0);
+
+  useMotionValueEvent(boxProgress, "change", (latest) => {
+    if (latest >= 0.4) setActiveBoxStage(2);
+    else if (latest >= 0.22) setActiveBoxStage(1);
+    else setActiveBoxStage(0);
+  });
+
+  // The same two true-3D vial objects travel continuously from the Lab Calculator card
+  // into the box as the user scrolls (VialJourney3D.tsx) — one mesh per vial, created
+  // once and never destroyed or swapped. It reads this same `boxProgress` value that
+  // also drives the box's own lid-close (see VialBox3DShowcase), so the flight and the
+  // box can never drift out of sync, and lands on the box's real, camera-projected
+  // compartment position (reported via onVialTargetsReady) rather than a guessed
+  // container fraction. The calculator card below keeps layout-only placeholders (not
+  // the real vial art) so this overlay can measure their on-screen rect as the flight's
+  // start point.
+  const boxVisualRef = useRef<HTMLDivElement>(null);
+  const banner1Ref = useRef<HTMLDivElement>(null);
+  const banner2Ref = useRef<HTMLDivElement>(null);
+  const vialTargetFracRef = useRef<{
+    v1: VialLandingFraction;
+    v2: VialLandingFraction;
+  } | null>(null);
+
+  const handleVialTargetsReady = useRef((targets: {
+    v1: VialLandingFraction;
+    v2: VialLandingFraction;
+  }) => {
+    vialTargetFracRef.current = targets;
+  }).current;
 
   const [activeHeroSlide, setActiveHeroSlide] = useState(0);
   const [heroParallax, setHeroParallax] = useState({ mx: 0, my: 0 });
@@ -297,7 +347,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
 
   return (
     <main
-      className={`${playfairHeadingFont.variable} ${interBodyFont.variable} ${interBodyFont.className} trl-home-typography min-h-screen bg-white text-trl-black font-sans overflow-x-clip`}
+      className="trl-home-typography min-h-screen bg-white text-trl-black font-sans overflow-x-clip"
       style={
         {
           "--font-anek": "var(--font-home-body)",
@@ -344,7 +394,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                   {HERO_SLIDES[activeHeroSlide].description}
                 </p>
 
-                <div className="pt-2 flex flex-wrap items-center gap-3">
+                <div className="pt-2 hidden lg:flex flex-wrap items-center gap-3">
                   <Link
                     href={HERO_SLIDES[activeHeroSlide].primaryHref}
                     className="inline-flex items-center justify-center rounded-full bg-[#1C3548]/95 hover:bg-trl-teal hover:text-trl-black border border-white/15 text-white text-xs sm:text-[13px] font-medium px-6 py-3 shadow-lg transition-all"
@@ -402,48 +452,50 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
           </div>
 
           {/* Right Visual: Studio True Science Lab Vial + Floating Glassmorphism Cards */}
-          <div className="lg:col-span-7 relative min-h-[340px] sm:min-h-[440px] lg:min-h-[480px] flex items-center justify-center">
-            {/* Stationary Studio Background Card */}
-            <div className="relative w-full max-w-[560px] aspect-[4/3] rounded-3xl overflow-hidden">
-              <Image
-                src="/assets/brand/trl-hero-studio-bg.jpg"
-                alt=""
-                aria-hidden="true"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 560px"
-                className="object-cover object-center"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_48%,_rgba(16,44,62,0.75)_100%)]"
-              />
-            </div>
-
-            {/* Sliding Vial Cutout Only (slides right toward screen edge on scroll + gentle static drift/lean) */}
-            <motion.div
-              style={{ x: vialSlideX }}
-              className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center will-change-transform"
-            >
-              <div
-                style={{
-                  transform: `translate3d(${heroParallax.mx * 10}px, ${heroParallax.my * 8}px, 0) rotate(${heroParallax.mx * 2.2}deg)`,
-                  transition: "transform 0.65s cubic-bezier(0.22, 0.8, 0.24, 1)",
-                }}
-                className="will-change-transform"
-              >
-                <div className="relative w-[175px] sm:w-[215px] lg:w-[228px] aspect-[466/940] trl-vial-drift drop-shadow-[0_24px_40px_rgba(0,0,0,0.5)]">
-                  <Image
-                    src="/assets/brand/tsl-hero-vial-cutout-v2.png"
-                    alt="True Science Lab Retatrutide 10 mg Peptide Vial"
-                    fill
-                    priority
-                    sizes="(max-width: 640px) 190px, 255px"
-                    className="object-contain"
-                  />
-                </div>
+          <div className="lg:col-span-7 relative flex flex-col items-center justify-center sm:min-h-[440px] lg:min-h-[480px]">
+            <div className="relative w-full min-h-[290px] sm:min-h-[440px] lg:min-h-[480px] flex items-center justify-center">
+              {/* Stationary Studio Background Card */}
+              <div className="relative w-full max-w-[560px] aspect-[4/3] rounded-3xl overflow-hidden">
+                <Image
+                  src="/assets/brand/studio-backdrop-teal.jpg"
+                  alt=""
+                  aria-hidden="true"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 560px"
+                  className="object-cover object-center"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_48%,_rgba(16,44,62,0.75)_100%)]"
+                />
               </div>
-            </motion.div>
+
+              {/* Sliding Vial Cutout Only (slides right toward screen edge on scroll + gentle static drift/lean) */}
+              <motion.div
+                style={{ x: vialSlideX }}
+                className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center will-change-transform"
+              >
+                <div
+                  style={{
+                    transform: `translate3d(${heroParallax.mx * 10}px, ${heroParallax.my * 8}px, 0) rotate(${heroParallax.mx * 2.2}deg)`,
+                    transition: "transform 0.65s cubic-bezier(0.22, 0.8, 0.24, 1)",
+                  }}
+                  className="will-change-transform"
+                >
+                  <div className="relative w-[165px] sm:w-[215px] lg:w-[228px] -translate-x-6 sm:translate-x-0 aspect-[408/933] trl-vial-drift drop-shadow-[0_24px_40px_rgba(0,0,0,0.5)]">
+                    <Image
+                      src="/assets/brand/tsl-hero-vial-3d.png"
+                      alt="True Science Lab Retatrutide 10 mg Peptide Vial"
+                      fill
+                      priority
+                      sizes="(max-width: 640px) 175px, 255px"
+                      className="object-contain"
+                    />
+                  </div>
+                </div>
+              </motion.div>
+            </div>
 
             {/* Floating Glass Checklist Card (Left of Vial) */}
             <div className="hidden sm:block absolute left-0 xl:left-2 top-[22%] z-20 rounded-2xl bg-white/14 backdrop-blur-md border border-white/25 px-4 py-3 text-xs text-white/95 shadow-xl space-y-1.5">
@@ -461,10 +513,10 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
               </div>
             </div>
 
-            {/* Floating Glass Batch Verification Card (Bottom-Right) */}
-            <div className="absolute right-0 sm:right-2 bottom-2 sm:bottom-4 z-20 w-[265px] sm:w-[325px] rounded-2xl bg-white/18 backdrop-blur-xl border border-white/30 p-4 sm:p-5 text-white shadow-2xl">
+            {/* Floating Glass Batch Verification Card (Tucked over bottom-right of vial on mobile & sm+) */}
+            <div className="relative sm:absolute sm:right-2 sm:bottom-4 z-20 -mt-12 self-end sm:mt-0 sm:self-auto w-[288px] sm:w-[325px] rounded-2xl bg-white/18 backdrop-blur-xl border border-white/30 p-3.5 sm:p-5 text-white shadow-2xl">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/80">
+                <span className="text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/80">
                   Lot Documentation
                 </span>
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-100 text-[10px] font-semibold">
@@ -473,11 +525,11 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                 </span>
               </div>
 
-              <div className="mt-1.5 flex items-center gap-2.5">
-                <span className="text-sm sm:text-base font-bold text-white">
+              <div className="mt-1.5 flex items-center gap-2 flex-nowrap">
+                <span className="text-[13px] sm:text-base font-bold text-white whitespace-nowrap">
                   Retatrutide 10 mg
                 </span>
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-medium text-white/90">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/15 text-[9.5px] sm:text-[10px] font-medium text-white/90 whitespace-nowrap">
                   <span className="w-1.5 h-1.5 rounded-full bg-trl-teal" />
                   Current Lot
                 </span>
@@ -504,6 +556,22 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                 <span>Lot Archived</span>
               </div>
             </div>
+
+            {/* Mobile-Only Hero CTAs placed just below the vial */}
+            <div className="flex lg:hidden flex-wrap items-center justify-center gap-3 pt-5 w-full">
+              <Link
+                href={HERO_SLIDES[activeHeroSlide].primaryHref}
+                className="inline-flex items-center justify-center rounded-full bg-[#1C3548]/95 hover:bg-trl-teal hover:text-trl-black border border-white/15 text-white text-xs font-medium px-6 py-3 shadow-lg transition-all"
+              >
+                {HERO_SLIDES[activeHeroSlide].primaryLabel}
+              </Link>
+              <Link
+                href={HERO_SLIDES[activeHeroSlide].secondaryHref}
+                className="inline-flex items-center justify-center rounded-full border border-white/40 bg-white/5 hover:bg-white/15 text-white text-xs font-medium px-6 py-3 transition-colors"
+              >
+                {HERO_SLIDES[activeHeroSlide].secondaryLabel}
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -511,24 +579,24 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
       {/* ===================================================================== */}
       {/* 2. ANALYTICAL VERIFICATION BAND (PASTEL WASH + CARDS)                 */}
       {/* ===================================================================== */}
-      <section className="trl-wash-band border-y border-trl-black/[0.05] py-16 sm:py-20">
-        <div className="max-w-[1392px] mx-auto px-4 sm:px-6 space-y-8">
+      <section className="trl-wash-band border-y border-trl-black/[0.05] py-12 sm:py-20">
+        <div className="max-w-[1392px] mx-auto px-4 sm:px-6 space-y-6 sm:space-y-8">
           {/* Top Row: Heading Left + 2 Method Cards Right */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-            <div className="lg:col-span-5 space-y-3">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-end">
+            <div className="lg:col-span-5 space-y-2.5 sm:space-y-3">
               <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
                 Analytical Standards
               </span>
-              <h2 className="font-display text-3xl sm:text-5xl lg:text-[54px] font-normal tracking-[-0.03em] leading-[1.05] text-trl-black">
+              <h2 className="font-display text-[28px] sm:text-5xl lg:text-[54px] font-normal tracking-[-0.03em] leading-[1.06] text-trl-black">
                 Third-party confirmed.
               </h2>
-              <p className="text-sm sm:text-base text-trl-muted leading-relaxed">
+              <p className="text-[13.5px] sm:text-base text-trl-muted leading-relaxed">
                 Independent assay testing for purity and molecular mass, with downloadable reports
                 linked directly to every vial lot.
               </p>
             </div>
 
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4">
               {[
                 {
                   icon: Microscope,
@@ -545,21 +613,31 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
               ].map((method) => {
                 const Icon = method.icon;
                 return (
-                  <div key={method.title} className="trl-card rounded-[24px] p-6 space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="w-10 h-10 rounded-2xl bg-trl-tealSoft flex items-center justify-center text-trl-tealDark">
-                        <Icon className="w-5 h-5" />
+                  <div
+                    key={method.title}
+                    className="trl-card rounded-2xl sm:rounded-[24px] p-3.5 sm:p-6 flex sm:block items-start gap-3 sm:space-y-3"
+                  >
+                    <div className="flex items-center justify-between gap-2 shrink-0">
+                      <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-trl-tealSoft flex items-center justify-center text-trl-tealDark shrink-0">
+                        <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                       </span>
-                      <span className="font-ui text-[11.5px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-trl-muted">
+                      <span className="hidden sm:inline-block font-ui text-[11.5px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-trl-muted whitespace-nowrap">
                         {method.tag}
                       </span>
                     </div>
-                    <h3 className="font-display text-lg sm:text-xl font-semibold text-trl-black">
-                      {method.title}
-                    </h3>
-                    <p className="text-sm text-trl-muted leading-relaxed">
-                      {method.desc}
-                    </p>
+                    <div className="min-w-0 flex-1 space-y-1 sm:space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="font-display text-[15px] sm:text-xl font-semibold text-trl-black leading-snug">
+                          {method.title}
+                        </h3>
+                        <span className="sm:hidden font-ui text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-trl-muted whitespace-nowrap shrink-0">
+                          {method.tag}
+                        </span>
+                      </div>
+                      <p className="text-xs sm:text-sm text-trl-muted leading-relaxed">
+                        {method.desc}
+                      </p>
+                    </div>
                   </div>
                 );
               })}
@@ -567,41 +645,44 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
           </div>
 
           {/* Bottom Row: Release Checks Matrix + COA Portal Card */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-            <div className="lg:col-span-8 trl-card rounded-[24px] p-6 sm:p-7">
-              <div className="flex items-center justify-between gap-2 pb-4 border-b border-trl-black/[0.07]">
-                <h3 className="font-display text-lg font-semibold text-trl-black">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-stretch">
+            <div className="lg:col-span-8 trl-card rounded-2xl sm:rounded-[24px] p-4 sm:p-7 flex flex-col justify-between">
+              <div className="flex items-center justify-between gap-2 pb-2.5 sm:pb-4 border-b border-trl-black/[0.07]">
+                <h3 className="font-display text-[15px] sm:text-lg font-semibold text-trl-black">
                   Batch Release Panel
                 </h3>
-                <span className="font-ui text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
+                <span className="font-ui text-[10px] sm:text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 sm:py-1 rounded-full whitespace-nowrap shrink-0">
                   Verified Standard
                 </span>
               </div>
-              <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-px bg-trl-black/[0.07] rounded-2xl overflow-hidden border border-trl-black/[0.07]">
+              <div className="mt-3 sm:mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-px sm:bg-trl-black/[0.07] sm:rounded-2xl sm:overflow-hidden sm:border sm:border-trl-black/[0.07]">
                 {RELEASE_CHECKS.map((item) => (
-                  <div key={item.name} className="bg-white p-4 space-y-1">
-                    <span className="block text-[13px] font-semibold text-trl-black">{item.name}</span>
-                    <span className="block text-xs text-trl-muted">{item.standard}</span>
+                  <div
+                    key={item.name}
+                    className="bg-[#F6F8FC] sm:bg-white rounded-xl sm:rounded-none p-2.5 sm:p-4 space-y-0.5 sm:space-y-1 border border-trl-black/[0.04] sm:border-0"
+                  >
+                    <span className="block text-[11.5px] sm:text-[13px] font-semibold text-trl-black leading-snug">{item.name}</span>
+                    <span className="block text-[10.5px] sm:text-xs text-trl-muted leading-snug">{item.standard}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="lg:col-span-4 trl-card rounded-[24px] p-6 sm:p-7 flex flex-col justify-between">
-              <div className="space-y-2">
-                <span className="font-ui text-xs font-semibold uppercase tracking-[0.12em] text-emerald-700">
+            <div className="lg:col-span-4 trl-card rounded-2xl sm:rounded-[24px] p-4 sm:p-7 flex flex-col justify-between">
+              <div className="space-y-1.5 sm:space-y-2">
+                <span className="font-ui text-[10.5px] sm:text-xs font-semibold uppercase tracking-[0.12em] text-emerald-700">
                   Batch Records
                 </span>
-                <h3 className="font-display text-2xl font-semibold text-trl-black leading-tight">
+                <h3 className="font-display text-lg sm:text-2xl font-semibold text-trl-black leading-tight">
                   Find your lot report in seconds.
                 </h3>
-                <p className="text-sm text-trl-muted leading-relaxed">
+                <p className="text-xs sm:text-sm text-trl-muted leading-relaxed">
                   Search published lab certificates by peptide name or printed vial lot number.
                 </p>
               </div>
               <Link
                 href="/certificates"
-                className="trl-pill mt-6 w-full inline-flex items-center justify-center gap-2 rounded-full bg-trl-black hover:bg-trl-navy text-white px-5 py-3 text-xs sm:text-sm font-semibold"
+                className="trl-pill mt-4 sm:mt-6 w-full inline-flex items-center justify-center gap-2 rounded-full bg-trl-black hover:bg-trl-navy text-white px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold"
               >
                 <span>Search COA Records</span>
                 <ArrowRight className="w-4 h-4" />
@@ -615,13 +696,13 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
       {/* 3. FEATURED COMPOUNDS (LIVE DATA, ROOMY 4-COLUMN GRID)                */}
       {/* ===================================================================== */}
       {displayProducts.length > 0 && (
-        <section className="max-w-[1392px] mx-auto px-4 sm:px-6 py-16 sm:py-20">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <section className="max-w-[1392px] mx-auto px-4 sm:px-6 py-12 sm:py-20">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
             <div className="space-y-2">
               <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
                 Top Formulations
               </span>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] text-trl-black">
+              <h2 className="font-display text-[28px] sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] text-trl-black">
                 Popular peptides
               </h2>
             </div>
@@ -634,7 +715,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {displayProducts.map((product, idx) => (
               <ShopProductCard key={product.id} product={product} index={idx} />
             ))}
@@ -647,24 +728,24 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
       {/* ===================================================================== */}
       <section
         ref={fulfillmentRef}
-        className="relative bg-[#F6F8FC] border-y border-trl-black/[0.05] lg:h-[220vh]"
+        className="relative bg-[#F6F8FC] border-y border-trl-black/[0.05] lg:h-[135vh]"
       >
-        <div className="lg:sticky lg:top-24 lg:min-h-[calc(100vh-6rem)] flex items-center py-16 sm:py-20">
+        <div className="lg:sticky lg:top-24 lg:min-h-[calc(100vh-6rem)] flex items-center py-12 sm:py-20">
           <div className="w-full max-w-[1392px] mx-auto px-4 sm:px-6">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-6 space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+              <div className="lg:col-span-6 space-y-5 sm:space-y-6">
                 <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
                   Storage &amp; Dispatch
                 </span>
-                <h2 className="font-display text-3xl sm:text-5xl lg:text-[54px] font-normal tracking-[-0.03em] leading-[1.05] text-trl-black">
+                <h2 className="font-display text-[28px] sm:text-5xl lg:text-[54px] font-normal tracking-[-0.03em] leading-[1.05] text-trl-black">
                   Sealed from synthesis to lab bench.
                 </h2>
-                <p className="text-sm sm:text-base text-trl-muted leading-relaxed max-w-lg">
+                <p className="text-[13.5px] sm:text-base text-trl-muted leading-relaxed max-w-lg">
                   Lyophilized vials remain in climate-controlled US storage and ship inside
                   cushioned, discreet insulated packaging.
                 </p>
 
-                <div className="grid grid-cols-3 gap-4 pt-2">
+                <div className="grid grid-cols-1 min-[380px]:grid-cols-3 gap-2.5 sm:gap-4 pt-1 sm:pt-2">
                   {[
                     { icon: Snowflake, label: "Cold stored" },
                     { icon: PackageCheck, label: "Cushion packed" },
@@ -672,7 +753,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                   ].map((item) => {
                     const Icon = item.icon;
                     return (
-                      <div key={item.label} className="flex items-center gap-2 text-[13px] font-semibold text-trl-black">
+                      <div key={item.label} className="flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-trl-black">
                         <Icon className="w-4 h-4 text-trl-tealDark shrink-0" />
                         <span>{item.label}</span>
                       </div>
@@ -681,7 +762,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                 </div>
               </div>
 
-              <div className="lg:col-span-6 trl-card rounded-[28px] p-6 sm:p-8 space-y-5">
+              <div className="lg:col-span-6 trl-card rounded-2xl sm:rounded-[28px] p-5 sm:p-8 space-y-4 sm:space-y-5">
                 <div className="flex items-center justify-between gap-2 pb-3 border-b border-trl-black/[0.06]">
                   <span className="font-ui text-[10.5px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
                     Step 0{activeFulfillmentStep + 1} / 04 ·{" "}
@@ -702,7 +783,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                       <div key={step.label} className="relative space-y-2.5">
                         <div className="flex items-center gap-2">
                           <span
-                            className={`font-ui w-8 h-8 rounded-full text-xs font-semibold inline-flex items-center justify-center shrink-0 transition-all duration-300 ${
+                            className={`font-ui w-8 h-8 rounded-full text-xs font-semibold inline-flex items-center justify-center shrink-0 transition-all duration-150 ${
                               isCurrent
                                 ? "bg-trl-tealDark text-white ring-4 ring-trl-teal/35 scale-110 shadow-sm"
                                 : isReached
@@ -723,14 +804,14 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                         </div>
                         <div>
                           <span
-                            className={`block text-sm font-semibold transition-colors duration-300 ${
+                            className={`block text-sm font-semibold transition-colors duration-150 ${
                               isReached ? "text-trl-black" : "text-trl-black/45"
                             }`}
                           >
                             {step.label}
                           </span>
                           <span
-                            className={`block text-[13px] transition-colors duration-300 ${
+                            className={`block text-[13px] transition-colors duration-150 ${
                               isReached ? "text-trl-muted" : "text-trl-muted/55"
                             }`}
                           >
@@ -750,19 +831,19 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
       {/* ===================================================================== */}
       {/* 5. RESEARCH CATEGORIES                                                */}
       {/* ===================================================================== */}
-      <section className="max-w-[1392px] mx-auto px-4 sm:px-6 py-16 sm:py-20">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <section className="max-w-[1392px] mx-auto px-4 sm:px-6 py-12 sm:py-20">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
           <div className="space-y-2">
             <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
               Compound Classes
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] text-trl-black">
+            <h2 className="font-display text-[28px] sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] text-trl-black">
               Shop by pathway
             </h2>
           </div>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3.5 sm:gap-4 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 lg:grid lg:grid-cols-6 lg:overflow-visible [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {displayCategories.map((cat, idx) => {
             const tile = CATEGORY_TILE_STYLES[idx % CATEGORY_TILE_STYLES.length];
             const pathwayImage = getPathwayImage(cat.name, idx);
@@ -770,7 +851,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
               <Link
                 key={cat.id}
                 href={`/shop?category=${encodeURIComponent(cat.slug)}`}
-                className="group trl-card rounded-[24px] p-3 hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between"
+                className="group shrink-0 w-[168px] sm:w-[200px] lg:w-auto snap-start trl-card rounded-[24px] p-3 hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between"
               >
                 <div
                   className={`relative aspect-square rounded-[18px] overflow-hidden p-3 flex flex-col justify-between border border-trl-black/[0.05] ${tile.bg}`}
@@ -814,44 +895,178 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
       {/* ===================================================================== */}
       {/* 6. DARK MIDNIGHT NAVY FEATURE BANNER (TSL CALCULATOR TOOL)            */}
       {/* ===================================================================== */}
-      <section className="max-w-[1392px] mx-auto px-4 sm:px-6 py-4">
-        <div className="trl-night-surface rounded-[32px] sm:rounded-[36px] p-8 sm:p-12 lg:p-14 text-white grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-[0_24px_60px_-24px_rgba(10,25,48,0.45)]">
-          <div className="lg:col-span-8 space-y-4">
+      <section className="relative z-20 max-w-[1392px] mx-auto px-4 sm:px-6 py-4">
+        <div className="trl-night-surface relative overflow-hidden rounded-3xl sm:rounded-[36px] p-5 sm:p-12 lg:p-14 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8 shadow-[0_24px_60px_-24px_rgba(10,25,48,0.45)]">
+          <div className="space-y-4 sm:space-y-5 max-w-2xl">
             <span className="font-ui inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-trl-teal text-[11px] font-semibold">
               <Calculator className="w-3.5 h-3.5" />
               Lab Calculator
             </span>
-              <h2 className="font-display text-3xl sm:text-5xl lg:text-[54px] font-normal tracking-[-0.03em] leading-[1.05]">
-                Dilution math, made effortless.
-              </h2>
-              <p className="text-[15px] sm:text-base text-white/70 max-w-xl leading-[1.6]">
+            <h2 className="font-display text-[28px] sm:text-5xl lg:text-[54px] font-normal tracking-[-0.03em] leading-[1.05]">
+              Dilution math, made effortless.
+            </h2>
+            <p className="text-[13.5px] sm:text-base text-white/70 max-w-xl leading-[1.6]">
               Run quick reconstitution ratios, concentration targets, and volumetric unit visuals
               right inside our interactive peptide tool.
             </p>
+            <div className="pt-1">
+              <Link
+                href="/peptide-calculator"
+                className="trl-pill inline-flex items-center gap-2 rounded-full bg-white hover:bg-trl-tealSoft text-trl-navy px-7 py-3.5 text-sm font-semibold shadow-sm"
+              >
+                <span>Launch Tool</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
-          <div className="lg:col-span-4 flex lg:justify-end">
-            <Link
-              href="/peptide-calculator"
-              className="trl-pill inline-flex items-center gap-2 rounded-full bg-white hover:bg-trl-tealSoft text-trl-navy px-7 py-3.5 text-sm font-semibold shadow-sm"
-            >
-              <span>Launch Tool</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+          <div className="shrink-0 flex items-center justify-center sm:pr-6">
+            <div className="flex items-end gap-4">
+              {/* Layout-only placeholders — the real, continuously-traveling 3D vial
+                  (VialJourney3D.tsx) is drawn on a fixed overlay above this card; these
+                  exist only so that overlay can measure where to start the flight from. */}
+              <div
+                ref={banner1Ref}
+                aria-hidden="true"
+                className="h-28 sm:h-36 lg:h-40 w-16 sm:w-20"
+              />
+              <div
+                ref={banner2Ref}
+                aria-hidden="true"
+                className="h-28 sm:h-36 lg:h-40 w-16 sm:w-20"
+              />
+            </div>
           </div>
         </div>
       </section>
+
+      {/* 6.5 SCROLL-DRIVEN TSL VIAL BOX SHOWCASE (OPEN SECTION ABOVE BLOG) */}
+      <section
+        ref={boxSectionRef}
+        className="relative bg-white pt-20 pb-10 sm:pt-24 sm:pb-14 lg:py-0 lg:h-[210vh] border-t border-trl-black/[0.05]"
+      >
+        <div className="lg:sticky lg:top-24 lg:min-h-[calc(100vh-6rem)] flex items-center">
+          <div className="w-full max-w-[1392px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-14 items-center">
+            {/* LEFT SIDE on desktop / BELOW BOX on mobile: Open Editorial Copy & Verified COA Highlights */}
+            <div className="order-2 lg:order-1 lg:col-span-6 space-y-5 sm:space-y-6">
+              <div className="space-y-2.5 sm:space-y-3">
+                <span className="font-ui inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-trl-tealDark">
+                  <span className="w-1.5 h-1.5 rounded-full bg-trl-teal" />
+                  Verified COA · Dual-Vial Kit
+                </span>
+                <h2 className="font-display text-[28px] sm:text-5xl lg:text-[52px] font-normal tracking-[-0.03em] leading-[1.05] text-trl-black">
+                  Precision-packed, batch-verified.
+                </h2>
+                <p className="text-[13.5px] sm:text-base text-trl-muted leading-[1.6] max-w-lg">
+                  Every True Science Lab dual-vial kit seats each compound in a custom molded tray,
+                  vacuum-sealed and paired with a lot-matched Certificate of Analysis.
+                </p>
+              </div>
+
+              {/* 3 Scroll-Synced Verification Steps */}
+              <div className="space-y-3 pt-1">
+                {[
+                  {
+                    num: "01",
+                    title: "Verified COA",
+                    detail: "Independent RP-HPLC purity (≥99%) & ESI-MS mass report per lot.",
+                  },
+                  {
+                    num: "02",
+                    title: "Automated Tray Seating",
+                    detail: "BPC-157 & GLOW 10 mg vials seated with tamper-evident crimp seals.",
+                  },
+                  {
+                    num: "03",
+                    title: "Sealed & Ready for Dispatch",
+                    detail: "Forest-teal protective sleeve closes over the tray for cold-chain transit.",
+                  },
+                ].map((item, idx) => {
+                  const isActive = idx === activeBoxStage;
+                  const isDone = idx <= activeBoxStage;
+                  return (
+                    <div
+                      key={item.num}
+                      className={`pl-4 border-l-2 transition-all duration-300 ${
+                        isActive
+                          ? "border-trl-tealDark opacity-100"
+                          : isDone
+                          ? "border-trl-navy/40 opacity-85"
+                          : "border-trl-black/10 opacity-55"
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <span className="font-ui text-[11px] font-bold text-trl-tealDark tabular-nums">
+                          {item.num}
+                        </span>
+                        <span className="text-sm font-semibold text-trl-black">{item.title}</span>
+                      </div>
+                      <p className="text-xs sm:text-[13.5px] text-trl-muted leading-relaxed mt-0.5">
+                        {item.detail}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <Link
+                  href="/certificates"
+                  className="trl-pill inline-flex items-center gap-2 rounded-full bg-trl-black hover:bg-trl-navy text-white px-6 py-3 text-xs sm:text-[13px] font-semibold shadow-sm"
+                >
+                  <ShieldCheck className="w-4 h-4 text-trl-teal" />
+                  <span>Verify Batch COA</span>
+                </Link>
+                <Link
+                  href="/shop"
+                  className="trl-pill inline-flex items-center gap-2 rounded-full border border-trl-black/12 bg-white hover:bg-trl-tealSoft/60 text-trl-black px-6 py-3 text-xs sm:text-[13px] font-semibold"
+                >
+                  <span>Explore Compounds</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+
+            {/* RIGHT SIDE on desktop / FIRST BELOW BANNER on mobile: 3D TSL Dual-Vial Box */}
+            <div ref={boxVisualRef} className="order-1 lg:order-2 lg:col-span-6 relative flex items-center justify-center">
+              <VialBox3DShowcase
+                progress={boxProgress}
+                onVialTargetsReady={handleVialTargetsReady}
+              />
+
+              {/* Scroll-Completed Verification Badge */}
+              <motion.div
+                style={{ opacity: badgeRevealOpacity, y: badgeRevealY }}
+                className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 z-30 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-trl-black/85 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-white shadow-lg whitespace-nowrap"
+              >
+                <ShieldCheck className="w-3.5 h-3.5 text-trl-teal shrink-0" />
+                <span>COA Verified · 2 × 10 mg Sealed</span>
+              </motion.div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* The one continuous 3D vial journey: same two mesh objects, created once, visible
+          from the calculator banner through landing in the box. */}
+      <VialJourney3D
+        progress={boxProgress}
+        banner1Ref={banner1Ref}
+        banner2Ref={banner2Ref}
+        boxVisualRef={boxVisualRef}
+        vialTargetFracRef={vialTargetFracRef}
+      />
 
       {/* ===================================================================== */}
       {/* 7. RESEARCH JOURNAL                                                   */}
       {/* ===================================================================== */}
       {displayPosts.length > 0 && (
-        <section className="max-w-[1392px] mx-auto px-4 sm:px-6 py-16 sm:py-20">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <section className="max-w-[1392px] mx-auto px-4 sm:px-6 py-12 sm:py-20">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
             <div className="space-y-2">
               <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
                 Technical Notes
               </span>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] text-trl-black">
+              <h2 className="font-display text-[28px] sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] text-trl-black">
                 Research briefs &amp; insights
               </h2>
             </div>
@@ -864,38 +1079,38 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-3.5 pb-2 -mx-4 px-4 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {displayPosts.map((post) => (
               <Link
                 key={post.id}
                 href={`/blog/${post.slug}`}
-                className="group trl-card rounded-[24px] overflow-hidden flex flex-col hover:-translate-y-0.5 transition-all duration-300"
+                className="group shrink-0 w-[272px] sm:w-[310px] md:w-auto snap-start trl-card rounded-2xl sm:rounded-[24px] overflow-hidden flex flex-col hover:-translate-y-0.5 transition-all duration-300"
               >
-                <div className="relative aspect-[16/10] bg-slate-100 overflow-hidden">
+                <div className="relative aspect-[16/9] md:aspect-[16/10] bg-slate-100 overflow-hidden">
                   <Image
-                    src={post.image || "/assets/blogs/trl-blog-hplc.jpg"}
+                    src={post.image || "/assets/blogs/hplc-autosampler-carousel.jpg"}
                     alt={post.title}
                     fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
+                    sizes="(max-width: 768px) 272px, 33vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
-                <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between space-y-3">
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2 text-xs text-trl-muted">
+                <div className="p-4 sm:p-6 flex flex-col flex-1 justify-between space-y-2.5 sm:space-y-3">
+                  <div className="space-y-1.5 sm:space-y-2">
+                    <div className="flex items-center gap-2 text-[11px] sm:text-xs text-trl-muted">
                       <span className="font-ui font-semibold text-trl-tealDark">{post.tag}</span>
                       {post.readTime && <span>· {post.readTime}</span>}
                     </div>
-                    <h3 className="font-display text-lg font-semibold text-trl-black leading-snug line-clamp-2 group-hover:text-trl-tealDark transition-colors">
+                    <h3 className="font-display text-base sm:text-lg font-semibold text-trl-black leading-snug line-clamp-2 group-hover:text-trl-tealDark transition-colors">
                       {post.title}
                     </h3>
                     {post.excerpt && (
-                      <p className="text-sm text-trl-muted leading-relaxed line-clamp-2">
+                      <p className="text-[13px] sm:text-sm text-trl-muted leading-relaxed line-clamp-2">
                         {post.excerpt}
                       </p>
                     )}
                   </div>
-                  <span className="font-ui inline-flex items-center gap-1.5 text-xs font-semibold text-trl-black pt-1">
+                  <span className="font-ui inline-flex items-center gap-1.5 text-xs font-semibold text-trl-black pt-0.5 sm:pt-1">
                     Read brief
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
@@ -907,16 +1122,114 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
       )}
 
       {/* ===================================================================== */}
+      {/* 7.5 MILITARY & FIRST RESPONDER DISCOUNT (TRL THEME)                   */}
+      {/* ===================================================================== */}
+      <section className="max-w-[1392px] mx-auto px-4 sm:px-6 pb-12 sm:pb-20">
+        <div className="trl-wash-band rounded-3xl sm:rounded-[32px] p-5 sm:p-10 lg:p-12 border border-trl-black/[0.06] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+          {/* Left Copy & CTA */}
+          <div className="lg:col-span-7 space-y-4 sm:space-y-5">
+            <span className="font-ui inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-trl-black/10 text-trl-tealDark text-xs font-semibold shadow-2xs">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
+              Service Appreciation Program
+            </span>
+
+            <h2 className="font-display text-[28px] sm:text-4xl lg:text-[46px] font-normal tracking-[-0.03em] leading-[1.06] text-trl-black">
+              20% off for military &amp; first responders.
+            </h2>
+
+            <p className="text-[13.5px] sm:text-base text-trl-muted leading-relaxed max-w-xl">
+              We extend an exclusive 20% research discount to active-duty service members,
+              veterans, reservists, law enforcement officers, firefighters, and EMTs. Submit quick
+              ID verification and receive your single-use code by email.
+            </p>
+
+            <div className="flex flex-wrap gap-2 pt-1">
+              {[
+                "Active Duty & Veterans",
+                "Law Enforcement & Fire",
+                "EMS & First Responders",
+              ].map((group) => (
+                <span
+                  key={group}
+                  className="font-ui inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-trl-black/[0.08] text-xs font-medium text-trl-black"
+                >
+                  <Check className="w-3 h-3 text-emerald-700 stroke-[2.5]" />
+                  {group}
+                </span>
+              ))}
+            </div>
+
+            <div className="pt-2 flex flex-wrap items-center gap-3">
+              <Link
+                href="/military-discount"
+                className="trl-pill inline-flex items-center gap-2 rounded-full bg-trl-black hover:bg-trl-navy text-white px-7 py-3.5 text-sm font-semibold shadow-sm"
+              >
+                <span>Verify &amp; Claim 20% Off</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/military-discount"
+                className="text-sm font-semibold text-trl-tealDark hover:underline underline-offset-4 px-2"
+              >
+                How verification works &rarr;
+              </Link>
+            </div>
+          </div>
+
+          {/* Right Framed Military Photo + Midnight-Navy Glass Overlay Bar */}
+          <div className="lg:col-span-5">
+            <div className="trl-card rounded-[28px] p-2.5 sm:p-3 bg-white">
+              <div className="relative aspect-[4/3] w-full rounded-[20px] overflow-hidden bg-trl-navy">
+                <Image
+                  src="/assets/brand/service-appreciation-hero.jpg"
+                  alt="US Military & First Responder Service Appreciation"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover object-center"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#0A1930]/85 via-[#0A1930]/15 to-transparent"
+                />
+                <div className="absolute top-3 left-3 right-3 sm:top-3.5 sm:left-3.5 sm:right-3.5 flex items-center justify-between gap-2">
+                  <span className="font-ui px-2.5 py-1 sm:px-3 rounded-full bg-trl-navy/85 backdrop-blur-md border border-white/15 text-trl-teal text-[10px] sm:text-[11px] font-semibold whitespace-nowrap">
+                    Verified Service Pass
+                  </span>
+                  <span className="font-ui px-2.5 py-1 sm:px-3 rounded-full bg-white/90 text-trl-black text-[10px] sm:text-[11px] font-semibold shadow-2xs whitespace-nowrap">
+                    24h Review
+                  </span>
+                </div>
+
+                <div className="absolute bottom-3 left-3 right-3 sm:bottom-3.5 sm:left-3.5 sm:right-3.5 rounded-xl sm:rounded-2xl bg-[#0A1930]/80 backdrop-blur-md border border-white/15 px-3 py-2.5 sm:px-4 sm:py-3 text-white flex items-center justify-between gap-2 sm:gap-3">
+                  <div>
+                    <div className="font-display text-xl sm:text-3xl font-normal tracking-[-0.02em] leading-none">
+                      20% Off
+                    </div>
+                    <span className="block text-[10px] sm:text-[11px] text-white/75 mt-1">
+                      Photo ID upload · Emailed code
+                    </span>
+                  </div>
+                  <span className="font-ui shrink-0 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-trl-teal text-trl-navy text-[10px] sm:text-[11px] font-semibold whitespace-nowrap">
+                    Active &amp; Veterans
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================== */}
       {/* 8. QUESTIONS — CLEAN 2-COLUMN HAIRLINE ACCORDION                      */}
       {/* ===================================================================== */}
-      <section className="max-w-[1392px] mx-auto px-4 sm:px-6 py-12 sm:py-16 border-t border-trl-black/[0.06]">
-        <div className="flex items-end justify-between gap-4 mb-8">
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] text-trl-black">
+      <section className="max-w-[1392px] mx-auto px-4 sm:px-6 py-10 sm:py-16 border-t border-trl-black/[0.06]">
+        <div className="flex items-end justify-between gap-4 mb-6 sm:mb-8">
+          <h2 className="font-display text-[28px] sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] text-trl-black">
             Common questions
           </h2>
           <Link
             href="/faq"
-            className="text-sm font-semibold text-trl-tealDark hover:underline underline-offset-4"
+            className="text-xs sm:text-sm font-semibold text-trl-tealDark hover:underline underline-offset-4 whitespace-nowrap"
           >
             Full FAQ &rarr;
           </Link>
@@ -931,17 +1244,17 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                   type="button"
                   onClick={() => setOpenFaq(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="w-full py-6 flex items-start justify-between gap-4 text-left cursor-pointer group"
+                  className="w-full py-4 sm:py-6 flex items-start justify-between gap-4 text-left cursor-pointer group"
                 >
-                  <span className="font-sans text-base sm:text-[18px] font-semibold leading-snug text-trl-black group-hover:text-trl-tealDark transition-colors">
+                  <span className="font-sans text-[15px] sm:text-[18px] font-semibold leading-snug text-trl-black group-hover:text-trl-tealDark transition-colors">
                     {faq.question}
                   </span>
-                  <span className="shrink-0 mt-1 text-trl-muted group-hover:text-trl-black">
-                    {isOpen ? <Minus className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
+                  <span className="shrink-0 mt-0.5 sm:mt-1 text-trl-muted group-hover:text-trl-black">
+                    {isOpen ? <Minus className="w-4 h-4 sm:w-5 sm:h-5" /> : <Plus className="w-4 h-4 sm:w-5 sm:h-5" />}
                   </span>
                 </button>
                 {isOpen && (
-                  <p className="pb-6 pr-8 text-[15px] sm:text-base text-trl-muted leading-relaxed">
+                  <p className="pb-5 sm:pb-6 pr-4 sm:pr-8 text-[13.5px] sm:text-base text-trl-muted leading-relaxed">
                     {faq.answer}
                   </p>
                 )}
@@ -956,32 +1269,32 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
       {/* ===================================================================== */}
       <section
         id="contact"
-        className="max-w-[1392px] mx-auto px-4 sm:px-6 py-12 sm:py-16 border-t border-trl-black/[0.06] scroll-mt-24"
+        className="max-w-[1392px] mx-auto px-4 sm:px-6 py-10 sm:py-16 border-t border-trl-black/[0.06] scroll-mt-24"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-stretch">
           {/* Left: Heading + Direct Support Card */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-6">
-            <div className="space-y-3">
+          <div className="lg:col-span-5 flex flex-col justify-between gap-5 sm:gap-6">
+            <div className="space-y-2.5 sm:space-y-3">
               <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
                 Direct Support
               </span>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] leading-[1.06] text-trl-black">
+              <h2 className="font-display text-[28px] sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] leading-[1.06] text-trl-black">
                 Connect with our lab desk.
               </h2>
-              <p className="text-sm sm:text-base text-trl-muted leading-relaxed max-w-md">
+              <p className="text-[13.5px] sm:text-base text-trl-muted leading-relaxed max-w-md">
                 Need a batch certificate, shipping update, or bulk lab quote? Message us and our
                 team will respond promptly.
               </p>
             </div>
 
-            <div className="trl-night-surface rounded-[24px] p-6 text-white space-y-5 shadow-[0_18px_40px_-22px_rgba(10,25,48,0.45)]">
+            <div className="trl-night-surface rounded-2xl sm:rounded-[24px] p-5 sm:p-6 text-white space-y-4 sm:space-y-5 shadow-[0_18px_40px_-22px_rgba(10,25,48,0.45)]">
               <div className="space-y-1">
                 <span className="font-ui block text-[10.5px] font-semibold uppercase tracking-[0.12em] text-trl-teal">
                   Support Email
                 </span>
                 <a
                   href="mailto:orders@truesciencelab.com"
-                  className="inline-flex items-center gap-2 font-display text-lg font-semibold text-white hover:text-trl-teal transition-colors"
+                  className="inline-flex items-center gap-2 font-display text-base sm:text-lg font-semibold text-white hover:text-trl-teal transition-colors break-all"
                 >
                   <Mail className="w-4 h-4 text-trl-teal shrink-0" />
                   <span>orders@truesciencelab.com</span>
@@ -1008,7 +1321,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
           </div>
 
           {/* Right: Crisp White Contact Form Card */}
-          <div className="lg:col-span-7 trl-card rounded-[28px] p-6 sm:p-8 flex flex-col justify-center">
+          <div className="lg:col-span-7 trl-card rounded-3xl sm:rounded-[28px] p-5 sm:p-8 flex flex-col justify-center">
             {contactState === "success" ? (
               <div className="py-10 text-center space-y-3">
                 <span className="mx-auto w-12 h-12 rounded-full bg-trl-tealSoft text-emerald-700 inline-flex items-center justify-center">
@@ -1131,8 +1444,8 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
       {/* ===================================================================== */}
       {/* 9. LAB NOTICES EMAIL CAPTURE (HORIZONTAL PASTEL WASH CARD)            */}
       {/* ===================================================================== */}
-      <section className="max-w-[1392px] mx-auto px-4 sm:px-6 pb-16 sm:pb-20 pt-4">
-        <div className="trl-wash-x rounded-[28px] p-7 sm:p-10 lg:p-12 border border-trl-black/[0.05] grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <section className="max-w-[1392px] mx-auto px-4 sm:px-6 pb-20 pt-4">
+        <div className="trl-wash-x rounded-3xl sm:rounded-[28px] p-5 sm:p-10 lg:p-12 border border-trl-black/[0.05] grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center">
           <div className="lg:col-span-6 space-y-2">
             <h2 className="font-display text-2xl sm:text-3xl lg:text-[34px] font-normal tracking-[-0.03em] text-trl-black">
               Batch updates from True Science Lab

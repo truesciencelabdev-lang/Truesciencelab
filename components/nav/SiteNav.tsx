@@ -150,13 +150,13 @@ export default function SiteNav({
       </div>
 
       {/* 2. Floating Frosted-Glass Pill Header */}
-      <div className="sticky top-2.5 sm:top-3.5 z-50 w-full px-3 sm:px-6 pointer-events-none">
-        <header className="pointer-events-auto max-w-[1392px] mx-auto rounded-full trl-glass-nav px-4 sm:px-6 h-[64px] sm:h-[70px] flex items-center justify-between gap-3">
+      <div className="sticky top-2.5 sm:top-3.5 z-50 w-full px-2.5 sm:px-6 pointer-events-none">
+        <header className="pointer-events-auto max-w-[1392px] mx-auto rounded-full trl-glass-nav px-3 sm:px-6 h-[58px] sm:h-[70px] flex items-center justify-between gap-1.5 sm:gap-3">
           {/* Left: Brand Logo */}
           <Link
             href="/"
             onClick={() => setMobileMenuOpen(false)}
-            className="shrink-0 pl-1"
+            className="shrink-0 pl-0 sm:pl-1"
             aria-label="True Science Lab — Home"
           >
             <TSLLogo variant="dark" />
@@ -189,7 +189,7 @@ export default function SiteNav({
           </nav>
 
           {/* Right: Utility Pill Actions */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => {
@@ -198,7 +198,7 @@ export default function SiteNav({
               }}
               aria-label="Search compounds"
               title="Search catalog (Ctrl+K)"
-              className="w-9 h-9 rounded-full flex items-center justify-center text-slate-700 hover:text-trl-black hover:bg-slate-100 transition-colors cursor-pointer"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-slate-700 hover:text-trl-black hover:bg-slate-100 transition-colors cursor-pointer"
             >
               <Search className="w-4 h-4" />
             </button>
@@ -207,7 +207,7 @@ export default function SiteNav({
               href={status === "authenticated" ? "/account" : "/login"}
               onClick={() => setMobileMenuOpen(false)}
               aria-label={status === "authenticated" ? "Account" : "Sign in"}
-              className="inline-flex items-center gap-1.5 h-9 px-3 sm:px-3.5 rounded-full border border-trl-black/10 bg-slate-50 hover:bg-trl-tealSoft text-trl-black text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 h-8 px-2 sm:h-9 sm:px-3.5 rounded-full border border-trl-black/10 bg-slate-50 hover:bg-trl-tealSoft text-trl-black text-xs font-semibold transition-colors"
             >
               <User className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">
@@ -215,14 +215,14 @@ export default function SiteNav({
               </span>
             </Link>
 
-            <CartTriggerButton className="relative h-9 px-3 rounded-full bg-trl-black hover:bg-trl-tealDark !text-white inline-flex items-center justify-center transition-colors cursor-pointer" />
+            <CartTriggerButton className="relative h-8 px-2.5 sm:h-9 sm:px-3 rounded-full bg-trl-black hover:bg-trl-tealDark !text-white inline-flex items-center justify-center transition-colors cursor-pointer" />
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle navigation menu"
-              className="lg:hidden w-9 h-9 rounded-full flex items-center justify-center text-slate-700 hover:text-trl-black hover:bg-slate-100 transition-colors"
+              className="lg:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-slate-700 hover:text-trl-black hover:bg-slate-100 transition-colors"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -231,7 +231,7 @@ export default function SiteNav({
 
         {/* Mobile Floating Dropdown Drawer */}
         {mobileMenuOpen && (
-          <div className="pointer-events-auto lg:hidden max-w-6xl mx-auto mt-2 rounded-2xl border border-trl-black/10 bg-white/98 backdrop-blur-md shadow-xl p-3 space-y-1">
+          <div className="pointer-events-auto lg:hidden max-w-6xl mx-auto mt-2 rounded-2xl border border-trl-black/10 bg-white/[0.97] backdrop-blur-xl shadow-2xl p-3 space-y-1">
             {NAV_LINKS.map((item) => {
               const active =
                 pathname === item.href || (item.href !== "/" && pathname?.startsWith(item.href));
@@ -240,10 +240,10 @@ export default function SiteNav({
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center justify-between py-2.5 px-3.5 text-xs font-semibold rounded-xl transition-colors ${
+                  className={`flex items-center justify-between py-3 px-4 text-sm font-semibold rounded-xl transition-colors ${
                     active
                       ? "text-trl-tealDark bg-trl-tealSoft"
-                      : "text-slate-700 hover:text-trl-black hover:bg-slate-100"
+                      : "text-trl-black/85 hover:text-trl-black hover:bg-slate-100"
                   }`}
                 >
                   <span>{item.label}</span>

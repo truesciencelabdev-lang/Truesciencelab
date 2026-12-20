@@ -53,7 +53,7 @@ export function AccountSidebar({ userName, userEmail }: AccountSidebarProps) {
           <div className="w-9 h-9 rounded-lg bg-black border border-white/20 flex items-center justify-center shrink-0 shadow-sm transition-transform group-hover:scale-105 overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/assets/brand/trl-logo-mark.png"
+              src="/assets/brand/tsl-logo-mark.png"
               alt="True Science Lab"
               className="w-full h-full object-contain"
             />

@@ -2,7 +2,7 @@
 
 import React, { useActionState, useEffect, useRef, useState } from "react";
 import { MapPin } from "lucide-react";
-import { submitContactMessage, type ContactFormState } from "@/app/contact-us/actions";
+import { submitContactMessage, type ContactFormState } from "@/app/(frontend)/contact-us/actions";
 
 interface ContactSectionProps {
   id?: string;

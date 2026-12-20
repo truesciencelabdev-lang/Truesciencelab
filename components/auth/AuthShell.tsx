@@ -72,7 +72,7 @@ export default function AuthShell({
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/assets/brand/trl-logo-mark.png"
+              src="/assets/brand/tsl-logo-mark.png"
               alt="True Science Lab"
               className="w-full h-full object-contain"
             />

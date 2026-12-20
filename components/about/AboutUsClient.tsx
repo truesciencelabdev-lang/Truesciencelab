@@ -85,7 +85,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
           className="hidden lg:block pointer-events-none absolute left-4 xl:left-16 top-1/2 -translate-y-1/2 w-44 xl:w-52 h-56 xl:h-64 -rotate-12 opacity-90 drop-shadow-lg"
         >
           <Image
-            src="/assets/brand/trl-retatrutide-vial.png"
+            src="/assets/brand/tsl-retatrutide-vial.png"
             alt="True Science Lab Vial"
             fill
             priority
@@ -99,7 +99,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
           className="hidden lg:block pointer-events-none absolute right-4 xl:right-16 top-1/2 -translate-y-1/2 w-44 xl:w-52 h-56 xl:h-64 rotate-12 opacity-90 drop-shadow-lg"
         >
           <Image
-            src="/assets/brand/trl-retatrutide-vial.png"
+            src="/assets/brand/tsl-retatrutide-vial.png"
             alt=""
             fill
             priority
@@ -153,7 +153,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
             {/* Secondary Overlapping Photo */}
             <div className="absolute bottom-0 right-0 z-10 w-[52%] aspect-[4/3] rounded-2xl overflow-hidden border-4 border-[#F8FAFC] shadow-xl bg-trl-tealSoft">
               <Image
-                src="/assets/brand/trl-retatrutide-vial.png"
+                src="/assets/brand/tsl-retatrutide-vial.png"
                 alt="True Science Lab Retatrutide 10 mg vial"
                 fill
                 sizes="(max-width: 1024px) 55vw, 25vw"

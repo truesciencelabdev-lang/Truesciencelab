@@ -382,13 +382,13 @@ function ShopClientInner({
       <section className="max-w-7xl lg:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20 space-y-6">
         
         {/* 4 Analytical & Quality Assurance Pillars */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-5 sm:overflow-visible [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {TRUST_PILLARS.map((pillar) => {
             const Icon = pillar.icon;
             return (
               <div
                 key={pillar.title}
-                className="bg-trl-cream rounded-xl p-5 border border-trl-black/8 shadow-2xs flex items-center gap-3.5 hover:border-trl-teal/40 transition-all"
+                className="shrink-0 w-[260px] sm:w-auto snap-start bg-trl-cream rounded-xl p-4 sm:p-5 border border-trl-black/8 shadow-2xs flex items-center gap-3 sm:gap-3.5 hover:border-trl-teal/40 transition-all"
               >
                 <div className="w-10 h-10 rounded-full bg-trl-black text-trl-teal flex items-center justify-center shrink-0">
                   <Icon className="w-5 h-5" />
@@ -415,7 +415,7 @@ function ShopClientInner({
           >
             <div className="absolute inset-0 rounded-full bg-trl-teal/20 blur-2xl" />
             <Image
-              src="/assets/brand/trl-retatrutide-vial.png"
+              src="/assets/brand/tsl-retatrutide-vial.png"
               alt=""
               fill
               sizes="224px"

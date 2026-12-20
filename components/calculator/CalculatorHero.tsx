@@ -20,7 +20,7 @@ export function CalculatorHero() {
             <div className="text-xs md:text-sm text-[#6E655D] mb-3 sm:mb-4">
               By{" "}
               <Link href="/about-us" className="text-[#3E5850] font-semibold hover:underline">
-                Axiom One Research Team
+                True Science Lab Team
               </Link>{" "}
               · Last updated November 2026
             </div>
@@ -38,8 +38,8 @@ export function CalculatorHero() {
           className="relative w-full h-[380px] sm:h-[440px] md:h-[520px] rounded-[24px] md:rounded-[32px] overflow-hidden mb-4 sm:mb-6 shadow-[0_24px_60px_rgba(28,20,16,0.16)] border border-[#0B162C]/10 group cursor-pointer bg-[#1C1410]"
         >
           <Image
-            src="/assets/calculator/heramino-warm-calculator-hero.png"
-            alt="Axiom One Research Warm Laboratory Calculator & Reconstitution Desk"
+            src="/assets/brand/tsl-retatrutide-vial.png"
+            alt="True Science Lab Warm Laboratory Calculator & Reconstitution Desk"
             fill
             priority
             sizes="(max-width: 1400px) 100vw, 1400px"

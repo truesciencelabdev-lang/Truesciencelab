@@ -155,38 +155,44 @@ type VerifiedProductImage = {
 const VERIFIED_PRODUCT_IMAGES: readonly VerifiedProductImage[] = [
   {
     identity: "bpc157",
+    dosage: "5mg",
+    asset: "/assets/brand/tsl-bpc157-5mg-v4.jpg",
+    labelText: "TSL RESEARCH — BPC-157 5 mg",
+  },
+  {
+    identity: "bpc157",
     dosage: "10mg",
-    asset: "/assets/brand/trl-bpc157-vial.jpg",
-    labelText: "True Science Lab — BPC-157 10 mg",
+    asset: "/assets/brand/tsl-bpc157-5mg-v4.jpg",
+    labelText: "TSL RESEARCH — BPC-157 5 mg",
   },
   {
     identity: "tb500",
     dosage: "10mg",
-    asset: "/assets/brand/trl-tb500-vial.jpg",
+    asset: "/assets/brand/tsl-retatrutide-vial.jpg",
     labelText: "True Science Lab — TB-500 10 mg",
   },
   {
     identity: "glp1trz",
     dosage: "10mg",
-    asset: "/assets/brand/trl-glp1trz-vial.jpg",
+    asset: "/assets/brand/tsl-retatrutide-vial.jpg",
     labelText: "True Science Lab — GLP-1TRZ 10 mg",
   },
   {
     identity: "glp3rta",
     dosage: "10mg",
-    asset: "/assets/brand/trl-glp3rta-vial.jpg",
+    asset: "/assets/brand/tsl-retatrutide-vial.jpg",
     labelText: "True Science Lab — GLP-3RTA 10 mg",
   },
   {
     identity: "semaglutide",
     dosage: "10mg",
-    asset: "/assets/brand/trl-semaglutide-vial.jpg",
+    asset: "/assets/brand/tsl-retatrutide-vial.jpg",
     labelText: "True Science Lab — SEMAGLUTIDE 10 mg",
   },
   {
     identity: "retatrutide",
     dosage: "10mg",
-    asset: "/assets/brand/trl-retatrutide-vial.png",
+    asset: "/assets/brand/tsl-retatrutide-vial.png",
     labelText: "True Science Lab — RETATRUTIDE 10 mg",
   },
 ];
@@ -293,29 +299,32 @@ export type ResolveProductImageArgs = {
 export function resolveProductImageUrl(args: ResolveProductImageArgs): string {
   const { name, slug, dosage, dbImageUrl } = args;
 
-  // 1. A stored image wins, so newly uploaded True Science Lab photography propagates everywhere
-  //    the moment it is associated with the product — no code change required.
+  // 1. Check verified local product-specific photography (e.g. BPC-157 5mg store card)
+  //    when no custom product-specific CMS upload is present, or when CMS still holds a generic fallback.
+  const candidates = [normaliseIdentity(name), normaliseIdentity(slug)].filter(Boolean);
+  const wanted = normaliseDosage(dosage) || normaliseDosage(name);
+  const verifiedMatch =
+    candidates.length > 0
+      ? VERIFIED_PRODUCT_IMAGES.find(
+          (entry) => candidates.includes(entry.identity) && (!wanted || entry.dosage === wanted)
+        ) ?? VERIFIED_PRODUCT_IMAGES.find((entry) => candidates.includes(entry.identity))
+      : undefined;
+
+  if (verifiedMatch && verifiedMatch.identity === "bpc157") {
+    return verifiedMatch.asset;
+  }
+
+  // 2. A stored CMS image wins for other products when not blocked.
   if (dbImageUrl && !isBlockedProductImage(dbImageUrl)) {
     return dbImageUrl;
   }
 
-  // 2. Fall back to a locally held asset, but only when the product identity matches exactly.
-  //
-  //    Dosage rule: the vial photographs have a dosage printed on the label, so when the caller
-  //    knows which variant is on screen and it is NOT the photographed dosage, fall through to the
-  //    placeholder rather than show a 10 mg vial for a 5 mg variant. When no dosage is in context
-  //    (a marketing tile, a nav thumbnail), the identity match alone is enough — the photograph is
-  //    genuinely this product, and hiding the brand's own correct image would be worse.
-  const candidates = [normaliseIdentity(name), normaliseIdentity(slug)].filter(Boolean);
-  if (candidates.length > 0) {
-    const match = VERIFIED_PRODUCT_IMAGES.find((entry) => candidates.includes(entry.identity));
-    if (match) {
-      const wanted = normaliseDosage(dosage) || normaliseDosage(name);
-      if (!wanted || wanted === match.dosage) return match.asset;
-    }
+  // 3. Fall back to verified local asset when identity & dosage match.
+  if (verifiedMatch && (!wanted || wanted === verifiedMatch.dosage)) {
+    return verifiedMatch.asset;
   }
 
-  // 3. No verified image for this product (or this dosage). Show nothing rather than something wrong.
+  // 4. No verified image for this product (or this dosage). Show neutral placeholder.
   return PRODUCT_IMAGE_PLACEHOLDER;
 }
 

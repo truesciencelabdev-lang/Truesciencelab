@@ -325,7 +325,7 @@ export default function CertificatesClient({
                   <div className="flex items-center gap-3 pb-4 border-b border-slate-100">
                     <div className="relative w-12 h-12 rounded-xl bg-trl-tealSoft/70 border border-trl-black/5 shrink-0 overflow-hidden">
                       <Image
-                        src="/assets/brand/trl-retatrutide-vial.png"
+                        src="/assets/brand/tsl-retatrutide-vial.png"
                         alt={item.name}
                         fill
                         sizes="48px"

@@ -96,7 +96,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
             <div className="space-y-3 max-w-2xl">
               <span className="font-ui inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-trl-black/10 text-trl-tealDark text-xs font-semibold shadow-2xs">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
-                TRL Research Journal
+                True Science Lab Journal
               </span>
               <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-normal tracking-[-0.03em] leading-[1.06] text-trl-black">
                 Research briefs &amp; analytical notes.
@@ -146,7 +146,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
               <img
                 src={
                   resolveBlogMediaUrl(featuredPost.featuredImage) ||
-                  "/assets/blogs/trl-blog-hplc.jpg"
+                  "/assets/blogs/hplc-autosampler-carousel.jpg"
                 }
                 alt={featuredPost.title}
                 className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
@@ -205,8 +205,8 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
       {/* 3. CATEGORY FILTER BAR + ARTICLE GRID                               */}
       {/* =================================================================== */}
       <section className="max-w-[1392px] mx-auto px-4 sm:px-6 py-10 sm:py-14">
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-trl-black/[0.08]">
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 sm:pb-6 mb-6 sm:mb-8 border-b border-trl-black/[0.08]">
+          <div className="flex flex-nowrap md:flex-wrap items-center gap-2 overflow-x-auto pb-1 md:pb-0 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {categories.map((cat) => {
               const active = selectedCategory === cat;
               return (
@@ -214,7 +214,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                   key={cat}
                   type="button"
                   onClick={() => setSelectedCategory(cat)}
-                  className={`font-ui px-4 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`font-ui shrink-0 px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                     active
                       ? "bg-trl-black text-white shadow-2xs"
                       : "bg-white border border-trl-black/10 text-trl-muted hover:text-trl-black hover:bg-trl-tealSoft/50"
@@ -254,45 +254,45 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 md:gap-6">
               {visiblePosts.map((post) => {
                 const postImageUrl =
-                  resolveBlogMediaUrl(post.featuredImage) || "/assets/blogs/trl-blog-hplc.jpg";
+                  resolveBlogMediaUrl(post.featuredImage) || "/assets/blogs/hplc-autosampler-carousel.jpg";
                 return (
                   <Link
                     key={post.id}
                     href={`/blog/${post.slug ?? post.id}`}
-                    className="group trl-card rounded-[24px] overflow-hidden flex flex-col hover:-translate-y-0.5 transition-all duration-300"
+                    className="group trl-card rounded-2xl md:rounded-[24px] overflow-hidden flex flex-row md:flex-col items-stretch hover:-translate-y-0.5 transition-all duration-300"
                   >
-                    <div className="relative aspect-[16/10] bg-slate-100 overflow-hidden">
+                    <div className="relative w-28 sm:w-36 md:w-full shrink-0 md:aspect-[16/10] bg-slate-100 overflow-hidden">
                       <img
                         src={postImageUrl}
                         alt={post.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                     </div>
-                    <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between space-y-3">
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-2 text-xs text-trl-muted">
+                    <div className="p-3.5 sm:p-4 md:p-6 flex flex-col flex-1 justify-between space-y-2 md:space-y-3 min-w-0">
+                      <div className="space-y-1 md:space-y-2">
+                        <div className="flex items-center gap-1.5 sm:gap-2 text-[11px] md:text-xs text-trl-muted truncate">
                           {post.category && (
-                            <span className="font-ui font-semibold text-trl-tealDark">
+                            <span className="font-ui font-semibold text-trl-tealDark truncate">
                               {post.category}
                             </span>
                           )}
-                          {post.readTime && <span>· {post.readTime}</span>}
+                          {post.readTime && <span className="shrink-0">· {post.readTime}</span>}
                         </div>
-                        <h3 className="font-display text-xl font-normal tracking-[-0.02em] text-trl-black leading-snug line-clamp-2 group-hover:text-trl-tealDark transition-colors">
+                        <h3 className="font-display text-base sm:text-lg md:text-xl font-normal tracking-[-0.02em] text-trl-black leading-snug line-clamp-2 group-hover:text-trl-tealDark transition-colors">
                           {post.title}
                         </h3>
                         {post.excerpt && (
-                          <p className="text-sm text-trl-muted leading-relaxed line-clamp-2">
+                          <p className="hidden sm:line-clamp-2 text-xs md:text-sm text-trl-muted leading-relaxed">
                             {post.excerpt}
                           </p>
                         )}
                       </div>
-                      <span className="font-ui inline-flex items-center gap-1.5 text-xs font-semibold text-trl-black pt-2">
+                      <span className="font-ui inline-flex items-center gap-1.5 text-[11px] md:text-xs font-semibold text-trl-black pt-0.5 md:pt-2">
                         <span>Read brief</span>
-                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                        <ArrowRight className="w-3 h-3 md:w-3.5 md:h-3.5 group-hover:translate-x-0.5 transition-transform" />
                       </span>
                     </div>
                   </Link>
@@ -322,7 +322,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
         <div className="trl-wash-x rounded-[28px] p-7 sm:p-10 lg:p-12 border border-trl-black/[0.05] grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-6 space-y-2">
             <h2 className="font-display text-2xl sm:text-3xl lg:text-[34px] font-normal tracking-[-0.03em] text-trl-black">
-              Lab notices from TRL Research
+              Lab notices from True Science Lab
             </h2>
             <p className="text-sm sm:text-[15px] text-trl-muted leading-relaxed max-w-md">
               New analytical notes, batch COA filings, and catalog additions sent sparingly.

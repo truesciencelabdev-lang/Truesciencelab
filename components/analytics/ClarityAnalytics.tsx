@@ -43,7 +43,7 @@ declare global {
   interface Window {
     clarity?: ((...args: unknown[]) => void) & { q?: unknown[] };
     /** Set once the tag has been requested, so a remount cannot inject twice. */
-    __aminoClarityInitialised?: boolean;
+    __tslClarityInitialised?: boolean;
   }
 }
 
@@ -72,7 +72,7 @@ export default function ClarityAnalytics({ projectId }: { projectId: string }) {
     }
 
     // --- Injection gate. Runs once, and never on a sensitive entry route. ---
-    if (window.__aminoClarityInitialised) return;
+    if (window.__tslClarityInitialised) return;
     if (
       !shouldLoadClarity({
         projectId,
@@ -83,7 +83,7 @@ export default function ClarityAnalytics({ projectId }: { projectId: string }) {
       return;
     }
 
-    window.__aminoClarityInitialised = true;
+    window.__tslClarityInitialised = true;
 
     // Microsoft's documented loader, with the queue stub preserved so calls
     // made before the tag arrives are not lost.

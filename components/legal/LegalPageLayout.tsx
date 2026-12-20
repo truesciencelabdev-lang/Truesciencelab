@@ -2,10 +2,14 @@
 
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Mail, ShieldAlert } from "lucide-react";
 import Footer from "@/components/Footer";
+
+const Legal3DVial = dynamic(() => import("@/components/legal/Legal3DVial"), {
+  ssr: false,
+});
 
 const LEGAL_TABS = [
   { label: "Terms & Conditions", href: "/terms-and-conditions" },
@@ -36,18 +40,12 @@ export default function LegalPageLayout({
       {/* 1. OCEAN-TEAL TO NAVY HERO BAND (MATCHING HOMEPAGE THEME) */}
       {/* ========================================================= */}
       <section className="relative -mt-[86px] sm:-mt-[96px] pt-[126px] sm:pt-[148px] pb-14 sm:pb-18 px-4 sm:px-6 bg-[radial-gradient(ellipse_at_bottom_right,_#3A8D94_0%,_#1A4B5A_48%,_#0D1F30_100%)] text-white overflow-hidden">
-        {/* Subtle Floating Transparent TSL Vial Accent */}
+        {/* 3D TSL Vial (revolves 360° in place on scroll to reveal front & back, slow vibration at rest) */}
         <div
           aria-hidden="true"
-          className="hidden lg:block pointer-events-none absolute right-10 xl:right-20 bottom-2 w-28 xl:w-32 aspect-[466/940] rotate-[10deg] opacity-25 drop-shadow-2xl"
+          className="hidden lg:block pointer-events-none absolute right-8 xl:right-16 -bottom-2 w-40 xl:w-48 h-[250px] xl:h-[290px] opacity-70"
         >
-          <Image
-            src="/assets/brand/tsl-hero-vial-cutout-v2.png"
-            alt=""
-            fill
-            sizes="128px"
-            className="object-contain"
-          />
+          <Legal3DVial />
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto text-center space-y-4">

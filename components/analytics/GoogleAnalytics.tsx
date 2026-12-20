@@ -35,7 +35,7 @@ declare global {
   interface Window {
     dataLayer?: unknown[];
     /** Set once gtag.js has been requested, so a remount cannot re-initialise. */
-    __aminoGaInitialised?: boolean;
+    __tslGaInitialised?: boolean;
   }
 }
 
@@ -85,8 +85,8 @@ export default function GoogleAnalytics({ measurementId }: { measurementId: stri
 
     const sharedParams = { ...locationParams, ...referrerParams };
 
-    if (!window.__aminoGaInitialised) {
-      window.__aminoGaInitialised = true;
+    if (!window.__tslGaInitialised) {
+      window.__tslGaInitialised = true;
 
       pushGtag("js", new Date());
       // `set` before `config` so the sanitised value is the default for the

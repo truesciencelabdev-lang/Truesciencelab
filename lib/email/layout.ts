@@ -13,7 +13,7 @@ const BORDER = "#D6D3CD"; // Warm stone border
 // warnings and Stripe dispute notices to another company inbox. sendTrackedEmail skips delivery
 // when there is no recipient rather than sending them anywhere unintended.
 const ADMIN_EMAIL = process.env.SUPPORT_EMAIL ?? "";
-const LOGO_URL = `${SITE_URL}/assets/brand/trl-logo-mark.png`;
+const LOGO_URL = `${SITE_URL}/assets/brand/tsl-logo-mark.png`;
 const SUPPORT_CONTACT_SUFFIX = ADMIN_EMAIL
   ? ` or contact <a href="mailto:${escapeHtml(ADMIN_EMAIL)}" style="color:${SKY};text-decoration:underline;">${escapeHtml(ADMIN_EMAIL)}</a>.`
   : ".";
