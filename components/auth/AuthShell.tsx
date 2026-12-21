@@ -26,7 +26,7 @@ export default function AuthShell({
   footerText,
   footerLinkText,
   footerLinkHref,
-  showcaseImage = "/assets/auth_tree_branch_semaglutide_widescreen.webp",
+  showcaseImage = "/assets/auth-forgot-password-showcase.png",
   children,
 }: AuthShellProps) {
   const isTabbed = mode === "signin" || mode === "signup";
