@@ -337,6 +337,17 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
     categories && categories.length > 0 ? categories.slice(0, 8) : FALLBACK_CATEGORIES;
   const displayProducts = products && products.length > 0 ? products.slice(0, 4) : [];
   const displayPosts = posts && posts.length > 0 ? posts.slice(0, 3) : [];
+
+  // Auto-advances the pathway coverflow every 4s; restarting on every change (including a
+  // manual arrow click) keeps a consistent 4s cadence either way instead of fighting it.
+  useEffect(() => {
+    const total = displayCategories.length;
+    if (total <= 1) return;
+    const timer = setInterval(() => {
+      setActiveCategoryIdx((prev) => (prev + 1) % total);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [activeCategoryIdx, displayCategories.length]);
   const displayFaqs = DEFAULT_FAQS.slice(0, 8);
 
   const handleSubscribe = async (e: React.FormEvent) => {
@@ -400,7 +411,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
         ref={heroRef}
         onPointerMove={handleHeroPointerMove}
         onPointerLeave={handleHeroPointerLeave}
-        className="relative -mt-[114px] sm:-mt-[138px] pt-[156px] sm:pt-[176px] pb-14 sm:pb-20 bg-[radial-gradient(ellipse_at_bottom_right,_#3A8D94_0%,_#1A4B5A_48%,_#0D1F30_100%)] text-white overflow-hidden"
+        className="relative -mt-[68px] sm:-mt-[84px] pt-[110px] sm:pt-[122px] pb-14 sm:pb-20 bg-[radial-gradient(ellipse_at_bottom_right,_#3A8D94_0%,_#1A4B5A_48%,_#0D1F30_100%)] text-white overflow-hidden"
       >
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-center">
           {/* Left Copy (below vial & centered on mobile; left column on desktop) */}
@@ -813,12 +824,54 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
           </p>
         </div>
 
+        {/* Mobile: plain horizontal-scroll row (the absolute-positioned coverflow below
+            doesn't support touch scrolling, so phones get a simple scrollable strip). */}
+        <div className="sm:hidden flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {displayCategories.map((cat, idx) => {
+            const tile = CATEGORY_TILE_STYLES[idx % CATEGORY_TILE_STYLES.length];
+            const img = getPathwayImage(cat.name, idx);
+            return (
+              <Link
+                key={cat.id}
+                href={`/shop?category=${encodeURIComponent(cat.slug)}`}
+                className="group shrink-0 w-[260px] snap-start bg-white border border-trl-black/15 overflow-hidden shadow-[0_14px_34px_-12px_rgba(12,24,41,0.18)]"
+              >
+                <div className={`relative w-full h-[190px] overflow-hidden ${tile.bg}`}>
+                  <Image
+                    src={img}
+                    alt={cat.name}
+                    fill
+                    unoptimized
+                    loading="eager"
+                    sizes="260px"
+                    className="object-cover object-center"
+                  />
+                </div>
+                <div className="p-5 bg-white">
+                  <h3 className="font-display text-xl font-normal tracking-[-0.02em] text-trl-black leading-tight">
+                    {cat.name}
+                  </h3>
+                  <p className="mt-2 text-xs text-trl-muted leading-relaxed line-clamp-3 min-h-[48px]">
+                    {tile.description}
+                  </p>
+                  <div className="mt-4">
+                    <span className="inline-flex items-center justify-center bg-trl-black group-hover:bg-trl-tealDark text-white font-ui text-[11px] font-semibold uppercase tracking-[0.1em] px-5 py-3 transition-colors">
+                      See in details
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+
+        {/* Desktop / tablet: 3D depth coverflow */}
         {(() => {
           const total = displayCategories.length;
           const activeIdx = ((activeCategoryIdx % total) + total) % total;
 
           return (
-            <div className="relative w-full h-[460px] sm:h-[520px] lg:h-[550px] flex items-center justify-center select-none">
+            <div className="hidden sm:flex relative w-full h-[460px] sm:h-[520px] lg:h-[550px] items-center justify-center select-none">
               {/* Subtle radial ambient glow matching homepage palette */}
               <div
                 aria-hidden="true"

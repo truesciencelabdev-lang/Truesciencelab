@@ -6,6 +6,11 @@ import { submitAffiliateApplication, type ApplyFormState } from "@/app/(frontend
 
 const initialState: ApplyFormState = { success: false };
 
+const fieldClass =
+  "w-full rounded-2xl bg-[#F6F8FC] border border-trl-black/[0.08] px-4 py-3 text-sm text-trl-black placeholder:text-trl-muted/65 focus:outline-none focus:bg-white focus:border-trl-tealDark transition-colors";
+
+const labelClass = "block text-xs font-semibold uppercase tracking-wider text-trl-black mb-1.5";
+
 export default function ApplyForm() {
   const [state, formAction, isPending] = useActionState(submitAffiliateApplication, initialState);
 
@@ -15,10 +20,10 @@ export default function ApplyForm() {
         <div className="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600">
           <CheckCircle2 className="w-8 h-8" />
         </div>
-        <h3 className="text-xl font-serif text-white font-normal">
+        <h3 className="text-xl font-display text-trl-black font-normal">
           Application Submitted Successfully
         </h3>
-        <p className="text-sm text-slate-300 max-w-md leading-relaxed">
+        <p className="text-sm text-trl-muted max-w-md leading-relaxed">
           Thank you for applying to the True Science Lab Partner Network. Our scientific partnership team will review your application against our content standards and follow up by email shortly.
         </p>
       </div>
@@ -35,7 +40,7 @@ export default function ApplyForm() {
       )}
 
       <div>
-        <label htmlFor="displayName" className="block text-xs font-semibold uppercase tracking-wider text-white mb-1.5">
+        <label htmlFor="displayName" className={labelClass}>
           Display Name / Brand *
         </label>
         <input
@@ -43,32 +48,32 @@ export default function ApplyForm() {
           name="displayName"
           type="text"
           required
-          className="w-full px-4 py-2.5 bg-[#121917] border border-white/10 rounded-xl text-sm text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0B0F0E] focus:ring-1 focus:ring-[#0B0F0E] transition-all"
+          className={fieldClass}
           placeholder="e.g. Dr. Jane Smith or PeptideReviewHub"
         />
       </div>
 
       <div>
-        <label htmlFor="websiteUrl" className="block text-xs font-semibold uppercase tracking-wider text-white mb-1.5">
+        <label htmlFor="websiteUrl" className={labelClass}>
           Primary Website / Channel URL
         </label>
         <input
           id="websiteUrl"
           name="websiteUrl"
           type="url"
-          className="w-full px-4 py-2.5 bg-[#121917] border border-white/10 rounded-xl text-sm text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0B0F0E] focus:ring-1 focus:ring-[#0B0F0E] transition-all"
+          className={fieldClass}
           placeholder="https://"
         />
       </div>
 
       <div>
-        <label htmlFor="estimatedMonthlyReach" className="block text-xs font-semibold uppercase tracking-wider text-white mb-1.5">
+        <label htmlFor="estimatedMonthlyReach" className={labelClass}>
           Estimated Monthly Audience
         </label>
         <select
           id="estimatedMonthlyReach"
           name="estimatedMonthlyReach"
-          className="w-full px-4 py-2.5 bg-[#121917] border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-[#0B0F0E] focus:ring-1 focus:ring-[#0B0F0E] transition-all"
+          className={fieldClass}
           defaultValue=""
         >
           <option value="" disabled>Select approximate range</option>
@@ -80,7 +85,7 @@ export default function ApplyForm() {
       </div>
 
       <div>
-        <label htmlFor="promotionMethods" className="block text-xs font-semibold uppercase tracking-wider text-white mb-1.5">
+        <label htmlFor="promotionMethods" className={labelClass}>
           Primary Promotion Channels *
         </label>
         <textarea
@@ -88,43 +93,43 @@ export default function ApplyForm() {
           name="promotionMethods"
           required
           rows={2}
-          className="w-full px-4 py-2.5 bg-[#121917] border border-white/10 rounded-xl text-sm text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0B0F0E] focus:ring-1 focus:ring-[#0B0F0E] transition-all resize-none"
+          className={`${fieldClass} resize-none`}
           placeholder="e.g. Science newsletter, laboratory blog, biochemical podcast..."
         />
       </div>
 
       <div>
-        <label htmlFor="niche" className="block text-xs font-semibold uppercase tracking-wider text-white mb-1.5">
+        <label htmlFor="niche" className={labelClass}>
           Audience Focus &amp; Scientific Niche
         </label>
         <textarea
           id="niche"
           name="niche"
           rows={2}
-          className="w-full px-4 py-2.5 bg-[#121917] border border-white/10 rounded-xl text-sm text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0B0F0E] focus:ring-1 focus:ring-[#0B0F0E] transition-all resize-none"
+          className={`${fieldClass} resize-none`}
           placeholder="e.g. Cellular longevity, biochemical assays, academic research..."
         />
       </div>
 
       <div>
-        <label htmlFor="whyJoin" className="block text-xs font-semibold uppercase tracking-wider text-white mb-1.5">
+        <label htmlFor="whyJoin" className={labelClass}>
           Why Partner With True Science Lab?
         </label>
         <textarea
           id="whyJoin"
           name="whyJoin"
           rows={2}
-          className="w-full px-4 py-2.5 bg-[#121917] border border-white/10 rounded-xl text-sm text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0B0F0E] focus:ring-1 focus:ring-[#0B0F0E] transition-all resize-none"
+          className={`${fieldClass} resize-none`}
           placeholder="Share your goals and why you recommend verified peptide synthesis."
         />
       </div>
 
-      <label className="flex items-start gap-2.5 text-xs text-slate-300 cursor-pointer pt-1">
+      <label className="flex items-start gap-2.5 text-xs text-trl-muted cursor-pointer pt-1">
         <input
           type="checkbox"
           name="agreedToTerms"
           required
-          className="mt-0.5 w-4 h-4 rounded border-[#CBD5E1] text-white focus:ring-[#0B0F0E]"
+          className="mt-0.5 w-4 h-4 rounded border-trl-black/20 text-trl-tealDark focus:ring-trl-tealDark"
         />
         <span>
           I confirm that all promotional content will adhere to Research Use Only (RUO) compliance standards and FTC disclosure guidelines. *
@@ -134,7 +139,7 @@ export default function ApplyForm() {
       <button
         type="submit"
         disabled={isPending}
-        className="w-full flex items-center justify-center gap-2 px-6 py-3.5 mt-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-[#0B0F0E] hover:bg-trl-tealDark disabled:opacity-60 disabled:cursor-not-allowed rounded-full shadow-xs hover:shadow-md transition-all active:scale-[0.99]"
+        className="trl-pill w-full flex items-center justify-center gap-2 px-6 py-3.5 mt-3 text-xs sm:text-sm font-semibold text-white bg-trl-black hover:bg-trl-navy disabled:opacity-60 disabled:cursor-not-allowed rounded-full shadow-xs hover:shadow-md transition-all"
       >
         {isPending ? (
           <>

@@ -149,10 +149,12 @@ function ShopClientInner({
 
   return (
     <main ref={sectionRef} className="relative min-h-screen bg-[#FAFBFD] text-trl-black font-sans">
-      {/* Seamless Top Atmospheric Teal-Ice Wash (Website Palette) */}
+      {/* Seamless Top Atmospheric Teal-Ice Wash (Website Palette) — extended upward so the wash
+          starts above the viewport and runs behind the floating glass navbar, instead of
+          cutting off below it and leaving a plain white/black strip behind the header. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(65%_70%_at_12%_10%,rgba(210,242,234,0.75)_0%,transparent_70%),radial-gradient(60%_70%_at_52%_5%,rgba(214,232,251,0.68)_0%,transparent_72%),radial-gradient(55%_70%_at_90%_8%,rgba(46,230,184,0.16)_0%,transparent_68%),linear-gradient(180deg,rgba(230,250,243,0.45)_0%,rgba(250,251,253,0)_100%)]"
+        className="pointer-events-none absolute inset-x-0 -top-[68px] sm:-top-[84px] h-[628px] sm:h-[644px] bg-[radial-gradient(65%_70%_at_12%_10%,rgba(210,242,234,0.75)_0%,transparent_70%),radial-gradient(60%_70%_at_52%_5%,rgba(214,232,251,0.68)_0%,transparent_72%),radial-gradient(55%_70%_at_90%_8%,rgba(46,230,184,0.16)_0%,transparent_68%),linear-gradient(180deg,rgba(230,250,243,0.45)_0%,rgba(250,251,253,0)_100%)]"
       />
       <div className="relative z-10 w-full">
 
@@ -208,6 +210,38 @@ function ShopClientInner({
                 </select>
               </div>
             </div>
+          </div>
+
+          {/* Category Pill Selector */}
+          <div className="mt-5 sm:mt-6 flex overflow-x-auto snap-x snap-mandatory gap-2 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <button
+              type="button"
+              onClick={() => setActiveCategory(null)}
+              className={`shrink-0 snap-start rounded-full px-4 py-2 text-xs sm:text-[13px] font-semibold whitespace-nowrap transition-colors ${
+                !activeCategory
+                  ? "bg-trl-black text-white"
+                  : "bg-white border border-trl-black/12 text-trl-black hover:border-trl-black/30"
+              }`}
+            >
+              All Compounds
+            </button>
+            {activeCategoryList.map((cat) => {
+              const isActive = activeCategory ? slugify(activeCategory) === slugify(cat) : false;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setActiveCategory(cat)}
+                  className={`shrink-0 snap-start rounded-full px-4 py-2 text-xs sm:text-[13px] font-semibold whitespace-nowrap transition-colors ${
+                    isActive
+                      ? "bg-trl-black text-white"
+                      : "bg-white border border-trl-black/12 text-trl-black hover:border-trl-black/30"
+                  }`}
+                >
+                  {formatCategoryTab(cat)}
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>

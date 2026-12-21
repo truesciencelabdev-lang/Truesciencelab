@@ -202,7 +202,7 @@ export interface Order {
   subtotal?: number | null;
   discountTotal?: number | null;
   /**
-   * PB Points used ($1/point)
+   * TSL Points used ($1/point)
    */
   redeemedPoints?: number | null;
   shippingTotal?: number | null;
@@ -359,7 +359,7 @@ export interface User {
     | boolean
     | null;
   /**
-   * PB Points ($1 per point). Can be used by users at checkout.
+   * TSL Points ($1 per point). Can be used by users at checkout.
    */
   hbPoints?: number | null;
   updatedAt: string;

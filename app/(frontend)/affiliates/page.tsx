@@ -4,7 +4,6 @@ import config from "@payload-config";
 import {
   AlertTriangle,
   ArrowRight,
-  ArrowUpRight,
   BadgePercent,
   BarChart3,
   CheckCircle2,
@@ -267,7 +266,7 @@ export default async function AffiliatesPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#0B0F0E] text-white font-caviar pt-10 sm:pt-14">
+    <main className="min-h-screen bg-white text-trl-black font-sans">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd(settings, commissionLabel, faqs)) }}
@@ -275,11 +274,10 @@ export default async function AffiliatesPage() {
 
       <AboutPageAnimator>
         {/* ========================================================= */}
-        {/* 1. HERO SECTION (True Science Lab Editorial Header)            */}
+        {/* 1. HERO SECTION                                           */}
         {/* ========================================================= */}
-        <section className="px-4 sm:px-6 md:px-12 lg:px-24 pb-14 sm:pb-18 text-center">
-          <div className="max-w-3xl mx-auto">
-            {/* Wayfinding Breadcrumbs */}
+        <section className="pt-24 sm:pt-28 pb-14 sm:pb-18 bg-white border-b border-trl-black/[0.08]">
+          <div className="max-w-[1392px] mx-auto px-4 sm:px-6 text-center">
             <div className="flex justify-center mb-6">
               <Breadcrumbs
                 items={[
@@ -289,60 +287,58 @@ export default async function AffiliatesPage() {
               />
             </div>
 
-            <div className="about-fade inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-800 text-xs font-bold uppercase tracking-wider mb-6">
-              <ShieldCheck className="w-4 h-4 text-cyan-600 shrink-0" />
-              <span>True Science Lab Research Partner Network</span>
-            </div>
+            <div className="max-w-3xl mx-auto">
+              <div className="about-fade font-ui inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-trl-tealSoft text-trl-tealDark text-[11px] font-semibold uppercase tracking-[0.12em] mb-6">
+                <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+                <span>True Science Lab Research Partner Network</span>
+              </div>
 
-            <h1 className="about-fade font-serif text-4xl sm:text-5xl lg:text-6xl text-white font-normal tracking-tight leading-[1.12] mb-5">
-              Peptide Research <span className="italic text-white">Affiliate Program</span>
-            </h1>
+              <h1 className="about-fade font-display text-4xl sm:text-5xl lg:text-[58px] font-normal tracking-[-0.03em] leading-[1.06] text-trl-black mb-5">
+                Peptide Research <span className="italic">Affiliate Program</span>
+              </h1>
 
-            <p className="about-fade font-inter text-slate-400 text-sm sm:text-base md:text-lg leading-relaxed mb-8 max-w-2xl mx-auto">
-              Partner with a verified United States peptide synthesis supplier. Earn{" "}
-              <strong className="text-white font-bold">{commissionLabel} commission</strong> on every
-              qualifying referral of{" "}
-              <Link href="/shop" className="text-white font-semibold underline underline-offset-4 hover:text-white">
-                ≥99% HPLC verified research peptides
-              </Link>
-              . Dual attribution tracks both your {settings.defaultCookieDurationDays}-day link and indefinite
-              discount code.
-            </p>
+              <p className="about-fade text-[13.5px] sm:text-base text-trl-muted leading-relaxed mb-8 max-w-2xl mx-auto">
+                Partner with a verified United States peptide synthesis supplier. Earn{" "}
+                <strong className="text-trl-black font-semibold">{commissionLabel} commission</strong> on every
+                qualifying referral of{" "}
+                <Link href="/shop" className="text-trl-black font-semibold underline underline-offset-4 hover:text-trl-tealDark">
+                  ≥99% HPLC verified research peptides
+                </Link>
+                . Dual attribution tracks both your {settings.defaultCookieDurationDays}-day link and indefinite
+                discount code.
+              </p>
 
-            <div className="about-fade flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-10">
-              <Link
-                href="#apply"
-                className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-[#0B0F0E] hover:bg-[#0B0F0E] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all shadow-[0_10px_25px_rgba(3,27,78,0.2)] hover:shadow-[0_14px_30px_rgba(3,27,78,0.3)] hover:-translate-y-0.5 group"
-              >
-                <span>Apply to the Program</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
+              <div className="about-fade flex flex-col sm:flex-row items-center justify-center gap-3 mb-10">
+                <Link
+                  href="#apply"
+                  className="trl-pill inline-flex items-center justify-center gap-2 rounded-full bg-trl-black hover:bg-trl-navy text-white px-7 py-3.5 text-xs sm:text-sm font-semibold shadow-sm group"
+                >
+                  <span>Apply to the Program</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
 
-              <Link
-                href="/shop"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-slate-50 text-[#0B0F0E] border border-white/10 text-xs sm:text-sm font-semibold transition-all"
-              >
-                <FlaskConical className="w-4 h-4 text-white" />
-                <span>Explore Research Catalog</span>
-              </Link>
-            </div>
+                <Link
+                  href="/shop"
+                  className="trl-pill inline-flex items-center justify-center gap-2 rounded-full border border-trl-black/12 bg-white hover:bg-trl-tealSoft/60 text-trl-black px-6 py-3.5 text-xs sm:text-sm font-semibold"
+                >
+                  <FlaskConical className="w-4 h-4 text-trl-tealDark" />
+                  <span>Explore Research Catalog</span>
+                </Link>
+              </div>
 
-            <div className="about-fade flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[11px] font-semibold text-white uppercase tracking-wider">
-              <span className="px-2.5 py-1 rounded-full bg-[#121917] border border-white/10">
-                {commissionLabel} Commission
-              </span>
-              <span className="px-2.5 py-1 rounded-full bg-[#121917] border border-white/10">
-                {settings.defaultCookieDurationDays}-Day Cookie
-              </span>
-              <span className="px-2.5 py-1 rounded-full bg-[#121917] border border-white/10">
-                Dual Link + Code Tracking
-              </span>
-              <span className="px-2.5 py-1 rounded-full bg-[#121917] border border-white/10">
-                ${settings.defaultMinimumPayoutThreshold} Low Payout
-              </span>
-              <span className="px-2.5 py-1 rounded-full bg-[#121917] border border-white/10">
-                Monthly Disbursements
-              </span>
+              <div className="about-fade flex flex-wrap items-center justify-center gap-x-2.5 gap-y-2 font-ui text-[11px] font-semibold text-trl-black uppercase tracking-wider">
+                {[
+                  `${commissionLabel} Commission`,
+                  `${settings.defaultCookieDurationDays}-Day Cookie`,
+                  "Dual Link + Code Tracking",
+                  `$${settings.defaultMinimumPayoutThreshold} Low Payout`,
+                  "Monthly Disbursements",
+                ].map((label) => (
+                  <span key={label} className="px-2.5 py-1 rounded-full bg-slate-100 border border-trl-black/[0.06]">
+                    {label}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -350,34 +346,36 @@ export default async function AffiliatesPage() {
         {/* ========================================================= */}
         {/* 2. PROGRAM BANNER                                         */}
         {/* ========================================================= */}
-        <section className="pb-20 sm:pb-24">
-          <div className="about-fade w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] lg:w-[calc(100%-6rem)] mx-auto rounded-3xl overflow-hidden border border-white/10 shadow-sm">
-            <img
-              src="/assets/brand/tsl-affiliate-banner.png"
-              alt="True Science Lab peptide research affiliate program"
-              className="w-full h-[280px] sm:h-[360px] md:h-[440px] object-cover object-center"
-            />
+        <section className="py-12 sm:py-16">
+          <div className="about-fade max-w-[1392px] mx-auto px-4 sm:px-6">
+            <div className="rounded-3xl sm:rounded-[36px] overflow-hidden border border-trl-black/[0.08] shadow-2xs">
+              <img
+                src="/assets/brand/tsl-affiliate-banner.png"
+                alt="True Science Lab peptide research affiliate program"
+                className="w-full h-[240px] sm:h-[340px] md:h-[420px] object-cover object-center"
+              />
+            </div>
           </div>
         </section>
 
         {/* ========================================================= */}
-        {/* 3. PROGRAM TERMS AT A GLANCE (Clean Laboratory Table)      */}
+        {/* 3. PROGRAM TERMS AT A GLANCE                               */}
         {/* ========================================================= */}
-        <section className="pb-20 sm:pb-24">
-          <div className="about-fade w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] lg:w-[calc(100%-6rem)] mx-auto">
-            <div className="max-w-2xl mb-10">
-              <div className="text-xs font-bold uppercase tracking-wider text-white mb-2">
+        <section className="py-12 sm:py-20 bg-[#F6F8FC] border-y border-trl-black/[0.05]">
+          <div className="max-w-[1392px] mx-auto px-4 sm:px-6">
+            <div className="max-w-2xl mb-8 sm:mb-10">
+              <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
                 Operational Overview
-              </div>
-              <h2 className="text-3xl md:text-4xl font-serif font-normal text-white tracking-tight mb-3">
+              </span>
+              <h2 className="about-fade font-display text-[28px] sm:text-4xl font-normal text-trl-black tracking-[-0.03em] mt-2 mb-3">
                 Program Terms at a Glance
               </h2>
-              <p className="font-inter text-slate-400 text-sm md:text-base leading-relaxed">
+              <p className="about-fade text-[13.5px] sm:text-base text-trl-muted leading-relaxed">
                 Clear and transparent guidelines for academic publishers, scientific creators, and laboratory affiliates.
               </p>
             </div>
 
-            <div className="overflow-x-auto rounded-[22px] border border-white/10 bg-white shadow-2xs">
+            <div className="about-fade trl-card overflow-x-auto rounded-2xl sm:rounded-[24px] border border-trl-black/[0.06]">
               <table className="w-full text-left text-sm">
                 <tbody>
                   {[
@@ -395,14 +393,14 @@ export default async function AffiliatesPage() {
                     ["Approved channels", "Research blogs, newsletters, academic portals, podcasts, laboratory communities"],
                     ["Prohibited promotion", "Human consumption claims, medical/diagnostic advice, branded PPC bidding"],
                   ].map(([term, detail], i) => (
-                    <tr key={term} className={i % 2 === 1 ? "bg-[#121917]/70" : undefined}>
+                    <tr key={term} className={i % 2 === 1 ? "bg-slate-50/70" : undefined}>
                       <th
                         scope="row"
-                        className="px-6 py-3.5 font-bold text-white align-top whitespace-nowrap border-b border-[#F1F5F9] text-xs sm:text-sm"
+                        className="px-5 sm:px-6 py-3.5 font-semibold text-trl-black align-top whitespace-nowrap border-b border-trl-black/[0.06] text-xs sm:text-sm"
                       >
                         {term}
                       </th>
-                      <td className="px-6 py-3.5 text-slate-300 align-top border-b border-[#F1F5F9] text-xs sm:text-sm">
+                      <td className="px-5 sm:px-6 py-3.5 text-trl-muted align-top border-b border-trl-black/[0.06] text-xs sm:text-sm">
                         {detail}
                       </td>
                     </tr>
@@ -414,62 +412,60 @@ export default async function AffiliatesPage() {
         </section>
 
         {/* ========================================================= */}
-        {/* 4. WHO THIS PROGRAM IS BUILT FOR (Architectural Navy Box) */}
+        {/* 4. WHO THIS PROGRAM IS BUILT FOR (Dark Night Surface)      */}
         {/* ========================================================= */}
-        <section className="relative bg-gradient-to-br from-[#0F3D33] via-[#0B0F0E] to-[#0B0F0E] text-white py-20 sm:py-24 overflow-hidden">
-          <div className="w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] lg:w-[calc(100%-6rem)] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            {/* Left Content */}
-            <div className="order-2 lg:order-1">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-bold uppercase tracking-wider mb-4">
-                <Sparkles className="w-3.5 h-3.5 text-cyan-300" />
-                <span>Audience Alignment</span>
-              </div>
-              <h2 className="about-fade font-serif text-3xl sm:text-4xl lg:text-5xl text-white font-normal tracking-tight mb-5 leading-tight">
-                Engineered for Scientific Publishers &amp; Research Creators
-              </h2>
-              <p className="about-fade font-inter text-white/70 text-sm sm:text-base leading-relaxed mb-4 max-w-xl">
-                This program is built specifically for creators and institutions who communicate with audiences
-                engaged in in-vitro biochemistry, solid-phase synthesis, and cellular receptor models.
-              </p>
-              <p className="about-fade font-inter text-white/70 text-sm sm:text-base leading-relaxed mb-8 max-w-xl">
-                We provide a comprehensive framework ensuring all promotional content adheres to Research Use Only
-                (RUO) boundaries: documented compliance rules, approved COA documentation, and reliable attribution.
-              </p>
+        <section className="relative py-20 sm:py-24 overflow-hidden">
+          <div className="max-w-[1392px] mx-auto px-4 sm:px-6">
+            <div className="trl-night-surface relative overflow-hidden rounded-3xl sm:rounded-[36px] p-6 sm:p-12 lg:p-14 text-white shadow-[0_24px_60px_-24px_rgba(10,25,48,0.45)] grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+              <div className="order-2 lg:order-1">
+                <div className="font-ui inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-trl-teal text-[11px] font-semibold uppercase tracking-[0.12em] mb-4">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Audience Alignment</span>
+                </div>
+                <h2 className="about-fade font-display text-3xl sm:text-4xl lg:text-[46px] font-normal tracking-[-0.03em] mb-5 leading-[1.08]">
+                  Engineered for Scientific Publishers &amp; Research Creators
+                </h2>
+                <p className="about-fade text-[13.5px] sm:text-base text-white/70 leading-relaxed mb-4 max-w-xl">
+                  This program is built specifically for creators and institutions who communicate with audiences
+                  engaged in in-vitro biochemistry, solid-phase synthesis, and cellular receptor models.
+                </p>
+                <p className="about-fade text-[13.5px] sm:text-base text-white/70 leading-relaxed mb-8 max-w-xl">
+                  We provide a comprehensive framework ensuring all promotional content adheres to Research Use Only
+                  (RUO) boundaries: documented compliance rules, approved COA documentation, and reliable attribution.
+                </p>
 
-              <div className="about-fade">
                 <Link
                   href="#apply"
-                  className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-white text-[#0B0F0E] text-xs font-bold uppercase tracking-wider hover:bg-slate-100 transition-colors shadow-md"
+                  className="about-fade trl-pill inline-flex items-center gap-2 rounded-full bg-white hover:bg-trl-tealSoft text-trl-navy px-7 py-3.5 text-xs sm:text-sm font-semibold shadow-sm"
                 >
                   <span>Submit Partner Inquiry</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
-            </div>
 
-            {/* Right Feature Cards */}
-            <div className="about-stagger grid grid-cols-1 sm:grid-cols-2 gap-4 order-1 lg:order-2">
-              {purposeFeatures.map((feature) => {
-                const Icon = feature.icon;
-                return (
-                  <div
-                    key={feature.title}
-                    className="about-stagger-item border border-white/10 bg-white/[0.05] backdrop-blur-xs rounded-[20px] p-6 hover:bg-white/[0.08] transition-all"
-                  >
-                    <div className="w-10 h-10 rounded-xl bg-white text-[#0B0F0E] flex items-center justify-center mb-4 shadow-sm">
-                      <Icon className="w-5 h-5" />
+              <div className="about-stagger grid grid-cols-1 sm:grid-cols-2 gap-4 order-1 lg:order-2">
+                {purposeFeatures.map((feature) => {
+                  const Icon = feature.icon;
+                  return (
+                    <div
+                      key={feature.title}
+                      className="about-stagger-item border border-white/10 bg-white/[0.06] backdrop-blur-xs rounded-2xl p-5 sm:p-6 hover:bg-white/[0.1] transition-all"
+                    >
+                      <div className="w-10 h-10 rounded-xl bg-white text-trl-navy flex items-center justify-center mb-4 shadow-sm">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <h3 className="font-display font-normal text-base sm:text-lg text-white mb-1.5">{feature.title}</h3>
+                      <p className="text-xs text-white/70 leading-relaxed">{feature.description}</p>
                     </div>
-                    <h3 className="font-serif font-normal text-lg text-white mb-1.5">{feature.title}</h3>
-                    <p className="font-inter text-white/70 text-xs leading-relaxed">{feature.description}</p>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
             </div>
           </div>
         </section>
 
         {/* ========================================================= */}
-        {/* 5. BENEFITS SECTION (True Science Lab design system)         */}
+        {/* 5. BENEFITS SECTION                                       */}
         {/* ========================================================= */}
         <AffiliateBenefitsSection
           cookieDurationDays={settings.defaultCookieDurationDays}
@@ -477,34 +473,34 @@ export default async function AffiliatesPage() {
         />
 
         {/* ========================================================= */}
-        {/* 6. HOW IT WORKS (Four Sequential Laboratory Steps)        */}
+        {/* 6. HOW IT WORKS (Four Sequential Steps)                   */}
         {/* ========================================================= */}
-        <section className="py-20 sm:py-24 bg-white">
-          <div className="w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] lg:w-[calc(100%-6rem)] mx-auto">
-            <div className="text-center max-w-2xl mx-auto mb-14">
-              <div className="text-xs font-bold uppercase tracking-wider text-white mb-2">
+        <section className="py-16 sm:py-24 bg-white">
+          <div className="max-w-[1392px] mx-auto px-4 sm:px-6">
+            <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+              <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
                 Simple Onboarding
-              </div>
-              <h2 className="about-fade text-3xl md:text-4xl font-serif font-normal text-white tracking-tight mb-3">
+              </span>
+              <h2 className="about-fade font-display text-[28px] sm:text-4xl font-normal text-trl-black tracking-[-0.03em] mt-2 mb-3">
                 How to Join in Four Steps
               </h2>
-              <p className="about-fade font-inter text-slate-400 text-sm md:text-base leading-relaxed">
+              <p className="about-fade text-[13.5px] sm:text-base text-trl-muted leading-relaxed">
                 No complex integration required. Every application is reviewed against our laboratory content
                 standards to protect partner compliance.
               </p>
             </div>
 
-            <div className="about-stagger grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="about-stagger grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
               {processSteps.map((step) => (
                 <div
                   key={step.number}
-                  className="about-stagger-item bg-white border border-white/10 rounded-[22px] p-6 shadow-2xs hover:shadow-[0_12px_28px_rgba(3,27,78,0.06)] hover:border-[#0B0F0E]/30 hover:-translate-y-1 transition-all duration-300"
+                  className="about-stagger-item trl-card rounded-2xl sm:rounded-[22px] p-6 hover:-translate-y-1 transition-all duration-300"
                 >
-                  <span className="text-3xl font-serif font-light text-white/30 block mb-3">
+                  <span className="font-display text-3xl font-light text-trl-black/15 block mb-3">
                     {step.number}
                   </span>
-                  <h3 className="font-bold text-white text-base mb-2">{step.title}</h3>
-                  <p className="font-inter text-slate-300 text-xs sm:text-sm leading-relaxed">
+                  <h3 className="font-semibold text-trl-black text-base mb-2">{step.title}</h3>
+                  <p className="text-xs sm:text-sm text-trl-muted leading-relaxed">
                     {step.description}
                   </p>
                 </div>
@@ -516,33 +512,33 @@ export default async function AffiliatesPage() {
         {/* ========================================================= */}
         {/* 7. COMMISSION SIMULATION & STRUCTURE CARD                 */}
         {/* ========================================================= */}
-        <section className="bg-[#121917]/60 py-20 sm:py-24 border-y border-white/10">
-          <div className="w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] lg:w-[calc(100%-6rem)] mx-auto">
-            <div className="about-fade bg-gradient-to-br from-[#0F3D33] via-[#0B0F0E] to-[#0B0F0E] rounded-[2.5rem] p-8 sm:p-12 md:p-16 text-white shadow-[0_24px_60px_rgba(3,27,78,0.25)] relative overflow-hidden border border-white/10">
-              <div className="absolute top-0 right-0 w-[450px] h-[450px] bg-cyan-500/10 blur-[130px] rounded-full pointer-events-none -translate-y-1/2 translate-x-1/4" />
+        <section className="py-16 sm:py-24 bg-[#F6F8FC] border-y border-trl-black/[0.05]">
+          <div className="max-w-[1392px] mx-auto px-4 sm:px-6">
+            <div className="about-fade trl-night-surface rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-12 md:p-16 text-white shadow-[0_24px_60px_-24px_rgba(10,25,48,0.45)] relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-[450px] h-[450px] bg-trl-teal/10 blur-[130px] rounded-full pointer-events-none -translate-y-1/2 translate-x-1/4" />
 
               <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
                 <div>
                   <div className="flex items-center gap-3 mb-5">
-                    <div className="w-8 h-px bg-cyan-400" />
-                    <span className="font-inter text-xs uppercase tracking-[0.2em] text-cyan-300 font-bold">
+                    <div className="w-8 h-px bg-trl-teal" />
+                    <span className="font-ui text-xs uppercase tracking-[0.2em] text-trl-teal font-semibold">
                       Earning Potential
                     </span>
                   </div>
-                  <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-white mb-5 leading-tight">
+                  <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal text-white mb-5 leading-tight tracking-[-0.03em]">
                     Transparent Earning Structure
                   </h2>
-                  <p className="font-inter text-white/70 text-sm sm:text-base mb-8 leading-relaxed max-w-lg">
+                  <p className="text-[13.5px] sm:text-base text-white/70 mb-8 leading-relaxed max-w-lg">
                     Partners earn {commissionLabel} commission on qualifying order values with zero caps and no
                     arbitrary tiers. Below is an arithmetic illustration to help model your projections.
                   </p>
 
                   <div className="grid grid-cols-2 gap-4">
-                    <div className="bg-white/[0.05] border border-white/10 rounded-2xl p-5">
-                      <span className="font-serif block text-2xl sm:text-3xl font-light text-white mb-1">
+                    <div className="bg-white/[0.06] border border-white/10 rounded-2xl p-5">
+                      <span className="font-display block text-2xl sm:text-3xl font-light text-white mb-1">
                         {settings.defaultCookieDurationDays}-Day
                       </span>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-300 mb-1 block">
+                      <span className="font-ui text-[10px] font-semibold uppercase tracking-wider text-trl-teal mb-1 block">
                         Cookie Window
                       </span>
                       <p className="text-[11px] text-white/60 leading-relaxed">
@@ -550,11 +546,11 @@ export default async function AffiliatesPage() {
                       </p>
                     </div>
 
-                    <div className="bg-white/[0.05] border border-white/10 rounded-2xl p-5">
-                      <span className="font-serif block text-2xl sm:text-3xl font-light text-white mb-1">
+                    <div className="bg-white/[0.06] border border-white/10 rounded-2xl p-5">
+                      <span className="font-display block text-2xl sm:text-3xl font-light text-white mb-1">
                         Dual
                       </span>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-300 mb-1 block">
+                      <span className="font-ui text-[10px] font-semibold uppercase tracking-wider text-trl-teal mb-1 block">
                         Attribution
                       </span>
                       <p className="text-[11px] text-white/60 leading-relaxed">
@@ -565,46 +561,46 @@ export default async function AffiliatesPage() {
                 </div>
 
                 {/* Calculator Card */}
-                <div className="bg-white/[0.06] backdrop-blur-md border border-white/15 rounded-[24px] p-6 sm:p-8 flex flex-col justify-between">
+                <div className="bg-white/[0.07] backdrop-blur-md border border-white/15 rounded-[24px] p-6 sm:p-8 flex flex-col justify-between">
                   <div className="flex justify-between items-center mb-6">
-                    <span className="text-xs font-bold uppercase tracking-widest text-white/60">
+                    <span className="font-ui text-xs font-semibold uppercase tracking-widest text-white/60">
                       Sample Calculation
                     </span>
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">
+                    <span className="font-ui text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-trl-teal/15 text-trl-teal border border-trl-teal/30">
                       Live Rate
                     </span>
                   </div>
 
                   <div className="space-y-4 pb-6 border-b border-white/10">
                     <div className="flex justify-between items-baseline">
-                      <span className="text-xs uppercase tracking-wider text-white/60">Order Value</span>
+                      <span className="font-ui text-xs uppercase tracking-wider text-white/60">Order Value</span>
                       <span className="font-mono text-xl sm:text-2xl text-white font-bold">
                         ${exampleOrder.toFixed(2)}
                       </span>
                     </div>
 
                     <div className="flex justify-between items-baseline">
-                      <span className="text-xs uppercase tracking-wider text-cyan-300 font-bold">
+                      <span className="font-ui text-xs uppercase tracking-wider text-trl-teal font-semibold">
                         Your Commission ({commissionLabel})
                       </span>
-                      <span className="font-serif text-3xl sm:text-4xl md:text-5xl font-light text-cyan-300">
+                      <span className="font-display text-3xl sm:text-4xl md:text-5xl font-light text-trl-teal">
                         ${exampleCommission.toFixed(2)}
                       </span>
                     </div>
                   </div>
 
                   <div className="pt-6">
-                    <span className="text-xs font-bold uppercase tracking-wider text-white/60 block mb-3">
+                    <span className="font-ui text-xs font-semibold uppercase tracking-wider text-white/60 block mb-3">
                       Estimated Monthly Volume (@ ${avgOrder} average order)
                     </span>
                     <div className="space-y-2.5">
                       {[10, 25, 50].map((referrals) => (
                         <div
                           key={referrals}
-                          className="flex justify-between items-center px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10"
+                          className="flex justify-between items-center px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10"
                         >
                           <span className="text-xs font-semibold text-white/80">{referrals} referrals / mo</span>
-                          <span className="font-mono text-sm sm:text-base font-bold text-cyan-300">
+                          <span className="font-mono text-sm sm:text-base font-bold text-trl-teal">
                             ${(perReferralCommission * referrals).toFixed(2)}
                           </span>
                         </div>
@@ -624,31 +620,31 @@ export default async function AffiliatesPage() {
         {/* ========================================================= */}
         {/* 8. CONTENT STANDARDS & COMPLIANCE (Dual Panels)           */}
         {/* ========================================================= */}
-        <section className="py-20 sm:py-24 bg-white">
-          <div className="w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] lg:w-[calc(100%-6rem)] mx-auto">
-            <div className="max-w-2xl mb-12">
-              <div className="text-xs font-bold uppercase tracking-wider text-white mb-2">
+        <section className="py-16 sm:py-24 bg-white">
+          <div className="max-w-[1392px] mx-auto px-4 sm:px-6">
+            <div className="max-w-2xl mb-10 sm:mb-12">
+              <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
                 Compliance Protocol
-              </div>
-              <h2 className="about-fade text-3xl md:text-4xl font-serif font-normal text-white tracking-tight mb-3">
+              </span>
+              <h2 className="about-fade font-display text-[28px] sm:text-4xl font-normal text-trl-black tracking-[-0.03em] mt-2 mb-3">
                 Content Standards &amp; RUO Governance
               </h2>
-              <p className="about-fade font-inter text-slate-400 text-sm md:text-base leading-relaxed">
+              <p className="about-fade text-[13.5px] sm:text-base text-trl-muted leading-relaxed">
                 All compounds synthesized by True Science Lab are sold exclusively for laboratory in-vitro and biochemical
                 investigation. Affiliate content must strictly adhere to these compliance parameters.
               </p>
             </div>
 
-            <div className="about-stagger grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="about-stagger grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
               {/* Prohibited Panel */}
-              <div className="about-stagger-item bg-rose-50/60 rounded-[24px] p-7 sm:p-9 border border-rose-200">
+              <div className="about-stagger-item bg-rose-50/60 rounded-2xl sm:rounded-[24px] p-6 sm:p-9 border border-rose-200">
                 <div className="flex items-center gap-3.5 mb-6">
                   <div className="w-11 h-11 rounded-2xl bg-rose-100 flex items-center justify-center shrink-0 border border-rose-200">
                     <AlertTriangle className="w-5 h-5 text-rose-600" />
                   </div>
                   <div>
-                    <h3 className="font-serif text-xl font-normal text-rose-950">Prohibited Practices</h3>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-rose-600">Strictly Enforced</span>
+                    <h3 className="font-display text-xl font-normal text-rose-950">Prohibited Practices</h3>
+                    <span className="font-ui text-[11px] font-semibold uppercase tracking-wider text-rose-600">Strictly Enforced</span>
                   </div>
                 </div>
                 <ul className="space-y-3.5">
@@ -662,14 +658,14 @@ export default async function AffiliatesPage() {
               </div>
 
               {/* Required Standards Panel */}
-              <div className="about-stagger-item bg-emerald-50/50 rounded-[24px] p-7 sm:p-9 border border-emerald-200">
+              <div className="about-stagger-item bg-emerald-50/50 rounded-2xl sm:rounded-[24px] p-6 sm:p-9 border border-emerald-200">
                 <div className="flex items-center gap-3.5 mb-6">
                   <div className="w-11 h-11 rounded-2xl bg-emerald-100 flex items-center justify-center shrink-0 border border-emerald-200">
                     <ShieldCheck className="w-5 h-5 text-emerald-700" />
                   </div>
                   <div>
-                    <h3 className="font-serif text-xl font-normal text-emerald-950">Content Standards</h3>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Required Practices</span>
+                    <h3 className="font-display text-xl font-normal text-emerald-950">Content Standards</h3>
+                    <span className="font-ui text-[11px] font-semibold uppercase tracking-wider text-emerald-700">Required Practices</span>
                   </div>
                 </div>
                 <ul className="space-y-3.5">
@@ -686,23 +682,23 @@ export default async function AffiliatesPage() {
         </section>
 
         {/* ========================================================= */}
-        {/* 9. AFFILIATE TOOLKIT (4 Laboratory Resource Cards)        */}
+        {/* 9. AFFILIATE TOOLKIT                                      */}
         {/* ========================================================= */}
-        <section className="bg-[#121917]/70 py-20 sm:py-24 border-t border-white/10">
-          <div className="w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] lg:w-[calc(100%-6rem)] mx-auto">
-            <div className="text-center max-w-2xl mx-auto mb-14">
-              <div className="text-xs font-bold uppercase tracking-wider text-white mb-2">
+        <section className="py-16 sm:py-24 trl-wash-band border-t border-trl-black/[0.05]">
+          <div className="max-w-[1392px] mx-auto px-4 sm:px-6">
+            <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+              <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
                 Partner Assets
-              </div>
-              <h2 className="about-fade text-3xl md:text-4xl font-serif font-normal text-white tracking-tight mb-3">
+              </span>
+              <h2 className="about-fade font-display text-[28px] sm:text-4xl font-normal text-trl-black tracking-[-0.03em] mt-2 mb-3">
                 Your Complete Partner Toolkit
               </h2>
-              <p className="about-fade font-inter text-slate-400 text-sm md:text-base leading-relaxed">
+              <p className="about-fade text-[13.5px] sm:text-base text-trl-muted leading-relaxed">
                 Everything required to present verified peptide synthesis with complete analytical authority.
               </p>
             </div>
 
-            <div className="about-stagger grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="about-stagger grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
               {[
                 {
                   icon: BarChart3,
@@ -729,13 +725,13 @@ export default async function AffiliatesPage() {
                 return (
                   <div
                     key={card.title}
-                    className="about-stagger-item bg-white rounded-[22px] p-7 sm:p-8 border border-white/10 shadow-2xs hover:shadow-[0_14px_30px_rgba(3,27,78,0.08)] hover:border-[#0B0F0E]/30 hover:-translate-y-0.5 transition-all"
+                    className="about-stagger-item trl-card rounded-2xl sm:rounded-[22px] p-6 sm:p-8 hover:-translate-y-0.5 transition-all"
                   >
-                    <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-400/20 flex items-center justify-center mb-5 text-white">
+                    <div className="w-12 h-12 rounded-2xl bg-trl-tealSoft flex items-center justify-center mb-5 text-trl-tealDark">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <h3 className="font-serif text-lg font-normal text-white mb-1.5">{card.title}</h3>
-                    <p className="font-inter text-slate-300 text-xs sm:text-sm leading-relaxed">{card.desc}</p>
+                    <h3 className="font-display text-lg font-normal text-trl-black mb-1.5">{card.title}</h3>
+                    <p className="text-xs sm:text-sm text-trl-muted leading-relaxed">{card.desc}</p>
                   </div>
                 );
               })}
@@ -746,67 +742,67 @@ export default async function AffiliatesPage() {
         {/* ========================================================= */}
         {/* 10. APPLICATION SECTION (#apply)                          */}
         {/* ========================================================= */}
-        <section id="apply" className="bg-white py-20 sm:py-24 px-4 sm:px-6 md:px-12 lg:px-24 scroll-mt-28 border-t border-white/10">
-          <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        <section id="apply" className="bg-white py-16 sm:py-24 px-4 sm:px-6 scroll-mt-28 border-t border-trl-black/[0.05]">
+          <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-start">
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-white mb-2">
+              <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
                 Join the Network
-              </div>
-              <h2 className="about-fade font-serif text-3xl sm:text-4xl text-white font-normal tracking-tight mb-4">
+              </span>
+              <h2 className="about-fade font-display text-3xl sm:text-4xl font-normal text-trl-black tracking-[-0.03em] mt-2 mb-4">
                 Apply to the Partner Program
               </h2>
-              <p className="about-fade font-inter text-slate-400 text-sm md:text-base leading-relaxed mb-8">
+              <p className="about-fade text-[13.5px] sm:text-base text-trl-muted leading-relaxed mb-8">
                 Applications take approximately 2–3 minutes. If your readership values analytical purity (≥99% HPLC)
                 and you can represent compounds within rigorous RUO standards, we invite you to apply.
               </p>
 
               <div className="about-stagger grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                <div className="about-stagger-item bg-[#121917] border border-white/10 rounded-2xl p-4 text-center">
-                  <BadgePercent className="w-5 h-5 text-white mx-auto mb-1.5" />
-                  <div className="font-serif text-2xl font-normal text-white">{commissionLabel}</div>
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">Commission</p>
+                <div className="about-stagger-item bg-trl-navy rounded-2xl p-4 text-center">
+                  <BadgePercent className="w-5 h-5 text-trl-teal mx-auto mb-1.5" />
+                  <div className="font-display text-2xl font-normal text-white">{commissionLabel}</div>
+                  <p className="font-ui text-[10px] font-semibold uppercase tracking-wider text-white/60 mt-0.5">Commission</p>
                 </div>
-                <div className="about-stagger-item bg-[#121917] border border-white/10 rounded-2xl p-4 text-center">
-                  <Clock className="w-5 h-5 text-white mx-auto mb-1.5" />
-                  <div className="font-serif text-2xl font-normal text-white">
+                <div className="about-stagger-item bg-trl-navy rounded-2xl p-4 text-center">
+                  <Clock className="w-5 h-5 text-trl-teal mx-auto mb-1.5" />
+                  <div className="font-display text-2xl font-normal text-white">
                     {settings.defaultCookieDurationDays}d
                   </div>
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">Cookie</p>
+                  <p className="font-ui text-[10px] font-semibold uppercase tracking-wider text-white/60 mt-0.5">Cookie</p>
                 </div>
-                <div className="about-stagger-item bg-[#121917] border border-white/10 rounded-2xl p-4 text-center">
-                  <DollarSign className="w-5 h-5 text-white mx-auto mb-1.5" />
-                  <div className="font-serif text-2xl font-normal text-white">
+                <div className="about-stagger-item bg-trl-navy rounded-2xl p-4 text-center">
+                  <DollarSign className="w-5 h-5 text-trl-teal mx-auto mb-1.5" />
+                  <div className="font-display text-2xl font-normal text-white">
                     ${settings.defaultMinimumPayoutThreshold}
                   </div>
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">Min Payout</p>
+                  <p className="font-ui text-[10px] font-semibold uppercase tracking-wider text-white/60 mt-0.5">Min Payout</p>
                 </div>
               </div>
             </div>
 
             {/* Application Shell */}
-            <div className="about-fade bg-white border border-white/10 rounded-[24px] p-6 sm:p-8 md:p-10 shadow-[0_16px_40px_rgba(3,27,78,0.08)]">
+            <div className="about-fade trl-card rounded-2xl sm:rounded-[24px] p-6 sm:p-8 md:p-10">
               {!user && (
                 <div className="text-center py-4">
-                  <div className="w-14 h-14 rounded-full bg-[#0B0F0E]/5 border border-[#0B0F0E]/10 flex items-center justify-center text-white mx-auto mb-4">
+                  <div className="w-14 h-14 rounded-full bg-trl-tealSoft flex items-center justify-center text-trl-tealDark mx-auto mb-4">
                     <LogIn className="w-6 h-6" />
                   </div>
-                  <h3 className="font-serif text-2xl text-white font-normal mb-2">
+                  <h3 className="font-display text-2xl text-trl-black font-normal mb-2">
                     Create Account to Apply
                   </h3>
-                  <p className="font-inter text-slate-400 text-sm mb-6 max-w-sm mx-auto">
+                  <p className="text-sm text-trl-muted mb-6 max-w-sm mx-auto leading-relaxed">
                     To link your application to an authenticated partner dashboard, please sign in or register a free
                     research account.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-3 justify-center">
                     <Link
                       href="/register?callbackUrl=/affiliates"
-                      className="px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-[#0B0F0E] hover:bg-[#0B0F0E] transition-all shadow-xs"
+                      className="trl-pill px-6 py-3 rounded-full text-xs font-semibold text-white bg-trl-black hover:bg-trl-navy transition-all shadow-xs"
                     >
                       Create Partner Account
                     </Link>
                     <Link
                       href="/login?callbackUrl=/affiliates"
-                      className="px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-wider text-[#0B0F0E] bg-[#121917] hover:bg-slate-100 border border-white/10 transition-colors"
+                      className="trl-pill px-6 py-3 rounded-full text-xs font-semibold text-trl-black bg-white border border-trl-black/12 hover:bg-trl-tealSoft/60 transition-colors"
                     >
                       Sign In
                     </Link>
@@ -816,13 +812,13 @@ export default async function AffiliatesPage() {
 
               {user && affiliate && (
                 <div className="text-center py-4">
-                  <div className="w-14 h-14 rounded-full bg-[#0B0F0E]/5 border border-[#0B0F0E]/10 flex items-center justify-center text-white mx-auto mb-4">
+                  <div className="w-14 h-14 rounded-full bg-trl-tealSoft flex items-center justify-center text-trl-tealDark mx-auto mb-4">
                     <LineChart className="w-6 h-6" />
                   </div>
-                  <h3 className="font-serif text-2xl text-white font-normal mb-2">
+                  <h3 className="font-display text-2xl text-trl-black font-normal mb-2">
                     {affiliate.status === "approved" ? "Active Partner Account" : "Application Under Review"}
                   </h3>
-                  <p className="font-inter text-slate-400 text-sm mb-6 max-w-sm mx-auto">
+                  <p className="text-sm text-trl-muted mb-6 max-w-sm mx-auto leading-relaxed">
                     {affiliate.status === "approved" &&
                       "Access your live partner dashboard to generate tracking links and inspect analytical conversions."}
                     {affiliate.status === "pending" &&
@@ -835,7 +831,7 @@ export default async function AffiliatesPage() {
                   {affiliate.status === "approved" && (
                     <Link
                       href="/affiliates/dashboard"
-                      className="inline-flex items-center gap-2 px-7 py-3 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-[#0B0F0E] hover:bg-[#0B0F0E] transition-all shadow-xs"
+                      className="trl-pill inline-flex items-center gap-2 px-7 py-3 rounded-full text-xs font-semibold text-white bg-trl-black hover:bg-trl-navy transition-all shadow-xs"
                     >
                       <span>Open Partner Dashboard</span>
                       <ArrowRight className="w-4 h-4" />
@@ -846,12 +842,12 @@ export default async function AffiliatesPage() {
 
               {user && !affiliate && (
                 <>
-                  <div className="mb-6 pb-4 border-b border-[#F1F5F9]">
-                    <h3 className="font-serif text-2xl text-white font-normal">
+                  <div className="mb-6 pb-4 border-b border-trl-black/[0.07]">
+                    <h3 className="font-display text-2xl text-trl-black font-normal">
                       Partner Application
                     </h3>
-                    <p className="text-xs text-slate-400 mt-1">
-                      Applying as <strong className="text-white">{user.email}</strong>
+                    <p className="text-xs text-trl-muted mt-1">
+                      Applying as <strong className="text-trl-black">{user.email}</strong>
                     </p>
                   </div>
                   <ApplyForm />
@@ -878,10 +874,10 @@ export default async function AffiliatesPage() {
         {/* ========================================================= */}
         {/* 12. COMPLIANCE & LEGAL NOTICE                             */}
         {/* ========================================================= */}
-        <section className="bg-slate-50 text-slate-400 py-12 px-4 sm:px-6 md:px-12 border-t border-white/10">
+        <section className="bg-[#F6F8FC] text-trl-muted py-10 sm:py-12 px-4 sm:px-6 border-t border-trl-black/[0.05]">
           <div className="max-w-4xl mx-auto text-center">
-            <p className="about-fade font-inter text-xs leading-relaxed">
-              <strong className="text-white font-bold">Research Use Only (RUO):</strong> All peptide formulations
+            <p className="about-fade text-xs leading-relaxed">
+              <strong className="text-trl-black font-semibold">Research Use Only (RUO):</strong> All peptide formulations
               synthesized and distributed by True Science Lab are intended solely for in-vitro laboratory research, cellular
               assays, and analytical calibration. They are not pharmaceuticals, medical treatments, dietary supplements,
               or food additives, and are not intended for human or animal administration under any circumstances.

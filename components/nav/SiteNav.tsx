@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
@@ -238,60 +238,6 @@ export default function SiteNav({
             })}
           </div>
         )}
-      </div>
-
-      {/* 2. Below-Navbar Left-to-Right Research Ticker Strip */}
-      <div
-        aria-label="Laboratory standards ticker"
-        className="relative z-30 mt-2.5 sm:mt-3.5 w-full trl-night-surface text-white border-y border-white/10 shadow-[0_6px_20px_-6px_rgba(10,25,48,0.35)] overflow-hidden font-ui"
-      >
-        <div className="flex items-stretch">
-          {/* Scrolling Track (Left -> Right) */}
-          <div className="flex-1 min-w-0 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_2.5%,black_97.5%,transparent)]">
-            <div className="animate-marquee-reverse hover:[animation-play-state:paused] py-2 sm:py-2.5 items-center">
-              {[0, 1].map((half) => (
-                <div key={half} className="flex items-center shrink-0">
-                  {[
-                    { label: "≥99% HPLC Purity", accent: true },
-                    { label: "ESI-MS Verified Lots", accent: false },
-                    { label: "Batch-Level COAs", accent: false },
-                    { label: "Same-Day US Dispatch", accent: true },
-                    { label: "Vacuum-Sealed Lyophilized", accent: false },
-                    { label: "Research Use Only", accent: false },
-                  ].map((item, idx) => (
-                    <React.Fragment key={`${half}-${idx}`}>
-                      <span
-                        className={`inline-flex items-center gap-2 px-4 sm:px-5 text-[11.5px] sm:text-[12.5px] font-semibold tracking-[0.02em] whitespace-nowrap ${
-                          item.accent ? "text-trl-teal" : "text-white/95"
-                        }`}
-                      >
-                        {item.accent && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-trl-teal shadow-[0_0_8px_rgba(46,230,184,0.85)]" />
-                        )}
-                        {item.label}
-                      </span>
-                      <span aria-hidden="true" className="text-white/25 text-xs select-none">
-                        |
-                      </span>
-                    </React.Fragment>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Pinned Right Status / COA Link */}
-          <Link
-            href="/certificates"
-            className="shrink-0 flex items-center gap-2 px-3.5 sm:px-5 bg-[#0a1930]/95 hover:bg-[#0f2647] border-l border-white/15 text-[11px] sm:text-xs font-semibold tracking-[0.02em] transition-colors whitespace-nowrap"
-          >
-            <span className="hidden md:inline text-white/60 font-medium">Lot Lookup</span>
-            <span className="inline-flex items-center gap-1.5 text-trl-teal">
-              <span className="w-1.5 h-1.5 rounded-full bg-trl-teal animate-pulse" />
-              Verify COA &rsaquo;
-            </span>
-          </Link>
-        </div>
       </div>
 
       {/* Global Search Overlay */}

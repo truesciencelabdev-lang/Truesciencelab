@@ -120,6 +120,18 @@ export default function RegisterPage() {
       <div className="relative z-20 w-full max-w-[980px] rounded-[30px] overflow-hidden bg-white border border-trl-black/[0.07] shadow-[0_32px_90px_-24px_rgba(10,25,48,0.2)] grid grid-cols-1 md:grid-cols-12 mt-12 md:mt-0">
         {/* LEFT: Ocean-Teal to Midnight-Navy Showcase Panel */}
         <div className="md:col-span-5 relative p-7 sm:p-9 bg-[radial-gradient(ellipse_at_bottom_right,_#3A8D94_0%,_#1A4B5A_48%,_#0D1F30_100%)] text-white flex flex-col justify-between gap-6 overflow-hidden">
+          {/* Gloved-Hand Research Vial Photo — middle-right, mostly visible with only a slight edge bleed */}
+          <div className="absolute top-1/2 -translate-y-1/2 -right-6 sm:-right-8 w-[220px] sm:w-[280px] aspect-[1122/1402] z-0 pointer-events-none">
+            <Image
+              src="/assets/brand/register-gloved-hand-vial.png"
+              alt="Gloved hand holding a True Science Lab research peptide vial"
+              fill
+              priority
+              sizes="300px"
+              className="object-contain"
+            />
+          </div>
+
           {/* Top Brand Header */}
           <div className="relative z-10 space-y-4">
             <Link href="/" aria-label="True Science Lab — Home" className="inline-block">
@@ -134,27 +146,14 @@ export default function RegisterPage() {
             </div>
           </div>
 
-          {/* Center Transparent TSL Vial + Highlights */}
-          <div className="relative z-10 flex flex-col items-center text-center md:items-start md:text-left gap-5 my-auto">
-            <div className="relative w-28 sm:w-32 aspect-[591/1265] mx-auto drop-shadow-[0_24px_38px_rgba(0,0,0,0.48)]">
-              <Image
-                src="/assets/brand/tsl-hero-vial-cutout.png"
-                alt="True Science Lab Retatrutide 10 mg Vial"
-                fill
-                priority
-                sizes="128px"
-                className="object-contain"
-              />
-            </div>
-
-            <div className="w-full rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-4 space-y-2 text-left">
-              {TRUST_HIGHLIGHTS.map((item) => (
-                <div key={item} className="flex items-center gap-2 text-[11.5px] text-white/90">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-trl-teal shrink-0" />
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
+          {/* Trust Highlights */}
+          <div className="relative z-10 w-[72%] sm:w-[62%] rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-4 space-y-2 text-left mt-auto">
+            {TRUST_HIGHLIGHTS.map((item) => (
+              <div key={item} className="flex items-center gap-2 text-[11.5px] text-white/90">
+                <CheckCircle2 className="w-3.5 h-3.5 text-trl-teal shrink-0" />
+                <span>{item}</span>
+              </div>
+            ))}
           </div>
 
           {/* Bottom Compliance Footer */}

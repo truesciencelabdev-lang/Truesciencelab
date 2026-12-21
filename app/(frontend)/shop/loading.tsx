@@ -1,16 +1,17 @@
 export default function ShopLoading() {
   return (
-    <div className="min-h-screen bg-[#060B18] pt-28 md:pt-36 px-4 sm:px-6 md:px-8 lg:px-12" aria-busy="true">
+    <div className="min-h-screen bg-[#FAFBFD] pt-24 sm:pt-28" aria-busy="true">
       <div className="animate-pulse">
-        <div className="h-64 md:h-80 rounded-[2rem] bg-gray-200 mb-12" />
-        <div className="w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] lg:w-[calc(100%-6rem)] mx-auto">
-          <div className="h-14 rounded-2xl bg-gray-200 mb-10" />
-          <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
+        <div className="max-w-[1392px] mx-auto px-4 sm:px-6">
+          <div className="h-10 w-1/2 sm:w-1/3 rounded-xl bg-slate-200 mb-4" />
+          <div className="h-5 w-2/3 sm:w-1/2 rounded-lg bg-slate-100 mb-10" />
+          <div className="h-14 rounded-2xl bg-slate-100 mb-10" />
+          <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6 pb-14">
             {Array.from({ length: 8 }).map((_, i) => (
-              <div key={i} className="rounded-2xl bg-white border border-black/5 p-3">
-                <div className="aspect-square rounded-xl bg-gray-200 mb-4" />
-                <div className="h-4 w-3/4 rounded bg-gray-200 mb-2" />
-                <div className="h-4 w-1/3 rounded bg-gray-200" />
+              <div key={i} className="trl-card rounded-2xl p-3">
+                <div className="aspect-square rounded-xl bg-slate-100 mb-4" />
+                <div className="h-4 w-3/4 rounded bg-slate-100 mb-2" />
+                <div className="h-4 w-1/3 rounded bg-slate-100" />
               </div>
             ))}
           </div>

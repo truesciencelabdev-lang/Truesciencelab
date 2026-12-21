@@ -90,8 +90,8 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
             </p>
           </div>
 
-          {/* RIGHT CARD: Warm Parchment Service Recognition Form */}
-          <div className="lg:col-span-7 relative rounded-[24px] bg-[#FAF6EE]/95 backdrop-blur-md border border-[#D4C7B0] shadow-[0_22px_55px_rgba(24,34,27,0.16)] p-6 sm:p-9 lg:p-10">
+          {/* RIGHT: Service Recognition Form — flat, no card wrapper, lives directly in the section */}
+          <div className="lg:col-span-7 relative p-6 sm:p-9 lg:p-10">
             {/* Top-Center Olive-Green Star Bookmark Ribbon */}
             <div
               aria-hidden="true"
