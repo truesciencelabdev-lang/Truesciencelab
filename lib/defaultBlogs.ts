@@ -70,8 +70,8 @@ export const DEFAULT_RESEARCH_BLOGS: BlogPost[] = [
       },
     ],
     limitations: [
-      "Chromatographic purity measures organic peptide-related species and does not quantify inorganic salt counter-ions.",
-      "Certificates of Analysis apply strictly to laboratory research qualification and non-clinical reference workflows.",
+      { text: "Chromatographic purity measures organic peptide-related species and does not quantify inorganic salt counter-ions." },
+      { text: "Certificates of Analysis apply strictly to laboratory research qualification and non-clinical reference workflows." },
     ],
     faqs: [
       {
@@ -136,8 +136,8 @@ export const DEFAULT_RESEARCH_BLOGS: BlogPost[] = [
       },
     ],
     limitations: [
-      "Benzyl alcohol preservatives may affect sensitive primary cell assays; confirm buffer compatibility before dosing.",
-      "Repeated freeze-thaw cycles degrade reconstituted peptide solutions—aliquot into low-bind tubes if long-term archiving is required.",
+      { text: "Benzyl alcohol preservatives may affect sensitive primary cell assays; confirm buffer compatibility before dosing." },
+      { text: "Repeated freeze-thaw cycles degrade reconstituted peptide solutions—aliquot into low-bind tubes if long-term archiving is required." },
     ],
     faqs: [
       {
@@ -202,8 +202,8 @@ export const DEFAULT_RESEARCH_BLOGS: BlogPost[] = [
       },
     ],
     limitations: [
-      "All assay guidelines are provided strictly for in-vitro laboratory and biochemical research use only.",
-      "Optimal buffer pH and carrier protein levels vary by receptor family and detection chemistry.",
+      { text: "All assay guidelines are provided strictly for in-vitro laboratory and biochemical research use only." },
+      { text: "Optimal buffer pH and carrier protein levels vary by receptor family and detection chemistry." },
     ],
     faqs: [
       {

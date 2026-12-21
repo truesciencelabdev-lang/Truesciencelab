@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -14,7 +14,15 @@ import {
   ShieldCheck,
   Mail,
 } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import Breadcrumbs from "@/components/nav/Breadcrumbs";
 import { FAQ_CATEGORIES } from "@/lib/faqHubData";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger, useGSAP);
+}
 
 function renderParagraph(text: string, pIdx: number) {
   if (text.startsWith("<!--") && text.endsWith("-->")) {
@@ -87,6 +95,47 @@ export default function FaqHubClient() {
     setOpenItems((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
+  const heroRef = useRef<HTMLElement>(null);
+  const heroHeadingRef = useRef<HTMLDivElement>(null);
+  const heroDecorRef = useRef<HTMLDivElement>(null);
+
+  // Pin the hero while the accordion sheet scrolls up over it, with the
+  // heading and decor layers lagging behind at different rates (translateY only).
+  useGSAP(
+    () => {
+      const hero = heroRef.current;
+      if (!hero) return;
+
+      const mm = gsap.matchMedia();
+
+      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+        const trigger = ScrollTrigger.create({
+          trigger: hero,
+          start: "top top",
+          end: "+=320",
+          pin: true,
+          pinSpacing: false,
+          scrub: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            gsap.set(heroHeadingRef.current, { y: -self.progress * 50 });
+            gsap.set(heroDecorRef.current, { y: -self.progress * 65 });
+          },
+        });
+
+        return () => {
+          trigger.kill();
+          gsap.set(heroHeadingRef.current, { clearProps: "transform" });
+          gsap.set(heroDecorRef.current, { clearProps: "transform" });
+        };
+      });
+
+      return () => mm.revert();
+    },
+    { scope: heroRef }
+  );
+
   const filteredCategories = useMemo(() => {
     if (!searchQuery.trim()) return FAQ_CATEGORIES;
     const query = searchQuery.toLowerCase();
@@ -104,69 +153,94 @@ export default function FaqHubClient() {
   return (
     <div className="w-full font-sans bg-[#F8FAFC] text-trl-black">
       {/* ===================================================================== */}
-      {/* 1. PASTEL MESH HERO WITH FLANKING TSL VIALS & PILL SEARCH             */}
+      {/* 1. DARK ATMOSPHERIC HERO WITH FLANKING TSL VIALS & GLASS SEARCH       */}
       {/* ===================================================================== */}
-      <section className="relative overflow-hidden pt-28 sm:pt-32 pb-14 sm:pb-18 px-4 sm:px-6 lg:px-8 bg-[radial-gradient(ellipse_at_top_left,_rgba(46,230,184,0.16),_transparent_52%),radial-gradient(ellipse_at_top_right,_rgba(186,230,253,0.45),_transparent_52%),linear-gradient(180deg,#FFFFFF_0%,#F8FAFC_100%)] border-b border-trl-black/8">
-        <div
-          aria-hidden="true"
-          className="hidden lg:block pointer-events-none absolute left-4 xl:left-14 top-1/2 -translate-y-1/2 w-44 xl:w-52 h-56 xl:h-64 -rotate-12 opacity-90 drop-shadow-lg"
-        >
-          <Image
-            src="/assets/brand/tsl-retatrutide-vial.png"
-            alt="True Science Lab Vial"
-            fill
-            priority
-            sizes="208px"
-            className="object-contain mix-blend-multiply"
+      <section
+        ref={heroRef}
+        className="relative overflow-hidden -mt-[68px] sm:-mt-[84px] pt-[110px] sm:pt-[132px] pb-14 sm:pb-18 px-4 sm:px-6 lg:px-8"
+        style={{
+          background:
+            "radial-gradient(ellipse at bottom right, #3A8D94 0%, #1A4B5A 48%, #0D1F30 100%)",
+        }}
+      >
+        <div ref={heroDecorRef} className="absolute inset-0 pointer-events-none">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 right-[8%] w-80 h-80 rounded-full bg-trl-teal/20 blur-[100px]"
           />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-0 left-[6%] w-64 h-64 rounded-full bg-trl-sky/10 blur-[90px]"
+          />
+
+          <div
+            aria-hidden="true"
+            className="hidden lg:block pointer-events-none absolute left-4 xl:left-14 top-[58%] -translate-y-1/2 w-44 xl:w-52 h-56 xl:h-64 -rotate-12 opacity-80 drop-shadow-2xl"
+          >
+            <Image
+              src="/assets/brand/tsl-retatrutide-vial.png"
+              alt="True Science Lab Vial"
+              fill
+              priority
+              sizes="208px"
+              className="object-contain"
+            />
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="hidden lg:block pointer-events-none absolute right-4 xl:right-14 top-[58%] -translate-y-1/2 w-44 xl:w-52 h-56 xl:h-64 rotate-12 opacity-80 drop-shadow-2xl"
+          >
+            <Image
+              src="/assets/brand/tsl-retatrutide-vial.png"
+              alt=""
+              fill
+              priority
+              sizes="208px"
+              className="object-contain"
+            />
+          </div>
         </div>
 
-        <div
-          aria-hidden="true"
-          className="hidden lg:block pointer-events-none absolute right-4 xl:right-14 top-1/2 -translate-y-1/2 w-44 xl:w-52 h-56 xl:h-64 rotate-12 opacity-90 drop-shadow-lg"
-        >
-          <Image
-            src="/assets/brand/tsl-retatrutide-vial.png"
-            alt=""
-            fill
-            priority
-            sizes="208px"
-            className="object-contain mix-blend-multiply"
-          />
-        </div>
+        <div ref={heroHeadingRef} className="relative z-10 max-w-2xl mx-auto text-center space-y-5">
+          <div className="flex justify-center">
+            <Breadcrumbs
+              theme="dark"
+              items={[{ label: "Home", href: "/" }, { label: "FAQ" }]}
+            />
+          </div>
 
-        <div className="relative z-10 max-w-2xl mx-auto text-center space-y-5">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-trl-black/10 shadow-2xs text-xs font-semibold text-trl-tealDark">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm shadow-2xs text-xs font-semibold text-trl-teal">
+            <span className="w-1.5 h-1.5 rounded-full bg-trl-teal" />
             Support Center
           </span>
 
-          <h1 className="font-sans text-4xl sm:text-5xl lg:text-[58px] font-extrabold text-trl-black leading-[1.05] tracking-[-0.03em]">
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-[58px] font-normal text-white leading-[1.05] tracking-[-0.03em]">
             Frequently Asked Questions
           </h1>
 
-          <p className="text-sm sm:text-base text-slate-600 max-w-lg mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-white/70 max-w-lg mx-auto leading-relaxed">
             Answers on research peptide purity, Certificates of Analysis, shipping, storage, and compliance.
           </p>
 
-          {/* Centered Pill Search Input */}
+          {/* Centered Glass Pill Search Input */}
           <div className="pt-2 max-w-md mx-auto">
             <div className="relative flex items-center">
-              <Search className="w-4 h-4 text-slate-400 absolute left-4 pointer-events-none" />
+              <Search className="w-4 h-4 text-white/50 absolute left-4 pointer-events-none" />
               <input
                 type="text"
                 placeholder="Search questions..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 aria-label="Search frequently asked questions"
-                className="w-full pl-11 pr-10 py-3.5 rounded-full bg-white border border-trl-black/12 focus:border-trl-tealDark text-sm text-trl-black placeholder:text-slate-400 shadow-sm outline-none transition-colors"
+                className="w-full pl-11 pr-10 py-3.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md focus:border-trl-teal/60 text-sm text-white placeholder:text-white/45 shadow-sm outline-none transition-colors"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
                   aria-label="Clear search"
-                  className="absolute right-3.5 p-1 rounded-full hover:bg-slate-100 text-slate-400 hover:text-trl-black cursor-pointer"
+                  className="absolute right-3.5 p-1 rounded-full hover:bg-white/10 text-white/50 hover:text-white cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -180,7 +254,7 @@ export default function FaqHubClient() {
               <a
                 key={cat.id}
                 href={`#${cat.id}`}
-                className="px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-trl-black hover:text-white border border-trl-black/10 text-xs font-semibold text-slate-700 transition-colors"
+                className="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-trl-teal hover:text-trl-tealDark border border-white/15 backdrop-blur-sm text-xs font-semibold text-white/80 transition-colors"
               >
                 {cat.title}
               </a>
@@ -192,7 +266,7 @@ export default function FaqHubClient() {
       {/* ===================================================================== */}
       {/* 2. CATEGORIZED STANDALONE WHITE ACCORDION CARDS                       */}
       {/* ===================================================================== */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <section className="relative z-10 bg-[#F8FAFC] max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         {filteredCategories.length === 0 ? (
           <div className="text-center py-16 bg-white border border-trl-black/8 rounded-3xl p-8 shadow-2xs">
             <HelpCircle className="w-10 h-10 text-trl-tealDark mx-auto mb-3" />

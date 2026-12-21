@@ -27,6 +27,67 @@ export const BlogPosts: CollectionConfig = {
       name: 'content',
       type: 'richText',
       editor: lexicalEditor(),
+      admin: {
+        description:
+          'Optional free-form body. The structured fields below (Executive Summary, Sections, Conclusion) are what actually render on the published article page — fill those in for the article to show content.',
+      },
+    },
+    {
+      name: 'shortAnswer',
+      type: 'textarea',
+      label: 'Executive Summary',
+      admin: { description: 'Short direct-answer summary shown in a highlighted box at the top of the article.' },
+    },
+    {
+      name: 'introScope',
+      type: 'textarea',
+      label: 'Intro / Scope',
+      admin: { description: 'One or two sentences framing what this article covers.' },
+    },
+    {
+      name: 'structuredSections',
+      type: 'array',
+      label: 'Article Sections',
+      admin: { description: 'The main body of the article, broken into numbered sections.' },
+      fields: [
+        { name: 'id', type: 'text', admin: { position: 'sidebar', readOnly: true } },
+        { name: 'heading', type: 'text', required: true },
+        { name: 'content', type: 'textarea' },
+        {
+          name: 'subsections',
+          type: 'array',
+          fields: [
+            { name: 'heading', type: 'text', required: true },
+            { name: 'content', type: 'textarea', required: true },
+          ],
+        },
+      ],
+    },
+    {
+      name: 'limitations',
+      type: 'array',
+      label: 'Research Scope & Limitations',
+      fields: [{ name: 'text', type: 'text', required: true }],
+    },
+    {
+      name: 'conclusion',
+      type: 'textarea',
+    },
+    {
+      name: 'ruoStatement',
+      type: 'textarea',
+      label: 'RUO Statement',
+      admin: { description: 'Leave blank to use the standard Research Use Only disclaimer.' },
+    },
+    {
+      name: 'nextRead',
+      type: 'group',
+      label: 'Next Read Link',
+      fields: [
+        { name: 'title', type: 'text' },
+        { name: 'slug', type: 'text' },
+        { name: 'readTime', type: 'text' },
+      ],
     },
     {
       name: 'inlineImages',
@@ -61,6 +122,9 @@ export const BlogPosts: CollectionConfig = {
         { label: 'Muscle studies', value: 'Muscle studies' },
         { label: 'Regulatory', value: 'Regulatory' },
         { label: 'Endocrine Research', value: 'Endocrine Research' },
+        { label: 'Analytical Verification', value: 'Analytical Verification' },
+        { label: 'Lab Protocols', value: 'Lab Protocols' },
+        { label: 'Pathway Research', value: 'Pathway Research' },
       ],
     },
     {
@@ -115,6 +179,17 @@ export const BlogPosts: CollectionConfig = {
       ({ data, operation }) => {
         if (operation === 'create' && !data.slug && data.title) {
           data.slug = data.title.toLowerCase().replace(/\s+/g, '-')
+        }
+        if (Array.isArray(data.structuredSections)) {
+          data.structuredSections = data.structuredSections.map((section: any, idx: number) => ({
+            ...section,
+            id:
+              section.id ||
+              `section-${(section.heading || `untitled-${idx}`)
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/(^-|-$)/g, '')}`,
+          }))
         }
         return data
       },

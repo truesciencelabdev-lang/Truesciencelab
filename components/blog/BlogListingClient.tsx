@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   Calendar,
@@ -79,51 +80,62 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
   return (
     <div className="min-h-screen bg-[#FAFBFD] text-trl-black font-sans">
       {/* =================================================================== */}
-      {/* 1. PASTEL ATMOSPHERIC HEADER                                        */}
+      {/* 1. DARK EDITORIAL HERO (MATCHES HOMEPAGE/LOGIN SIGNATURE GRADIENT)  */}
       {/* =================================================================== */}
-      <section className="trl-wash-page border-b border-trl-black/[0.06] pt-10 sm:pt-14 pb-10 sm:pb-12">
-        <div className="max-w-[1392px] mx-auto px-4 sm:px-6">
-          <div className="mb-5">
-            <Breadcrumbs
-              items={[
-                { label: "Home", href: "/" },
-                { label: "Research Journal" },
-              ]}
-            />
+      <section
+        className="relative -mt-[68px] sm:-mt-[84px] pt-[110px] sm:pt-[122px] pb-28 sm:pb-36 text-white overflow-hidden"
+        style={{
+          background:
+            "radial-gradient(ellipse at bottom right, #3A8D94 0%, #1A4B5A 48%, #0D1F30 100%)",
+        }}
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-trl-teal/15 blur-[110px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 right-0 w-[520px] h-[320px] rounded-full bg-trl-teal/10 blur-[120px]"
+        />
+
+        <div className="relative z-10 max-w-[1392px] mx-auto px-4 sm:px-6">
+          <div className="mb-6">
+            <Breadcrumbs theme="dark" items={[{ label: "Home", href: "/" }, { label: "Research Journal" }]} />
           </div>
 
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="space-y-3 max-w-2xl">
-              <span className="font-ui inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-trl-black/10 text-trl-tealDark text-xs font-semibold shadow-2xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+            <div className="space-y-4 max-w-2xl">
+              <span className="font-ui inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-trl-teal text-xs font-semibold uppercase tracking-[0.14em]">
+                <FlaskConical className="w-3.5 h-3.5" />
                 True Science Lab Journal
               </span>
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-normal tracking-[-0.03em] leading-[1.06] text-trl-black">
-                Research briefs &amp; analytical notes.
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[58px] font-normal tracking-[-0.03em] leading-[1.04] text-white">
+                Research briefs &amp;
+                <br className="hidden sm:block" /> analytical notes.
               </h1>
-              <p className="text-sm sm:text-[15px] text-trl-muted leading-relaxed max-w-xl">
+              <p className="text-sm sm:text-base text-white/75 leading-relaxed max-w-xl">
                 Technical guides on RP-HPLC and ESI-MS verification, cold-chain lyophilization, and
-                reproducible in-vitro assay design.
+                reproducible in-vitro assay design — written for the bench.
               </p>
             </div>
 
-            {/* Pill Search */}
-            <div className="relative w-full lg:w-72 shrink-0">
-              <Search className="w-4 h-4 text-trl-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+            {/* Glass Search Pill */}
+            <div className="relative w-full lg:w-80 shrink-0">
+              <Search className="w-4 h-4 text-white/60 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search articles..."
                 aria-label="Search research articles"
-                className="w-full rounded-full bg-white border border-trl-black/12 pl-10 pr-9 py-2.5 text-sm text-trl-black placeholder:text-trl-muted/70 focus:outline-none focus:border-trl-tealDark shadow-2xs"
+                className="w-full rounded-full bg-white/10 border border-white/15 backdrop-blur-md pl-10 pr-9 py-3 text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-trl-teal/60 focus:bg-white/15 transition-colors"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
                   aria-label="Clear search"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-trl-muted hover:text-trl-black cursor-pointer"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-white/60 hover:text-white cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -134,22 +146,25 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
       </section>
 
       {/* =================================================================== */}
-      {/* 2. FEATURED BRIEF CARD                                              */}
+      {/* 2. FEATURED BRIEF — FLOATS UP OVER THE HERO SEAM                    */}
       {/* =================================================================== */}
       {featuredPost && (
-        <section className="max-w-[1392px] mx-auto px-4 sm:px-6 pt-10 sm:pt-12 pb-4">
+        <section className="relative z-20 max-w-[1392px] mx-auto px-4 sm:px-6 -mt-20 sm:-mt-28 pb-4">
           <Link
             href={`/blog/${featuredPost.slug ?? featuredPost.id}`}
-            className="group trl-card rounded-[28px] p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center hover:-translate-y-0.5 transition-all duration-300"
+            className="group trl-card rounded-[28px] p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center hover:-translate-y-1 transition-all duration-300"
           >
             <div className="lg:col-span-6 relative aspect-[16/10] w-full rounded-[20px] overflow-hidden bg-slate-100">
-              <img
+              <Image
                 src={
                   resolveBlogMediaUrl(featuredPost.featuredImage) ||
                   "/assets/blogs/hplc-autosampler-carousel.jpg"
                 }
                 alt={featuredPost.title}
-                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 640px"
+                className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
               />
             </div>
 
@@ -193,7 +208,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
               <div className="pt-2">
                 <span className="trl-pill inline-flex items-center gap-2 rounded-full bg-trl-black group-hover:bg-trl-navy text-white px-6 py-2.5 text-xs sm:text-sm font-semibold">
                   <span>Read brief</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </span>
               </div>
             </div>
@@ -262,18 +277,25 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                   <Link
                     key={post.id}
                     href={`/blog/${post.slug ?? post.id}`}
-                    className="group trl-card rounded-2xl md:rounded-[24px] overflow-hidden flex flex-row md:flex-col items-stretch hover:-translate-y-0.5 transition-all duration-300"
+                    className="group trl-card rounded-2xl md:rounded-[24px] overflow-hidden flex flex-row md:flex-col items-stretch hover:-translate-y-1 transition-all duration-300"
                   >
                     <div className="relative w-28 sm:w-36 md:w-full shrink-0 md:aspect-[16/10] bg-slate-100 overflow-hidden">
-                      <img
+                      <Image
                         src={postImageUrl}
                         alt={post.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        fill
+                        sizes="(max-width: 768px) 144px, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
                       />
+                      {post.category && (
+                        <span className="hidden md:inline-flex font-ui absolute top-3 left-3 items-center px-2.5 py-1 rounded-full bg-trl-navy/90 backdrop-blur-sm text-white text-[10px] font-semibold">
+                          {post.category}
+                        </span>
+                      )}
                     </div>
                     <div className="p-3.5 sm:p-4 md:p-6 flex flex-col flex-1 justify-between space-y-2 md:space-y-3 min-w-0">
                       <div className="space-y-1 md:space-y-2">
-                        <div className="flex items-center gap-1.5 sm:gap-2 text-[11px] md:text-xs text-trl-muted truncate">
+                        <div className="flex items-center gap-1.5 sm:gap-2 text-[11px] md:text-xs text-trl-muted truncate md:hidden">
                           {post.category && (
                             <span className="font-ui font-semibold text-trl-tealDark truncate">
                               {post.category}
@@ -290,10 +312,18 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                           </p>
                         )}
                       </div>
-                      <span className="font-ui inline-flex items-center gap-1.5 text-[11px] md:text-xs font-semibold text-trl-black pt-0.5 md:pt-2">
-                        <span>Read brief</span>
-                        <ArrowRight className="w-3 h-3 md:w-3.5 md:h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                      </span>
+                      <div className="flex items-center justify-between pt-0.5 md:pt-2">
+                        <span className="font-ui inline-flex items-center gap-1.5 text-[11px] md:text-xs font-semibold text-trl-black">
+                          <span>Read brief</span>
+                          <ArrowRight className="w-3 h-3 md:w-3.5 md:h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                        </span>
+                        {post.readTime && (
+                          <span className="hidden md:inline-flex items-center gap-1 text-[11px] text-trl-muted">
+                            <Clock className="w-3 h-3" />
+                            {post.readTime}
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </Link>
                 );
@@ -316,20 +346,28 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
       </section>
 
       {/* =================================================================== */}
-      {/* 4. LAB NOTICES EMAIL CAPTURE (PASTEL WASH CARD)                     */}
+      {/* 4. LAB NOTICES EMAIL CAPTURE — DARK CLOSING BAND                    */}
       {/* =================================================================== */}
       <section className="max-w-[1392px] mx-auto px-4 sm:px-6 pb-16 sm:pb-20">
-        <div className="trl-wash-x rounded-[28px] p-7 sm:p-10 lg:p-12 border border-trl-black/[0.05] grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div className="lg:col-span-6 space-y-2">
-            <h2 className="font-display text-2xl sm:text-3xl lg:text-[34px] font-normal tracking-[-0.03em] text-trl-black">
+        <div className="trl-night-surface rounded-[28px] p-7 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center overflow-hidden relative">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-16 -right-16 w-72 h-72 rounded-full bg-trl-teal/15 blur-[90px]"
+          />
+          <div className="relative lg:col-span-6 space-y-2">
+            <span className="font-ui inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-trl-teal text-[11px] font-semibold uppercase tracking-[0.14em] mb-1">
+              <Mail className="w-3 h-3" />
+              Lab Notices
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-[34px] font-normal tracking-[-0.03em] text-white">
               Lab notices from True Science Lab
             </h2>
-            <p className="text-sm sm:text-[15px] text-trl-muted leading-relaxed max-w-md">
+            <p className="text-sm sm:text-[15px] text-white/70 leading-relaxed max-w-md">
               New analytical notes, batch COA filings, and catalog additions sent sparingly.
             </p>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="relative lg:col-span-6">
             {subState === "success" ? (
               <div className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-emerald-700 shadow-sm">
                 <CheckCircle2 className="w-4 h-4" />
@@ -341,7 +379,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                 className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 lg:justify-end"
               >
                 <div className="relative flex-1 sm:max-w-xs">
-                  <Mail className="w-4 h-4 text-trl-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Mail className="w-4 h-4 text-white/50 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="email"
                     required
@@ -349,20 +387,20 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                     onChange={(e) => setNewsletterEmail(e.target.value)}
                     placeholder="Work email"
                     aria-label="Email address"
-                    className="w-full rounded-full bg-white/95 border border-trl-black/10 pl-10 pr-4 py-3 text-sm text-trl-black placeholder:text-trl-muted/70 focus:outline-none focus:border-trl-tealDark shadow-sm"
+                    className="w-full rounded-full bg-white/10 border border-white/15 pl-10 pr-4 py-3 text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-trl-teal/60 focus:bg-white/15 transition-colors"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={subState === "loading"}
-                  className="trl-pill rounded-full bg-trl-black hover:bg-trl-navy text-white px-6 py-3 text-sm font-semibold whitespace-nowrap cursor-pointer disabled:opacity-60"
+                  className="trl-pill rounded-full bg-trl-teal hover:bg-white text-trl-tealDark px-6 py-3 text-sm font-semibold whitespace-nowrap cursor-pointer disabled:opacity-60"
                 >
                   {subState === "loading" ? "Sending..." : "Subscribe"}
                 </button>
               </form>
             )}
             {subState === "error" && (
-              <p className="mt-2 text-xs text-red-600 lg:text-right">
+              <p className="relative mt-2 text-xs text-rose-300 lg:text-right">
                 Could not subscribe right now. Please try again shortly.
               </p>
             )}

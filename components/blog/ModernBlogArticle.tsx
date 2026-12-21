@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   AlertCircle,
   ArrowLeft,
@@ -107,12 +108,24 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
       </div>
 
       {/* =================================================================== */}
-      {/* 1. SPLIT EDITORIAL HERO (PASTEL WASH + CLEAN PHOTO STAGE)           */}
+      {/* 1. DARK EDITORIAL HERO (MATCHES HOMEPAGE/LOGIN SIGNATURE GRADIENT)  */}
       {/* =================================================================== */}
-      <header className="trl-wash-page border-b border-trl-black/[0.06] pt-8 sm:pt-12 pb-12 sm:pb-16">
-        <div className="max-w-[1392px] mx-auto px-4 sm:px-6">
+      <header
+        className="relative -mt-[68px] sm:-mt-[84px] pt-[100px] sm:pt-[132px] pb-16 sm:pb-20 text-white overflow-hidden"
+        style={{
+          background:
+            "radial-gradient(ellipse at bottom right, #3A8D94 0%, #1A4B5A 48%, #0D1F30 100%)",
+        }}
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 -left-20 w-[380px] h-[380px] rounded-full bg-trl-teal/15 blur-[100px]"
+        />
+
+        <div className="relative z-10 max-w-[1392px] mx-auto px-4 sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
             <Breadcrumbs
+              theme="dark"
               items={[
                 { label: "Home", href: "/" },
                 { label: "Journal", href: "/blog" },
@@ -121,7 +134,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
             />
             <Link
               href="/blog"
-              className="trl-pill inline-flex items-center gap-1.5 rounded-full bg-white/90 hover:bg-white border border-trl-black/10 px-4 py-1.5 text-xs font-semibold text-trl-black shadow-2xs"
+              className="trl-pill inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 px-4 py-1.5 text-xs font-semibold text-white"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>All technical briefs</span>
@@ -133,42 +146,42 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
             <div className="lg:col-span-6 space-y-5">
               <div className="flex flex-wrap items-center gap-2.5">
                 {post.category && (
-                  <span className="font-ui inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-trl-tealSoft text-trl-tealDark text-xs font-semibold">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
+                  <span className="font-ui inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-trl-teal text-xs font-semibold">
+                    <span className="w-1.5 h-1.5 rounded-full bg-trl-teal" />
                     {post.category}
                   </span>
                 )}
-                <span className="font-ui inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-trl-black/8 text-trl-muted text-xs font-medium">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
+                <span className="font-ui inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white/80 text-xs font-medium">
+                  <ShieldCheck className="w-3.5 h-3.5 text-trl-teal" />
                   RUO Monograph
                 </span>
               </div>
 
-              <h1 className="font-display text-3xl sm:text-5xl lg:text-[50px] font-normal tracking-[-0.03em] leading-[1.06] text-trl-black">
+              <h1 className="font-display text-3xl sm:text-5xl lg:text-[50px] font-normal tracking-[-0.03em] leading-[1.06] text-white">
                 {post.title}
               </h1>
 
               {(post.introScope || post.excerpt) && (
-                <p className="text-[15px] sm:text-[17px] text-trl-muted leading-relaxed max-w-xl">
+                <p className="text-[15px] sm:text-[17px] text-white/75 leading-relaxed max-w-xl">
                   {post.introScope || post.excerpt}
                 </p>
               )}
 
-              <div className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-[13px] text-trl-muted">
+              <div className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-[13px] text-white/65">
                 {post.publishedAt && (
                   <span className="inline-flex items-center gap-1.5">
-                    <Calendar className="w-4 h-4 text-trl-tealDark" />
+                    <Calendar className="w-4 h-4 text-trl-teal" />
                     {formatBlogDate(post.publishedAt)}
                   </span>
                 )}
                 {post.readTime && (
                   <span className="inline-flex items-center gap-1.5">
-                    <Clock className="w-4 h-4 text-trl-tealDark" />
+                    <Clock className="w-4 h-4 text-trl-teal" />
                     {post.readTime}
                   </span>
                 )}
                 <span className="inline-flex items-center gap-1.5">
-                  <FlaskConical className="w-4 h-4 text-trl-tealDark" />
+                  <FlaskConical className="w-4 h-4 text-trl-teal" />
                   True Science Lab Editorial
                 </span>
               </div>
@@ -178,10 +191,13 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
             <div className="lg:col-span-6">
               <div className="trl-card rounded-[28px] p-2.5 sm:p-3 bg-white">
                 <div className="relative aspect-[16/10] w-full rounded-[20px] overflow-hidden bg-slate-100">
-                  <img
+                  <Image
                     src={imageUrl}
                     alt={post.title}
-                    className="w-full h-full object-cover"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 620px"
+                    className="object-cover"
                   />
                 </div>
               </div>
@@ -196,7 +212,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
       <div className="max-w-[1392px] mx-auto px-4 sm:px-6 py-12 sm:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* LEFT: Article Content (8 cols) */}
-          <article className="lg:col-span-8 space-y-8 min-w-0">
+          <article className="lg:col-span-8 min-w-0">
             {/* Midnight-Navy Executive Brief (Short Answer + Key Takeaways) */}
             {(post.shortAnswer || (post.keyTakeaways && post.keyTakeaways.length > 0)) && (
               <section className="trl-night-surface rounded-[28px] p-6 sm:p-9 text-white space-y-6 shadow-[0_20px_50px_-24px_rgba(10,25,48,0.45)]">
@@ -232,30 +248,30 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
               </section>
             )}
 
-            {/* Structured Sections */}
+            {/* Structured Sections — flowing editorial prose, not boxed cards */}
             {(post.structuredSections ?? []).map((section, idx) => (
               <section
                 key={section.id}
                 id={section.id}
-                className="trl-card rounded-[28px] p-6 sm:p-9 space-y-5 scroll-mt-28"
+                className="space-y-5 scroll-mt-28 pt-8 border-t border-trl-black/[0.07] first:pt-0 first:border-t-0"
               >
-                <div className="space-y-2 pb-4 border-b border-trl-black/[0.07]">
-                  <span className="font-ui text-xs font-semibold uppercase tracking-[0.12em] text-trl-tealDark tabular-nums">
-                    Section {String(idx + 1).padStart(2, "0")}
+                <div className="flex items-start gap-4">
+                  <span className="font-ui shrink-0 w-9 h-9 rounded-full bg-trl-tealSoft text-trl-tealDark flex items-center justify-center text-xs font-bold tabular-nums">
+                    {String(idx + 1).padStart(2, "0")}
                   </span>
-                  <h2 className="font-display text-2xl sm:text-3xl font-normal tracking-[-0.025em] leading-[1.15] text-trl-black">
+                  <h2 className="font-display text-2xl sm:text-3xl font-normal tracking-[-0.025em] leading-[1.15] text-trl-black pt-1">
                     {section.heading}
                   </h2>
                 </div>
 
                 {section.content && (
-                  <p className="text-[15px] sm:text-base text-trl-muted leading-[1.75]">
+                  <p className="text-[15px] sm:text-base text-trl-muted leading-[1.75] pl-0 sm:pl-[52px]">
                     {section.content}
                   </p>
                 )}
 
                 {section.subsections && section.subsections.length > 0 && (
-                  <div className="space-y-6 pt-1">
+                  <div className="space-y-6 pl-0 sm:pl-[52px]">
                     {section.subsections.map((sub, sIdx) => (
                       <div key={sIdx} className="space-y-2">
                         <h3 className="font-sans text-lg sm:text-xl font-semibold text-trl-black">
@@ -275,7 +291,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
             {post.limitations && post.limitations.length > 0 && (
               <section
                 id="section-limitations"
-                className="rounded-[24px] bg-[#F2F5FA] border border-trl-black/[0.07] p-6 sm:p-8 space-y-3 scroll-mt-28"
+                className="space-y-3 scroll-mt-28 pt-8 border-t border-trl-black/[0.07]"
               >
                 <div className="flex items-center gap-2 text-trl-black">
                   <AlertCircle className="w-4 h-4 text-trl-tealDark shrink-0" />
@@ -283,7 +299,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                 </div>
                 <ul className="space-y-2 pl-6 list-disc text-sm sm:text-[15px] text-trl-muted leading-relaxed">
                   {post.limitations.map((lim, idx) => (
-                    <li key={idx}>{lim}</li>
+                    <li key={idx}>{lim.text}</li>
                   ))}
                 </ul>
               </section>
@@ -293,7 +309,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
             {post.conclusion && (
               <section
                 id="section-conclusion"
-                className="trl-card rounded-[28px] p-6 sm:p-8 space-y-3 scroll-mt-28"
+                className="space-y-3 scroll-mt-28 pt-8 border-t border-trl-black/[0.07]"
               >
                 <h2 className="font-display text-2xl sm:text-3xl font-normal tracking-[-0.025em] text-trl-black">
                   Conclusion
@@ -304,10 +320,10 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
               </section>
             )}
 
-            {/* RUO Compliance Block */}
+            {/* RUO Compliance Note */}
             <section
               id="section-ruo"
-              className="rounded-[24px] bg-white border border-trl-black/10 p-6 sm:p-7 space-y-2 scroll-mt-28"
+              className="space-y-2 scroll-mt-28 pt-8 border-t border-trl-black/[0.07]"
             >
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-trl-tealDark font-ui">
                 <ShieldCheck className="w-4 h-4 text-emerald-700" />
@@ -318,7 +334,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
 
             {/* Article FAQs */}
             {post.faqs && post.faqs.length > 0 && (
-              <section id="section-faqs" className="pt-4 scroll-mt-28">
+              <section id="section-faqs" className="pt-8 border-t border-trl-black/[0.07] scroll-mt-28">
                 <div className="space-y-1.5 mb-6">
                   <span className="font-ui block text-[11px] font-semibold uppercase tracking-[0.14em] text-trl-tealDark">
                     Article FAQ
@@ -335,7 +351,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
             {post.references && post.references.length > 0 && (
               <section
                 id="section-references"
-                className="trl-card rounded-[24px] p-6 sm:p-7 space-y-3 scroll-mt-28"
+                className="space-y-3 scroll-mt-28 pt-8 border-t border-trl-black/[0.07]"
               >
                 <h2 className="font-sans text-lg font-semibold text-trl-black">
                   Primary Scientific References
@@ -363,22 +379,20 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
 
             {/* Optional Next Read Link */}
             {post.nextRead && (
-              <div className="pt-2">
-                <Link
-                  href={`/blog/${post.nextRead.slug}`}
-                  className="trl-card rounded-[24px] p-6 flex items-center justify-between gap-4 hover:-translate-y-0.5 transition-all"
-                >
-                  <div>
-                    <span className="font-ui text-xs font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
-                      Next Brief
-                    </span>
-                    <p className="mt-1 font-sans text-lg font-semibold text-trl-black">
-                      {post.nextRead.title}
-                    </p>
-                  </div>
-                  <ArrowRight className="w-5 h-5 text-trl-black shrink-0" />
-                </Link>
-              </div>
+              <Link
+                href={`/blog/${post.nextRead.slug}`}
+                className="group flex items-center justify-between gap-4 pt-8 border-t border-trl-black/[0.07]"
+              >
+                <div>
+                  <span className="font-ui text-xs font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
+                    Next Brief
+                  </span>
+                  <p className="mt-1 font-sans text-lg font-semibold text-trl-black group-hover:text-trl-tealDark transition-colors">
+                    {post.nextRead.title}
+                  </p>
+                </div>
+                <ArrowRight className="w-5 h-5 text-trl-black shrink-0 group-hover:translate-x-1 transition-transform" />
+              </Link>
             )}
           </article>
 
@@ -476,10 +490,12 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                 className="group trl-card rounded-[24px] overflow-hidden flex flex-col hover:-translate-y-0.5 transition-all duration-300"
               >
                 <div className="relative aspect-[16/10] bg-slate-100 overflow-hidden">
-                  <img
+                  <Image
                     src={resolveBlogMediaUrl(rel.featuredImage) || "/assets/blogs/hplc-autosampler-carousel.jpg"}
                     alt={rel.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
                 <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between space-y-3">

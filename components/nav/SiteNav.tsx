@@ -210,32 +210,90 @@ export default function SiteNav({
           </div>
         </header>
 
-        {/* Mobile Floating Dropdown Drawer */}
+        {/* Full-Screen Mobile Menu Overlay */}
         {mobileMenuOpen && (
-          <div className="pointer-events-auto lg:hidden max-w-6xl mx-auto mt-2 rounded-2xl border border-trl-black/10 bg-white/[0.97] backdrop-blur-xl shadow-2xl p-3 space-y-1">
-            {NAV_LINKS.map((item) => {
-              const active =
-                pathname === item.href || (item.href !== "/" && pathname?.startsWith(item.href));
-              return (
+          <div className="pointer-events-auto fixed inset-0 z-[60] bg-white lg:hidden flex flex-col">
+            {/* Top Bar: Close · Brand · Cart */}
+            <div className="flex items-center justify-between px-5 pt-6 pb-4 shrink-0">
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Close navigation menu"
+                className="w-9 h-9 -ml-2 flex items-center justify-center text-trl-black/70 hover:text-trl-black transition-colors"
+              >
+                <X className="w-6 h-6" />
+              </button>
+
+              <Link
+                href="/"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="True Science Lab — Home"
+                className="inline-flex items-center"
+              >
+                <TSLLogo variant="dark" />
+              </Link>
+
+              <CartTriggerButton className="w-9 h-9 -mr-2 flex items-center justify-center !text-trl-black/70 hover:!text-trl-black transition-colors" />
+            </div>
+
+            {/* Centered Nav Links */}
+            <div className="flex-1 flex flex-col items-center justify-start gap-6 px-6 pt-8 overflow-y-auto">
+              {NAV_LINKS.map((item) => {
+                const active =
+                  pathname === item.href || (item.href !== "/" && pathname?.startsWith(item.href));
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`font-ui inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] transition-colors ${
+                      active ? "text-trl-tealDark" : "text-trl-black hover:text-trl-tealDark"
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    {item.badge && (
+                      <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[9px] font-bold normal-case tracking-normal">
+                        {item.badge}
+                      </span>
+                    )}
+                  </Link>
+                );
+              })}
+
+              <div className="pt-6 flex flex-col items-center gap-3">
                 <Link
-                  key={item.href}
-                  href={item.href}
+                  href={status === "authenticated" ? "/account" : "/login"}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center justify-between py-3 px-4 text-sm font-semibold rounded-xl transition-colors ${
-                    active
-                      ? "text-trl-tealDark bg-trl-tealSoft"
-                      : "text-trl-black/85 hover:text-trl-black hover:bg-slate-100"
-                  }`}
+                  className="text-sm font-medium text-trl-muted hover:text-trl-black transition-colors"
                 >
-                  <span>{item.label}</span>
-                  {item.badge && (
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">
-                      {item.badge}
-                    </span>
-                  )}
+                  {status === "authenticated" ? "Account" : "Log in"}
                 </Link>
-              );
-            })}
+                {status !== "authenticated" && (
+                  <Link
+                    href="/register"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="text-sm font-medium text-trl-muted hover:text-trl-black transition-colors"
+                  >
+                    Create account
+                  </Link>
+                )}
+              </div>
+            </div>
+
+            {/* Bottom Search Bar */}
+            <div className="px-5 pb-8 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setIsSearchOpen(true);
+                }}
+                className="w-full flex items-center justify-between gap-2 px-4 py-3.5 rounded-xl bg-slate-100 text-sm text-trl-muted"
+              >
+                <span>Search compounds</span>
+                <Search className="w-4 h-4" />
+              </button>
+            </div>
           </div>
         )}
       </div>

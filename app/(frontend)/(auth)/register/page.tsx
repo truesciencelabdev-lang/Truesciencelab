@@ -102,7 +102,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <main className="relative min-h-screen w-full trl-wash-band font-sans flex items-center justify-center p-4 sm:p-8 md:p-10 overflow-x-clip">
+    <main className="relative min-h-screen w-full trl-wash-band font-sans flex items-center justify-center p-4 sm:p-8 md:p-10 pb-28 sm:pb-28 md:pb-10 overflow-x-clip">
       {/* Top-Left Return Link */}
       <div className="absolute top-4 sm:top-6 left-4 sm:left-8 z-30">
         <Link

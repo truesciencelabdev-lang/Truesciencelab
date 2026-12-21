@@ -1166,6 +1166,9 @@ export interface BlogPost {
    * Short summary shown on blog listing cards and used as the default SEO/social description.
    */
   excerpt?: string | null;
+  /**
+   * Optional free-form body. The structured fields below (Executive Summary, Sections, Conclusion) are what actually render on the published article page — fill those in for the article to show content.
+   */
   content?: {
     root: {
       type: string;
@@ -1181,6 +1184,47 @@ export interface BlogPost {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * Short direct-answer summary shown in a highlighted box at the top of the article.
+   */
+  shortAnswer?: string | null;
+  /**
+   * One or two sentences framing what this article covers.
+   */
+  introScope?: string | null;
+  /**
+   * The main body of the article, broken into numbered sections.
+   */
+  structuredSections?:
+    | {
+        id?: string | null;
+        heading: string;
+        content?: string | null;
+        subsections?:
+          | {
+              heading: string;
+              content: string;
+              id?: string | null;
+            }[]
+          | null;
+      }[]
+    | null;
+  limitations?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  conclusion?: string | null;
+  /**
+   * Leave blank to use the standard Research Use Only disclaimer.
+   */
+  ruoStatement?: string | null;
+  nextRead?: {
+    title?: string | null;
+    slug?: string | null;
+    readTime?: string | null;
+  };
   /**
    * Images interleaved through the article body (roughly evenly spaced between paragraphs). Add 1-3.
    */
@@ -1201,6 +1245,9 @@ export interface BlogPost {
         | 'Muscle studies'
         | 'Regulatory'
         | 'Endocrine Research'
+        | 'Analytical Verification'
+        | 'Lab Protocols'
+        | 'Pathway Research'
       )
     | null;
   relatedProducts?: (number | Product)[] | null;
@@ -2182,6 +2229,37 @@ export interface BlogPostsSelect<T extends boolean = true> {
   featuredImage?: T;
   excerpt?: T;
   content?: T;
+  shortAnswer?: T;
+  introScope?: T;
+  structuredSections?:
+    | T
+    | {
+        id?: T;
+        heading?: T;
+        content?: T;
+        subsections?:
+          | T
+          | {
+              heading?: T;
+              content?: T;
+              id?: T;
+            };
+      };
+  limitations?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  conclusion?: T;
+  ruoStatement?: T;
+  nextRead?:
+    | T
+    | {
+        title?: T;
+        slug?: T;
+        readTime?: T;
+      };
   inlineImages?:
     | T
     | {

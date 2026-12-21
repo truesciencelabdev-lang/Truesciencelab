@@ -1,9 +1,21 @@
 import * as migration_20261207_225100_initial_schema from './20261207_225100_initial_schema';
+import * as migration_20261221_115924_add_blog_post_structured_fields from './20261221_115924_add_blog_post_structured_fields';
+import * as migration_20261221_120454_add_blog_category_options from './20261221_120454_add_blog_category_options';
 
 export const migrations = [
   {
     up: migration_20261207_225100_initial_schema.up,
     down: migration_20261207_225100_initial_schema.down,
-    name: '20261207_225100_initial_schema'
+    name: '20261207_225100_initial_schema',
+  },
+  {
+    up: migration_20261221_115924_add_blog_post_structured_fields.up,
+    down: migration_20261221_115924_add_blog_post_structured_fields.down,
+    name: '20261221_115924_add_blog_post_structured_fields',
+  },
+  {
+    up: migration_20261221_120454_add_blog_category_options.up,
+    down: migration_20261221_120454_add_blog_category_options.down,
+    name: '20261221_120454_add_blog_category_options'
   },
 ];

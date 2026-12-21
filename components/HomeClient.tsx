@@ -446,7 +446,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                 href="/shop"
                 className="trl-pill inline-flex items-center gap-2.5 rounded-full bg-black hover:bg-neutral-900 text-white text-[13.5px] sm:text-sm font-medium px-7 py-3.5 shadow-lg transition-all"
               >
-                <span>Browse the library</span>
+                <span>Shop research compounds</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -742,9 +742,9 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                 </div>
               </div>
 
-              <div className="lg:col-span-6 trl-card rounded-2xl sm:rounded-[28px] p-5 sm:p-8 space-y-4 sm:space-y-5">
-                <div className="flex items-center justify-between gap-2 pb-3 border-b border-trl-black/[0.06]">
-                  <span className="font-ui text-[10.5px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
+              <div className="lg:col-span-6 trl-card rounded-2xl sm:rounded-[28px] p-4 sm:p-8 space-y-3.5 sm:space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pb-3 border-b border-trl-black/[0.06]">
+                  <span className="font-ui text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.12em] text-trl-tealDark">
                     Step 0{activeFulfillmentStep + 1} / 04 ·{" "}
                     {FULFILLMENT_STEPS[activeFulfillmentStep].label}
                   </span>
@@ -753,17 +753,17 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-3 gap-y-4 sm:gap-4">
                   {FULFILLMENT_STEPS.map((step, i) => {
                     const isReached = i <= activeFulfillmentStep;
                     const isCurrent = i === activeFulfillmentStep;
                     const segScale = i === 0 ? seg1Scale : i === 1 ? seg2Scale : seg3Scale;
 
                     return (
-                      <div key={step.label} className="relative space-y-2.5">
+                      <div key={step.label} className="relative min-w-0 space-y-2 sm:space-y-2.5">
                         <div className="flex items-center gap-2">
                           <span
-                            className={`font-ui w-8 h-8 rounded-full text-xs font-semibold inline-flex items-center justify-center shrink-0 transition-all duration-150 ${
+                            className={`font-ui w-7 h-7 sm:w-8 sm:h-8 rounded-full text-[11px] sm:text-xs font-semibold inline-flex items-center justify-center shrink-0 transition-all duration-150 ${
                               isCurrent
                                 ? "bg-trl-tealDark text-white ring-4 ring-trl-teal/35 scale-110 shadow-sm"
                                 : isReached
@@ -782,16 +782,16 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                             </span>
                           )}
                         </div>
-                        <div>
+                        <div className="min-w-0">
                           <span
-                            className={`block text-sm font-semibold transition-colors duration-150 ${
+                            className={`block text-[12.5px] sm:text-sm font-semibold leading-snug break-words transition-colors duration-150 ${
                               isReached ? "text-trl-black" : "text-trl-black/45"
                             }`}
                           >
                             {step.label}
                           </span>
                           <span
-                            className={`block text-[13px] transition-colors duration-150 ${
+                            className={`block text-[11px] sm:text-[13px] leading-snug break-words transition-colors duration-150 ${
                               isReached ? "text-trl-muted" : "text-trl-muted/55"
                             }`}
                           >

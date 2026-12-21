@@ -13,7 +13,7 @@ export default function NotFound() {
   return (
     <div className="min-h-screen bg-[#0D1F30] text-trl-black flex flex-col selection:bg-trl-teal/30 selection:text-trl-black">
       {/* Light Page Canvas matching True Science Lab site theme */}
-      <main className="flex-1 trl-wash-page pt-10 sm:pt-16 pb-0 px-4 sm:px-6 lg:px-8">
+      <main className="flex-1 trl-wash-page -mt-[68px] sm:-mt-[84px] pt-[108px] sm:pt-[148px] pb-0 px-4 sm:px-6 lg:px-8">
         <div className="max-w-[1140px] mx-auto">
           {/* =============================================================== */}
           {/* 1. HERO 404 WHITE CARD (matching reference split layout)        */}

@@ -67,7 +67,7 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="relative min-h-screen w-full bg-white font-sans flex items-center justify-center p-3 sm:p-6 lg:p-10 overflow-hidden">
+    <main className="relative min-h-screen w-full bg-white font-sans flex items-center justify-center pt-3 sm:pt-6 lg:pt-10 px-3 sm:px-6 lg:px-10 pb-28 md:pb-10 lg:pb-10 overflow-hidden">
       {/* Top-Left Return Link */}
       <div className="absolute top-4 sm:top-6 left-4 sm:left-8 z-30">
         <Link
@@ -225,7 +225,7 @@ export default function LoginPage() {
         {/* RIGHT: Dark Showcase Panel — Hand Pressing Vial Up Into View   */}
         {/* ============================================================= */}
         <div
-          className="relative order-1 lg:order-2 min-h-[220px] sm:min-h-[280px] lg:min-h-0 overflow-hidden"
+          className="relative order-1 lg:order-2 min-h-[340px] sm:min-h-[360px] lg:min-h-0 overflow-hidden"
           style={{
             background:
               "radial-gradient(ellipse at bottom right, #3A8D94 0%, #1A4B5A 48%, #0D1F30 100%)",
@@ -238,11 +238,11 @@ export default function LoginPage() {
           />
 
           {/* Headline over the showcase */}
-          <div className="relative z-10 pt-7 sm:pt-9 lg:pt-10 px-6 sm:px-8 lg:px-10 text-center lg:text-left">
-            <span className="font-ui inline-block px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-semibold uppercase tracking-[0.18em] text-trl-teal mb-3">
+          <div className="relative z-10 pt-6 sm:pt-9 lg:pt-10 px-6 sm:px-8 lg:px-10 text-center lg:text-left">
+            <span className="font-ui inline-block px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-semibold uppercase tracking-[0.18em] text-trl-teal mb-2.5 sm:mb-3">
               Research Use Only
             </span>
-            <h2 className="font-display text-[22px] sm:text-2xl lg:text-[26px] font-normal leading-[1.25] text-white max-w-xs mx-auto lg:mx-0">
+            <h2 className="font-display text-[20px] sm:text-2xl lg:text-[26px] font-normal leading-[1.25] text-white max-w-[220px] sm:max-w-xs mx-auto lg:mx-0">
               Lab-verified peptides,
               <br className="hidden lg:block" /> one login away.
             </h2>
@@ -253,15 +253,15 @@ export default function LoginPage() {
             initial={{ y: "55%", opacity: 0 }}
             animate={{ y: "0%", opacity: 1 }}
             transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-            className="pointer-events-none absolute inset-x-0 bottom-0 top-[38%] sm:top-[34%] lg:top-[30%] flex items-end justify-center"
+            className="pointer-events-none absolute inset-x-0 bottom-0 lg:top-[42%] flex items-end justify-center"
           >
-            <div className="relative w-[58%] sm:w-[52%] lg:w-[62%] max-w-[360px] aspect-[1103/1426] drop-shadow-[0_30px_50px_rgba(0,0,0,0.45)]">
+            <div className="relative w-[40%] sm:w-[44%] lg:w-[52%] max-w-[300px] aspect-[1103/1426] drop-shadow-[0_30px_50px_rgba(0,0,0,0.45)]">
               <Image
                 src="/assets/brand/tsl-hand-vial-login.png"
                 alt="Hand holding a True Science Lab research peptide vial"
                 fill
                 priority
-                sizes="(max-width: 1024px) 60vw, 360px"
+                sizes="(max-width: 1024px) 60vw, 300px"
                 className="object-contain object-bottom"
               />
             </div>

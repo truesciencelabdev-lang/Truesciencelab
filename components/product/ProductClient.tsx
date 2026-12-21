@@ -230,7 +230,7 @@ export default function ProductClient({
 
   return (
     <main className="min-h-screen bg-[#FAFBFD] text-trl-black font-sans">
-      <div className="trl-wash-page pt-7 sm:pt-10 pb-6">
+      <div className="trl-wash-page -mt-[68px] sm:-mt-[84px] pt-[96px] sm:pt-[124px] pb-6">
         <div className="px-4 sm:px-6 max-w-[1320px] mx-auto">
         {/* ===================================================================== */}
         {/* 1. CLEAN BREADCRUMB BAR                                               */}
@@ -258,13 +258,18 @@ export default function ProductClient({
         <div className="grid grid-cols-1 lg:grid-cols-[1.65fr_1fr] gap-5 lg:gap-6 items-stretch">
           {/* LEFT COLUMN: Pure White Rounded Studio Stage + RUO Footnote */}
           <div className="flex flex-col">
-            <div className="relative w-full flex-1 min-h-[360px] sm:min-h-[420px] lg:min-h-[470px] bg-white trl-card rounded-[26px] overflow-hidden group flex items-center justify-center">
+            <div
+              className="relative w-full flex-1 min-h-[360px] sm:min-h-[420px] lg:min-h-[470px] trl-card rounded-[26px] overflow-hidden group flex items-center justify-center"
+              style={{
+                background:
+                  "radial-gradient(ellipse 36% 42% at 50% 55%, rgba(150,158,185,0.42) 0%, rgba(150,158,185,0.18) 50%, rgba(255,255,255,0) 78%), #FAFAFD",
+              }}
+            >
               <span className="font-ui absolute top-5 left-5 z-10 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-trl-navy text-white text-[11px] font-semibold shadow-sm">
                 <span className="w-1.5 h-1.5 rounded-full bg-trl-teal" />
                 {coaPurity !== null ? `${coaPurity}% Purity` : "≥99% HPLC"}
               </span>
 
-              {/* Studio floor shadow beneath upright vial (outer soft ambient + inner contact core) */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute bottom-[6%] sm:bottom-[7%] left-1/2 -translate-x-1/2 w-44 sm:w-56 h-8 sm:h-10 rounded-full blur-xl opacity-90"

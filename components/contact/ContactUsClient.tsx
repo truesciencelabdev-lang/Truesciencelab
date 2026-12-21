@@ -132,7 +132,7 @@ export default function ContactUsClient() {
         ref={heroRef}
         onPointerMove={handleHeroPointerMove}
         onPointerLeave={handleHeroPointerLeave}
-        className="relative trl-wash-page pt-16 sm:pt-24 pb-24 sm:pb-28 px-4 sm:px-6 overflow-hidden border-b border-trl-black/[0.06]"
+        className="relative trl-wash-page -mt-[68px] sm:-mt-[84px] pt-[132px] sm:pt-[180px] pb-24 sm:pb-28 px-4 sm:px-6 overflow-hidden border-b border-trl-black/[0.06]"
       >
         <div className="relative max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
           {/* Left Side on Desktop / Centered on Mobile: Hero Copy */}

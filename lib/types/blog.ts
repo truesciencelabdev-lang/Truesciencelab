@@ -108,7 +108,7 @@ export interface BlogPost {
   shortAnswer?: string | null;
   introScope?: string | null;
   structuredSections?: BlogArticleSection[] | null;
-  limitations?: string[] | null;
+  limitations?: { id?: string | number | null; text: string }[] | null;
   conclusion?: string | null;
   nextRead?: {
     title: string;
