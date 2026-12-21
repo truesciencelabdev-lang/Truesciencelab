@@ -251,7 +251,7 @@ export default buildConfig({
   email: resendAdapter({
     // Env-only: a hardcoded fallback here would send this brand's mail from another company's address.
     defaultFromAddress: process.env.RESEND_FROM_EMAIL || '',
-    defaultFromName: 'Axiom One Research',
+    defaultFromName: 'True Science Lab',
     apiKey: process.env.RESEND_API_KEY || '',
   }),
   typescript: {

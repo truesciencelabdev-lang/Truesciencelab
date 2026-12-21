@@ -33,7 +33,7 @@ export default function AuthShell({
   const isSignIn = mode === "signin";
 
   return (
-    <main className="relative min-h-screen w-full flex items-center justify-center md:justify-end p-4 sm:p-6 md:p-10 lg:p-14 xl:pr-24 2xl:pr-32 overflow-hidden select-none bg-trl-black font-sans">
+    <main className="relative min-h-[calc(100vh+68px)] sm:min-h-[calc(100vh+84px)] w-full flex items-center justify-center md:justify-end -mt-[68px] sm:-mt-[84px] pt-[90px] sm:pt-[106px] px-4 sm:px-6 md:px-10 lg:px-14 xl:pr-24 2xl:pr-32 pb-4 sm:pb-6 md:pb-10 lg:pb-14 overflow-hidden select-none bg-trl-black font-sans">
       {/* FULLSCREEN BACKGROUND */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -50,7 +50,7 @@ export default function AuthShell({
       </div>
 
       {/* Back to Home Button */}
-      <div className="absolute top-4 sm:top-6 left-4 sm:left-6 z-20">
+      <div className="absolute top-[84px] sm:top-[108px] left-4 sm:left-6 z-20">
         <Link
           href="/"
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-trl-teal border border-white/10 text-xs font-bold uppercase tracking-wider text-trl-black transition-all shadow-md group"

@@ -3,6 +3,7 @@ import { escapeHtml } from "../escapeHtml";
 
 const ADMIN_EMAIL = process.env.SUPPORT_EMAIL ?? "";
 const LOGO_URL = `${SITE_URL}/assets/brand/tsl-logo-mark.png`;
+const HERO_VIALS_URL = `${SITE_URL}/assets/email/welcome-vials-trio.png`;
 
 const featureRow = (badgeBg: string, badgeColor: string, symbol: string, title: string, desc: string) => `
   <tr>
@@ -63,15 +64,13 @@ export function generateWelcomeEmail(firstName: string): { subject: string; html
               </td>
             </tr>
 
-            <!-- Pastel Hero Banner (Reference-Inspired) -->
+            <!-- Hero Banner: TSL Vial Trio -->
             <tr>
               <td style="padding:6px 28px 0 28px;">
-                <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-radius:18px;background:linear-gradient(125deg,#E3FBF4 0%,#CBE5FC 54%,#E8E5FF 100%);background-color:#E3FBF4;">
+                <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-radius:18px;overflow:hidden;background-color:#1A1E22;">
                   <tr>
-                    <td align="center" style="padding:34px 20px;">
-                      <div style="display:inline-block;width:68px;height:68px;border-radius:20px;background-color:#0A1930;box-shadow:0 12px 28px rgba(10,25,48,0.22);text-align:center;line-height:68px;">
-                        <img src="${LOGO_URL}" alt="True Science Lab" width="42" height="42" style="width:42px;height:42px;object-fit:contain;vertical-align:middle;" />
-                      </div>
+                    <td align="center" style="padding:0;">
+                      <img src="${HERO_VIALS_URL}" alt="True Science Lab Research Peptide Vials" width="544" style="width:100%;max-width:544px;height:auto;display:block;" />
                     </td>
                   </tr>
                 </table>
