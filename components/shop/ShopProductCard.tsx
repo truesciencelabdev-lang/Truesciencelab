@@ -10,7 +10,7 @@ import {
   getProductDisplayDetails,
   type ShopMockProduct,
 } from "@/lib/shopCardProduct";
-import { resolveProductImageUrl } from "@/lib/products/productImage";
+import { resolveProductImageUrl, hasFullBleedStudioPhotography } from "@/lib/products/productImage";
 
 export type { ShopMockProduct };
 
@@ -66,6 +66,7 @@ export default function ShopProductCard({
 
   const priceText = `$${displayPrice.toFixed(2)}`;
   const stage = CARD_STAGES[index % CARD_STAGES.length];
+  const isStudioPhoto = hasFullBleedStudioPhotography(product.name, product.slug);
 
   const {
     isWishlisted,
@@ -170,14 +171,14 @@ export default function ShopProductCard({
           </Link>
 
           {/* Full-bleed 1:1 square store-card scene */}
-          {displayImage === "/assets/brand/tsl-bpc157-5mg-v4.jpg" ? (
+          {isStudioPhoto ? (
             <Image
               src={displayImage}
               alt={product.name}
               fill
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
               priority={index < 4}
-              className="object-cover object-center group-hover:scale-[1.04] transition-transform duration-300 pointer-events-none"
+              className="object-cover object-[74%_center] group-hover:scale-[1.04] transition-transform duration-300 pointer-events-none"
             />
           ) : (
             <div className="pointer-events-none absolute inset-x-0 top-[4%] bottom-[11%] flex items-end justify-end pr-[4%] sm:pr-[5%]">

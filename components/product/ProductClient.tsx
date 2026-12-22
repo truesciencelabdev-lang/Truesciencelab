@@ -26,7 +26,7 @@ import FAQSection from "@/components/FAQSection";
 import { resolveMediaUrl, type ShopProduct } from "@/lib/types/shop";
 import { type ProductRelatedPost } from "@/lib/types/blog";
 import type { ShopMockProduct } from "@/lib/shopCardProduct";
-import { resolveProductImageUrl } from "@/lib/products/productImage";
+import { resolveProductImageUrl, hasFullBleedStudioPhotography } from "@/lib/products/productImage";
 
 function DossierProse({ text }: { text?: string | null }) {
   const paragraphs = (text ?? "")
@@ -140,12 +140,11 @@ export default function ProductClient({
     (cardProduct.slug || "").toLowerCase().includes("bpc-157") ||
     (cardProduct.name || "").toLowerCase().includes("bpc-157");
 
-  const activeImage =
-    isBpc157 && !cardProduct.name.toLowerCase().includes("spray") && !cardProduct.name.toLowerCase().includes("blend")
-      ? "/assets/brand/tsl-bpc157-5mg-cutout.png"
-      : resolvedCardImage === "/assets/brand/tsl-bpc157-5mg-v4.jpg"
-      ? "/assets/brand/tsl-bpc157-5mg-cutout.png"
-      : resolvedCardImage;
+  // Same image everywhere for a given product: whatever the shop card resolved to
+  // (resolveProductImageUrl) is exactly what the product page shows too — no swap to a
+  // different crop/version here.
+  const activeImage = resolvedCardImage;
+  const isFullSceneStudioShot = hasFullBleedStudioPhotography(cardProduct.name, cardProduct.slug);
 
   const {
     isWishlisted,
@@ -160,11 +159,7 @@ export default function ProductClient({
 
   const galleryImages =
     !isBpc157 && displayDetails.galleryImages && displayDetails.galleryImages.length > 0
-      ? displayDetails.galleryImages.map((img) =>
-          img === "/assets/brand/tsl-bpc157-5mg-v4.jpg"
-            ? "/assets/brand/tsl-bpc157-5mg-cutout.png"
-            : img
-        )
+      ? displayDetails.galleryImages
       : [activeImage];
 
   const currentMainImage = galleryImages[selectedImageIndex] || activeImage;
@@ -288,9 +283,13 @@ export default function ProductClient({
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 640px"
-                className={`object-contain py-10 sm:py-12 px-8 group-hover:scale-[1.03] transition-transform duration-500 ${
-                  currentMainImage.endsWith("-cutout.png") ? "" : "mix-blend-multiply"
-                }`}
+                className={
+                  isFullSceneStudioShot && currentMainImage === activeImage
+                    ? "object-cover object-center group-hover:scale-[1.03] transition-transform duration-500"
+                    : `object-contain py-10 sm:py-12 px-8 group-hover:scale-[1.03] transition-transform duration-500 ${
+                        currentMainImage.endsWith("-cutout.png") ? "" : "mix-blend-multiply"
+                      }`
+                }
               />
             </div>
 

@@ -83,11 +83,21 @@ const checkoutSchema = z
 
 type CheckoutFormValues = z.infer<typeof checkoutSchema>;
 
-const PAYMENT_METHODS: Array<{ value: PaymentMethodOption; label: string; description: string }> = [
-  { value: "zelle", label: "Zelle", description: "Direct payment with instant confirmation" },
-  { value: "venmo", label: "Venmo", description: "Quick mobile transfer to laboratory dispatch" },
-  { value: "cashapp", label: "Cash App", description: "Secure $Cashtag transfer" },
+// Full set kept intact so re-enabling any method later is a one-line change (drop `hidden: true`).
+// Only non-hidden entries are shown to the customer in the payment-method picker below.
+const ALL_PAYMENT_METHODS: Array<{
+  value: PaymentMethodOption;
+  label: string;
+  description: string;
+  hidden?: boolean;
+}> = [
+  { value: "zelle", label: "Zelle", description: "Direct payment with instant confirmation", hidden: true },
+  { value: "venmo", label: "Venmo", description: "Quick mobile transfer to laboratory dispatch", hidden: true },
+  { value: "cashapp", label: "Cash App", description: "Secure $Cashtag transfer", hidden: true },
+  { value: "stripe_link", label: "Stripe", description: "Our team will contact you with a secure payment link" },
 ];
+
+const PAYMENT_METHODS = ALL_PAYMENT_METHODS.filter((pm) => !pm.hidden);
 
 const TRL_INPUT =
   "w-full h-11 px-4 rounded-xl border border-trl-black/10 bg-[#F6F8FC] focus:bg-white focus:border-trl-tealDark text-sm text-trl-black placeholder:text-trl-muted/60 focus:outline-none transition-colors";
@@ -146,7 +156,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
   const [couponError, setCouponError] = useState<string | null>(null);
   const [isVerifyingCoupon, setIsVerifyingCoupon] = useState(false);
 
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethodOption>("zelle");
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethodOption>("stripe_link");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 

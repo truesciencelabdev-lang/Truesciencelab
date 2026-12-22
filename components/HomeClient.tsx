@@ -5,11 +5,13 @@ import dynamic from "next/dynamic";
 import {
   AnimatePresence,
   motion,
+  useInView,
   useMotionValueEvent,
   useScroll,
   useSpring,
   useTransform,
 } from "framer-motion";
+import TrlVial3D from "@/components/three/TrlVial3D";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -237,6 +239,8 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
   });
   const vialSlideX = useTransform(heroScroll, [0, 1], ["0vw", "55vw"]);
   const fulfillmentRef = useRef<HTMLElement>(null);
+  const newsletterRef = useRef<HTMLElement>(null);
+  const newsletterInView = useInView(newsletterRef, { once: true, margin: "-100px" });
   const { scrollYProgress: fulfillmentScrollRaw } = useScroll({
     target: fulfillmentRef,
     offset: ["start 0.85", "end 0.35"],
@@ -411,7 +415,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
         ref={heroRef}
         onPointerMove={handleHeroPointerMove}
         onPointerLeave={handleHeroPointerLeave}
-        className="relative -mt-[68px] sm:-mt-[84px] pt-[110px] sm:pt-[122px] pb-14 sm:pb-20 bg-[radial-gradient(ellipse_at_bottom_right,_#3A8D94_0%,_#1A4B5A_48%,_#0D1F30_100%)] text-white overflow-hidden"
+        className="relative -mt-[68px] sm:-mt-[84px] min-h-[calc(100svh+68px)] sm:min-h-[calc(100svh+84px)] flex flex-col justify-center pt-[110px] sm:pt-[122px] pb-14 sm:pb-20 bg-[radial-gradient(ellipse_at_bottom_right,_#3A8D94_0%,_#1A4B5A_48%,_#0D1F30_100%)] text-white overflow-hidden"
       >
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-center">
           {/* Left Copy (below vial & centered on mobile; left column on desktop) */}
@@ -1541,9 +1545,9 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
       {/* ===================================================================== */}
       {/* 9. LAB NOTICES EMAIL CAPTURE (HORIZONTAL PASTEL WASH CARD)            */}
       {/* ===================================================================== */}
-      <section className="max-w-[1392px] mx-auto px-4 sm:px-6 pb-20 pt-4">
-        <div className="trl-wash-x rounded-3xl sm:rounded-[28px] p-5 sm:p-10 lg:p-12 border border-trl-black/[0.05] grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center">
-          <div className="lg:col-span-6 space-y-2">
+      <section ref={newsletterRef} className="max-w-[1392px] mx-auto px-4 sm:px-6 pb-20 pt-4">
+        <div className="relative trl-wash-x rounded-3xl sm:rounded-[28px] p-5 sm:p-10 lg:p-12 border border-trl-black/[0.05] grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center overflow-hidden">
+          <div className="lg:col-span-5 space-y-2">
             <h2 className="font-display text-2xl sm:text-3xl lg:text-[34px] font-normal tracking-[-0.03em] text-trl-black">
               Batch updates from True Science Lab
             </h2>
@@ -1552,7 +1556,20 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
             </p>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="hidden lg:flex lg:col-span-2 items-center justify-center h-full">
+            {newsletterInView && (
+              <TrlVial3D
+                compoundName="KLOW"
+                dosage="80 mg"
+                labelVariant="klow80"
+                autoRotateSpeed={0.45}
+                baseTiltZ={-0.05}
+                className="w-full h-[240px]"
+              />
+            )}
+          </div>
+
+          <div className="lg:col-span-5">
             {subState === "success" ? (
               <div className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-emerald-700 shadow-sm">
                 <CheckCircle2 className="w-4 h-4" />

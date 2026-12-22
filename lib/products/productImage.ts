@@ -296,11 +296,32 @@ export type ResolveProductImageArgs = {
  * verified True Science Lab asset when identity and dosage both match; otherwise the placeholder.
  * Never returns a PTBL asset.
  */
+/**
+ * True when this product's line has full-bleed studio photography (background included in the
+ * shot, like the verified assets above) rather than a transparent cutout meant to sit on the
+ * shop card's own painted shelf background. Used to pick the right image treatment on the card —
+ * full-bleed object-cover for studio photography, floating object-contain for cutouts — regardless
+ * of whether the actual image shown came from the CMS or the local verified fallback.
+ */
+export function hasFullBleedStudioPhotography(
+  name?: string | null,
+  slug?: string | null
+): boolean {
+  const candidates = [normaliseIdentity(name), normaliseIdentity(slug)].filter(Boolean);
+  if (candidates.length === 0) return false;
+  return VERIFIED_PRODUCT_IMAGES.some((entry) => candidates.includes(entry.identity));
+}
+
 export function resolveProductImageUrl(args: ResolveProductImageArgs): string {
   const { name, slug, dosage, dbImageUrl } = args;
 
-  // 1. Check verified local product-specific photography (e.g. BPC-157 5mg store card)
-  //    when no custom product-specific CMS upload is present, or when CMS still holds a generic fallback.
+  // 1. A stored CMS image wins when present and not blocked inherited PTBL imagery.
+  if (dbImageUrl && !isBlockedProductImage(dbImageUrl)) {
+    return dbImageUrl;
+  }
+
+  // 2. Fall back to verified local product-specific photography (e.g. BPC-157 5mg store card)
+  //    when no custom product-specific CMS upload is present, or when CMS still holds blocked/generic imagery.
   const candidates = [normaliseIdentity(name), normaliseIdentity(slug)].filter(Boolean);
   const wanted = normaliseDosage(dosage) || normaliseDosage(name);
   const verifiedMatch =
@@ -310,21 +331,11 @@ export function resolveProductImageUrl(args: ResolveProductImageArgs): string {
         ) ?? VERIFIED_PRODUCT_IMAGES.find((entry) => candidates.includes(entry.identity))
       : undefined;
 
-  if (verifiedMatch && verifiedMatch.identity === "bpc157") {
-    return verifiedMatch.asset;
-  }
-
-  // 2. A stored CMS image wins for other products when not blocked.
-  if (dbImageUrl && !isBlockedProductImage(dbImageUrl)) {
-    return dbImageUrl;
-  }
-
-  // 3. Fall back to verified local asset when identity & dosage match.
   if (verifiedMatch && (!wanted || wanted === verifiedMatch.dosage)) {
     return verifiedMatch.asset;
   }
 
-  // 4. No verified image for this product (or this dosage). Show neutral placeholder.
+  // 3. No verified image for this product (or this dosage). Show neutral placeholder.
   return PRODUCT_IMAGE_PLACEHOLDER;
 }
 

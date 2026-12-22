@@ -117,7 +117,7 @@ const PREVIEWS = [
     slug: "military-approved",
     label: "Military Verification Approved",
     note: "Includes the hero image and the dashed code box.",
-    render: () => generateMilitaryApprovedEmail("PREVIEW-MIL-30"),
+    render: () => generateMilitaryApprovedEmail("PREVIEW-MIL-25"),
   },
   {
     slug: "admin-new-user",

@@ -86,7 +86,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
               style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
               className="text-base sm:text-[20px] italic text-[#232F26] leading-snug max-w-[30ch]"
             >
-              A sincere thank-you to our military members, veterans, and first responders for their dedication and sacrifice — enjoy 30% off every order.
+              A sincere thank-you to our military members, veterans, and first responders for their dedication and sacrifice — enjoy 25% off every order.
             </p>
           </div>
 
@@ -105,7 +105,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
               <div className="flex items-center justify-center gap-3.5">
                 <span className="hidden sm:block w-14 h-px bg-[#8B7240]/45" />
                 <h3 className="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.18em] sm:tracking-[0.26em] text-[#1C2920]">
-                  SERVICE RECOGNITION · 30% OFF
+                  SERVICE RECOGNITION · 25% OFF
                 </h3>
                 <span className="hidden sm:block w-14 h-px bg-[#8B7240]/45" />
               </div>
@@ -123,7 +123,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                 <CheckCircle2 className="w-9 h-9 text-[#059669] mx-auto mb-3" />
                 <h3 className="text-lg font-bold text-white">Verification Submitted</h3>
                 <p className="mt-1.5 text-xs text-[#5E554D] max-w-sm mx-auto">
-                  Thank you for your service. Our team will review your ID and email your 30% standing discount code within 1&ndash;2 business days.
+                  Thank you for your service. Our team will review your ID and email your 25% standing discount code within 1&ndash;2 business days.
                 </p>
               </div>
             ) : (
@@ -279,7 +279,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                     <Clock className="w-3 h-3" /> PROMPT REVIEW
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Award className="w-3 h-3" /> STANDING 30%
+                    <Award className="w-3 h-3" /> STANDING 25%
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <Circle className="w-3 h-3" /> ZERO ARCHIVAL
@@ -308,254 +308,228 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
     );
   }
 
-  // ─── Full Page Variant with "Verify Your Service" Form ────────────────────
+  // ─── Full Page Variant with "Verify Your Service" Form (TRL theme) ────────
   return (
-    <section id="sec-military" className="bg-[#121917] py-16 md:py-24 border-t border-white/10">
-      <div className="w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] lg:w-[calc(100%-6rem)] max-w-7xl mx-auto">
-        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-stretch">
+    <section id="sec-military" className="bg-white py-16 sm:py-24">
+      <div className="max-w-[1392px] mx-auto px-4 sm:px-6">
+        <div className="trl-night-surface relative overflow-hidden rounded-3xl sm:rounded-[36px] p-6 sm:p-12 lg:p-14 text-white shadow-[0_24px_60px_-24px_rgba(10,25,48,0.45)] grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+          <div className="absolute top-0 right-0 w-[450px] h-[450px] bg-trl-teal/10 blur-[130px] rounded-full pointer-events-none -translate-y-1/2 translate-x-1/4" />
 
-          {/* Left: Image panel */}
-          <div className="w-full lg:w-[45%] relative rounded-[22px] md:rounded-[32px] overflow-hidden min-h-[340px] sm:min-h-[420px] md:min-h-[550px] shadow-md group order-2 lg:order-1">
-            {/* Overlay badge */}
-            <div className="absolute top-4 left-4 sm:top-6 sm:left-6 md:top-8 md:left-8 z-20 bg-white/95 px-4 py-2 sm:px-5 sm:py-2.5 md:px-6 md:py-3 rounded-2xl shadow-sm border border-white/10">
-              <span className="text-white font-bold text-xs sm:text-sm tracking-tight flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-white" /> Honoring Our Heroes
-              </span>
-            </div>
+          {/* Left: Content */}
+          <div className="relative z-10 order-2 lg:order-1">
+            <span className="font-ui inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-trl-teal text-[11px] font-semibold uppercase tracking-[0.12em] mb-4">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span>Serve With Honor. Research With Us.</span>
+            </span>
 
-            <Image
-              src="/assets/brand/tsl-military-flag.jpg"
-              alt="Military & Veteran Research Discount at True Science Lab"
-              fill
-              priority
-              className="object-cover transition-transform duration-1000 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F0E]/55 to-transparent pointer-events-none" />
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[46px] font-normal tracking-[-0.03em] mb-5 leading-[1.08]">
+              Military &amp; Veteran Research Discount
+            </h2>
 
-            {/* Privacy card */}
-            <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 md:bottom-8 md:left-8 md:right-8 z-20 bg-white/95 shadow-lg border border-white/10 rounded-2xl p-4 sm:p-5 md:p-6 transition-transform duration-500 group-hover:-translate-y-2">
-              <div className="flex items-start gap-4">
-                <div className="mt-0.5 bg-cyan-500/10 border border-cyan-400/30 p-2.5 rounded-full text-white shrink-0">
+            <p className="text-[13.5px] sm:text-base text-white/70 leading-relaxed mb-4 max-w-xl">
+              Active-duty service members, veterans and their immediate family qualify for a
+              standing discount on every research peptide in our catalogue. Upload a photo of your
+              military or veteran identification, and we&apos;ll email your discount code within
+              one to two business days. The code applies to your account rather than a single
+              order, so you never need to re-verify on repeat purchases.
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
+              <div className="border border-white/10 bg-white/[0.06] backdrop-blur-xs rounded-2xl p-5 flex items-start gap-3">
+                <div className="w-9 h-9 rounded-xl bg-white text-trl-navy flex items-center justify-center shrink-0 shadow-sm">
                   <Lock className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-serif text-white font-normal text-base tracking-tight mb-1">
-                    Your Privacy, Protected
-                  </h3>
-                  <p className="text-[#64748B] text-xs leading-relaxed">
-                    ID photos are reviewed once for verification, then{" "}
-                    <span className="font-semibold text-white">permanently deleted</span>. We
-                    never store or share your identification.
+                  <h3 className="font-display font-normal text-sm text-white mb-1">Your Privacy, Protected</h3>
+                  <p className="text-xs text-white/60 leading-relaxed">
+                    ID photos are reviewed once, then permanently deleted. We never store or share your identification.
+                  </p>
+                </div>
+              </div>
+              <div className="border border-white/10 bg-white/[0.06] backdrop-blur-xs rounded-2xl p-5 flex items-start gap-3">
+                <div className="w-9 h-9 rounded-xl bg-white text-trl-navy flex items-center justify-center shrink-0 shadow-sm">
+                  <Clock className="w-4 h-4" />
+                </div>
+                <div>
+                  <h3 className="font-display font-normal text-sm text-white mb-1">Prompt Review</h3>
+                  <p className="text-xs text-white/60 leading-relaxed">
+                    A human reviewer verifies your ID and emails your standing 25% code within 1&ndash;2 business days.
                   </p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right: Content + Form */}
-          <div className="w-full lg:w-[55%] flex flex-col py-4 lg:py-0 lg:pl-8 order-1 lg:order-2">
-            <div className="mb-8">
-              {/* Eyebrow */}
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 mb-4 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-800 text-[10.5px] sm:text-xs font-bold uppercase tracking-wider">
-                Serve With Honor. Research With Us.
-              </span>
-
-              <h2 className="font-serif font-normal text-3xl md:text-4xl lg:text-5xl text-white leading-[1.15] mb-5">
-                Military &amp; Veteran <br className="hidden md:inline" />
-                Research Discount
-              </h2>
-
-              <p className="text-[#64748B] text-base md:text-lg leading-relaxed w-full lg:max-w-[85%]">
-                Active-duty service members, veterans and their immediate family qualify for a
-                standing discount on every research peptide in our catalogue. Upload a photo of your
-                military or veteran identification, and we&apos;ll email your discount code within
-                one to two business days. The code applies to your account rather than a single
-                order, so you never need to re-verify on repeat purchases.
-              </p>
-
-              <h3 className="font-serif font-normal text-xl md:text-2xl text-white mt-8 mb-2">
-                How We Handle Your ID Photo
-              </h3>
-              <p className="text-[#64748B] text-sm md:text-base leading-relaxed w-full lg:max-w-[85%]">
-                A human reviewer checks your identification photo once, then deletes it permanently
-                from our systems. We do not store it, we do not archive it, and we never share it
-                with a third party. We keep one thing only: a flag on your account recording that
-                verification succeeded.
-              </p>
-            </div>
-
-            {/* Form Card */}
-            <div className="bg-white rounded-[22px] md:rounded-[32px] p-6 sm:p-8 md:p-10 shadow-[0_8px_30px_rgba(3,27,78,0.06)] border border-white/10 w-full mt-auto">
-              {state.success ? (
-                <div className="flex flex-col items-center justify-center text-center py-8">
-                  <div className="w-16 h-16 bg-cyan-500/10 border border-cyan-400/30 rounded-full flex items-center justify-center mb-6">
-                    <CheckCircle2 className="w-8 h-8 text-white" />
-                  </div>
-                  <h3 className="font-serif font-normal text-2xl md:text-3xl text-white mb-4">
-                    Request Submitted
-                  </h3>
-                  <p className="text-[#64748B] text-sm leading-relaxed mb-2 max-w-sm">
-                    Thank you for your service. Our team will verify your ID and email your discount
-                    code within 1&ndash;2 business days.
-                  </p>
+          {/* Right: Form Card */}
+          <div className="relative z-10 order-1 lg:order-2 trl-card bg-white rounded-2xl sm:rounded-[24px] p-6 sm:p-8 md:p-10">
+            {state.success ? (
+              <div className="flex flex-col items-center justify-center text-center py-8">
+                <div className="w-16 h-16 bg-trl-tealSoft rounded-full flex items-center justify-center mb-6">
+                  <CheckCircle2 className="w-8 h-8 text-trl-tealDark" />
                 </div>
-              ) : (
-                <form
-                  action={(formData) => {
-                    if (selectedFile) formData.set("idPhoto", selectedFile);
-                    formAction(formData);
-                  }}
-                  className="flex flex-col gap-5"
-                >
-                  <h3 className="font-serif font-normal text-2xl text-white mb-1">
-                    Verify Your Service
-                  </h3>
+                <h3 className="font-display font-normal text-2xl md:text-3xl text-trl-black mb-4">
+                  Request Submitted
+                </h3>
+                <p className="text-trl-muted text-sm leading-relaxed mb-2 max-w-sm">
+                  Thank you for your service. Our team will verify your ID and email your discount
+                  code within 1&ndash;2 business days.
+                </p>
+              </div>
+            ) : (
+              <form
+                action={(formData) => {
+                  if (selectedFile) formData.set("idPhoto", selectedFile);
+                  formAction(formData);
+                }}
+                className="flex flex-col gap-5"
+              >
+                <h3 className="font-display font-normal text-2xl text-trl-black mb-1">
+                  Verify Your Service
+                </h3>
 
-                  {state.error && (
-                    <div className="px-4 py-3 rounded-lg bg-red-50 border border-red-200 text-red-600 text-sm">
-                      {state.error}
-                    </div>
-                  )}
-
-                  {/* Full Name */}
-                  <div className="flex flex-col gap-1.5">
-                    <label
-                      htmlFor="fullName"
-                      className="text-[10px] font-bold text-[#64748B] uppercase tracking-widest pl-1"
-                    >
-                      Full Name
-                    </label>
-                    <input
-                      required
-                      type="text"
-                      name="fullName"
-                      id="fullName"
-                      placeholder="Jane Doe"
-                      className="w-full bg-[#121917] rounded-2xl px-4 sm:px-5 py-3.5 sm:py-4 outline-none text-base sm:text-sm font-medium text-white placeholder:text-[#94A3B8] border border-white/10 focus:border-[#0B0F0E] focus:ring-1 focus:ring-[#0B0F0E] transition-colors"
-                    />
+                {state.error && (
+                  <div className="px-4 py-3 rounded-lg bg-red-50 border border-red-200 text-red-600 text-sm">
+                    {state.error}
                   </div>
+                )}
 
-                  {/* Email */}
-                  <div className="flex flex-col gap-1.5">
-                    <label
-                      htmlFor="email"
-                      className="text-[10px] font-bold text-[#64748B] uppercase tracking-widest pl-1"
-                    >
-                      Email Address
-                    </label>
-                    <input
-                      required
-                      type="email"
-                      name="email"
-                      id="email"
-                      placeholder="you@example.com"
-                      className="w-full bg-[#121917] rounded-2xl px-4 sm:px-5 py-3.5 sm:py-4 outline-none text-base sm:text-sm font-medium text-white placeholder:text-[#94A3B8] border border-white/10 focus:border-[#0B0F0E] focus:ring-1 focus:ring-[#0B0F0E] transition-colors"
-                    />
-                  </div>
-
-                  {/* Service Branch */}
-                  <div className="flex flex-col gap-1.5">
-                    <label
-                      htmlFor="branch"
-                      className="text-[10px] font-bold text-[#64748B] uppercase tracking-widest pl-1"
-                    >
-                      Service Branch
-                    </label>
-                    <select
-                      required
-                      name="branch"
-                      id="branch"
-                      defaultValue=""
-                      className="w-full bg-[#121917] rounded-2xl px-4 sm:px-5 py-3.5 sm:py-4 outline-none text-base sm:text-sm font-medium text-white border border-white/10 focus:border-[#0B0F0E] focus:ring-1 focus:ring-[#0B0F0E] transition-colors appearance-none"
-                    >
-                      <option value="" disabled>
-                        Select your branch
-                      </option>
-                      {BRANCHES.map((branch) => (
-                        <option key={branch} value={branch}>
-                          {branch}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  {/* ID Photo Upload */}
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-[10px] font-bold text-[#64748B] uppercase tracking-widest pl-1">
-                      Military or Veteran ID Photo
-                    </label>
-                    <input
-                      ref={fileInputRef}
-                      type="file"
-                      accept="image/jpeg,image/png,image/webp,application/pdf"
-                      className="hidden"
-                      onChange={async (e) => {
-                        setFileError(null);
-                        const file = e.target.files?.[0];
-                        if (!file) return;
-
-                        if (file.type === "application/pdf") {
-                          if (file.size > MAX_UPLOAD_BYTES) {
-                            setFileError("PDF must be under 3.5 MB.");
-                            return;
-                          }
-                          setSelectedFile(file);
-                          return;
-                        }
-
-                        if (!file.type.startsWith("image/")) {
-                          setFileError("Please upload a JPG, PNG, WEBP, or PDF file.");
-                          return;
-                        }
-
-                        try {
-                          const compressed = await compressImage(file);
-                          if (compressed.size > MAX_UPLOAD_BYTES) {
-                            setFileError("Image is too large even after compression. Please choose a smaller file.");
-                            return;
-                          }
-                          setSelectedFile(compressed);
-                        } catch {
-                          setFileError("Could not process this image. Try another file or format.");
-                        }
-                      }}
-                    />
-
-                    <div
-                      onClick={() => fileInputRef.current?.click()}
-                      className="w-full border-2 border-dashed border-white/10 hover:border-[#0B0F0E]/40 rounded-2xl p-6 flex flex-col items-center justify-center cursor-pointer transition-colors bg-[#121917] hover:bg-white"
-                    >
-                      <div className="w-10 h-10 rounded-full bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-white mb-2">
-                        <Upload className="w-5 h-5" />
-                      </div>
-                      <span className="text-xs font-semibold text-white">
-                        {selectedFile ? selectedFile.name : "Click to upload ID photo"}
-                      </span>
-                      <span className="text-[10px] text-[#94A3B8] mt-0.5">
-                        {selectedFile
-                          ? `${(selectedFile.size / 1024).toFixed(0)} KB · Ready to submit`
-                          : "JPG, PNG, or PDF under 3.5 MB"}
-                      </span>
-                    </div>
-
-                    {fileError && (
-                      <span className="text-red-500 text-xs pl-1">{fileError}</span>
-                    )}
-                  </div>
-
-                  {/* Submit */}
-                  <button
-                    disabled={isPending}
-                    type="submit"
-                    className="w-full py-4 rounded-full bg-[#0B0F0E] hover:bg-[#0B0F0E] text-white font-semibold text-sm tracking-wide transition-colors mt-2 shadow-sm disabled:opacity-50"
+                {/* Full Name */}
+                <div className="flex flex-col gap-1.5">
+                  <label
+                    htmlFor="fullName"
+                    className="text-[10px] font-bold text-trl-muted uppercase tracking-widest pl-1"
                   >
-                    {isPending ? "Submitting…" : "Submit Verification"}
-                  </button>
-                </form>
-              )}
-            </div>
-          </div>
+                    Full Name
+                  </label>
+                  <input
+                    required
+                    type="text"
+                    name="fullName"
+                    id="fullName"
+                    placeholder="Jane Doe"
+                    className="w-full bg-white rounded-2xl px-4 sm:px-5 py-3.5 sm:py-4 outline-none text-base sm:text-sm font-medium text-trl-black placeholder:text-slate-400 border border-trl-black/12 focus:border-trl-black focus:ring-1 focus:ring-trl-black transition-colors"
+                  />
+                </div>
 
+                {/* Email */}
+                <div className="flex flex-col gap-1.5">
+                  <label
+                    htmlFor="email"
+                    className="text-[10px] font-bold text-trl-muted uppercase tracking-widest pl-1"
+                  >
+                    Email Address
+                  </label>
+                  <input
+                    required
+                    type="email"
+                    name="email"
+                    id="email"
+                    placeholder="you@example.com"
+                    className="w-full bg-white rounded-2xl px-4 sm:px-5 py-3.5 sm:py-4 outline-none text-base sm:text-sm font-medium text-trl-black placeholder:text-slate-400 border border-trl-black/12 focus:border-trl-black focus:ring-1 focus:ring-trl-black transition-colors"
+                  />
+                </div>
+
+                {/* Service Branch */}
+                <div className="flex flex-col gap-1.5">
+                  <label
+                    htmlFor="branch"
+                    className="text-[10px] font-bold text-trl-muted uppercase tracking-widest pl-1"
+                  >
+                    Service Branch
+                  </label>
+                  <select
+                    required
+                    name="branch"
+                    id="branch"
+                    defaultValue=""
+                    className="w-full bg-white rounded-2xl px-4 sm:px-5 py-3.5 sm:py-4 outline-none text-base sm:text-sm font-medium text-trl-black border border-trl-black/12 focus:border-trl-black focus:ring-1 focus:ring-trl-black transition-colors appearance-none"
+                  >
+                    <option value="" disabled>
+                      Select your branch
+                    </option>
+                    {BRANCHES.map((branch) => (
+                      <option key={branch} value={branch}>
+                        {branch}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* ID Photo Upload */}
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-[10px] font-bold text-trl-muted uppercase tracking-widest pl-1">
+                    Military or Veteran ID Photo
+                  </label>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,application/pdf"
+                    className="hidden"
+                    onChange={async (e) => {
+                      setFileError(null);
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+
+                      if (file.type === "application/pdf") {
+                        if (file.size > MAX_UPLOAD_BYTES) {
+                          setFileError("PDF must be under 3.5 MB.");
+                          return;
+                        }
+                        setSelectedFile(file);
+                        return;
+                      }
+
+                      if (!file.type.startsWith("image/")) {
+                        setFileError("Please upload a JPG, PNG, WEBP, or PDF file.");
+                        return;
+                      }
+
+                      try {
+                        const compressed = await compressImage(file);
+                        if (compressed.size > MAX_UPLOAD_BYTES) {
+                          setFileError("Image is too large even after compression. Please choose a smaller file.");
+                          return;
+                        }
+                        setSelectedFile(compressed);
+                      } catch {
+                        setFileError("Could not process this image. Try another file or format.");
+                      }
+                    }}
+                  />
+
+                  <div
+                    onClick={() => fileInputRef.current?.click()}
+                    className="w-full border-2 border-dashed border-trl-black/12 hover:border-trl-black/40 rounded-2xl p-6 flex flex-col items-center justify-center cursor-pointer transition-colors bg-white hover:bg-trl-tealSoft/40"
+                  >
+                    <div className="w-10 h-10 rounded-full bg-trl-tealSoft flex items-center justify-center text-trl-tealDark mb-2">
+                      <Upload className="w-5 h-5" />
+                    </div>
+                    <span className="text-xs font-semibold text-trl-black">
+                      {selectedFile ? selectedFile.name : "Click to upload ID photo"}
+                    </span>
+                    <span className="text-[10px] text-trl-muted mt-0.5">
+                      {selectedFile
+                        ? `${(selectedFile.size / 1024).toFixed(0)} KB · Ready to submit`
+                        : "JPG, PNG, or PDF under 3.5 MB"}
+                    </span>
+                  </div>
+
+                  {fileError && (
+                    <span className="text-red-500 text-xs pl-1">{fileError}</span>
+                  )}
+                </div>
+
+                {/* Submit */}
+                <button
+                  disabled={isPending}
+                  type="submit"
+                  className="trl-pill w-full py-4 rounded-full bg-trl-black hover:bg-trl-navy text-white font-semibold text-sm tracking-wide transition-all mt-2 shadow-sm disabled:opacity-50"
+                >
+                  {isPending ? "Submitting…" : "Submit Verification"}
+                </button>
+              </form>
+            )}
+          </div>
         </div>
       </div>
     </section>

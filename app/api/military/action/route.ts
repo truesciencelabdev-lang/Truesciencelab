@@ -56,7 +56,7 @@ export async function GET(request: NextRequest) {
       data: {
         code: couponCode,
         type: "percentage",
-        value: 30,
+        value: 25,
         isActive: true,
         usageLimit: 1,
         lockedEmails: [{ email: doc.email }],
@@ -82,7 +82,7 @@ export async function GET(request: NextRequest) {
         `Coupon ${couponCode} was created for ${doc.email}, but the email could not be sent. Please send it manually.`
       );
     }
-    return resultPage("Request Approved", `A 30% discount code was generated and emailed to ${doc.email}.`);
+    return resultPage("Request Approved", `A 25% discount code was generated and emailed to ${doc.email}.`);
   }
 
   await payload.update({

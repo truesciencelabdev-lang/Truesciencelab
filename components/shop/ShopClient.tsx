@@ -3,7 +3,6 @@
 import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import {
   Search,
   FlaskConical,
@@ -350,21 +349,6 @@ function ShopClientInner({
 
         {/* Black COA Verification Banner */}
         <div className="relative bg-trl-black rounded-2xl p-6 sm:p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-[0_18px_45px_rgba(11,15,14,0.14)] overflow-hidden">
-          {/* Decorative vial glow, right edge, hidden on small screens */}
-          <div
-            aria-hidden="true"
-            className="hidden lg:block absolute -right-6 top-1/2 -translate-y-1/2 w-56 h-56 opacity-80"
-          >
-            <div className="absolute inset-0 rounded-full bg-trl-teal/20 blur-2xl" />
-            <Image
-              src="/assets/brand/tsl-retatrutide-vial.png"
-              alt=""
-              fill
-              sizes="224px"
-              className="object-contain p-4"
-            />
-          </div>
-
           <div className="relative z-10 max-w-2xl">
             <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-trl-teal block mb-1.5">
               Quality Assurance &amp; Compliance

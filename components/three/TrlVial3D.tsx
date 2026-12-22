@@ -21,7 +21,7 @@ export interface TrlVial3DProps {
   /** Continuous slow Y-axis revolution speed in radians/sec (0 = off) */
   autoRotateSpeed?: number;
   /** Which 3D compound label to render */
-  labelVariant?: "retatrutide" | "glow70";
+  labelVariant?: "retatrutide" | "glow70" | "klow80";
   className?: string;
 }
 
@@ -459,7 +459,7 @@ export default function TrlVial3D({
       const lc = document.createElement("canvas");
       const lx = lc.getContext("2d");
       if (lx) {
-        if (labelVariant === "glow70") {
+        if (labelVariant === "glow70" || labelVariant === "klow80") {
           const wrapAspect = (2 * Math.PI * 0.982) / 2.29;
           const cw = Math.round(labelImg.height * wrapAspect);
           lc.width = cw;
@@ -565,6 +565,8 @@ export default function TrlVial3D({
     labelImg.src =
       labelVariant === "glow70"
         ? "/assets/brand/tsl-glow-70mg-3d-label.png"
+        : labelVariant === "klow80"
+        ? "/assets/brand/tsl-klow-80mg-3d-label.png"
         : "/assets/brand/tsl-retatrutide-3d-label.jpg";
 
     // 5. Crimped silver seal ring & slim seal groove

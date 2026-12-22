@@ -175,7 +175,7 @@ export default async function OrderConfirmationPage({
                 {order.paymentMethod === "circoflows" &&
                   "Your order has been created and is awaiting confirmation from CircoFlows. We'll update your order status once payment clears."}
                 {order.paymentMethod === "stripe_link" &&
-                  "A secure payment link has been generated for this order. Please check your email to complete payment."}
+                  "We've reserved your order. Our team will contact you shortly via email or SMS with a secure payment link to complete your Stripe payment."}
               </p>
               {paymentInfo && (
                 <div className="mt-4 flex flex-col items-start gap-2">
