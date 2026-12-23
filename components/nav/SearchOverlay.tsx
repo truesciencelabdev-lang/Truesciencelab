@@ -268,7 +268,7 @@ export default function SearchOverlay({
                         {product.name}
                       </p>
                       <p className="text-xs font-semibold text-trl-tealDark mt-0.5 tabular-nums">
-                        {formatUsd(product.price)}
+                        {product.price > 0 ? formatUsd(product.price) : "Contact for price"}
                       </p>
                     </div>
 

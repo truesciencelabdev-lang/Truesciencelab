@@ -316,12 +316,17 @@ async function createPayloadOrderImpl(
       }
 
       let unitPrice = getEffectivePrice(product.price as number, product.salePrice as number | undefined);
-      if (product.hasVariants && item.variantSku) {
+      if (product.hasVariants) {
         const variant = (product.variants as any[] | undefined)?.find((v) => v.sku === item.variantSku);
         if (!variant) {
           throw new Error(`Variant ${item.variantSku} not found on product ${product.name}.`);
         }
         unitPrice = getEffectivePrice(variant.price, variant.salePrice);
+      }
+
+      // Items priced on request are stored at 0 and must never be orderable.
+      if (!(unitPrice > 0)) {
+        throw new Error(`${product.name} is priced on request. Please contact us to order it.`);
       }
 
       return { ...item, priceSnapshot: unitPrice, productId: product.id };

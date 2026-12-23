@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import { useCartStore } from "@/lib/cart/store";
 import { useWishlistToggle } from "@/components/wishlist/useWishlistToggle";
-import { getProductDisplayDetails, getMultiVariantConfig } from "@/lib/shopCardProduct";
+import { getProductDisplayDetails } from "@/lib/shopCardProduct";
 import Footer from "@/components/Footer";
 import FAQSection from "@/components/FAQSection";
 import { resolveMediaUrl, type ShopProduct } from "@/lib/types/shop";
@@ -119,15 +119,22 @@ export default function ProductClient({
       ? cardProduct.dosageOptions[0]
       : "Standard"
   );
+  const [selectedPack, setSelectedPack] = useState("1 Vial");
   const [quantity, setQuantity] = useState(1);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [addedMessage, setAddedMessage] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const [activeTab, setActiveTab] = useState<DossierTab>("overview");
 
-  const mvConfig = getMultiVariantConfig(cardProduct.slug || cardProduct.name);
+  // Sizes and packs come only from the database, the same source checkout prices from.
   const displayDetails = getProductDisplayDetails(cardProduct, selectedDosage);
-  const activePrice = displayDetails.price;
+  const packVariants = cardProduct.variants.filter((v) => v.label === selectedDosage && v.pack);
+  const packVariant = packVariants.find((v) => v.pack === selectedPack) ?? packVariants[0];
+  const activePrice = packVariant
+    ? packVariant.salePrice || packVariant.price
+    : displayDetails.price;
+  const activeSku = packVariant?.sku ?? displayDetails.variantSku;
+  const onRequest = !(activePrice > 0);
 
   const resolvedCardImage = resolveProductImageUrl({
     name: cardProduct.name,
@@ -144,7 +151,7 @@ export default function ProductClient({
   // (resolveProductImageUrl) is exactly what the product page shows too — no swap to a
   // different crop/version here.
   const activeImage = resolvedCardImage;
-  const isFullSceneStudioShot = hasFullBleedStudioPhotography(cardProduct.name, cardProduct.slug);
+  const isFullSceneStudioShot = hasFullBleedStudioPhotography(cardProduct.name, cardProduct.slug, activeImage);
 
   const {
     isWishlisted,
@@ -153,7 +160,7 @@ export default function ProductClient({
   } = useWishlistToggle({
     id: displayDetails.sku,
     aliases: [displayDetails.sku, cardProduct.id, cardProduct.slug],
-    variantSku: displayDetails.variantSku,
+    variantSku: activeSku,
     price: activePrice,
   });
 
@@ -173,10 +180,10 @@ export default function ProductClient({
         imageUrl: activeImage,
         slug: cardProduct.slug,
       },
-      displayDetails.variantSku,
+      activeSku,
       quantity,
       activePrice,
-      selectedDosage
+      packVariant ? `${selectedDosage} · ${packVariant.pack}` : selectedDosage
     );
     setAddedMessage(true);
     setTimeout(() => setAddedMessage(false), 2000);
@@ -213,10 +220,11 @@ export default function ProductClient({
       `For Laboratory Research Use Only (RUO). This product is not a drug, cosmetic, food, or medical device and has not been evaluated by the United States Food and Drug Administration (FDA). Sale is restricted strictly to qualified laboratories, researchers, and scientific institutions.`,
   };
 
+  // A certificate figure or file is needed before any purity or testing claim is shown.
+  const hasCoa = coaPurity !== null || !!coaUrl;
+
   const dosageChoices =
-    mvConfig && mvConfig.dosageOptions.length > 0
-      ? mvConfig.dosageOptions
-      : cardProduct.dosageOptions && cardProduct.dosageOptions.length > 0
+    cardProduct.dosageOptions && cardProduct.dosageOptions.length > 0
       ? cardProduct.dosageOptions
       : [selectedDosage];
 
@@ -260,10 +268,12 @@ export default function ProductClient({
                   "radial-gradient(ellipse 36% 42% at 50% 55%, rgba(150,158,185,0.42) 0%, rgba(150,158,185,0.18) 50%, rgba(255,255,255,0) 78%), #FAFAFD",
               }}
             >
+              {hasCoa && (
               <span className="font-ui absolute top-5 left-5 z-10 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-trl-navy text-white text-[11px] font-semibold shadow-sm">
                 <span className="w-1.5 h-1.5 rounded-full bg-trl-teal" />
                 {coaPurity !== null ? `${coaPurity}% Purity` : "≥99% HPLC"}
               </span>
+              )}
 
               <div
                 aria-hidden="true"
@@ -285,7 +295,7 @@ export default function ProductClient({
                 sizes="(max-width: 1024px) 100vw, 640px"
                 className={
                   isFullSceneStudioShot && currentMainImage === activeImage
-                    ? "object-cover object-center group-hover:scale-[1.03] transition-transform duration-500"
+                    ? "object-cover object-[74%_center] group-hover:scale-[1.03] transition-transform duration-500"
                     : `object-contain py-10 sm:py-12 px-8 group-hover:scale-[1.03] transition-transform duration-500 ${
                         currentMainImage.endsWith("-cutout.png") ? "" : "mix-blend-multiply"
                       }`
@@ -387,14 +397,35 @@ export default function ProductClient({
                 </div>
               )}
 
+              {packVariants.length > 1 && !onRequest && (
+                <div className="mt-2.5 flex flex-wrap gap-2" role="group" aria-label="Pack size">
+                  {packVariants.map((v) => (
+                    <button
+                      key={v.sku}
+                      type="button"
+                      aria-pressed={v.sku === activeSku}
+                      onClick={() => setSelectedPack(v.pack as string)}
+                      className={`font-ui px-4 py-1.5 rounded-full border text-xs font-semibold transition-colors cursor-pointer ${
+                        v.sku === activeSku
+                          ? "border-trl-tealDark bg-trl-tealSoft text-trl-tealDark"
+                          : "border-trl-black/15 bg-white text-trl-black hover:border-trl-black/40"
+                      }`}
+                    >
+                      {v.pack}
+                    </button>
+                  ))}
+                </div>
+              )}
+
               {/* Prominent Price */}
               <div className="mt-3.5 flex items-baseline gap-2.5">
                 <span className="font-sans text-[24px] sm:text-[26px] font-bold tracking-[-0.02em] text-trl-black tabular-nums leading-none">
-                  ${activePrice.toFixed(2)}
+                  {onRequest ? "Contact us for price" : `$${activePrice.toFixed(2)}`}
                 </span>
               </div>
 
               {/* Soft Mint Feature Strip (Reference Green Box) */}
+              {hasCoa && (
               <div className="mt-3.5 rounded-2xl bg-[#E8F8ED] px-4 py-2.5">
                 <div className="text-[14px] font-bold text-[#15803D]">
                   {coaPurity !== null ? `${coaPurity}% Verified Purity` : "≥99.0% HPLC Verified"}
@@ -403,6 +434,7 @@ export default function ProductClient({
                   Lyophilized Type-1 borosilicate vial · Batch COA tracked
                 </div>
               </div>
+              )}
 
               {/* QTY Stepper + Full-Width Black Pill CTA */}
               <div className="mt-4 flex items-center gap-2.5">
@@ -428,6 +460,14 @@ export default function ProductClient({
                   </button>
                 </div>
 
+                {onRequest ? (
+                  <Link
+                    href="/contact-us"
+                    className="trl-pill flex-1 h-11 px-5 rounded-full text-[13px] font-semibold inline-flex items-center justify-center bg-trl-black text-white hover:bg-trl-navy"
+                  >
+                    Contact us to order
+                  </Link>
+                ) : (
                 <button
                   type="button"
                   onClick={handleAddToCart}
@@ -446,9 +486,11 @@ export default function ProductClient({
                     <span>Add to cart &nbsp;${(activePrice * quantity).toFixed(2)}</span>
                   )}
                 </button>
+                )}
               </div>
 
               {/* Reference-Style 2-Column Bordered Purity & Lot Card */}
+              {hasCoa && (
               <a
                 href="#qc-verification"
                 className="mt-3.5 flex items-center justify-between gap-3 rounded-2xl border border-trl-black/10 bg-white hover:bg-slate-50/70 px-3.5 py-2.5 transition-colors group"
@@ -471,13 +513,14 @@ export default function ProductClient({
                 </div>
                 <ChevronRight className="w-4 h-4 text-trl-muted group-hover:translate-x-0.5 group-hover:text-trl-black transition-all shrink-0" />
               </a>
+              )}
 
               {/* 3-Line Shipping & Handling Micro-List */}
               <div className="mt-4 space-y-1.5 text-[11.5px] text-trl-black/85">
                 <div className="flex items-center gap-2.5">
                   <Truck className="w-3.5 h-3.5 text-trl-muted shrink-0" />
                   <span>
-                    <strong className="font-semibold text-trl-black">Free 2-day shipping at $100+</strong>{" "}
+                    <strong className="font-semibold text-trl-black">Free shipping over $300</strong>{" "}
                     <span className="text-trl-muted">· Tracked US dispatch</span>
                   </span>
                 </div>
@@ -509,6 +552,7 @@ export default function ProductClient({
         {/* ===================================================================== */}
         {/* 2.5 VISIBLE QC & LOT VERIFICATION PANEL (PASTEL + MIDNIGHT NAVY)      */}
         {/* ===================================================================== */}
+        {hasCoa && (
         <section
           id="qc-verification"
           className="mt-12 sm:mt-16 rounded-[32px] trl-wash-band p-6 sm:p-10 border border-trl-black/[0.05] scroll-mt-28"
@@ -640,6 +684,7 @@ export default function ProductClient({
             </div>
           </div>
         </section>
+        )}
 
         {/* ===================================================================== */}
         {/* 3. ROUNDED TABBED DOSSIER                                             */}
@@ -649,7 +694,7 @@ export default function ProductClient({
             {(
               [
                 { id: "overview", label: "Description" },
-                { id: "analytical", label: "Analytical & COA" },
+                ...(hasCoa ? [{ id: "analytical" as const, label: "Analytical & COA" }] : []),
                 { id: "storage", label: "Storage & Handling" },
                 { id: "compliance", label: "Compliance" },
                 { id: "reviews", label: "Reviews" },
@@ -775,10 +820,14 @@ export default function ProductClient({
                     <div className={`relative w-full aspect-square rounded-lg overflow-hidden ${tint}`}>
                       <Image
                         src={item.image}
-                        alt={item.name}
+                        alt={`${item.name} research vial`}
                         fill
                         sizes="(max-width: 640px) 50vw, 25vw"
-                        className="object-contain p-3 mix-blend-multiply group-hover:scale-105 transition-transform duration-500"
+                        className={
+                          hasFullBleedStudioPhotography(item.name, item.slug, item.image)
+                            ? "object-cover object-[74%_center] group-hover:scale-105 transition-transform duration-500"
+                            : "object-contain p-3 mix-blend-multiply group-hover:scale-105 transition-transform duration-500"
+                        }
                       />
                     </div>
                   </Link>
@@ -786,12 +835,9 @@ export default function ProductClient({
                   {/* Bottom Price + Subtle Purity Tag */}
                   <div className="flex items-center justify-between gap-2 pt-1">
                     <span className="text-xs font-medium text-gray-600">
-                      ${item.price.toFixed(2)}
+                      {item.price > 0 ? `$${item.price.toFixed(2)}` : "Contact for price"}
                     </span>
-                    <span className="px-2 py-0.5 rounded-full bg-trl-tealSoft text-trl-tealDark text-[10px] font-semibold">
-                      ≥99%
-                    </span>
-                  </div>
+                                      </div>
                 </div>
               );
             })}

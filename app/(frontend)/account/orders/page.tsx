@@ -13,20 +13,30 @@ export default async function OrdersPage() {
 
   const payload = await getPayload({ config });
 
-  const { docs: orders } = await payload.find({
+  const { docs } = await payload.find({
     collection: "orders",
     where: {
       or: [
         { owner: { equals: user.id } },
-        { guestEmail: { equals: user.email } },
+        { guestEmail: { contains: user.email } },
       ],
     },
     sort: "-createdAt",
-    limit: 100,
+    pagination: false,
+    depth: 0,
     overrideAccess: true,
   });
 
-  const orderItems: OrderListItem[] = (orders as any[]).map((order) => ({
+  // guestEmail is stored as typed at checkout. `contains` is case-insensitive but also matches
+  // longer addresses, so the exact check here is what keeps other customers' orders out.
+  const email = user.email.toLowerCase();
+  const orders = (docs as any[]).filter(
+    (order) =>
+      String(order.owner) === String(user.id) ||
+      String(order.guestEmail ?? "").toLowerCase() === email
+  );
+
+  const orderItems: OrderListItem[] = orders.map((order) => ({
     id: String(order.orderNumber || order.id),
     date: order.createdAt
       ? new Date(order.createdAt).toLocaleDateString("en-US", {

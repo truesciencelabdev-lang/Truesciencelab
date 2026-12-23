@@ -1547,64 +1547,80 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
       {/* ===================================================================== */}
       <section ref={newsletterRef} className="max-w-[1392px] mx-auto px-4 sm:px-6 pb-20 pt-4">
         <div className="relative trl-wash-x rounded-3xl sm:rounded-[28px] p-5 sm:p-10 lg:p-12 border border-trl-black/[0.05] grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center overflow-hidden">
-          <div className="lg:col-span-5 space-y-2">
+          <div className="lg:col-span-6 space-y-2">
             <h2 className="font-display text-2xl sm:text-3xl lg:text-[34px] font-normal tracking-[-0.03em] text-trl-black">
               Batch updates from True Science Lab
             </h2>
             <p className="text-sm sm:text-[15px] text-trl-muted leading-relaxed max-w-md">
               Fresh lot drops, new COA filings, and catalog additions sent sparingly. Never spam.
             </p>
-          </div>
 
-          <div className="hidden lg:flex lg:col-span-2 items-center justify-center h-full">
-            {newsletterInView && (
-              <TrlVial3D
-                compoundName="KLOW"
-                dosage="80 mg"
-                labelVariant="klow80"
-                autoRotateSpeed={0.45}
-                baseTiltZ={-0.05}
-                className="w-full h-[240px]"
-              />
-            )}
-          </div>
-
-          <div className="lg:col-span-5">
-            {subState === "success" ? (
-              <div className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-emerald-700 shadow-sm">
-                <CheckCircle2 className="w-4 h-4" />
-                <span>Subscribed to batch updates.</span>
-              </div>
-            ) : (
-              <form
-                onSubmit={handleSubscribe}
-                className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 lg:justify-end"
-              >
-                <div className="relative flex-1 sm:max-w-xs">
-                  <Mail className="w-4 h-4 text-trl-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Work email"
-                    aria-label="Email address"
-                    className="w-full rounded-full bg-white/95 border border-trl-black/10 pl-10 pr-4 py-3 text-sm text-trl-black placeholder:text-trl-muted/70 focus:outline-none focus:border-trl-tealDark shadow-sm"
-                  />
+            <div className="pt-3">
+              {subState === "success" ? (
+                <div className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-emerald-700 shadow-sm">
+                  <CheckCircle2 className="w-4 h-4" />
+                  <span>Subscribed to batch updates.</span>
                 </div>
-                <button
-                  type="submit"
-                  disabled={subState === "loading"}
-                  className="trl-pill rounded-full bg-trl-black hover:bg-trl-navy text-white px-6 py-3 text-sm font-semibold whitespace-nowrap cursor-pointer disabled:opacity-60"
+              ) : (
+                <form
+                  onSubmit={handleSubscribe}
+                  className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5"
                 >
-                  {subState === "loading" ? "Sending..." : "Subscribe"}
-                </button>
-              </form>
-            )}
-            {subState === "error" && (
-              <p className="mt-2 text-xs text-red-600 lg:text-right">
-                Could not subscribe right now. Please try again shortly.
-              </p>
+                  <div className="relative flex-1 sm:max-w-xs">
+                    <Mail className="w-4 h-4 text-trl-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="Work email"
+                      aria-label="Email address"
+                      className="w-full rounded-full bg-white/95 border border-trl-black/10 pl-10 pr-4 py-3 text-sm text-trl-black placeholder:text-trl-muted/70 focus:outline-none focus:border-trl-tealDark shadow-sm"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={subState === "loading"}
+                    className="trl-pill rounded-full bg-trl-black hover:bg-trl-navy text-white px-6 py-3 text-sm font-semibold whitespace-nowrap cursor-pointer disabled:opacity-60"
+                  >
+                    {subState === "loading" ? "Sending..." : "Subscribe"}
+                  </button>
+                </form>
+              )}
+              {subState === "error" && (
+                <p className="mt-2 text-xs text-red-600">
+                  Could not subscribe right now. Please try again shortly.
+                </p>
+              )}
+            </div>
+          </div>
+
+          <div className="hidden lg:flex lg:col-span-6 items-center justify-end h-full">
+            {newsletterInView && (
+              <>
+                <TrlVial3D
+                  compoundName="RETATRUTIDE"
+                  dosage="10 mg"
+                  autoRotateSpeed={0.45}
+                  baseTiltZ={0.05}
+                  className="flex-1 min-w-0 h-[240px]"
+                />
+                <TrlVial3D
+                  compoundName="KLOW"
+                  dosage="80 mg"
+                  labelVariant="klow80"
+                  autoRotateSpeed={0.45}
+                  className="flex-1 min-w-0 h-[240px]"
+                />
+                <TrlVial3D
+                  compoundName="GLOW"
+                  dosage="70 mg"
+                  labelVariant="glow70"
+                  autoRotateSpeed={0.45}
+                  baseTiltZ={-0.05}
+                  className="flex-1 min-w-0 h-[240px]"
+                />
+              </>
             )}
           </div>
         </div>

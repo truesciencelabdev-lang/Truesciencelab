@@ -52,7 +52,7 @@ export const DEFAULT_FAQS = [
   {
     question: "Do you offer bulk or wholesale pricing?",
     answer:
-      "Yes. Volume pricing is available for repeat research accounts and larger orders. Contact our team with the compounds, quantities and cadence you expect, and we will return a schedule. Peptide bundles are also listed in the catalogue for comparator and dose-range study designs.",
+      "Yes. Volume pricing is available for repeat research accounts and larger orders. Contact our team with the compounds, quantities and cadence you expect, and we will return a schedule. Many products can also be ordered as 5-vial or 10-vial kits, priced on each product page.",
   },
   {
     question: "What is your return policy on research compounds?",

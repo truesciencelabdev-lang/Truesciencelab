@@ -305,8 +305,11 @@ export type ResolveProductImageArgs = {
  */
 export function hasFullBleedStudioPhotography(
   name?: string | null,
-  slug?: string | null
+  slug?: string | null,
+  imageUrl?: string | null
 ): boolean {
+  // Catalogue studio shots uploaded as "tsl-<product>-<size>-studio.webp" include their own scene.
+  if (imageUrl && /\/tsl-[a-z0-9-]+-studio[^/]*\.webp$/i.test(imageUrl)) return true;
   const candidates = [normaliseIdentity(name), normaliseIdentity(slug)].filter(Boolean);
   if (candidates.length === 0) return false;
   return VERIFIED_PRODUCT_IMAGES.some((entry) => candidates.includes(entry.identity));

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
+import { useCartStore } from "@/lib/cart/store";
 import { Menu, X, LogOut, ArrowLeft } from "lucide-react";
 import { ACCOUNT_NAV_ITEMS, isNavItemActive } from "./AccountSidebar";
 
@@ -82,7 +83,10 @@ export function MobileNav({ userName }: MobileNavProps) {
               <span>Back to Store</span>
             </Link>
             <button
-              onClick={() => signOut({ callbackUrl: "/" })}
+              onClick={() => {
+                useCartStore.getState().clear();
+                void signOut({ callbackUrl: "/" });
+              }}
               className="flex items-center gap-3 px-4 py-2.5 rounded-full text-xs text-red-400 hover:text-red-300 hover:bg-red-500/10 transition-colors w-full text-left cursor-pointer"
             >
               <LogOut className="w-4 h-4 shrink-0" />

@@ -53,7 +53,6 @@ const TRUST_PILLARS = [
 function formatCategoryTab(cat: string): string {
   return cat
     .replace(/\s*Research Compounds\s*/i, "")
-    .replace(/\s*Secretagogue\s*/i, "")
     .replace(/\s*Supplies\s*/i, "")
     .trim()
     .toUpperCase();
@@ -138,7 +137,8 @@ function ShopClientInner({
     }
 
     const sorted = [...list];
-    if (sort === "price-asc") sorted.sort((a, b) => a.price - b.price);
+    // Price-on-request items (0) go last rather than appearing as the cheapest.
+    if (sort === "price-asc") sorted.sort((a, b) => (a.price || Infinity) - (b.price || Infinity));
     else if (sort === "price-desc") sorted.sort((a, b) => b.price - a.price);
     else if (sort === "name") sorted.sort((a, b) => a.name.localeCompare(b.name));
     else sorted.sort((a, b) => Number(b.featured) - Number(a.featured));

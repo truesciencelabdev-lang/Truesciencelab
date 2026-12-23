@@ -63,9 +63,10 @@ export const CANONICAL_HOST: string | null = (() => {
 /**
  * Whether a request's host is the canonical one.
  *
- * Exact match only, and `www` is deliberately NOT accepted: it is redirected to
- * the apex with a 301 in next.config.mjs, so a crawler follows to the apex
- * before robots.txt is ever produced for it. Should that redirect fail, `www`
+ * Exact match only, and the bare apex is deliberately NOT accepted: it is
+ * redirected to `www` with a 301 in next.config.mjs (and by GoDaddy's own
+ * Domain Forwarding before that), so a crawler follows to `www` before
+ * robots.txt is ever produced for it. Should that redirect fail, the apex
  * falls to the blocked branch, which is the safe direction.
  *
  * A spoofed Host header can only change the response the spoofer receives. It

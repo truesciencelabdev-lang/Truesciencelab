@@ -27,7 +27,7 @@ const JSON_LD = {
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
       name: "True Science Lab",
-      alternateName: "TRL",
+      alternateName: ["TSL", "TrueScienceLab"],
       url: siteUrl,
       email: "orders@truesciencelab.com",
       contactPoint: [

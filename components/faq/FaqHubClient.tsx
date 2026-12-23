@@ -157,7 +157,7 @@ export default function FaqHubClient() {
   return (
     <div className="w-full font-sans bg-[#F8FAFC] text-trl-black">
       {/* ===================================================================== */}
-      {/* 1. DARK ATMOSPHERIC HERO WITH FLANKING TSL VIALS & GLASS SEARCH       */}
+      {/* 1. DARK ATMOSPHERIC HERO WITH TWO 3D VIALS & GLASS SEARCH             */}
       {/* ===================================================================== */}
       <section
         ref={heroRef}
@@ -229,13 +229,21 @@ export default function FaqHubClient() {
             </div>
           </div>
 
-          <div className="hidden lg:flex lg:col-span-5 items-center justify-center h-[320px]">
+          <div className="hidden lg:flex lg:col-span-5 items-center justify-center gap-2 h-[320px]">
             <TrlVial3D
               compoundName="RETATRUTIDE"
               dosage="10 mg"
               autoRotateSpeed={0.45}
               baseTiltZ={-0.05}
-              className="w-full max-w-[220px] h-full"
+              className="flex-1 min-w-0 max-w-[220px] h-full"
+            />
+            <TrlVial3D
+              compoundName="KLOW"
+              dosage="80 mg"
+              labelVariant="klow80"
+              autoRotateSpeed={0.45}
+              baseTiltZ={0.05}
+              className="flex-1 min-w-0 max-w-[220px] h-full"
             />
           </div>
         </div>

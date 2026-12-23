@@ -26,6 +26,8 @@ export interface CardVariant {
   salePrice: number | null;
   stock: number;
   label: string | null;
+  /** "1 Vial", "5-Kit" or "10-Kit"; null for variants without a pack option. */
+  pack: string | null;
   /**
    * The vial photograph for THIS dosage, resolved on the server.
    *
@@ -248,8 +250,12 @@ export function toShopCardProduct(product: ShopProduct): ShopMockProduct {
   // variantSku, which the checkout then failed to match against v.sku.
   const variants: CardVariant[] = hasVariants
     ? (product.variants ?? []).map((v) => {
+        const options = v.options ?? [];
+        const pack = options.find((o) => o.key === "Pack")?.value ?? null;
         const label =
-          (v.options ?? []).map((o) => o.value).find((value) => Boolean(value)) ?? null;
+          options.find((o) => o.key === "Size")?.value ??
+          options.map((o) => o.value).find((value) => Boolean(value)) ??
+          null;
 
         // Prefer an image attached to the variant itself — that field is unpopulated today,
         // but honouring it first means a future admin upload wins with no code change, the
@@ -264,6 +270,7 @@ export function toShopCardProduct(product: ShopProduct): ShopMockProduct {
           salePrice: typeof v.salePrice === "number" ? v.salePrice : null,
           stock: typeof v.stock === "number" ? v.stock : 0,
           label,
+          pack,
           // Routed through resolveProductImageUrl so the inherited-imagery block and the
           // placeholder fallback still apply to the per-variant choice.
           image: resolveProductImageUrl({

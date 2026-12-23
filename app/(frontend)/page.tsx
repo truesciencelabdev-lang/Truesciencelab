@@ -78,7 +78,7 @@ function buildJsonLdGraph(products: ShopMockProduct[]) {
     "@type": "Organization",
     "@id": `${siteUrl}/#organization`,
     name: "True Science Lab",
-    alternateName: "TrueScienceLab",
+    alternateName: ["TSL", "TrueScienceLab"],
     url: siteUrl,
     logo: {
       "@type": "ImageObject",

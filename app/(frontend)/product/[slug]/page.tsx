@@ -43,7 +43,8 @@ function buildProductJsonLd(product: ShopProduct, imageUrl: string, canonicalSlu
     image: imageUrl,
     sku: product.sku || undefined,
     brand: { "@type": "Brand", name: "True Science Lab" },
-    offers: {
+    // Price-on-request products publish no offer: a $0 price would be read as free.
+    offers: !(price > 0) ? undefined : {
       "@type": "Offer",
       url: `${siteUrl}/product/${canonicalSlug}`,
       priceCurrency: "USD",

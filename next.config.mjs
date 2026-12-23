@@ -29,6 +29,17 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        // apex -> www. lib/indexability.ts's isCanonicalHost() relies on this existing: it
+        // deliberately excludes the apex from the canonical-host allowlist on the assumption that
+        // a crawler reaching the apex is redirected here before robots.txt/sitemap ever see it.
+        // (GoDaddy's own Domain Forwarding already 301s the apex before it reaches Railway; this
+        // is a safety net in case that ever lapses.)
+        source: '/:path*',
+        has: [{ type: 'host', value: 'truesciencelab.com' }],
+        destination: 'https://www.truesciencelab.com/:path*',
+        permanent: true,
+      },
+      {
         source: '/calculator',
         destination: '/peptide-calculator',
         permanent: false,

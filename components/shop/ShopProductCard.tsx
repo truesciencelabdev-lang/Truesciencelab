@@ -64,9 +64,10 @@ export default function ShopProductCard({
     dbImageUrl: displayDetails.image || product.image,
   });
 
-  const priceText = `$${displayPrice.toFixed(2)}`;
+  const onRequest = !(displayPrice > 0);
+  const priceText = onRequest ? "Contact us" : `$${displayPrice.toFixed(2)}`;
   const stage = CARD_STAGES[index % CARD_STAGES.length];
-  const isStudioPhoto = hasFullBleedStudioPhotography(product.name, product.slug);
+  const isStudioPhoto = hasFullBleedStudioPhotography(product.name, product.slug, displayImage);
 
   const {
     isWishlisted,
@@ -160,7 +161,8 @@ export default function ShopProductCard({
             />
           </button>
 
-          {/* Bottom-Left Floating View COA Pill */}
+          {/* The COA pill and purity bar appear only when a certificate figure is on file. */}
+          {product.purity && (
           <Link
             href={`/certificates?q=${encodeURIComponent(product.name)}`}
             onClick={(e) => e.stopPropagation()}
@@ -169,6 +171,7 @@ export default function ShopProductCard({
             <Check className="w-3 h-3 text-emerald-600 stroke-[2.75]" />
             <span>View COA</span>
           </Link>
+          )}
 
           {/* Full-bleed 1:1 square store-card scene */}
           {isStudioPhoto ? (
@@ -176,9 +179,10 @@ export default function ShopProductCard({
               src={displayImage}
               alt={product.name}
               fill
-              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+              // Cropping a 3:2 shot into a near-square card draws it ~1.6x wider than the card.
+              sizes="(max-width: 640px) 80vw, (max-width: 1024px) 53vw, 420px"
               priority={index < 4}
-              className="object-cover object-[74%_center] group-hover:scale-[1.04] transition-transform duration-300 pointer-events-none"
+              className="object-cover object-[78%_center] group-hover:scale-[1.04] transition-transform duration-300 pointer-events-none"
             />
           ) : (
             <div className="pointer-events-none absolute inset-x-0 top-[4%] bottom-[11%] flex items-end justify-end pr-[4%] sm:pr-[5%]">
@@ -205,21 +209,30 @@ export default function ShopProductCard({
 
             {/* Price Row: subtle "From" + bold prominent price */}
             <div className="mt-2 flex items-baseline gap-1.5">
-              <span className="text-xs font-medium text-slate-500">From</span>
+              <span className="text-xs font-medium text-slate-500">{onRequest ? "Price" : "From"}</span>
               <span className="text-[17px] sm:text-[19px] font-extrabold text-trl-black tracking-tight tabular-nums leading-none">
                 {priceText}
               </span>
             </div>
 
-            {/* Full-Width Soft Mint TSL Purity Highlight Bar */}
+            {product.purity && (
             <div className="mt-2.5 w-full flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#E9F9EF] text-[#0E7A3E] text-[10px] sm:text-[11px] font-bold">
               <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-[#0E7A3E]" />
-              <span className="truncate">{product.purity || "≥99% HPLC Verified"}</span>
+              <span className="truncate">{product.purity}</span>
             </div>
+            )}
           </div>
 
           {/* Full-Width Obsidian Pill Add Button */}
           <div className="mt-3">
+            {onRequest ? (
+              <Link
+                href="/contact-us"
+                className="relative z-30 w-full inline-flex items-center justify-center py-2.5 px-4 rounded-full text-xs sm:text-[13px] font-bold bg-trl-black hover:bg-trl-navy text-white transition-colors"
+              >
+                Contact for price
+              </Link>
+            ) : (
             <button
               type="button"
               onClick={handleAddToCart}
@@ -239,6 +252,7 @@ export default function ShopProductCard({
                 <span>Add</span>
               )}
             </button>
+            )}
           </div>
         </div>
       </div>

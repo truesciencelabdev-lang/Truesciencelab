@@ -73,7 +73,7 @@ const jsonLd = {
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
       name: "True Science Lab",
-      alternateName: "TSL",
+      alternateName: ["TSL", "TrueScienceLab"],
       url: siteUrl,
       logo: {
         "@type": "ImageObject",
