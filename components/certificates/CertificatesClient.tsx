@@ -44,33 +44,33 @@ export interface CoaDisplayItem {
 const VERIFICATION_STEPS = [
   {
     number: "01",
-    title: "Lot Sampling",
+    title: "Sample Drawn",
     description:
-      "The moment a batch finishes lyophilization, a representative sample is pulled before a single vial is labeled or released for sale.",
+      "One lot number covers one production batch. A sample from that lot is set aside and sent for outside testing.",
     image: "/assets/certificates/step-01-lot-sampling.jpg",
     icon: Beaker,
   },
   {
     number: "02",
-    title: "RP-HPLC Purity Scan",
+    title: "HPLC Purity Reading",
     description:
-      "Reverse-phase high-performance liquid chromatography measures the main peak's area against total UV absorbance, flagging anything that isn't the target molecule.",
+      "RP-HPLC separates the sample into peaks. Purity is the main peak's share of total area; water and salts go unmeasured.",
     image: "/assets/certificates/step-02-hplc-scan.jpg",
     icon: SlidersHorizontal,
   },
   {
     number: "03",
-    title: "Mass Spectrometry ID",
+    title: "Molecular Mass Check",
     description:
-      "Electrospray ionization mass spectrometry confirms the ionized molecular weight against theoretical sequence calculations, within ±1 Da.",
+      "ESI-MS measures the molecule's mass, which is then compared with the value expected for the compound.",
     image: "/assets/certificates/step-03-mass-spec.jpg",
     icon: Microscope,
   },
   {
     number: "04",
-    title: "Certificate Published",
+    title: "Certificate Posted",
     description:
-      "Results are compiled into a lot-specific report and linked to that batch number — searchable here the moment it clears internal review.",
+      "The certificate lists product, lot number, HPLC purity, mass result and analysis date. Once published, it is searchable on this page.",
     image: "/assets/certificates/step-04-certificate-published.jpg",
     icon: ClipboardCheck,
   },
@@ -78,29 +78,29 @@ const VERIFICATION_STEPS = [
 
 const COA_FAQS: FAQItem[] = [
   {
-    question: "What does every batch actually go through before release?",
+    question: "Which tests are run on a lot, and why?",
     answer:
-      "Two independent analytical passes: reverse-phase HPLC to quantify purity and surface any trace impurities, and electrospray ionization mass spectrometry to confirm the molecule's exact mass against its theoretical sequence. Nothing ships until both clear.",
+      "Two. RP-HPLC reports the main peak as a share of everything the detector sees. ESI-MS shows whether the measured mass matches the expected mass. Neither tests for sterility, water content, salts or peptide sequence.",
   },
   {
-    question: "How do I find the certificate that matches my vial?",
+    question: "Where is the lot number, and how is it used?",
     answer:
-      "Every vial label carries a batch number (for example TSL-2026-9912). Drop that exact code into the search bar above and the matching certificate, chromatogram, and test date load immediately — no account or order number needed.",
+      "It is printed on the vial label (example: TSL-2026-9912). Type it into the page's search box. If that lot has a published certificate, it appears in the list. No account is needed.",
   },
   {
-    question: "How do I actually read the HPLC chromatogram?",
+    question: "What do the peaks on a chromatogram mean?",
     answer:
-      "The X-axis is retention time; the Y-axis is UV absorbance. One dominant peak should account for ≥99.0% of the total area under the curve — that's your purity figure. Small secondary peaks are expected trace byproducts and must stay under 1.0% combined.",
+      "Each peak is something the detector saw, placed by retention time and sized by UV absorbance. HPLC purity is the main peak's share of the total area. Our target is ≥99.0%, which leaves 1.0% or less for all smaller peaks together.",
   },
   {
-    question: "Is this testing done in-house, or by an independent lab?",
+    question: "Does True Science Lab test its own lots?",
     answer:
-      "Independent, every time. Testing runs through accredited third-party analytical facilities in the United States, operating under their own documented SOPs — we don't grade our own homework.",
+      "No. A sample from each lot goes to an independent third-party laboratory, which runs the RP-HPLC and ESI-MS analyses. A published certificate shows its reported results.",
   },
   {
-    question: "Can my institution request the raw instrument files?",
+    question: "Can my institution ask for additional test data?",
     answer:
-      "Yes. Research teams and CROs that need raw ChemStation, Empower, or mzML data for method documentation or peer review can request it directly from our analytical team — just include the lot number.",
+      "You can ask. A certificate covers purity, mass and analysis date, and we cannot promise instrument files. Send the lot number and your requirement, and we will say what is available.",
   },
 ];
 
@@ -125,16 +125,16 @@ export default function CertificatesClient({
           name: p.name,
           slug: card.slug,
           category: card.category || "Research Peptides",
-          batchNumber: p.coaBatchNumber || `TSL-${p.id}-2026`,
-          purity: p.coaPurity ?? 99.3,
+          batchNumber: p.coaBatchNumber || "—",
+          purity: p.coaPurity ?? "—",
           analyzedDate: p.coaAnalyzedDate
             ? new Date(p.coaAnalyzedDate).toLocaleDateString("en-US", {
                 month: "short",
                 day: "numeric",
                 year: "numeric",
               })
-            : "Verified Lot",
-          testingLab: "Independent US Analytical Facility",
+            : "unknown date",
+          testingLab: "Independent Third-Party Laboratory",
           method: "RP-HPLC (214nm) & ESI-MS",
           fileUrl: coaUrl,
           isRealUploadedFile: true,
@@ -178,15 +178,15 @@ export default function CertificatesClient({
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-trl-black font-sans">
       {/* 1. CENTERED PASTEL MESH HERO WITH FLANKING TSL VIALS & PILL SEARCH */}
-      <section className="relative overflow-hidden pt-24 sm:pt-32 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 bg-[radial-gradient(ellipse_at_top_left,_rgba(46,230,184,0.18),_transparent_52%),radial-gradient(ellipse_at_top_right,_rgba(186,230,253,0.45),_transparent_52%),linear-gradient(180deg,#FFFFFF_0%,#F8FAFC_100%)] border-b border-trl-black/8">
+      <section className="relative overflow-hidden -mt-[68px] sm:-mt-[84px] pt-[164px] sm:pt-[212px] pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 bg-[radial-gradient(ellipse_at_top_left,_rgba(46,230,184,0.18),_transparent_52%),radial-gradient(ellipse_at_top_right,_rgba(186,230,253,0.45),_transparent_52%),linear-gradient(180deg,#FFFFFF_0%,#F8FAFC_100%)] border-b border-trl-black/8">
         {/* Left Floating Analytical HPLC Injector & Prism Card */}
         <div
           aria-hidden="true"
-          className="hidden lg:block pointer-events-none absolute left-6 xl:left-16 top-1/2 -translate-y-1/2 w-44 xl:w-52 aspect-square -rotate-6 rounded-[28px] overflow-hidden border-2 border-white/90 shadow-[0_24px_50px_-16px_rgba(10,25,48,0.18)]"
+          className="hidden lg:block pointer-events-none absolute left-6 xl:left-16 top-[calc(50%+42px)] -translate-y-1/2 w-44 xl:w-52 aspect-square -rotate-6 rounded-[28px] overflow-hidden border-2 border-white/90 shadow-[0_24px_50px_-16px_rgba(10,25,48,0.18)]"
         >
           <Image
             src="/assets/brand/tsl-coa-left.jpg"
-            alt="True Science Lab HPLC Chromatography Injector and Optical Prism"
+            alt="Steel HPLC injector beside a clear glass prism"
             fill
             priority
             sizes="208px"
@@ -197,11 +197,11 @@ export default function CertificatesClient({
         {/* Right Floating Microscope Objective & Slide Card */}
         <div
           aria-hidden="true"
-          className="hidden lg:block pointer-events-none absolute right-6 xl:right-16 top-1/2 -translate-y-1/2 w-44 xl:w-52 aspect-square rotate-6 rounded-[28px] overflow-hidden border-2 border-white/90 shadow-[0_24px_50px_-16px_rgba(10,25,48,0.18)]"
+          className="hidden lg:block pointer-events-none absolute right-6 xl:right-16 top-[calc(50%+42px)] -translate-y-1/2 w-44 xl:w-52 aspect-square rotate-6 rounded-[28px] overflow-hidden border-2 border-white/90 shadow-[0_24px_50px_-16px_rgba(10,25,48,0.18)]"
         >
           <Image
             src="/assets/brand/tsl-coa-right.jpg"
-            alt="True Science Lab Microscope Objective Lens and Glass Slide"
+            alt="Glass slide under a steel microscope objective"
             fill
             priority
             sizes="208px"
@@ -221,17 +221,17 @@ export default function CertificatesClient({
 
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-trl-black/10 shadow-2xs text-xs font-semibold text-trl-tealDark">
             <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            <span>Analytical Transparency · ≥99% Verified</span>
+            <span>HPLC, ESI-MS · ≥99% Target</span>
           </div>
 
           <h1 className="font-sans text-4xl sm:text-5xl lg:text-[60px] font-extrabold tracking-[-0.03em] leading-[1.05] text-trl-black">
-            The lab report behind your vial
+            Certificates of Analysis by lot
           </h1>
 
           <p className="text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed">
             {allCoaItems.length > 0
-              ? `${allCoaItems.length} published batch certificates. Independently verified via RP-HPLC and ESI-MS before release.`
-              : "Every True Science Lab batch is independently tested via RP-HPLC and ESI-MS before reaching a vial label."}
+              ? `Certificates online: ${allCoaItems.length}. An independent laboratory ran the RP-HPLC and ESI-MS tests.`
+              : "Independent RP-HPLC and ESI-MS testing covers a sample from each lot. Results appear here once published."}
           </p>
 
           {/* Centered Pill Search Bar */}
@@ -242,8 +242,8 @@ export default function CertificatesClient({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Compound or lot number (e.g. TSL-2026)"
-                aria-label="Search compound or lot number"
+                placeholder="Compound name or lot, e.g. TSL-2026"
+                aria-label="Compound name or lot number"
                 className="w-full pl-11 pr-11 py-3.5 rounded-full bg-white border border-trl-black/12 focus:border-trl-tealDark text-sm text-trl-black placeholder:text-slate-400 shadow-sm outline-none transition-colors"
               />
               {searchQuery && (
@@ -251,7 +251,7 @@ export default function CertificatesClient({
                   type="button"
                   onClick={() => setSearchQuery("")}
                   className="absolute right-3.5 p-1.5 rounded-full hover:bg-slate-100 text-slate-400 hover:text-trl-black transition-colors"
-                  title="Clear search"
+                  title="Reset search"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -262,10 +262,10 @@ export default function CertificatesClient({
               <div className="mt-4 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-left flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                 <div className="text-xs sm:text-sm text-trl-black leading-relaxed">
-                  <span className="font-bold">Lot Verified: </span>
-                  Batch <span className="font-mono font-bold">{exactBatchMatch.batchNumber}</span> (
-                  {exactBatchMatch.name}) is certified at{" "}
-                  <span className="font-bold text-emerald-700">{exactBatchMatch.purity}% purity</span>{" "}
+                  <span className="font-bold">Report found: </span>
+                  Lot <span className="font-mono font-bold">{exactBatchMatch.batchNumber}</span> (
+                  {exactBatchMatch.name}) was reported at{" "}
+                  <span className="font-bold text-emerald-700">{exactBatchMatch.purity}% (HPLC)</span>{" "}
                   on {exactBatchMatch.analyzedDate}.
                 </div>
               </div>
@@ -279,10 +279,10 @@ export default function CertificatesClient({
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-trl-tealDark">
-              Published Reports ({filteredItems.length})
+              Reports Shown ({filteredItems.length})
             </p>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-trl-black mt-0.5">
-              Batch Certificate Library
+              Published Certificates
             </h2>
           </div>
 
@@ -350,7 +350,7 @@ export default function CertificatesClient({
                       </span>
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold">
                         <CheckCircle2 className="w-3 h-3" />
-                        Pass
+                        HPLC
                       </span>
                     </div>
                     <p className="text-xs text-slate-500 mt-1">
@@ -373,14 +373,14 @@ export default function CertificatesClient({
                     className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-trl-black hover:bg-trl-tealDark text-white py-2 px-3 text-xs font-semibold transition-colors cursor-pointer"
                   >
                     <Eye className="w-3.5 h-3.5" />
-                    <span>Open certificate</span>
+                    <span>View summary</span>
                   </button>
 
                   <a
                     href={item.fileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Download PDF for ${item.name}`}
+                    aria-label={`Open PDF for ${item.name}`}
                     className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-trl-black/12 bg-white hover:bg-slate-50 text-trl-black transition-colors"
                   >
                     <Download className="w-3.5 h-3.5" />
@@ -394,9 +394,9 @@ export default function CertificatesClient({
             <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-4 text-slate-500">
               <Search className="w-6 h-6" />
             </div>
-            <h3 className="text-lg font-bold text-trl-black mb-2">No Matching Certificates Found</h3>
+            <h3 className="text-lg font-bold text-trl-black mb-2">Search Found No Certificates</h3>
             <p className="text-xs sm:text-sm text-slate-500 mb-6 leading-relaxed">
-              We couldn&apos;t find a report matching &ldquo;{searchQuery}&rdquo;. Double-check the lot number on your vial label, or reach out for a custom lookup.
+              No published certificate matches “{searchQuery}”. Check the number against your vial label, or send us the lot number.
             </p>
             <button
               type="button"
@@ -406,7 +406,7 @@ export default function CertificatesClient({
               }}
               className="px-6 py-2.5 rounded-full bg-trl-black text-white text-xs font-semibold hover:bg-trl-tealDark transition-colors"
             >
-              Reset Search Filters
+              Show All Reports
             </button>
           </div>
         ) : (
@@ -415,27 +415,27 @@ export default function CertificatesClient({
               <FileCheck2 className="w-7 h-7" />
             </div>
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-100 border border-trl-black/8 text-xs font-semibold text-trl-black mb-3">
-              Laboratory Archiving in Progress
+              Filed by Lot Number
             </div>
             <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-trl-black mb-3">
-              Certificates Being Cataloged
+              No Certificates Yet
             </h3>
             <p className="text-xs sm:text-sm text-slate-500 mb-8 leading-relaxed max-w-lg mx-auto">
-              Lot-specific reports are currently being archived directly from our independent testing facilities. If you need immediate verification for a lot, our team will dispatch your documentation within 24 hours.
+              Published certificates will be listed here by compound and lot number. For a lot you already have, send us its number and we will tell you what is available.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link
                 href="/contact-us"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-trl-black hover:bg-trl-tealDark text-white text-xs font-semibold transition-all shadow-xs"
               >
-                <span>Request Batch COA</span>
+                <span>Ask About COAs</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link
                 href="/shop"
                 className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-white border border-trl-black/12 hover:bg-slate-50 text-trl-black text-xs font-semibold transition-colors"
               >
-                Browse Research Catalog
+                View Catalog
               </Link>
             </div>
           </div>
@@ -446,13 +446,13 @@ export default function CertificatesClient({
       <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="max-w-2xl mb-10">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-trl-tealDark mb-2">
-            The Verification Pipeline
+            How Testing Works
           </p>
           <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-trl-black">
-            From Synthesis to Certificate
+            From Sample to Certificate
           </h2>
           <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-            Four analytical checkpoints stand between a synthesis run and a published lot report.
+            Each certificate starts with a lot sample and follows these four steps.
           </p>
         </div>
 
@@ -496,17 +496,17 @@ export default function CertificatesClient({
             <Mail className="w-5 h-5" />
           </div>
           <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-trl-black">
-            Need a batch we haven&apos;t published?
+            Is your lot not listed here?
           </h3>
           <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto leading-relaxed">
-            Share your vial&apos;s lot number and our analytical team will retrieve and email your certificate within 24 hours.
+            Send the lot number from your vial label. We usually reply within one business day, Monday to Friday.
           </p>
           <div className="pt-1">
             <Link
               href="/contact-us"
               className="inline-flex items-center gap-2 rounded-full bg-trl-black hover:bg-trl-tealDark text-white px-7 py-3 text-xs sm:text-sm font-semibold transition-colors"
             >
-              <span>Request Lot Certificate</span>
+              <span>Send Lot Number</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -516,15 +516,15 @@ export default function CertificatesClient({
       {/* 5. FAQ */}
       <FAQSection
         id="coa-faq"
-        badgeText="Common Questions"
+        badgeText="Quick Answers"
         title={
           <>
-            Reading Your
+            Certificates
             <br />
-            Certificate
+            Explained
           </>
         }
-        subtitle="Straight answers on matching your vial to its lot report and understanding what's actually in it."
+        subtitle="How to find a lot number, what each test measures and what a certificate leaves out."
         faqs={COA_FAQS}
         showCallout={false}
       />
@@ -542,23 +542,23 @@ export default function CertificatesClient({
             </button>
 
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-trl-tealSoft text-trl-tealDark text-xs font-bold uppercase tracking-wider mb-3">
-              Lot Batch Documentation
+              Published Lot Report
             </div>
 
             <h3 className="text-2xl font-extrabold tracking-tight text-trl-black mb-1">
               {selectedCoa.name}
             </h3>
             <p className="text-xs text-slate-500 font-mono mb-6">
-              Category: {selectedCoa.category} &bull; Batch Number: {selectedCoa.batchNumber}
+              Group: {selectedCoa.category} • Lot Number: {selectedCoa.batchNumber}
             </p>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 border border-slate-200/80 rounded-2xl p-4 mb-6 text-xs">
               <div>
-                <span className="text-slate-500 block text-[11px]">Chemical Purity</span>
+                <span className="text-slate-500 block text-[11px]">HPLC Purity</span>
                 <span className="font-bold text-trl-black text-sm">{selectedCoa.purity}%</span>
               </div>
               <div>
-                <span className="text-slate-500 block text-[11px]">Analysis Date</span>
+                <span className="text-slate-500 block text-[11px]">Date Analyzed</span>
                 <span className="font-semibold text-trl-black">{selectedCoa.analyzedDate}</span>
               </div>
               <div>
@@ -566,16 +566,16 @@ export default function CertificatesClient({
                 <span className="font-semibold text-trl-black">{selectedCoa.method}</span>
               </div>
               <div>
-                <span className="text-slate-500 block text-[11px]">Facility</span>
-                <span className="font-semibold text-trl-black">US Accredited</span>
+                <span className="text-slate-500 block text-[11px]">Lab</span>
+                <span className="font-semibold text-trl-black">Third-Party</span>
               </div>
             </div>
 
             {/* Chromatogram Readout */}
             <div className="rounded-2xl border border-trl-black/10 bg-[#0B0F0E] p-5 text-white mb-6 relative overflow-hidden">
               <div className="flex items-center justify-between text-xs font-mono text-white/60 mb-3 border-b border-white/10 pb-2">
-                <span>RP-HPLC &bull; C18 Column (4.6 &times; 250mm, 5&micro;m)</span>
-                <span className="text-[#2EE6B8] font-bold">PASS: &ge;99.0%</span>
+                <span>Illustration of an RP-HPLC trace</span>
+                <span className="text-[#2EE6B8] font-bold">SPEC: ≥99.0%</span>
               </div>
               <svg viewBox="0 0 500 160" className="w-full h-36 text-[#2EE6B8]" preserveAspectRatio="none">
                 <path
@@ -592,7 +592,7 @@ export default function CertificatesClient({
               </svg>
               <div className="flex justify-between text-[10px] font-mono text-white/50 pt-2 border-t border-white/10">
                 <span>0.0 min</span>
-                <span>Peak Rt: 12.45 min (AUC: {selectedCoa.purity}%)</span>
+                <span>Main peak (HPLC purity: {selectedCoa.purity}%)</span>
                 <span>25.0 min</span>
               </div>
             </div>
@@ -602,7 +602,7 @@ export default function CertificatesClient({
                 href={`/product/${selectedCoa.slug}`}
                 className="text-xs font-bold text-trl-black hover:text-trl-tealDark flex items-center gap-1.5"
               >
-                <span>View Product Page</span>
+                <span>Go to Product</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </Link>
 
@@ -621,7 +621,7 @@ export default function CertificatesClient({
                   className="px-6 py-2.5 rounded-full bg-trl-black hover:bg-trl-tealDark text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-sm w-full sm:w-auto transition-colors"
                 >
                   <Download className="w-3.5 h-3.5" />
-                  <span>Download Official COA</span>
+                  <span>Open COA PDF</span>
                 </a>
               </div>
             </div>

@@ -32,12 +32,12 @@ const stripePromise = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
   : null;
 
 const addressSchema = z.object({
-  line1: z.string().min(1, "Address is required"),
+  line1: z.string().min(1, "Enter your address"),
   line2: z.string().optional(),
-  city: z.string().min(1, "City is required"),
-  state: z.string().min(1, "State is required"),
-  postalCode: z.string().min(1, "ZIP / postal code is required"),
-  country: z.string().min(1, "Country is required"),
+  city: z.string().min(1, "Enter your city"),
+  state: z.string().min(1, "Enter your state"),
+  postalCode: z.string().min(1, "Enter your ZIP/postal code"),
+  country: z.string().min(1, "Enter your country"),
 });
 
 const billingAddressSchema = z.object({
@@ -51,14 +51,14 @@ const billingAddressSchema = z.object({
 
 const checkoutSchema = z
   .object({
-    guestEmail: z.email("Enter a valid email address"),
-    firstName: z.string().min(1, "First name is required"),
-    lastName: z.string().min(1, "Last name is required"),
-    phone: z.string().min(7, "Enter a valid phone number"),
+    guestEmail: z.email("Enter a full email address"),
+    firstName: z.string().min(1, "Enter your first name"),
+    lastName: z.string().min(1, "Enter your last name"),
+    phone: z.string().min(7, "Enter a full phone number"),
     shippingAddress: addressSchema,
     billingSameAsShipping: z.boolean(),
     billingAddress: billingAddressSchema,
-    researchAgreement: z.boolean().refine((val) => val === true, "You must confirm RUO terms to place an order"),
+    researchAgreement: z.boolean().refine((val) => val === true, "Check the research-use box before ordering"),
   })
   .superRefine((data, ctx) => {
     if (!data.billingSameAsShipping) {
@@ -73,7 +73,7 @@ const checkoutSchema = z
         if (!data.billingAddress?.[field]) {
           ctx.addIssue({
             code: "custom",
-            message: "This field is required",
+            message: "Fill in this field",
             path: ["billingAddress", field],
           });
         }
@@ -91,10 +91,10 @@ const ALL_PAYMENT_METHODS: Array<{
   description: string;
   hidden?: boolean;
 }> = [
-  { value: "zelle", label: "Zelle", description: "Direct payment with instant confirmation", hidden: true },
-  { value: "venmo", label: "Venmo", description: "Quick mobile transfer to laboratory dispatch", hidden: true },
-  { value: "cashapp", label: "Cash App", description: "Secure $Cashtag transfer", hidden: true },
-  { value: "stripe_link", label: "Stripe", description: "Our team will contact you with a secure payment link" },
+  { value: "zelle", label: "Zelle", description: "Pay from your banking app", hidden: true },
+  { value: "venmo", label: "Venmo", description: "Pay from the Venmo mobile app", hidden: true },
+  { value: "cashapp", label: "Cash App", description: "Pay our $Cashtag", hidden: true },
+  { value: "stripe_link", label: "Stripe", description: "After you order, we'll send a secure payment link" },
 ];
 
 const PAYMENT_METHODS = ALL_PAYMENT_METHODS.filter((pm) => !pm.hidden);
@@ -263,7 +263,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
         setCouponError(result.message);
       }
     } catch {
-      setCouponError("Could not verify coupon. Please try again.");
+      setCouponError("We couldn't check that code. Try again.");
     } finally {
       setIsVerifyingCoupon(false);
     }
@@ -335,7 +335,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
       router.push(`/order-confirmation/${result.orderId}`);
     } catch (err) {
       console.error("Failed to place order:", err);
-      setSubmitError("Something went wrong while placing your order. Please try again.");
+      setSubmitError("Order not confirmed. Check your email before trying again.");
       setIsSubmitting(false);
     }
   }
@@ -379,7 +379,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
         <div className="min-h-screen bg-[#FAFBFD] text-trl-black font-sans flex items-center justify-center px-4 pt-24">
           <div className="bg-white border border-trl-black/[0.07] rounded-[24px] p-8 max-w-md text-center shadow-[0_6px_22px_-12px_rgba(10,25,48,0.1)]">
             <p className="text-sm text-trl-muted">
-              Stripe is not configured. Please set NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY.
+              Online payment is unavailable. Please contact us.
             </p>
           </div>
           <Footer />
@@ -396,11 +396,11 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/95 hover:bg-white border border-trl-black/10 text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-black transition-all shadow-2xs mb-7"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              Back to checkout details
+              Return to your details
             </button>
 
             <span className="font-ui block text-[10.5px] font-semibold uppercase tracking-[0.16em] text-trl-tealDark mb-2">
-              True Science Lab · Secure Dispatch
+              True Science Lab · Research Orders
             </span>
             <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.02em] text-trl-black mb-8">
               Payment
@@ -436,7 +436,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
           <div className="mb-8 sm:mb-10 flex items-center justify-between gap-4 flex-wrap">
             <div>
               <span className="font-ui block text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-trl-tealDark mb-2">
-                True Science Lab · Secure Dispatch
+                True Science Lab · Research Orders
               </span>
               <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-[-0.02em] text-trl-black">
                 Checkout
@@ -447,7 +447,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-trl-black/10 bg-white hover:bg-trl-tealSoft text-xs sm:text-sm font-semibold text-trl-black transition-colors whitespace-nowrap"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              Continue shopping
+              Keep shopping
             </Link>
           </div>
         </div>
@@ -465,14 +465,14 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
             {/* 1. INFORMATION SECTION */}
             <SectionCard
               eyebrow="Step 1"
-              title="Information"
+              title="Recipient"
               rightSlot={
                 !session && (
                   <Link
                     href="/login?callbackUrl=/checkout"
                     className="text-xs text-trl-muted hover:text-trl-black transition-colors whitespace-nowrap pt-1"
                   >
-                    Have an account? <span className="font-semibold text-trl-tealDark">Log in</span>
+                    Have a login? <span className="font-semibold text-trl-tealDark">Log in</span>
                   </Link>
                 )
               }
@@ -480,7 +480,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
               {/* Personal Information */}
               <div className="mb-7">
                 <h3 className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-black/60 mb-3">
-                  Personal Information
+                  Your Details
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
@@ -536,7 +536,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
               {/* Shipping Information */}
               <div>
                 <h3 className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-black/60 mb-3">
-                  Shipping Information
+                  Shipping Address
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
@@ -566,7 +566,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                   <div className="sm:col-span-2">
                     <input
                       type="text"
-                      placeholder="Address line 1"
+                      placeholder="Street address"
                       className={TRL_INPUT}
                       {...register("shippingAddress.line1")}
                     />
@@ -578,7 +578,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                   <div className="sm:col-span-2">
                     <input
                       type="text"
-                      placeholder="Apartment, suite, unit (optional)"
+                      placeholder="Building, room, suite (optional)"
                       className={TRL_INPUT}
                       {...register("shippingAddress.line2")}
                     />
@@ -617,7 +617,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                       className="w-3.5 h-3.5 rounded border-trl-black/20 accent-trl-tealDark cursor-pointer"
                       {...register("billingSameAsShipping")}
                     />
-                    <span>Billing address same as shipping</span>
+                    <span>Bill to the shipping address</span>
                   </label>
                 </div>
 
@@ -642,7 +642,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                       <div className="sm:col-span-2">
                         <input
                           type="text"
-                          placeholder="Apartment, suite (optional)"
+                          placeholder="Room, suite (optional)"
                           className={TRL_INPUT.replace("bg-[#F6F8FC]", "bg-white")}
                           {...register("billingAddress.line2")}
                         />
@@ -698,11 +698,11 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
             </SectionCard>
 
             {/* 2. DELIVERY SECTION */}
-            <SectionCard eyebrow="Step 2" title="Delivery">
+            <SectionCard eyebrow="Step 2" title="Shipping">
               {isLoadingShipping ? (
                 <div className="flex items-center gap-2 py-4 text-xs text-trl-muted">
                   <Loader2 className="w-4 h-4 animate-spin text-trl-tealDark" />
-                  Calculating courier options…
+                  Loading shipping rates…
                 </div>
               ) : (
                 <div className="space-y-2.5">
@@ -733,7 +733,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                             </span>
                             {method.estimatedDays && (
                               <p className="text-[11px] text-trl-muted">
-                                Delivery within {method.estimatedDays} business day{method.estimatedDays === 1 ? "" : "s"}
+                                Usually within {method.estimatedDays} business day{method.estimatedDays === 1 ? "" : "s"}
                               </p>
                             )}
                           </div>
@@ -750,7 +750,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
 
             {/* 3. OPTIONAL ADD-ONS (IF CONFIGURED) */}
             {optionalFees.length > 0 && (
-              <SectionCard title="Laboratory Add-ons">
+              <SectionCard title="Optional Services">
                 <div className="space-y-2.5">
                   {optionalFees.map((fee) => {
                     const isSelected = selectedFeeIds.includes(fee.id);
@@ -827,7 +827,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                     className="w-3.5 h-3.5 mt-0.5 rounded border-trl-black/20 accent-trl-tealDark cursor-pointer"
                   />
                   <span>
-                    I confirm that all items are ordered strictly for laboratory in-vitro research use only (RUO) and agree to data processing policies.
+                    I&apos;m 21+ and qualified to buy for in-vitro research only, never human/animal use. I accept the Terms &amp; Privacy Policy.
                   </span>
                 </label>
                 {errors.researchAgreement && (
@@ -838,7 +838,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
               {/* Validation errors summary near the button */}
               {Object.keys(errors).length > 0 && (
                 <div className="flex items-center gap-2 text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl p-3 mb-4">
-                  Please complete the required details above before placing your order.
+                  Fix the details marked above, then submit your order again.
                 </div>
               )}
 
@@ -857,12 +857,12 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                 {isSubmitting ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Processing order…</span>
+                    <span>Placing order…</span>
                   </>
                 ) : paymentMethod === "stripe" ? (
-                  "Continue to payment"
+                  "Go to payment"
                 ) : (
-                  "Pay and place order"
+                  "Place your order"
                 )}
               </button>
             </SectionCard>
@@ -873,7 +873,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
           {/* ========================================================================= */}
           <div className="lg:sticky lg:top-28 rounded-[24px] bg-white border border-trl-black/[0.07] shadow-[0_6px_22px_-12px_rgba(10,25,48,0.1)] p-5 sm:p-7">
             <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.01em] text-trl-black pb-4 mb-4 border-b border-trl-black/[0.07]">
-              Shopping Bag ({itemCount})
+              Your Cart ({itemCount})
             </h2>
 
             {/* Item List with Dividers & Portrait Thumbnails */}
@@ -919,13 +919,13 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
               {appliedCoupon ? (
                 <div className="flex items-center justify-between bg-trl-tealSoft rounded-full px-4 py-2.5 text-xs">
                   <span className="text-trl-black font-medium">
-                    Code <strong className="font-bold">{appliedCoupon.code}</strong> applied (-${appliedCoupon.discount.toFixed(2)})
+                    Code <strong className="font-bold">{appliedCoupon.code}</strong> active (-${appliedCoupon.discount.toFixed(2)})
                   </span>
                   <button
                     type="button"
                     onClick={handleRemoveCoupon}
                     className="text-trl-black/60 hover:text-trl-black ml-2 shrink-0"
-                    aria-label="Remove coupon"
+                    aria-label="Clear code"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -934,7 +934,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
                 <div className="flex gap-2">
                   <input
                     type="text"
-                    placeholder="Promocode"
+                    placeholder="Coupon"
                     value={couponInput}
                     onChange={(e) => setCouponInput(e.target.value)}
                     className="flex-1 h-10 bg-[#F6F8FC] border border-trl-black/10 focus:bg-white focus:border-trl-tealDark rounded-full px-4 text-xs text-trl-black placeholder:text-trl-muted/60 focus:outline-none transition-colors"
@@ -970,7 +970,7 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
 
               {feeTotal > 0 && (
                 <div className="flex justify-between">
-                  <span>Processing / Fees</span>
+                  <span>Added Fees</span>
                   <span className="text-trl-black font-semibold">${feeTotal.toFixed(2)}</span>
                 </div>
               )}
@@ -987,13 +987,13 @@ export default function CheckoutClient({ onOrderPlaced }: { onOrderPlaced?: () =
             {/* Trust Assurance Bar */}
             <div className="mt-6 pt-4 border-t border-trl-black/[0.07] flex flex-wrap items-center gap-x-3 gap-y-2 text-[10.5px] font-semibold text-trl-muted">
               <span className="inline-flex items-center gap-1.5">
-                <Lock className="w-3.5 h-3.5 text-trl-tealDark" /> Encrypted Checkout
+                <Lock className="w-3.5 h-3.5 text-trl-tealDark" /> Encrypted HTTPS
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-trl-tealDark" /> RUO Verified
+                <ShieldCheck className="w-3.5 h-3.5 text-trl-tealDark" /> Strictly RUO
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Snowflake className="w-3.5 h-3.5 text-trl-tealDark" /> Cold-Chain Transit
+                <Snowflake className="w-3.5 h-3.5 text-trl-tealDark" /> Insulated Shipping
               </span>
             </div>
           </div>

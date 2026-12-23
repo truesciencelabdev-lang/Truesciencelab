@@ -1,6 +1,6 @@
 export default function ShopLoading() {
   return (
-    <div className="min-h-screen bg-[#FAFBFD] pt-24 sm:pt-28" aria-busy="true">
+    <div className="min-h-screen bg-[#FAFBFD] -mt-[68px] sm:-mt-[84px] pt-[176px] sm:pt-[210px]" aria-busy="true">
       <div className="animate-pulse">
         <div className="max-w-[1392px] mx-auto px-4 sm:px-6">
           <div className="h-10 w-1/2 sm:w-1/3 rounded-xl bg-slate-200 mb-4" />

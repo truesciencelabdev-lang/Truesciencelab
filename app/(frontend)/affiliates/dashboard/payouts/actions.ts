@@ -20,11 +20,11 @@ export async function submitPayoutRequest(
   formData: FormData
 ): Promise<PayoutFormState> {
   const user = await getPayloadUser();
-  if (!user) return { success: false, error: "You must be logged in." };
+  if (!user) return { success: false, error: "Please log in first." };
 
   const affiliate = await getAffiliateForUser(user.id);
   if (!affiliate || affiliate.status !== "approved") {
-    return { success: false, error: "Your affiliate account is not approved." };
+    return { success: false, error: "You need partner approval first." };
   }
 
   const amount = Number(formData.get("amount"));
@@ -32,13 +32,13 @@ export async function submitPayoutRequest(
   const payoutDetails = String(formData.get("payoutDetails") ?? "").trim();
 
   if (!amount || amount <= 0) {
-    return { success: false, error: "Please enter a valid payout amount." };
+    return { success: false, error: "Enter an amount greater than zero." };
   }
   if (!["zelle", "cashapp", "applepay"].includes(payoutMethod)) {
-    return { success: false, error: "Please select a payout method." };
+    return { success: false, error: "Method unavailable. Email us." };
   }
   if (!payoutDetails) {
-    return { success: false, error: "Please provide your payout details (phone/CashTag/Apple ID)." };
+    return { success: false, error: "Enter the account details for your payout." };
   }
 
   try {
@@ -55,7 +55,7 @@ export async function submitPayoutRequest(
     if (amount < minimumThreshold) {
       return {
         success: false,
-        error: `Minimum payout amount is $${minimumThreshold.toFixed(2)}.`,
+        error: `The smallest payout is $${minimumThreshold.toFixed(2)}.`,
       };
     }
 
@@ -63,7 +63,7 @@ export async function submitPayoutRequest(
     if (amount > availableBalance) {
       return {
         success: false,
-        error: `Requested amount exceeds your approved commission balance of $${availableBalance.toFixed(2)}.`,
+        error: `That is more than your approved balance of $${availableBalance.toFixed(2)}.`,
       };
     }
 
@@ -80,7 +80,7 @@ export async function submitPayoutRequest(
     });
 
     const adminNotice = generateAdminPayoutRequestEmail({
-      affiliateName: affiliate.displayName || `Affiliate #${affiliate.id}`,
+      affiliateName: affiliate.displayName || `Partner #${affiliate.id}`,
       amount,
       payoutMethod,
       payoutDetails,
@@ -91,6 +91,6 @@ export async function submitPayoutRequest(
     return { success: true };
   } catch (err) {
     console.error("Failed to submit payout request:", err);
-    return { success: false, error: "Something went wrong. Please try again." };
+    return { success: false, error: "That didn't work. Please try again." };
   }
 }

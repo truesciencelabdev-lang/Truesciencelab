@@ -35,9 +35,9 @@ const POPULAR_COMPOUNDS = [
 ];
 
 const QUICK_CATEGORIES = [
-  { name: "GLP-1 Incretin Analogs", slug: "glp-1" },
-  { name: "Tissue & Recovery", slug: "recovery" },
-  { name: "Longevity & Cellular", slug: "longevity" },
+  { name: "Incretin Analogs", slug: "glps" },
+  { name: "Peptide Fragments", slug: "recovery" },
+  { name: "Cellular & Redox", slug: "antioxidants" },
   { name: "Growth Hormone Secretagogues", slug: "growth-hormone" },
 ];
 
@@ -111,7 +111,7 @@ export default function SearchOverlay({
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Search research peptide catalog"
+      aria-label="Compound name search"
     >
       <div
         className="relative w-full max-w-2xl bg-white rounded-[26px] sm:rounded-[30px] border border-trl-black/[0.08] shadow-[0_32px_90px_-20px_rgba(10,25,48,0.45)] overflow-hidden flex flex-col max-h-[82vh] transition-all"
@@ -130,9 +130,9 @@ export default function SearchOverlay({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search research peptides, formulations, or CAS#..."
+            placeholder="Search by compound name, e.g. BPC-157..."
             className="flex-1 bg-transparent text-white placeholder:text-white/50 text-sm sm:text-base font-medium outline-none"
-            aria-label="Search peptides"
+            aria-label="Compound name"
           />
 
           {query && (
@@ -143,7 +143,7 @@ export default function SearchOverlay({
                 inputRef.current?.focus();
               }}
               className="text-white/60 hover:text-white p-1.5 rounded-full hover:bg-white/10 transition-colors cursor-pointer"
-              aria-label="Clear query"
+              aria-label="Erase text"
             >
               <X className="w-4 h-4" />
             </button>
@@ -157,7 +157,7 @@ export default function SearchOverlay({
             type="button"
             onClick={onClose}
             className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white/80 hover:text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer"
-            aria-label="Close search"
+            aria-label="Exit search"
           >
             <X className="w-4 h-4" />
           </button>
@@ -172,10 +172,10 @@ export default function SearchOverlay({
             <div className="flex flex-col items-center justify-center gap-3 py-16 text-center">
               <Loader2 className="w-6 h-6 text-trl-tealDark animate-spin" />
               <p className="text-sm font-semibold text-trl-black">
-                Querying verified peptide archive...
+                Looking through the catalog...
               </p>
               <span className="text-xs text-trl-muted">
-                Filtering analytical purity grades &amp; lot records
+                Matching your text to compound names
               </span>
             </div>
           ) : query.trim() && hasSearched && results.length === 0 ? (
@@ -185,11 +185,11 @@ export default function SearchOverlay({
                 <FlaskConical className="w-6 h-6" />
               </div>
               <h3 className="font-display text-lg font-semibold text-trl-black">
-                No Matching Research Peptides
+                No Compounds Found
               </h3>
               <p className="text-xs sm:text-sm text-trl-muted max-w-sm mt-1 mb-6 leading-relaxed">
-                No chemical formulations matched &ldquo;{query}&rdquo;. Check the spelling or
-                browse by primary receptor pathway.
+                We found nothing for “{query}”. Try another spelling, or
+                open the catalog to browse.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-2.5">
                 <button
@@ -197,14 +197,14 @@ export default function SearchOverlay({
                   onClick={() => setQuery("")}
                   className="trl-pill px-5 py-2 rounded-full text-xs font-semibold bg-white border border-trl-black/12 text-trl-black hover:bg-[#F6F8FC] cursor-pointer"
                 >
-                  Clear Search
+                  Reset Search
                 </button>
                 <Link
                   href="/shop"
                   onClick={onClose}
                   className="trl-pill px-5 py-2 rounded-full text-xs font-semibold bg-trl-black text-white hover:bg-trl-navy"
                 >
-                  Browse Full Catalog
+                  Open the Catalog
                 </Link>
               </div>
             </div>
@@ -213,14 +213,14 @@ export default function SearchOverlay({
             <div className="space-y-3.5">
               <div className="flex items-center justify-between pb-2.5 border-b border-trl-black/[0.06] px-1">
                 <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
-                  {results.length} Verified {results.length === 1 ? "Compound" : "Compounds"} Found
+                  {results.length} Matching {results.length === 1 ? "Product" : "Products"} Shown
                 </span>
                 <Link
                   href={`/shop?q=${encodeURIComponent(query.trim())}`}
                   onClick={onClose}
                   className="text-xs font-semibold text-trl-black hover:text-trl-tealDark flex items-center gap-1 group transition-colors"
                 >
-                  <span>View in catalog</span>
+                  <span>Search catalog</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                 </Link>
               </div>
@@ -256,7 +256,7 @@ export default function SearchOverlay({
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5 mb-0.5">
                         <span className="text-[9px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200/70 px-1.5 py-0.5 rounded-full">
-                          ≥99% HPLC
+                          RUO
                         </span>
                         {product.category && (
                           <span className="text-[9px] font-medium uppercase tracking-wider text-trl-muted truncate">
@@ -268,7 +268,7 @@ export default function SearchOverlay({
                         {product.name}
                       </p>
                       <p className="text-xs font-semibold text-trl-tealDark mt-0.5 tabular-nums">
-                        {product.price > 0 ? formatUsd(product.price) : "Contact for price"}
+                        {product.price > 0 ? formatUsd(product.price) : "Price on request"}
                       </p>
                     </div>
 
@@ -288,7 +288,7 @@ export default function SearchOverlay({
                 <div className="flex items-center gap-1.5 mb-3 px-0.5">
                   <Sparkles className="w-3.5 h-3.5 text-trl-tealDark" />
                   <span className="font-ui text-[10.5px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
-                    Popular Research Formulations
+                    Quick Compound Searches
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -310,7 +310,7 @@ export default function SearchOverlay({
                 <div className="flex items-center gap-1.5 mb-3 px-0.5">
                   <Layers className="w-3.5 h-3.5 text-trl-tealDark" />
                   <span className="font-ui text-[10.5px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
-                    Explore By Research Pathway
+                    Browse by Compound Class
                   </span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -340,11 +340,11 @@ export default function SearchOverlay({
                   <div className="flex items-center gap-2.5">
                     <FlaskConical className="w-4 h-4 text-trl-teal shrink-0" />
                     <span className="text-xs sm:text-[13px] font-semibold tracking-tight text-white">
-                      Browse Complete Master Peptide Catalog
+                      The Full List of Compounds
                     </span>
                   </div>
                   <span className="text-[11px] font-semibold text-trl-teal bg-white/10 px-3 py-1 rounded-full flex items-center gap-1.5 shrink-0">
-                    All 98 Lots
+                    View All
                     <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                   </span>
                 </Link>
@@ -359,10 +359,10 @@ export default function SearchOverlay({
         <div className="px-5 sm:px-6 py-3 border-t border-trl-black/[0.06] bg-[#F6F8FC] flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] text-trl-muted">
           <span className="flex items-center gap-1.5 font-semibold text-trl-black uppercase tracking-wider">
             <ShieldCheck className="w-3.5 h-3.5 text-trl-tealDark shrink-0" />
-            Research Use Only (RUO) • COA Verified On Every Lot
+            Laboratory Research Only (RUO) • HPLC Tested by Lot
           </span>
           <span className="hidden sm:inline text-trl-muted/80 font-mono text-[10px]">
-            ESC to close • Enter to select
+            Pick a result • ESC closes
           </span>
         </div>
       </div>

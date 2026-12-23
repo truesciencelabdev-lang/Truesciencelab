@@ -39,7 +39,7 @@ export default function TSLLogo({
             className="text-[7px] min-[390px]:text-[8px] sm:text-[9px] font-semibold tracking-[0.12em] sm:tracking-[0.24em] uppercase mt-0.5 whitespace-nowrap"
             style={{ color: subColor }}
           >
-            Research-Grade Peptides
+            Research-Use Peptides
           </span>
         </div>
       )}

@@ -3,9 +3,9 @@ import AboutUsClient from "@/components/about/AboutUsClient";
 import type { FAQItem } from "@/components/FAQSection";
 import { siteUrl } from "@/lib/siteUrl";
 
-const TITLE = "About True Science Lab | Pure Peptide Synthesis for Research Excellence";
+const TITLE = "About True Science Lab | US-Based Supplier of Research Peptides";
 const DESCRIPTION =
-  "Inside the US facility behind True Science Lab: automated solid-phase peptide synthesis, independent HPLC and mass spectrometry verification, and a Certificate of Analysis on every batch. RUO.";
+  "About True Science Lab, a US-based supplier of peptides for laboratory research use only: who may buy, independent lot testing, and certificate lookup.";
 
 export const metadata = {
   title: TITLE,
@@ -14,7 +14,7 @@ export const metadata = {
   openGraph: {
     title: TITLE,
     description:
-      "A US-based synthesis facility, independent HPLC and mass spectrometry verification, and a Certificate of Analysis on every batch. For laboratory research use only.",
+      "A US-based peptide supplier using independent HPLC and mass spectrometry testing on a sample from each lot. For laboratory research use only.",
     url: `${siteUrl}/about-us`,
     siteName: "True Science Lab",
     type: "website",
@@ -30,39 +30,39 @@ export const metadata = {
 
 const ABOUT_FAQS: FAQItem[] = [
   {
-    question: "Where are True Science Lab research peptides synthesized?",
+    question: "Where do True Science Lab orders ship from?",
     answer:
-      "All True Science Lab compounds are manufactured in domestic United States laboratory facilities equipped with automated solid-phase peptide synthesis (SPPS) platforms, high-vacuum lyophilization manifolds, and controlled cleanroom environments.",
+      "True Science Lab is a US-based supplier, and orders are dispatched from the United States within 1–3 business days after payment clears, Monday to Friday, excluding federal holidays.",
   },
   {
-    question: "What analytical methods verify compound purity and identity?",
+    question: "What do HPLC and mass spectrometry each show?",
     answer:
-      "Every batch is verified through reverse-phase High-Performance Liquid Chromatography (RP-HPLC) with photodiode array detection to quantify chemical purity, combined with Electrospray Ionization Mass Spectrometry (ESI-MS) to confirm exact molecular mass against theoretical sequence.",
+      "RP-HPLC reports purity as the main peak's share of the total peak area. ESI-MS compares the measured molecular mass with the expected mass. Neither test proves sequence, sterility or safety.",
   },
   {
-    question: "Are analytical tests performed in-house or by independent laboratories?",
+    question: "Who carries out the analytical testing for each lot?",
     answer:
-      "To ensure absolute neutrality and objective compliance, analytical verification is performed by accredited third-party analytical laboratories. Every lot report includes spectral chromatograms, raw integration data, and analyst sign-offs.",
+      "An independent third-party laboratory tests a sample from each lot. A certificate lists the product name, lot number, HPLC purity, mass spectrometry result and analysis date.",
   },
   {
-    question: "What is your guaranteed analytical purity threshold?",
+    question: "What is your HPLC release specification?",
     answer:
-      "We guarantee a minimum purity threshold of ≥99.0% across our catalog. Any synthesis lot failing to reach this analytical purity standard is rejected and never released to researchers.",
+      "We set ≥99.0% by HPLC as the release specification for peptides. This is a target, and each published certificate states the figure measured for that lot.",
   },
   {
-    question: "How are vials stored and handled prior to dispatch?",
+    question: "How should sealed vials be stored after delivery?",
     answer:
-      "Finished lyophilized peptides are hermetically sealed in Type-1 borosilicate glass vials with PTFE-faced butyl stoppers under inert gas, stored at -20°C in cryogenic laboratory freezers, and packed with insulated thermal buffering for outbound shipping.",
+      "Keep sealed lyophilized vials in a laboratory freezer at -20°C, away from light and moisture. They travel in insulated packaging with cooling gel packs, so move them to the freezer when the parcel arrives.",
   },
   {
-    question: "How can researchers verify the Certificate of Analysis (COA)?",
+    question: "Where can I find a Certificate of Analysis (COA)?",
     answer:
-      "Each vial features a unique printed lot identifier. Researchers can look up the corresponding batch on our public Certificates repository or download the complete PDF COA containing HPLC purity charts and ESI-MS spectral curves directly from the product page.",
+      "Search the Certificates page by compound name or lot number; no account is needed. Only published certificates appear there. For any other lot, send us the lot number printed on your vial label through the contact form.",
   },
   {
-    question: "What regulatory standards govern the use of these compounds?",
+    question: "Who may buy these compounds, and for what use?",
     answer:
-      "All compounds supplied by True Science Lab are sold strictly for in-vitro laboratory research and biochemical investigation (RUO). They are not intended for human or veterinary use, clinical diagnostics, pharmaceuticals, cosmetics, or consumer applications.",
+      "Buyers must be 21+ and trained researchers, laboratory technicians or institutional buyers. Sales are for in-vitro laboratory research only, never human or veterinary use, nor any drug, supplement, food, cosmetic or diagnostic purpose.",
   },
 ];
 
@@ -80,7 +80,7 @@ const jsonLd = {
         url: `${siteUrl}/assets/brand/tsl-logo-mark.png`,
       },
       description:
-        "United States supplier of research-grade peptides produced by solid-phase peptide synthesis and verified by independent HPLC and mass spectrometry analysis, with a Certificate of Analysis on every batch. For laboratory research use only.",
+        "US-based supplier of research compounds for laboratories. An independent laboratory tests a sample from each lot by HPLC and mass spectrometry. For laboratory research use only, not for human or veterinary use.",
       email: "orders@truesciencelab.com",
       contactPoint: {
         "@type": "ContactPoint",

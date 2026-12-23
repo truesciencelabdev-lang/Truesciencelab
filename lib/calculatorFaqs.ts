@@ -5,62 +5,62 @@ export const CALCULATOR_FAQS: FAQItem[] = [
   {
     question: "What is reconstitution?",
     answer:
-      "Reconstitution is the process of dissolving a lyophilized (freeze-dried) peptide powder in a measured volume of diluent, usually bacteriostatic water, to produce a solution of a known concentration. The concentration is set entirely by two numbers: the mass of peptide in the vial and the volume of diluent added.",
+      "It means returning a freeze-dried peptide to solution by dissolving it in an exact volume of liquid, called the diluent. The amount on the label is fixed; the diluent volume is the laboratory's choice. Dividing the first by the second gives the concentration in mg/mL.",
   },
   {
-    question: "What is the formula for peptide concentration?",
+    question: "Which formula gives peptide concentration?",
     answer:
-      "Concentration in mg/mL equals the vial mass in mg divided by the diluent volume in mL. To express the same concentration in mcg/mL, multiply the mg/mL figure by 1,000. Example: 10 mg ÷ 2 mL = 5 mg/mL = 5,000 mcg/mL.",
+      "Divide milligrams in the vial by milliliters of diluent to get mg/mL. Multiply that answer by 1,000 for mcg/mL. For example, 10 mg in 2 mL is 5 mg/mL, the same as 5,000 mcg/mL.",
   },
   {
-    question: "How much bacteriostatic water should be added to a 5 mg vial?",
+    question: "How does diluent volume change a 5 mg vial's mg/mL?",
     answer:
-      "There is no single correct volume. The volume is a choice, and the choice sets the concentration: 1 mL gives 5 mg/mL, 2 mL gives 2.5 mg/mL, and 3 mL gives 1.67 mg/mL. Larger volumes produce a weaker solution in physically larger, easier-to-measure portions; smaller volumes produce a stronger solution that demands finer measurement precision.",
+      "The right volume depends on the concentration the assay needs. In a 5 mg vial, 1 mL makes 5 mg/mL, 2 mL makes 2.5 mg/mL and 3 mL makes about 1.67 mg/mL. A more dilute solution gives transfer volumes that are easier to measure. A more concentrated one needs a finer pipette.",
   },
   {
-    question: "How much bacteriostatic water should be added to a 10 mg vial?",
+    question: "How does diluent volume change a 10 mg vial's mg/mL?",
     answer:
-      "As with any vial size, the volume is a choice that sets the concentration: 1 mL gives 10 mg/mL, 2 mL gives 5 mg/mL, and 3 mL gives 3.33 mg/mL. Pick the volume based on the measurement precision of the equipment in use, not on a fixed rule.",
+      "The diluent volume decides the result. A 10 mg vial reaches 10 mg/mL in 1 mL, 5 mg/mL in 2 mL and 3.33 mg/mL in 3 mL. Choose the one that gives transfer volumes your pipettes can measure accurately for the planned assay.",
   },
   {
-    question: "Does adding more water change the concentration?",
+    question: "Will extra diluent lower the concentration?",
     answer:
-      "Yes. The mass of peptide in the vial is fixed, so diluent volume is the only lever over concentration. Doubling the water halves the concentration; halving the water doubles it. The total amount of peptide does not change — only how concentrated each millilitre of solution is.",
+      "Yes. The peptide amount is fixed, so each added milliliter makes the solution more dilute. Twice the diluent gives half the concentration, and half the diluent gives twice the concentration. Both cases leave the total peptide in the vial unchanged.",
   },
   {
-    question: "How long does a reconstituted peptide last in the fridge?",
+    question: "How stable is a reconstituted peptide at 2–8°C?",
     answer:
-      "A commonly used working reference is around 28 days refrigerated at 2–8°C in bacteriostatic water. Treat that figure as a reference, not a guarantee: actual stability varies with the peptide sequence, the diluent, and handling. Label every vial with the concentration and the date it was mixed.",
+      "In bacteriostatic water at 2–8°C and away from light, around 28 days is a working reference rather than a guarantee. The sequence, the solvent and handling change the real figure, so rely on your laboratory's own stability data. Write the concentration and preparation date on each vial.",
   },
   {
-    question: "Can reconstituted peptide be frozen?",
+    question: "Should peptide solutions be frozen?",
     answer:
-      "Lyophilized powder stores well frozen, at −20°C or colder, for long-term storage. Once reconstituted, repeated freeze–thaw cycling damages many peptides as ice crystals form and concentrate solutes. If a solution must be frozen, divide it into single-use aliquots first so each portion is thawed only once.",
+      "Frozen storage at −20°C or below suits the sealed, dry powder. Solutions are better kept at 2–8°C, since ice crystals and repeated freeze–thaw can make a peptide unfold and clump. Where freezing is unavoidable, split the solution into single-use aliquots beforehand and thaw each portion once.",
   },
   {
-    question: "What is the difference between bacteriostatic water and sterile water?",
+    question: "How does bacteriostatic water differ from sterile water?",
     answer:
-      "Bacteriostatic water is sterile water containing 0.9% benzyl alcohol, a preservative that inhibits bacterial growth and makes it suitable for repeated entry into the same container. Plain sterile water has no preservative and is intended for single use once opened.",
+      "Both start as sterile water. The bacteriostatic version also contains 0.9% benzyl alcohol, which slows bacterial growth, so it suits stock solutions sampled over several days. Without a preservative, an opened container of sterile water serves a single preparation.",
   },
   {
-    question: "Why should a peptide vial never be shaken?",
+    question: "Why swirl a vial instead of shaking it?",
     answer:
-      "Shaking creates foam and shear forces at the air–liquid interface, which can unfold and aggregate peptide molecules. Swirl gently or roll the vial between the palms instead, then wait for the solution to clear. A solution that stays cloudy or shows particles should be treated as compromised.",
+      "Shaking whips in air, and a peptide can unfold and clump where air meets liquid. Slow swirling keeps foam low. If cloudiness or particles remain, set the solution aside and check solvent, pH, temperature and mixing before it goes into an assay.",
   },
   {
-    question: "What does mg/mL mean?",
+    question: "How is mg/mL defined?",
     answer:
-      "mg/mL is a concentration unit: the number of milligrams of peptide dissolved in each millilitre of solution. A 5 mg/mL solution contains 5 mg of peptide in every 1 mL of liquid. It describes strength, not a total amount.",
+      "It stands for milligrams per milliliter, the peptide mass present in one milliliter of solution. At 5 mg/mL, every 1 mL of solution holds 5 mg. It is a ratio, not the total in the vial.",
   },
   {
-    question: "How do you convert micrograms (mcg) to milligrams (mg)?",
+    question: "How many micrograms (mcg) make one milligram (mg)?",
     answer:
-      "Divide micrograms by 1,000. One milligram equals 1,000 micrograms, so 200 mcg = 0.2 mg and 500 mcg = 0.5 mg. Going the other way, multiply milligrams by 1,000.",
+      "There are 1,000 micrograms in a milligram, so divide by 1,000: 200 mcg is 0.2 mg and 500 mcg is 0.5 mg. To reverse it, multiply.",
   },
   {
-    question: "Does this calculator tell me how much to use?",
+    question: "Does the calculator give any usage guidance?",
     answer:
-      "No. This calculator performs concentration math only: vial mass divided by diluent volume. It provides no dose figures, no volumes to measure out for any purpose, and no usage or administration guidance of any kind. It is a laboratory reference tool for research use only.",
+      "No. It does concentration and volume arithmetic: labeled mass over diluent volume, and the volume that holds a sample mass you enter. It gives no guidance on use, dosing or administration. This laboratory reference is for research only, never for human or veterinary use.",
   },
 ];
 

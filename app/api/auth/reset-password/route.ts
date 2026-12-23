@@ -12,7 +12,7 @@ export async function POST(request: Request) {
 
     if (!token || !password) {
       return NextResponse.json(
-        { error: "Token and new password are required." },
+        { error: "Reset link or password is missing." },
         { status: 400 }
       );
     }
@@ -27,7 +27,7 @@ export async function POST(request: Request) {
 
     if (!result?.user) {
       return NextResponse.json(
-        { error: "This reset link is invalid or has expired." },
+        { error: "Link no longer works. Request a new one." },
         { status: 400 }
       );
     }
@@ -35,11 +35,11 @@ export async function POST(request: Request) {
     const adminAlert = generateAdminPasswordResetEmail(String(result.user.email));
     void sendTrackedEmail({ to: ADMIN_EMAIL, subject: adminAlert.subject, html: adminAlert.html });
 
-    return NextResponse.json({ message: "Password reset successfully." });
+    return NextResponse.json({ message: "New password saved." });
   } catch (error) {
     console.error("Reset password error:", error);
     return NextResponse.json(
-      { error: "This reset link is invalid or has expired." },
+      { error: "Link no longer works. Request a new one." },
       { status: 400 }
     );
   }

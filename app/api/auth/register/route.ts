@@ -13,7 +13,7 @@ export async function POST(request: Request) {
 
     if (!email || !password) {
       return NextResponse.json(
-        { error: "Email and password are required." },
+        { error: "Enter an email and password." },
         { status: 400 }
       );
     }
@@ -29,7 +29,7 @@ export async function POST(request: Request) {
 
     if (existing.docs.length > 0) {
       return NextResponse.json(
-        { error: "An account with this email already exists." },
+        { error: "That email is already registered. Log in." },
         { status: 409 }
       );
     }
@@ -57,7 +57,7 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("Registration error:", error);
     return NextResponse.json(
-      { error: "Unable to create account. Please try again." },
+      { error: "Account not created. Please try again." },
       { status: 500 }
     );
   }

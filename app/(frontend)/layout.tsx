@@ -49,8 +49,8 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "True Science Lab | Research Peptides & Analytical Purity",
-  description: "Research-grade peptides engineered for consistency, verified HPLC/LC-MS purity, and batch-level COA traceability.",
+  title: "True Science Lab | Research Peptides for Laboratories",
+  description: "Laboratory-only research peptides from a US-based supplier, lot-tested by RP-HPLC and ESI-MS.",
   // Belt and braces alongside robots.ts: a robots.txt rule only asks a crawler not to fetch,
   // whereas this meta tag also keeps an already-known staging URL out of the index. Omitted
   // entirely in production, so nothing changes for the live site.

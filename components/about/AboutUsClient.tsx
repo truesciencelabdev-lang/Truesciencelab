@@ -25,38 +25,38 @@ const TrlVial3D = dynamic(() => import("@/components/three/TrlVial3D"), {
 const ABOUT_TABS = [
   {
     id: "mission",
-    label: "Our Mission",
-    heading: "Our Research Mission",
+    label: "Our Purpose",
+    heading: "Who We Supply",
     paragraphs: [
-      "True Science Lab exists to supply qualified laboratories and independent investigators with analytically verified peptides that meet strict purity and identity thresholds. Every compound is synthesized using automated solid-phase peptide synthesis (SPPS) and lyophilized under controlled cleanroom conditions.",
-      "By pairing every batch with independent third-party RP-HPLC and ESI-MS Certificates of Analysis, we remove sourcing uncertainty so researchers can focus on reproducible experimental protocols.",
+      "True Science Lab is a US-based supplier of research compounds. We sell only to trained researchers, laboratory technicians and institutional buyers aged 21 or older, for in-vitro experiments, biochemical assays, receptor studies and analytical calibration.",
+      "The shop exists to keep ordering simple: single vials or kits, independent testing by lot, and support that usually replies within one business day.",
     ],
   },
   {
     id: "vision",
-    label: "Our Vision",
-    heading: "Our Scientific Vision",
+    label: "Our Data",
+    heading: "Lot Test Records",
     paragraphs: [
-      "We envision a research supply standard where complete analytical transparency is the baseline, not the exception. Every vial that leaves our cold-storage facility carries lot-level traceability back to raw chromatographic integration and mass spectrometry curves.",
-      "As metabolic, cellular, and neuropeptide research evolves, True Science Lab continues expanding its catalog with high-stability compounds engineered for modern in-vitro investigation.",
+      "A purity figure means little without the lot it came from. Any researcher should be able to match the lot number on a vial to a published certificate and read both test results there.",
+      "Published certificates are searchable without an account, by compound or lot number. If yours is missing, send us the vial's lot number.",
     ],
   },
   {
     id: "standards",
-    label: "Our Standards",
-    heading: "Our Analytical Standards",
+    label: "Our Testing",
+    heading: "Checks Before Release",
     paragraphs: [
-      "No lot is released without passing a minimum ≥99.0% chemical purity benchmark via reverse-phase HPLC and exact molecular weight confirmation via mass spectrometry.",
-      "Finished vials are hermetically sealed in Type-1 borosilicate glass under inert gas, stored at -20°C, and dispatched with thermal protection to preserve sequence integrity.",
+      "An outside laboratory runs RP-HPLC on a sample from each lot, against a ≥99.0% target, and ESI-MS to compare measured with expected mass.",
+      "Each sealed glass vial has a crimp cap. Keep lyophilized vials in a laboratory freezer at -20°C, away from light and moisture.",
     ],
   },
 ] as const;
 
 const STATS = [
-  { icon: FlaskConical, value: "100+", label: "Peptides Researched" },
-  { icon: ShieldCheck, value: "5,000+", label: "Batches Tested" },
-  { icon: Microscope, value: "≥99%", label: "Average Purity" },
-  { icon: Award, value: "100%", label: "COA Traceability" },
+  { icon: FlaskConical, value: "-20°C", label: "Vial Storage" },
+  { icon: ShieldCheck, value: "1–3", label: "Dispatch Days" },
+  { icon: Microscope, value: "≥99%", label: "HPLC Target" },
+  { icon: Award, value: "100%", label: "Research Only" },
 ];
 
 const TESTIMONIALS = [
@@ -102,17 +102,16 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
               <div className="space-y-4">
                 <div className="inline-flex items-center gap-2 text-xs font-medium text-trl-black">
                   <span className="w-1.5 h-1.5 rounded-full bg-trl-black" />
-                  <span>True Science Lab &middot; Analytical Supply</span>
+                  <span>US-Based Supplier · Research Only</span>
                 </div>
 
                 <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-normal leading-[1.03] tracking-[-0.03em] text-trl-black">
-                  Built on verified purity.
+                  True Science Lab.
                 </h1>
 
                 <p className="text-sm sm:text-[15px] leading-relaxed text-trl-muted max-w-md">
-                  US-synthesized, third-party HPLC &amp; ESI-MS verified research
-                  peptides engineered for analytical precision and complete batch
-                  traceability.
+                  Research peptides for laboratories. Independent HPLC &amp; ESI-MS
+                  testing covers a sample from each lot.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -120,7 +119,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
                     href="/shop"
                     className="inline-flex items-center gap-2 rounded-lg bg-trl-black hover:bg-trl-tealDark text-white px-5 py-3 text-xs font-semibold transition-colors"
                   >
-                    <span>Explore catalog</span>
+                    <span>View catalog</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
@@ -187,7 +186,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
                         letterSpacing="5.5"
                       >
                         <textPath href="#about-arch-text-path" startOffset="0%">
-                          HPLC VERIFIED &bull; &ge;99% PURITY &bull; LOT COA &bull; HPLC VERIFIED &bull; &ge;99% PURITY &bull; LOT COA &bull;
+                          HPLC • ESI-MS • ≥99% TARGET • RUO • HPLC • ESI-MS • ≥99% TARGET • RUO •
                         </textPath>
                       </text>
                     </g>
@@ -215,7 +214,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
                   GLOW 70 mg
                 </span>
                 <span className="text-xs sm:text-sm text-trl-muted">
-                  RP-HPLC &amp; ESI-MS batch verified &middot; Lyophilized in US
+                  Sealed glass vial · RP-HPLC &amp; ESI-MS by lot
                 </span>
               </div>
             </div>
@@ -231,7 +230,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
             <div className="relative aspect-[4/3] w-[86%] rounded-3xl overflow-hidden border border-trl-black/8 shadow-md bg-white">
               <Image
                 src="/assets/brand/tsl-contact-left.jpg"
-                alt="True Science Lab laboratory bench"
+                alt="Metal caliper and glass cuvette"
                 fill
                 sizes="(max-width: 1024px) 85vw, 40vw"
                 className="object-cover"
@@ -242,7 +241,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
             <div className="absolute top-6 right-4 sm:right-8 z-20 bg-trl-black text-white rounded-2xl px-5 py-4 shadow-xl">
               <div className="font-sans font-extrabold text-2xl sm:text-3xl leading-none">≥99%</div>
               <div className="mt-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-trl-teal">
-                Verified Purity
+                HPLC Target
               </div>
             </div>
 
@@ -250,7 +249,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
             <div className="absolute bottom-0 right-0 z-10 w-[52%] aspect-[4/3] rounded-2xl overflow-hidden border-4 border-[#F8FAFC] shadow-xl bg-trl-tealSoft">
               <Image
                 src="/assets/brand/tsl-retatrutide-vial.png"
-                alt="True Science Lab Retatrutide 10 mg vial"
+                alt="Vial labeled Retatrutide 10 mg"
                 fill
                 sizes="(max-width: 1024px) 55vw, 25vw"
                 className="object-contain p-3 mix-blend-multiply"
@@ -261,25 +260,25 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
           {/* Right Copy Column */}
           <div className="lg:col-span-6 space-y-5">
             <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-trl-tealSoft text-trl-tealDark text-[11px] font-bold uppercase tracking-[0.14em]">
-              Analytical Precision
+              Laboratory Supply
             </span>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] text-trl-black leading-[1.08]">
-              Advancing Peptide Research With Analytical Precision
+              Research Compounds With Independent Lot Testing
             </h2>
             <p className="text-sm sm:text-[15px] text-trl-muted leading-relaxed">
-              True Science Lab supplies US-synthesized, research-grade peptides engineered for consistency, molecular accuracy, and full batch traceability. Every vial is backed by independent RP-HPLC and ESI-MS verification before release.
+              True Science Lab supplies research compounds to laboratories and institutional buyers. A third-party laboratory analyzes a sample from each lot before release: RP-HPLC for purity, ESI-MS for mass.
             </p>
 
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.1em] text-trl-black mb-3">
-                Core Laboratory Standards
+                Testing and Packing
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {[
-                  "Third-Party HPLC Verified",
-                  "ESI-MS Mass Confirmed",
-                  "Cold-Chain Protected",
-                  "Batch-Specific COAs",
+                  "Independent HPLC Testing",
+                  "ESI-MS Mass Check",
+                  "Insulated Packaging",
+                  "COA Lookup",
                 ].map((item) => (
                   <div
                     key={item}
@@ -297,7 +296,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
                 href="/shop"
                 className="inline-flex items-center gap-2 bg-trl-black hover:bg-trl-tealDark text-white text-xs sm:text-sm font-semibold px-7 py-3.5 rounded-full shadow-xs transition-colors"
               >
-                <span>Explore Compounds</span>
+                <span>Browse Compounds</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -335,10 +334,10 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 space-y-5">
             <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-trl-tealDark">
-              Our Commitment
+              Our Approach
             </span>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] text-trl-black leading-[1.08]">
-              Supporting Verified Laboratory Research
+              How We Supply Laboratories
             </h2>
 
             {/* Interactive Tab Pills */}
@@ -376,7 +375,7 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
             <div className="relative aspect-[4/3] w-full rounded-3xl overflow-hidden border border-trl-black/8 shadow-sm bg-slate-100">
               <Image
                 src="/assets/certificates/step-02-hplc-scan.jpg"
-                alt="True Science Lab HPLC analytical instrumentation"
+                alt="HPLC instrument with solvent bottles"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
@@ -391,10 +390,10 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-xl mx-auto">
             <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-trl-tealDark">
-              Researcher Experiences
+              Customer Feedback
             </span>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] text-trl-black">
-              Trusted By Research Laboratories
+              What Laboratory Buyers Report
             </h2>
           </div>
 
@@ -430,9 +429,9 @@ export default function AboutUsClient({ faqs }: AboutUsClientProps) {
         showMarqueeStrip={false}
         title={
           <>
-            Frequently Asked
+            Quick Lab
             <br />
-            Questions
+            Answers
           </>
         }
       />

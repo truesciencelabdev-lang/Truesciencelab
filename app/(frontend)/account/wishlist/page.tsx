@@ -50,7 +50,7 @@ export default async function WishlistPage() {
         variantSku: item.variantSku,
         productId: product ? String(product.id) : null,
         slug: product?.slug || null,
-        name: product?.name || "Unknown Product",
+        name: product?.name || "Unnamed Product",
         image: imageUrl,
         quantity: Number(item.quantity || 1),
         price: Number(item.priceSnapshot || 0),

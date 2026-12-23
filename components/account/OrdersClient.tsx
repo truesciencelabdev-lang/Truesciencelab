@@ -43,7 +43,7 @@ export function OrdersClient({ orders }: { orders: OrderListItem[] }) {
             Orders
           </h1>
           <p className="text-xs sm:text-sm text-neutral-500 mt-1.5 max-w-lg leading-relaxed">
-            Track and review your laboratory peptide synthesis batches and fulfillment history.
+            See every research order you have placed, its status and total.
           </p>
         </div>
 
@@ -112,7 +112,7 @@ export function OrdersClient({ orders }: { orders: OrderListItem[] }) {
                   ${order.total.toFixed(2)}
                 </span>
                 <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-neutral-100 group-hover:bg-neutral-950 text-neutral-700 group-hover:text-white text-xs font-semibold transition-colors">
-                  <span>Details</span>
+                  <span>View</span>
                   <ChevronRight size={13} />
                 </span>
               </div>
@@ -122,17 +122,17 @@ export function OrdersClient({ orders }: { orders: OrderListItem[] }) {
       ) : (
         <div className="py-16 flex flex-col items-center justify-center text-center bg-white rounded-2xl border border-neutral-200/80 p-8">
           <Package size={36} className="text-neutral-300 mb-3" />
-          <h2 className="text-base font-bold text-neutral-900">No orders found</h2>
+          <h2 className="text-base font-bold text-neutral-900">Nothing to show</h2>
           <p className="text-xs text-neutral-400 mt-1 max-w-sm">
             {filter === "all"
-              ? "You haven't placed any research peptide orders yet."
-              : `No orders matching status "${filter}".`}
+              ? "Research orders you place will be listed here."
+              : `No order is marked "${filter}".`}
           </p>
           <Link
             href="/shop"
             className="mt-5 px-6 py-2.5 rounded-full bg-neutral-950 text-white text-xs font-semibold hover:bg-neutral-800 transition-colors shadow-xs"
           >
-            Browse Peptide Catalog
+            View Peptide Catalog
           </Link>
         </div>
       )}

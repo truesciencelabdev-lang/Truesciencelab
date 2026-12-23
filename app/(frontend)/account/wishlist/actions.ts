@@ -12,7 +12,7 @@ export async function removeWishlistItem(
 ): Promise<ActionResult> {
   try {
     const user = await getPayloadUser();
-    if (!user) return { success: false, error: "You must be signed in." };
+    if (!user) return { success: false, error: "Please log in first." };
 
     const payload = await getPayload({ config });
 
@@ -42,7 +42,7 @@ export async function removeWishlistItem(
   } catch (error: any) {
     return {
       success: false,
-      error: error?.message || "Something went wrong. Please try again.",
+      error: error?.message || "That didn't work. Please try again.",
     };
   }
 }

@@ -16,7 +16,7 @@ type ActionResult = { success: true } | { success: false; error: string };
 export async function updateProfile(formData: FormData): Promise<ActionResult> {
   try {
     const user = await getPayloadUser();
-    if (!user) return { success: false, error: "You must be signed in." };
+    if (!user) return { success: false, error: "Please log in first." };
 
     const firstName = (formData.get("firstName") as string) || "";
     const lastName = (formData.get("lastName") as string) || "";
@@ -45,7 +45,7 @@ export async function updateProfile(formData: FormData): Promise<ActionResult> {
   } catch (error: any) {
     return {
       success: false,
-      error: error?.message || "Something went wrong. Please try again.",
+      error: error?.message || "That didn't work. Please try again.",
     };
   }
 }
@@ -56,15 +56,15 @@ export async function updatePassword(
 ): Promise<ActionResult> {
   try {
     const user = await getPayloadUser();
-    if (!user) return { success: false, error: "You must be signed in." };
+    if (!user) return { success: false, error: "Please log in first." };
 
     if (!currentPassword || !newPassword) {
-      return { success: false, error: "Please fill in both password fields." };
+      return { success: false, error: "Enter your old and new passwords." };
     }
     if (newPassword.length < 8) {
       return {
         success: false,
-        error: "New password must be at least 8 characters.",
+        error: "Choose a password of 8 characters or more.",
       };
     }
 
@@ -77,7 +77,7 @@ export async function updatePassword(
         overrideAccess: true,
       });
     } catch {
-      return { success: false, error: "Current password is incorrect." };
+      return { success: false, error: "Old password not recognized." };
     }
 
     await payload.update({
@@ -96,7 +96,7 @@ export async function updatePassword(
   } catch (error: any) {
     return {
       success: false,
-      error: error?.message || "Something went wrong. Please try again.",
+      error: error?.message || "That didn't work. Please try again.",
     };
   }
 }

@@ -19,11 +19,11 @@ import { SITE_INDEXING_ENABLED } from "@/lib/indexability";
 
 const FALLBACK_BLOG_IMAGE = "/assets/blogs/hplc-autosampler-carousel.jpg";
 
-const TITLE = "Research Peptides | ≥99% Purity, COA Verified | True Science Lab";
+const TITLE = "Research Peptides | HPLC ≥99% Specification | True Science Lab";
 const DESCRIPTION =
-  "Buy research peptides tested by HPLC and mass spectrometry to ≥99% purity. Every lot ships with a matching Certificate of Analysis. US-made. RUO only.";
+  "US-based supplier of research peptides for laboratory use only. Lots tested by RP-HPLC and ESI-MS against a ≥99% purity release specification.";
 const OG_DESCRIPTION =
-  "Every lot is HPLC and MS tested to ≥99% purity and ships with a Certificate of Analysis you can match to the vial label. For laboratory research use only.";
+  "An independent laboratory tests a sample from each lot: RP-HPLC against a ≥99% release specification, ESI-MS for mass. For in-vitro research only.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
         url: `${siteUrl}/og/home.jpg`,
         width: 1200,
         height: 630,
-        alt: "True Science Lab Retatrutide vial, independently verified purity",
+        alt: "Gloved hand holding a TSL Research Retatrutide vial",
       },
     ],
   },
@@ -82,10 +82,10 @@ function buildJsonLdGraph(products: ShopMockProduct[]) {
     url: siteUrl,
     logo: {
       "@type": "ImageObject",
-      url: `${siteUrl}/placeholder-product.svg`,
+      url: `${siteUrl}/assets/brand/tsl-logo-mark.png`,
     },
     description:
-      "True Science Lab is a United States supplier of research-grade peptides. Every lot is analysed by reverse-phase HPLC for purity and by mass spectrometry for molecular identity, and ships with a lot-specific Certificate of Analysis. Products are sold for laboratory research use only and are not drugs, supplements or cosmetics.",
+      "True Science Lab, based in the United States, supplies peptides to research laboratories. An independent laboratory tests a sample from each lot: RP-HPLC for purity, ESI-MS for molecular mass. Products are for in-vitro research only, never for human or animal use. None is a drug, food, supplement or cosmetic.",
     email: "orders@truesciencelab.com",
     contactPoint: {
       "@type": "ContactPoint",
@@ -127,14 +127,14 @@ function buildJsonLdGraph(products: ShopMockProduct[]) {
   const itemList = {
     "@type": "ItemList",
     "@id": `${siteUrl}/#bestsellers`,
-    name: "Best-Selling Research Peptides",
+    name: "Featured Research Peptides",
     numberOfItems: products.length,
     itemListElement: products.map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,
       item: {
         "@type": "Product",
-        name: `${p.name} Research Peptide`,
+        name: `${p.name} Research Vial`,
         url: `${siteUrl}/product/${p.slug}`,
         image: p.image.startsWith("http") ? p.image : `${siteUrl}${p.image}`,
         sku: p.id,
@@ -156,7 +156,8 @@ function buildJsonLdGraph(products: ShopMockProduct[]) {
   const faqPage = {
     "@type": "FAQPage",
     "@id": `${siteUrl}/#faq`,
-    mainEntity: DEFAULT_FAQS.map((faq) => ({
+    // Same first 8 questions as the visible FAQ in HomeClient.
+    mainEntity: DEFAULT_FAQS.slice(0, 8).map((faq) => ({
       "@type": "Question",
       name: faq.question,
       acceptedAnswer: {
@@ -224,7 +225,7 @@ function getBlogImageUrl(post: BlogPostDoc): string {
 function mapBlogPost(post: BlogPostDoc): BlogPostCardData {
   return {
     id: post.id,
-    tag: post.category || "Research",
+    tag: post.category || "Article",
     date: formatBlogDate(post.publishedAt),
     title: post.title,
     excerpt: post.excerpt || undefined,
@@ -232,6 +233,30 @@ function mapBlogPost(post: BlogPostDoc): BlogPostCardData {
     image: getBlogImageUrl(post),
     slug: post.slug || String(post.id),
   };
+}
+
+/** Shown in this order after any product ticked "Best Seller" in the admin. */
+const FEATURED_SLUGS = [
+  "glp-3rta",
+  "bpc-157",
+  "klow",
+  "ghk-cu",
+  "tesamorelin",
+  "tb-500",
+  "glow",
+  "mots-c",
+  "semax",
+  "nad",
+  "glutathione",
+];
+
+/** Best sellers first, then the list above. Products without a price are left out. */
+function pickFeaturedProducts(cards: ShopMockProduct[]): ShopMockProduct[] {
+  const rank = (card: ShopMockProduct) => (card.featured ? -1 : FEATURED_SLUGS.indexOf(card.slug));
+  return cards
+    .filter((card) => card.price > 0)
+    .sort((a, b) => rank(a) - rank(b))
+    .slice(0, FEATURED_SLUGS.length);
 }
 
 export default async function Home() {
@@ -256,10 +281,13 @@ export default async function Home() {
       payload.find({
         collection: "products",
         where: {
-          isBestSeller: { equals: true },
-          status: { equals: "active" },
+          and: [
+            { status: { equals: "active" } },
+            { isVisible: { equals: true } },
+            { or: [{ isBestSeller: { equals: true } }, { slug: { in: FEATURED_SLUGS } }] },
+          ],
         },
-        limit: 4,
+        limit: 50,
         depth: 2,
         overrideAccess: true,
       }),
@@ -278,7 +306,7 @@ export default async function Home() {
       }),
     ]);
 
-    products = toShopCardProducts(productsResult.docs as unknown as ShopProduct[]);
+    products = pickFeaturedProducts(toShopCardProducts(productsResult.docs as unknown as ShopProduct[]));
     categories = (categoriesResult.docs as CategoryDoc[]).map(mapCategory);
     posts = (postsResult.docs as BlogPostDoc[]).map(mapBlogPost);
     } catch (error) {
@@ -293,7 +321,7 @@ export default async function Home() {
   if (!posts || posts.length === 0) {
     posts = DEFAULT_RESEARCH_BLOGS.map((p) => ({
       id: p.id,
-      tag: p.category || "Research",
+      tag: p.category || "Article",
       date: formatBlogDate(p.publishedAt),
       readTime: p.readTime || "5 min read",
       title: p.title,

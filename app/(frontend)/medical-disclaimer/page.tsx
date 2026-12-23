@@ -2,9 +2,9 @@ import { ShieldAlert } from "lucide-react";
 import LegalPageLayout from "@/components/legal/LegalPageLayout";
 import { siteUrl } from "@/lib/siteUrl";
 
-const TITLE = "Medical Disclaimer & RUO Compliance | True Science Lab";
+const TITLE = "Medical Disclaimer & Research Use | True Science Lab";
 const DESCRIPTION =
-  "Mandatory Research Use Only notice: True Science Lab compounds are supplied strictly for in-vitro laboratory research and never for human or animal use.";
+  "Medical disclaimer from True Science Lab: all compounds are Research Use Only, for in-vitro laboratory work, and never for humans or animals.";
 
 export const metadata = {
   title: TITLE,
@@ -29,10 +29,10 @@ export const metadata = {
 export default function MedicalDisclaimerPage() {
   return (
     <LegalPageLayout
-      eyebrow="Compliance Notice"
+      eyebrow="Required Notice"
       title="Medical Disclaimer"
-      intro="Please read this mandatory Research Use Only (RUO) compliance disclosure carefully before browsing, ordering, or handling any laboratory compounds from True Science Lab."
-      lastUpdated="November 14, 2026"
+      intro="This Research Use Only (RUO) disclosure is mandatory reading before you browse, order, or handle any laboratory compound supplied by True Science Lab."
+      lastUpdated="December 23, 2026"
     >
       {/* Prominent RUO Compliance Alert Box (Midnight Navy matching homepage theme) */}
       <div className="trl-night-surface rounded-2xl p-5 sm:p-6 mb-10 not-prose text-white shadow-[0_18px_40px_-24px_rgba(10,25,48,0.45)]">
@@ -42,96 +42,96 @@ export default function MedicalDisclaimerPage() {
           </div>
           <div>
             <h3 className="font-display text-xs sm:text-sm font-semibold text-white uppercase tracking-wider">
-              Mandatory Research Use Only (RUO) Notice
+              Notice: For Research Use Only (RUO)
             </h3>
             <p className="text-xs sm:text-sm text-white/75 mt-1.5 leading-relaxed">
-              Every peptide, lyophilized reagent, and analytical reference material supplied by True Science Lab is
-              prepared solely for{" "}
+              True Science Lab supplies all peptides, lyophilized reagents, and analytical reference materials
+              solely for{" "}
               <strong className="text-white font-semibold">
-                in-vitro laboratory studies, cellular assays, receptor modeling, and chromatographic calibration
+                chromatographic calibration, receptor modeling, cellular assays, and in-vitro laboratory studies
               </strong>
-              . None of our compounds are intended for clinical, medical, human, or veterinary administration.
+              . No compound we supply is intended for veterinary, human, medical, or clinical administration.
             </p>
           </div>
         </div>
       </div>
 
       <div>
-        <h2>1. Strict Research Use Only (RUO) Classification</h2>
+        <h2>1. Classified for Research Use Only (RUO)</h2>
         <p>
-          All materials distributed by True Science Lab (&ldquo;the Company&rdquo;) are chemical research reagents
-          intended exclusively for <strong>in-vitro laboratory experimentation</strong>. They are{" "}
+          “The Company” is True Science Lab. All materials it distributes are chemical research reagents solely
+          for <strong>in-vitro laboratory experiments</strong>. They are{" "}
           <strong>
-            not human drugs, compounded medications, dietary supplements, cosmetics, or food products
+            not foods, cosmetics, dietary supplements, human drugs, or medications compounded
           </strong>{" "}
-          under Section 503A or 503B of the Federal Food, Drug, and Cosmetic Act.
+          under the Federal Food, Drug, and Cosmetic Act, Section 503A or 503B.
         </p>
         <p>
-          Under no circumstances may any True Science Lab reagent be introduced into humans or animals by injection,
-          ingestion, inhalation, topical application, or any other biological pathway.
-        </p>
-      </div>
-
-      <div>
-        <h2>2. No FDA Evaluation or Therapeutic Claims</h2>
-        <p>
-          Materials, molecular summaries, and analytical notes on this storefront have not been reviewed, cleared, or
-          approved by the <strong>U.S. Food and Drug Administration (FDA)</strong>, the European Medicines Agency (EMA),
-          or any medical regulatory authority.
-        </p>
-        <p>
-          True Science Lab products are not intended to diagnose, treat, cure, mitigate, or prevent any disease,
-          metabolic condition, or health disorder.
+          No True Science Lab reagent may enter a human or animal body under any circumstances, whether by topical
+          application, inhalation, ingestion, injection, or any other route.
         </p>
       </div>
 
       <div>
-        <h2>3. Qualified Purchaser Certifications</h2>
+        <h2>2. No FDA Review or Therapeutic Claims</h2>
         <p>
-          Purchases are restricted to qualified adults (&ge;21 years), academic researchers, biotech facilities, and
-          contract research organizations (CROs). By submitting an order, you affirm that:
+          No material, molecular summary, or analytical note found here has been approved, cleared, or reviewed by
+          the <strong>U.S. Food and Drug Administration (FDA)</strong>, or any medical regulator, including
+          the European Medicines Agency (EMA).
+        </p>
+        <p>
+          No True Science Lab product is intended to prevent, mitigate, cure, treat, or diagnose any health
+          disorder, metabolic condition, or disease.
+        </p>
+      </div>
+
+      <div>
+        <h2>3. Certifications by Purchasers</h2>
+        <p>
+          Buyers must be 21+ and trained researchers, laboratory technicians, or institutional buyers.
+          Each order you place affirms that:
         </p>
         <ul>
-          <li>You possess the scientific training and institutional authority to handle biochemical reagents safely.</li>
+          <li>You are scientifically trained and institutionally authorized for safe work with biochemical reagents.</li>
           <li>
-            Your laboratory operates appropriate containment controls, fume hoods, eyewash stations, and chemical waste
-            protocols.
+            Your laboratory maintains chemical waste protocols, eyewash stations, fume hoods, and suitable containment
+            controls.
           </li>
           <li>
-            You will never relabel, market, or resell True Science Lab compounds for consumer, personal, or clinical use.
+            At no time will you resell, market, or relabel our compounds for clinical, personal, or consumer use.
           </li>
-          <li>You accept full legal accountability for adhering to all biosafety and chemical-handling statutes.</li>
+          <li>Full legal responsibility for following all biosafety and chemical-handling laws rests with you.</li>
         </ul>
       </div>
 
       <div>
-        <h2>4. Laboratory Safety &amp; Assumption of Risk</h2>
+        <h2>4. Laboratory Handling &amp; Accepted Risk</h2>
         <p>
-          Research peptides carry inherent handling risks. Storage, reconstitution, and experimental testing must be
-          performed strictly by trained personnel wearing proper{" "}
-          <strong>Personal Protective Equipment (PPE)</strong>, including lab coats, nitrile gloves, and safety
-          eyewear.
+          Working with research peptides carries inherent risk. Only trained personnel may store, reconstitute, or
+          test them, always wearing proper{" "}
+          <strong>Personal Protective Equipment (PPE)</strong>, including safety eyewear, nitrile gloves, and
+          lab coats.
         </p>
         <p>
-          The buyer assumes sole responsibility for secure storage, containment, benchtop preparation, and compliant
-          disposal of all materials obtained from True Science Lab.
-        </p>
-      </div>
-
-      <div>
-        <h2>5. Reference Information Is Not Medical Advice</h2>
-        <p>
-          Nothing presented on the True Science Lab website, within research articles, on Certificate of Analysis (COA)
-          records, or in support correspondence constitutes medical, clinical, or dosing guidance. Published molecular
-          weights, sequence data, and pathway summaries are provided strictly for analytical and academic reference.
+          Secure storage, containment, bench preparation, and lawful disposal of any material bought from True
+          Science Lab are the buyer&apos;s responsibility alone.
         </p>
       </div>
 
       <div>
-        <h2>6. Safety Data &amp; Compliance Support</h2>
+        <h2>5. Nothing Here Is Medical Advice</h2>
         <p>
-          If your biosafety officer or compliance team needs Safety Data Sheets (SDS) or batch-matched HPLC/MS files,
-          reach us through our <a href="/contact-us">Contact page</a> or email{" "}
+          No part of this website, its research articles, Certificate of Analysis (COA) files, or replies from support
+          is clinical, medical, or dosing guidance. Sequence data, molecular weights, and pathway summaries are
+          published solely for academic and analytical reference.
+        </p>
+      </div>
+
+      <div>
+        <h2>6. Safety Sheets &amp; Compliance Help</h2>
+        <p>
+          Biosafety officers and compliance teams can ask about HPLC/MS files for a lot or Safety Data Sheets (SDS)
+          through our <a href="/contact-us">contact form</a> or email{" "}
           <strong>orders@truesciencelab.com</strong>.
         </p>
       </div>

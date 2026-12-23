@@ -32,7 +32,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
         {/* Full-Bleed Military Helmet, US Flag, Sunrise & Olive-Gold Corner Backdrop */}
         <Image
           src="/assets/brand/tsl-military-backdrop.jpg"
-          alt="Honoring Military, Veterans, and First Responders"
+          alt="Military helmet and flag at sunrise"
           fill
           sizes="100vw"
           className="object-cover object-left-bottom select-none pointer-events-none"
@@ -64,15 +64,15 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
             </div>
 
             <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.24em] text-[#1C2920]">
-              MILITARY &amp; FIRST RESPONDERS
+              SERVICE MEMBERS &amp; VETERANS
             </span>
 
             <h2
               style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
               className="mt-3 text-[36px] sm:text-5xl lg:text-[54px] font-medium tracking-[0.02em] leading-[1.02] text-[#1C2920]"
             >
-              <span className="block">HONORING</span>
-              <span className="block italic font-normal mt-0.5">YOUR SERVICE</span>
+              <span className="block">MILITARY</span>
+              <span className="block italic font-normal mt-0.5">DISCOUNT</span>
             </h2>
 
             {/* Three Stars + Flanking Gold Rules */}
@@ -86,7 +86,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
               style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
               className="text-base sm:text-[20px] italic text-[#232F26] leading-snug max-w-[30ch]"
             >
-              A sincere thank-you to our military members, veterans, and first responders for their dedication and sacrifice — enjoy 25% off every order.
+              With our thanks, active-duty, Reserve, Guard and veteran researchers aged 21+ can request a single-use code for 25% off one order.
             </p>
           </div>
 
@@ -105,7 +105,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
               <div className="flex items-center justify-center gap-3.5">
                 <span className="hidden sm:block w-14 h-px bg-[#8B7240]/45" />
                 <h3 className="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.18em] sm:tracking-[0.26em] text-[#1C2920]">
-                  SERVICE RECOGNITION · 25% OFF
+                  SINGLE-USE CODE · 25% OFF
                 </h3>
                 <span className="hidden sm:block w-14 h-px bg-[#8B7240]/45" />
               </div>
@@ -114,16 +114,16 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                 style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
                 className="mt-2.5 text-[16px] sm:text-[17px] text-[#4C473E] leading-snug max-w-md mx-auto"
               >
-                Share a few details about your service. We&apos;re proud to recognize and honor the commitment of our military, veterans, and first responders.
+                Enter your name, email and branch, then add a photo of your ID. Our team reviews every request before sending a code.
               </p>
             </div>
 
             {state.success ? (
               <div className="my-8 p-6 rounded-2xl bg-[#0B0F0E] border border-[#0B0F0E]/10 text-center">
                 <CheckCircle2 className="w-9 h-9 text-[#059669] mx-auto mb-3" />
-                <h3 className="text-lg font-bold text-white">Verification Submitted</h3>
+                <h3 className="text-lg font-bold text-white">Request Received</h3>
                 <p className="mt-1.5 text-xs text-[#5E554D] max-w-sm mx-auto">
-                  Thank you for your service. Our team will review your ID and email your 25% standing discount code within 1&ndash;2 business days.
+                  Our team is reviewing your ID photo. If approved, your single-use 25% code arrives by email in 1–2 business days.
                 </p>
               </div>
             ) : (
@@ -147,7 +147,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                       <label htmlFor="home-mil-name" className="text-[10px] font-bold uppercase tracking-[0.12em] text-white">
                         FULL NAME *
                       </label>
-                      <span className="text-[9px] uppercase tracking-wider text-[#9E958D]">AS ON ID</span>
+                      <span className="text-[9px] uppercase tracking-wider text-[#9E958D]">MATCH ID</span>
                     </div>
                     <div className="relative">
                       <User className="w-4 h-4 text-[#9E958D] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -156,7 +156,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                         name="fullName"
                         type="text"
                         required
-                        placeholder="Enter your full name"
+                        placeholder="First and last name"
                         className="w-full bg-[#FAF9F7] border border-[#E5E2DC] focus:border-[#0B0F0E] rounded-xl pl-10 pr-3.5 py-3 sm:py-2.5 text-base sm:text-xs text-white placeholder:text-[#9E958D] outline-none transition-colors"
                       />
                     </div>
@@ -168,7 +168,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                       <label htmlFor="home-mil-email" className="text-[10px] font-bold uppercase tracking-[0.12em] text-white">
                         EMAIL ADDRESS *
                       </label>
-                      <span className="text-[9px] uppercase tracking-wider text-[#9E958D]">CODE DELIVERY</span>
+                      <span className="text-[9px] uppercase tracking-wider text-[#9E958D]">CODE INBOX</span>
                     </div>
                     <div className="relative">
                       <Mail className="w-4 h-4 text-[#9E958D] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -177,7 +177,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                         name="email"
                         type="email"
                         required
-                        placeholder="Enter your email"
+                        placeholder="Email for code"
                         className="w-full bg-[#FAF9F7] border border-[#E5E2DC] focus:border-[#0B0F0E] rounded-xl pl-10 pr-3.5 py-3 sm:py-2.5 text-base sm:text-xs text-white placeholder:text-[#9E958D] outline-none transition-colors"
                       />
                     </div>
@@ -189,7 +189,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                       <label htmlFor="home-mil-branch" className="text-[10px] font-bold uppercase tracking-[0.12em] text-white">
                         SERVICE BRANCH *
                       </label>
-                      <span className="text-[9px] uppercase tracking-wider text-[#9E958D]">SELECT BRANCH</span>
+                      <span className="text-[9px] uppercase tracking-wider text-[#9E958D]">CHOOSE ONE</span>
                     </div>
                     <div className="relative">
                       <Award className="w-4 h-4 text-[#9E958D] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -200,7 +200,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                         defaultValue=""
                         className="w-full bg-[#FAF9F7] border border-[#E5E2DC] focus:border-[#0B0F0E] rounded-xl pl-10 pr-8 py-3 sm:py-2.5 text-base sm:text-xs text-white outline-none appearance-none transition-colors"
                       >
-                        <option value="" disabled>Select your branch</option>
+                        <option value="" disabled>Choose a branch</option>
                         {BRANCHES.map((branch) => (
                           <option key={branch} value={branch}>{branch}</option>
                         ))}
@@ -213,40 +213,32 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-1.5">
                       <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-white">
-                        ID PHOTO *
+                        PHOTO ID *
                       </span>
-                      <span className="text-[9px] uppercase tracking-wider text-[#9E958D]">REDACT SSN • MAX 3.5MB</span>
+                      <span className="text-[9px] uppercase tracking-wider text-[#9E958D]">HIDE SSN • UNDER 3.5MB</span>
                     </div>
                     <input
                       ref={fileInputRef}
                       type="file"
-                      accept="image/jpeg,image/png,image/webp,application/pdf"
+                      accept="image/jpeg,image/png,image/webp"
                       className="hidden"
                       onChange={async (e) => {
                         setFileError(null);
                         const file = e.target.files?.[0];
                         if (!file) return;
-                        if (file.type === "application/pdf") {
-                          if (file.size > MAX_UPLOAD_BYTES) {
-                            setFileError("PDF must be under 3.5 MB.");
-                            return;
-                          }
-                          setSelectedFile(file);
-                          return;
-                        }
                         if (!file.type.startsWith("image/")) {
-                          setFileError("Please upload a JPG, PNG, WEBP, or PDF file.");
+                          setFileError("Choose a JPG, PNG or WEBP photo instead.");
                           return;
                         }
                         try {
                           const compressed = await compressImage(file);
                           if (compressed.size > MAX_UPLOAD_BYTES) {
-                            setFileError("Image is too large even after compression.");
+                            setFileError("This photo is over the size limit.");
                             return;
                           }
                           setSelectedFile(compressed);
                         } catch {
-                          setFileError("Could not process this image.");
+                          setFileError("That file would not open.");
                         }
                       }}
                     />
@@ -258,15 +250,15 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                         <Upload className="w-4 h-4 text-[#7A7068] shrink-0" />
                         <div className="min-w-0">
                           <span className="block text-[11px] font-medium text-white truncate">
-                            {selectedFile ? selectedFile.name : "Upload ID or browse"}
+                            {selectedFile ? selectedFile.name : "Add your ID photo"}
                           </span>
                           <span className="block text-[9px] text-[#9E958D] truncate">
-                            CAC, VA Card, DD-214 (PDF, JPG)
+                            DD-214, VA Card, CAC (PNG, JPG)
                           </span>
                         </div>
                       </div>
                       <span className="px-2.5 py-1 rounded-md border border-[#E5E2DC] bg-white text-[9px] font-bold uppercase tracking-wider text-[#0B0F0E] shrink-0">
-                        CHOOSE
+                        SELECT
                       </span>
                     </div>
                     {fileError && <span className="block text-red-600 text-[10px] mt-1">{fileError}</span>}
@@ -276,13 +268,13 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                 {/* Micro-Row */}
                 <div className="pt-1 flex flex-wrap items-center justify-center sm:justify-between gap-x-4 gap-y-2 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#7A7068]">
                   <span className="inline-flex items-center gap-1.5">
-                    <Clock className="w-3 h-3" /> PROMPT REVIEW
+                    <Clock className="w-3 h-3" /> STAFF REVIEW
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Award className="w-3 h-3" /> STANDING 25%
+                    <Award className="w-3 h-3" /> ONE-TIME 25%
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Circle className="w-3 h-3" /> ZERO ARCHIVAL
+                    <Circle className="w-3 h-3" /> VIA EMAIL
                   </span>
                 </div>
 
@@ -293,12 +285,12 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                   style={{ backgroundColor: "#1E2B22", color: "#F5F1EB" }}
                   className="w-full px-4 py-3.5 rounded-full hover:opacity-90 text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.16em] inline-flex items-center justify-center gap-2.5 transition-opacity disabled:opacity-50 cursor-pointer shadow-sm"
                 >
-                  <span>{isPending ? "SUBMITTING..." : "SUBMIT FOR VERIFICATION"}</span>
+                  <span>{isPending ? "SENDING..." : "SEND MY REQUEST"}</span>
                   <span aria-hidden="true">→</span>
                 </button>
 
                 <p className="text-center text-[10px] text-[#9E958D]">
-                  Your ID is used only to verify your eligibility for the discount and is deleted once your code is generated.
+                  Support receives your ID by email and reviews it for this request. This website does not save it.
                 </p>
               </form>
             )}
@@ -319,19 +311,19 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
           <div className="relative z-10 order-2 lg:order-1">
             <span className="font-ui inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-trl-teal text-[11px] font-semibold uppercase tracking-[0.12em] mb-4">
               <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Serve With Honor. Research With Us.</span>
+              <span>One Single-Use Code. One Order.</span>
             </span>
 
             <h2 className="font-display text-3xl sm:text-4xl lg:text-[46px] font-normal tracking-[-0.03em] mb-5 leading-[1.08]">
-              Military &amp; Veteran Research Discount
+              Request the Military Discount
             </h2>
 
             <p className="text-[13.5px] sm:text-base text-white/70 leading-relaxed mb-4 max-w-xl">
-              Active-duty service members, veterans and their immediate family qualify for a
-              standing discount on every research peptide in our catalogue. Upload a photo of your
-              military or veteran identification, and we&apos;ll email your discount code within
-              one to two business days. The code applies to your account rather than a single
-              order, so you never need to re-verify on repeat purchases.
+              Veterans, active-duty, Reserve and Guard members, spouses and dependents can
+              apply if they are qualified researchers aged 21 or older.
+              Upload a photo of a military or veteran ID for review. If approved, a code for 25%
+              off one order arrives by email within 1–2 business days. A later order needs a new
+              request.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
@@ -340,9 +332,9 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                   <Lock className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-display font-normal text-sm text-white mb-1">Your Privacy, Protected</h3>
+                  <h3 className="font-display font-normal text-sm text-white mb-1">ID Photo Handling</h3>
                   <p className="text-xs text-white/60 leading-relaxed">
-                    ID photos are reviewed once, then permanently deleted. We never store or share your identification.
+                    Our support team receives the photo by email for review. This website saves no copy.
                   </p>
                 </div>
               </div>
@@ -351,9 +343,9 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                   <Clock className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-display font-normal text-sm text-white mb-1">Prompt Review</h3>
+                  <h3 className="font-display font-normal text-sm text-white mb-1">Review Time</h3>
                   <p className="text-xs text-white/60 leading-relaxed">
-                    A human reviewer verifies your ID and emails your standing 25% code within 1&ndash;2 business days.
+                    Staff check each ID and, if approved, email a one-time 25% code within 1–2 business days.
                   </p>
                 </div>
               </div>
@@ -368,11 +360,11 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                   <CheckCircle2 className="w-8 h-8 text-trl-tealDark" />
                 </div>
                 <h3 className="font-display font-normal text-2xl md:text-3xl text-trl-black mb-4">
-                  Request Submitted
+                  Request Received
                 </h3>
                 <p className="text-trl-muted text-sm leading-relaxed mb-2 max-w-sm">
-                  Thank you for your service. Our team will verify your ID and email your discount
-                  code within 1&ndash;2 business days.
+                  Our team is reviewing your ID photo. If approved, your single-use code arrives
+                  by email in 1–2 business days.
                 </p>
               </div>
             ) : (
@@ -384,7 +376,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                 className="flex flex-col gap-5"
               >
                 <h3 className="font-display font-normal text-2xl text-trl-black mb-1">
-                  Verify Your Service
+                  Request Your Code
                 </h3>
 
                 {state.error && (
@@ -406,7 +398,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                     type="text"
                     name="fullName"
                     id="fullName"
-                    placeholder="Jane Doe"
+                    placeholder="Sam Reed"
                     className="w-full bg-white rounded-2xl px-4 sm:px-5 py-3.5 sm:py-4 outline-none text-base sm:text-sm font-medium text-trl-black placeholder:text-slate-400 border border-trl-black/12 focus:border-trl-black focus:ring-1 focus:ring-trl-black transition-colors"
                   />
                 </div>
@@ -445,7 +437,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                     className="w-full bg-white rounded-2xl px-4 sm:px-5 py-3.5 sm:py-4 outline-none text-base sm:text-sm font-medium text-trl-black border border-trl-black/12 focus:border-trl-black focus:ring-1 focus:ring-trl-black transition-colors appearance-none"
                   >
                     <option value="" disabled>
-                      Select your branch
+                      Choose a branch
                     </option>
                     {BRANCHES.map((branch) => (
                       <option key={branch} value={branch}>
@@ -458,41 +450,32 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                 {/* ID Photo Upload */}
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-trl-muted uppercase tracking-widest pl-1">
-                    Military or Veteran ID Photo
+                    Photo of Your Service ID
                   </label>
                   <input
                     ref={fileInputRef}
                     type="file"
-                    accept="image/jpeg,image/png,image/webp,application/pdf"
+                    accept="image/jpeg,image/png,image/webp"
                     className="hidden"
                     onChange={async (e) => {
                       setFileError(null);
                       const file = e.target.files?.[0];
                       if (!file) return;
 
-                      if (file.type === "application/pdf") {
-                        if (file.size > MAX_UPLOAD_BYTES) {
-                          setFileError("PDF must be under 3.5 MB.");
-                          return;
-                        }
-                        setSelectedFile(file);
-                        return;
-                      }
-
                       if (!file.type.startsWith("image/")) {
-                        setFileError("Please upload a JPG, PNG, WEBP, or PDF file.");
+                        setFileError("Choose a JPG, PNG or WEBP photo instead.");
                         return;
                       }
 
                       try {
                         const compressed = await compressImage(file);
                         if (compressed.size > MAX_UPLOAD_BYTES) {
-                          setFileError("Image is too large even after compression. Please choose a smaller file.");
+                          setFileError("Even compressed, this photo is over the limit. Pick a smaller one.");
                           return;
                         }
                         setSelectedFile(compressed);
                       } catch {
-                        setFileError("Could not process this image. Try another file or format.");
+                        setFileError("That file wouldn't open. Use a JPG, PNG or WEBP.");
                       }
                     }}
                   />
@@ -505,12 +488,12 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                       <Upload className="w-5 h-5" />
                     </div>
                     <span className="text-xs font-semibold text-trl-black">
-                      {selectedFile ? selectedFile.name : "Click to upload ID photo"}
+                      {selectedFile ? selectedFile.name : "Select your ID photo"}
                     </span>
                     <span className="text-[10px] text-trl-muted mt-0.5">
                       {selectedFile
-                        ? `${(selectedFile.size / 1024).toFixed(0)} KB · Ready to submit`
-                        : "JPG, PNG, or PDF under 3.5 MB"}
+                        ? `${(selectedFile.size / 1024).toFixed(0)} KB · Photo attached`
+                        : "3.5 MB max: JPG, PNG or WEBP"}
                     </span>
                   </div>
 
@@ -525,7 +508,7 @@ export default function MilitaryDiscountSection({ showForm = false }: MilitaryDi
                   type="submit"
                   className="trl-pill w-full py-4 rounded-full bg-trl-black hover:bg-trl-navy text-white font-semibold text-sm tracking-wide transition-all mt-2 shadow-sm disabled:opacity-50"
                 >
-                  {isPending ? "Submitting…" : "Submit Verification"}
+                  {isPending ? "Sending…" : "Send Request"}
                 </button>
               </form>
             )}

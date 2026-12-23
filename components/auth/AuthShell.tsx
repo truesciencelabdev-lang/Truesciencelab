@@ -38,7 +38,7 @@ export default function AuthShell({
       <div className="absolute inset-0 z-0">
         <Image
           src={showcaseImage}
-          alt="True Science Lab Precision Peptides"
+          alt="Open box with research vials"
           fill
           priority
           unoptimized
@@ -56,7 +56,7 @@ export default function AuthShell({
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-trl-teal border border-white/10 text-xs font-bold uppercase tracking-wider text-trl-black transition-all shadow-md group"
         >
           <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
-          <span>Back to site</span>
+          <span>Back to home</span>
         </Link>
       </div>
 
@@ -67,7 +67,7 @@ export default function AuthShell({
         <div className="flex justify-center mb-6">
           <Link
             href="/"
-            aria-label="True Science Lab — Home"
+            aria-label="True Science Lab home"
             className="w-12 h-12 rounded-lg bg-black border border-white/20 flex items-center justify-center shadow-md transition-transform hover:scale-105 active:scale-95 group overflow-hidden"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -90,7 +90,7 @@ export default function AuthShell({
                   : "text-white/45 hover:text-white/80"
               }`}
             >
-              <span>Sign In</span>
+              <span>Log In</span>
               {isSignIn && (
                 <span className="absolute bottom-0 inset-x-3 h-[2px] bg-white rounded-full" />
               )}

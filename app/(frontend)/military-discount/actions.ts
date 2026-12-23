@@ -29,16 +29,16 @@ export async function submitMilitaryDiscountRequest(
   const idPhoto = formData.get("idPhoto") as File | null;
 
   if (!fullName || !email || !branch) {
-    return { success: false, error: "Please fill in all required fields." };
+    return { success: false, error: "Some required fields are empty." };
   }
   if (!idPhoto || idPhoto.size === 0) {
-    return { success: false, error: "Please upload a photo of your military ID." };
+    return { success: false, error: "No ID photo attached. Add one to continue." };
   }
   if (idPhoto.size > MAX_PHOTO_BYTES) {
-    return { success: false, error: "Your ID photo is too large (max 3.5MB)." };
+    return { success: false, error: "Photo exceeds 3.5MB. Use a smaller one." };
   }
   if (idPhoto.type && !ALLOWED_TYPES.includes(idPhoto.type)) {
-    return { success: false, error: "ID photo must be a JPEG, PNG, WEBP, or HEIC image." };
+    return { success: false, error: "Send the ID as a WEBP, PNG or JPG photo." };
   }
 
   try {
@@ -58,7 +58,7 @@ export async function submitMilitaryDiscountRequest(
     if (recentRequests.totalDocs > 0) {
       return {
         success: false,
-        error: "You can only submit this form once per day. Please wait for a response to your previous request.",
+        error: "Requests are limited to one per day. We already have yours, so please wait for our email.",
       };
     }
 
@@ -92,12 +92,12 @@ export async function submitMilitaryDiscountRequest(
     if (!sent.success) {
       // Roll back so the once-per-day rule doesn't block a retry of a request nobody was notified about.
       await payload.delete({ collection: "military-discount-requests", id: request.id, overrideAccess: true });
-      return { success: false, error: "We couldn't send your request. Please try again in a few minutes." };
+      return { success: false, error: "Your request was not sent. Wait a few minutes, then submit again." };
     }
 
     return { success: true };
   } catch (err) {
     console.error("Failed to submit military discount request:", err);
-    return { success: false, error: "Something went wrong. Please try again." };
+    return { success: false, error: "That didn't work. Please try again." };
   }
 }

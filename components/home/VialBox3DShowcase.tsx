@@ -28,7 +28,7 @@ export default function VialBox3DShowcase({}: VialBox3DShowcaseProps) {
   return (
     <div
       className="relative w-full h-[360px] sm:h-[440px] lg:h-[500px] select-none"
-      aria-label="True Science Lab Dual-Vial Presentation Box"
+      aria-label="Animated vial tray with protective sleeve"
     />
   );
 }

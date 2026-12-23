@@ -8,7 +8,7 @@ export async function POST(request: Request) {
     const { email } = body ?? {};
 
     if (!email) {
-      return NextResponse.json({ error: "Email is required." }, { status: 400 });
+      return NextResponse.json({ error: "Enter your email." }, { status: 400 });
     }
 
     const payload = await getPayload({ config });
@@ -26,12 +26,12 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({
-      message: "If an account exists for that email, a reset link has been sent.",
+      message: "We have emailed a reset link if that address is registered.",
     });
   } catch (error) {
     console.error("Forgot password error:", error);
     return NextResponse.json(
-      { error: "Unable to process request. Please try again." },
+      { error: "Request not completed. Please try again." },
       { status: 500 }
     );
   }

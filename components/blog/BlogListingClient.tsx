@@ -23,6 +23,16 @@ interface BlogListingClientProps {
   initialPosts: BlogPost[];
 }
 
+// Used only when a post's own featuredImage fails to resolve (e.g. a CMS post whose media
+// reference is missing). Without this every such post fell back to the same hardcoded image,
+// making every card look identical. Cycling through these keeps cards visually distinct until
+// the post's own featured image is fixed in the CMS.
+const FALLBACK_BLOG_IMAGES = [
+  "/assets/blogs/hplc-autosampler-carousel.jpg",
+  "/assets/blogs/pipette-lyophilized-rack.jpg",
+  "/assets/blogs/microscope-assay-plate.jpg",
+];
+
 export default function BlogListingClient({ initialPosts }: BlogListingClientProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -107,15 +117,15 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
             <div className="space-y-4 max-w-2xl">
               <span className="font-ui inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-trl-teal text-xs font-semibold uppercase tracking-[0.14em]">
                 <FlaskConical className="w-3.5 h-3.5" />
-                True Science Lab Journal
+                Articles for Lab Staff
               </span>
               <h1 className="font-display text-4xl sm:text-5xl lg:text-[58px] font-normal tracking-[-0.03em] leading-[1.04] text-white">
-                Research briefs &amp;
-                <br className="hidden sm:block" /> analytical notes.
+                Peptide guides &amp;
+                <br className="hidden sm:block" /> laboratory notes.
               </h1>
               <p className="text-sm sm:text-base text-white/75 leading-relaxed max-w-xl">
-                Technical guides on RP-HPLC and ESI-MS verification, cold-chain lyophilization, and
-                reproducible in-vitro assay design — written for the bench.
+                How to read HPLC and mass spectrometry results, store and reconstitute lyophilized
+                peptides, and plan repeatable in-vitro assays.
               </p>
             </div>
 
@@ -126,15 +136,15 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search articles..."
-                aria-label="Search research articles"
+                placeholder="Find articles..."
+                aria-label="Find journal articles"
                 className="w-full rounded-full bg-white/10 border border-white/15 backdrop-blur-md pl-10 pr-9 py-3 text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-trl-teal/60 focus:bg-white/15 transition-colors"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  aria-label="Clear search"
+                  aria-label="Reset search"
                   className="absolute right-3.5 top-1/2 -translate-y-1/2 text-white/60 hover:text-white cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -156,10 +166,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
           >
             <div className="lg:col-span-6 relative aspect-[16/10] w-full rounded-[20px] overflow-hidden bg-slate-100">
               <Image
-                src={
-                  resolveBlogMediaUrl(featuredPost.featuredImage) ||
-                  "/assets/blogs/hplc-autosampler-carousel.jpg"
-                }
+                src={resolveBlogMediaUrl(featuredPost.featuredImage) || FALLBACK_BLOG_IMAGES[0]}
                 alt={featuredPost.title}
                 fill
                 priority
@@ -171,7 +178,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
             <div className="lg:col-span-6 space-y-4">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="font-ui inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-trl-navy text-white text-[11px] font-semibold">
-                  Featured Brief
+                  Latest Article
                 </span>
                 {featuredPost.category && (
                   <span className="font-ui px-3 py-1 rounded-full bg-trl-tealSoft text-trl-tealDark text-[11px] font-semibold">
@@ -207,7 +214,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
 
               <div className="pt-2">
                 <span className="trl-pill inline-flex items-center gap-2 rounded-full bg-trl-black group-hover:bg-trl-navy text-white px-6 py-2.5 text-xs sm:text-sm font-semibold">
-                  <span>Read brief</span>
+                  <span>Open brief</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </span>
               </div>
@@ -242,7 +249,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
           </div>
 
           <span className="text-xs font-medium text-trl-muted">
-            Showing <strong className="text-trl-black">{filteredGridPosts.length}</strong>{" "}
+            Listing <strong className="text-trl-black">{filteredGridPosts.length}</strong>{" "}
             {filteredGridPosts.length === 1 ? "article" : "articles"}
           </span>
         </div>
@@ -251,10 +258,10 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
           <div className="trl-card rounded-[24px] flex flex-col items-center justify-center text-center py-16 px-4">
             <FlaskConical className="w-10 h-10 text-trl-muted mb-3" strokeWidth={1.5} />
             <h3 className="font-display text-2xl font-normal text-trl-black mb-1.5">
-              No matching articles
+              No articles found
             </h3>
             <p className="text-sm text-trl-muted max-w-sm mb-5">
-              No briefs match your current filter in {selectedCategory}.
+              Try another search term or category.
             </p>
             <button
               type="button"
@@ -264,15 +271,16 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
               }}
               className="trl-pill rounded-full bg-trl-black hover:bg-trl-navy text-white px-5 py-2.5 text-xs font-semibold cursor-pointer"
             >
-              Reset filters
+              Show all
             </button>
           </div>
         ) : (
           <>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 md:gap-6">
-              {visiblePosts.map((post) => {
+              {visiblePosts.map((post, index) => {
                 const postImageUrl =
-                  resolveBlogMediaUrl(post.featuredImage) || "/assets/blogs/hplc-autosampler-carousel.jpg";
+                  resolveBlogMediaUrl(post.featuredImage) ||
+                  FALLBACK_BLOG_IMAGES[(index + 1) % FALLBACK_BLOG_IMAGES.length];
                 return (
                   <Link
                     key={post.id}
@@ -314,7 +322,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                       </div>
                       <div className="flex items-center justify-between pt-0.5 md:pt-2">
                         <span className="font-ui inline-flex items-center gap-1.5 text-[11px] md:text-xs font-semibold text-trl-black">
-                          <span>Read brief</span>
+                          <span>Open brief</span>
                           <ArrowRight className="w-3 h-3 md:w-3.5 md:h-3.5 group-hover:translate-x-0.5 transition-transform" />
                         </span>
                         {post.readTime && (
@@ -337,7 +345,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
                   onClick={() => setVisibleCount((prev) => prev + 6)}
                   className="trl-pill rounded-full border border-trl-black/12 bg-white hover:bg-trl-tealSoft/50 px-7 py-3 text-sm font-semibold text-trl-black cursor-pointer"
                 >
-                  Load more briefs
+                  Show more briefs
                 </button>
               </div>
             )}
@@ -357,13 +365,13 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
           <div className="relative lg:col-span-6 space-y-2">
             <span className="font-ui inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-trl-teal text-[11px] font-semibold uppercase tracking-[0.14em] mb-1">
               <Mail className="w-3 h-3" />
-              Lab Notices
+              Email List
             </span>
             <h2 className="font-display text-2xl sm:text-3xl lg:text-[34px] font-normal tracking-[-0.03em] text-white">
-              Lab notices from True Science Lab
+              Batch news from True Science Lab
             </h2>
             <p className="text-sm sm:text-[15px] text-white/70 leading-relaxed max-w-md">
-              New analytical notes, batch COA filings, and catalog additions sent sparingly.
+              Occasional emails on new articles, published COAs and added catalog items.
             </p>
           </div>
 
@@ -371,7 +379,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
             {subState === "success" ? (
               <div className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-emerald-700 shadow-sm">
                 <CheckCircle2 className="w-4 h-4" />
-                <span>Subscribed to lab notices.</span>
+                <span>You&apos;re on the list.</span>
               </div>
             ) : (
               <form
@@ -401,7 +409,7 @@ export default function BlogListingClient({ initialPosts }: BlogListingClientPro
             )}
             {subState === "error" && (
               <p className="relative mt-2 text-xs text-rose-300 lg:text-right">
-                Could not subscribe right now. Please try again shortly.
+                Your subscription did not go through. Try again soon.
               </p>
             )}
           </div>

@@ -5,16 +5,16 @@ import { ALL_VISIBLE_FAQS } from "@/lib/faqHubData";
 import { siteUrl } from "@/lib/siteUrl";
 
 export const metadata: Metadata = {
-  title: "Frequently Asked Questions | True Science Lab",
+  title: "Research Peptide FAQ | True Science Lab",
   description:
-    "Answers on research peptide purity and COAs, shipping and tracking, payments, storage, returns, and compliance from True Science Lab.",
+    "Research peptide FAQ: HPLC purity, COAs, pricing, shipping, tracking, storage, returns, and research-use rules at True Science Lab.",
   alternates: {
     canonical: `${siteUrl}/faq`,
   },
   openGraph: {
-    title: "Frequently Asked Questions | True Science Lab",
+    title: "Research Peptide FAQ | True Science Lab",
     description:
-      "Answers on research peptide purity and COAs, shipping and tracking, payments, storage, returns, and compliance from True Science Lab.",
+      "Research peptide FAQ: HPLC purity, COAs, pricing, shipping, tracking, storage, returns, and research-use rules at True Science Lab.",
     url: `${siteUrl}/faq`,
     siteName: "True Science Lab",
     type: "website",
@@ -23,15 +23,15 @@ export const metadata: Metadata = {
         url: `${siteUrl}/assets/brand/tsl-retatrutide-vial.png`,
         width: 1200,
         height: 630,
-        alt: "Frequently Asked Questions | True Science Lab",
+        alt: "Retatrutide 10 mg laboratory vial",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Frequently Asked Questions | True Science Lab",
+    title: "Research Peptide FAQ | True Science Lab",
     description:
-      "Answers on research peptide purity and COAs, shipping and tracking, payments, storage, returns, and compliance from True Science Lab.",
+      "Research peptide FAQ: HPLC purity, COAs, pricing, shipping, tracking, storage, returns, and research-use rules at True Science Lab.",
     images: [`${siteUrl}/assets/brand/tsl-retatrutide-vial.png`],
   },
 };
@@ -88,9 +88,9 @@ const JSON_LD = {
       isPartOf: {
         "@id": `${siteUrl}/#website`,
       },
-      name: "Frequently Asked Questions | True Science Lab",
+      name: "Research Peptide FAQ | True Science Lab",
       description:
-        "Answers on research peptide purity and COAs, shipping and tracking, payments, storage, returns, and compliance from True Science Lab.",
+        "Research peptide FAQ: HPLC purity, COAs, pricing, shipping, tracking, storage, returns, and research-use rules at True Science Lab.",
       inLanguage: "en-US",
       mainEntity: ALL_VISIBLE_FAQS.map((faq) => ({
         "@type": "Question",

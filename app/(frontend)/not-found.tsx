@@ -3,9 +3,9 @@ import { ArrowRight } from "lucide-react";
 import Footer from "@/components/Footer";
 
 export const metadata = {
-  title: "404 — Page Not Found | True Science Lab",
+  title: "404: Page Missing | True Science Lab",
   description:
-    "The requested page or research protocol could not be located in the True Science Lab archive.",
+    "This address does not match any page on the True Science Lab site. Try the catalog.",
   robots: { index: false, follow: false },
 };
 
@@ -35,20 +35,20 @@ export default function NotFound() {
               {/* Right: Heading, Subtitle & Back to Homepage CTA */}
               <div className="lg:col-span-6 text-center lg:text-left space-y-4">
                 <h1 className="font-display text-3xl sm:text-5xl lg:text-[48px] font-normal tracking-[-0.03em] leading-[1.08] text-trl-black">
-                  Ooops! Page
+                  This page
                   <br />
-                  not found...
+                  is missing.
                 </h1>
                 <p className="text-[14.5px] sm:text-[15.5px] text-trl-muted max-w-md mx-auto lg:mx-0 leading-[1.65]">
-                  The requested research page or compound record could not be located. Return to our
-                  homepage or search our catalog below.
+                  The address may be mistyped, or the page has moved. Open the home page or find a
+                  compound below.
                 </p>
                 <div className="pt-2">
                   <Link
                     href="/"
                     className="trl-pill inline-flex items-center justify-center rounded-full bg-trl-navy hover:bg-trl-black text-white text-xs sm:text-[13.5px] font-semibold px-7 py-3.5 shadow-sm transition-all"
                   >
-                    Back to homepage
+                    Open home page
                   </Link>
                 </div>
               </div>
@@ -63,13 +63,12 @@ export default function NotFound() {
             <div className="trl-night-surface rounded-[24px] sm:rounded-[28px] p-7 sm:p-10 text-white flex flex-col justify-between gap-6 shadow-[0_24px_48px_-20px_rgba(10,25,48,0.45)]">
               <div className="space-y-2">
                 <h2 className="font-display text-2xl sm:text-[32px] font-normal tracking-[-0.02em] leading-[1.12]">
-                  Explore verified
+                  Browse our
                   <br />
-                  research vials now!
+                  research compounds.
                 </h2>
                 <p className="text-xs sm:text-[13.5px] text-white/70 max-w-sm leading-relaxed">
-                  Browse lyophilized peptides backed by third-party RP-HPLC and ESI-MS purity
-                  reports.
+                  Sealed vials, with each lot sampled for RP-HPLC and ESI-MS testing.
                 </p>
               </div>
               <div>
@@ -77,7 +76,7 @@ export default function NotFound() {
                   href="/shop"
                   className="trl-pill inline-flex items-center justify-center rounded-full bg-white hover:bg-trl-tealSoft text-trl-navy text-xs sm:text-[13px] font-semibold px-6 py-3 shadow-sm transition-colors"
                 >
-                  Browse catalog
+                  View catalog
                 </Link>
               </div>
             </div>
@@ -86,10 +85,10 @@ export default function NotFound() {
             <div className="rounded-[24px] sm:rounded-[28px] bg-[#D7F5EE] border border-trl-teal/25 p-7 sm:p-10 text-trl-navy flex flex-col justify-between gap-6 shadow-[0_24px_48px_-20px_rgba(10,25,48,0.2)]">
               <div className="space-y-2">
                 <h2 className="font-display text-2xl sm:text-[32px] font-normal tracking-[-0.02em] leading-[1.12] text-trl-black">
-                  Search our compound library
+                  Find compounds by name
                 </h2>
                 <p className="text-xs sm:text-[13.5px] text-trl-navy/75 max-w-md leading-relaxed">
-                  Look up lyophilized vials, batch COAs, or jump straight to our peptide calculator.
+                  Enter a compound name to see matching vials and prices in the catalog.
                 </p>
               </div>
 
@@ -101,8 +100,8 @@ export default function NotFound() {
                 <input
                   type="text"
                   name="q"
-                  placeholder="Search compound (e.g. Retatrutide)"
-                  aria-label="Search research compounds"
+                  placeholder="Compound name, e.g. BPC-157"
+                  aria-label="Compound name search"
                   className="flex-1 min-w-0 bg-transparent text-xs sm:text-[13px] text-trl-black placeholder:text-trl-muted focus:outline-none"
                 />
                 <button

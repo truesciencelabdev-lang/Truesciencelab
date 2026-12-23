@@ -31,18 +31,18 @@ import Breadcrumbs from "@/components/nav/Breadcrumbs";
 import { siteUrl } from "@/lib/siteUrl";
 
 const PAGE_URL = `${siteUrl}/affiliates`;
-const TITLE = "Peptide Affiliate Program | 10% Commission | True Science Lab";
+const TITLE = "Peptide Affiliate Program Paying 10% | True Science Lab";
 const DESCRIPTION =
-  "Earn 10% commission promoting research-grade peptides. 30-day cookie, dual link and code tracking, $50 minimum payout, paid monthly. Apply free in minutes.";
+  "Peptide affiliate program paying 10% commission when buyers enter your code at checkout. Free to join, $50 minimum payout, research use only.";
 
 export const metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "Peptide Affiliate Program | 10% Commission",
+    title: "Peptide Affiliate Program Paying 10%",
     description:
-      "Earn 10% commission with a 30-day cookie, dual link and code attribution, a $50 minimum payout and monthly payments. Research use only positioning throughout.",
+      "Share your code with laboratory readers and earn 10% commission on the discounted subtotal. Request a payout from $50. For laboratory research use only.",
     url: PAGE_URL,
     siteName: "True Science Lab",
     type: "website",
@@ -80,75 +80,71 @@ async function getAffiliateSettings(): Promise<AffiliateSettings> {
 const processSteps = [
   {
     number: "01",
-    title: "Apply For Approval",
+    title: "Submit Application",
     description:
-      "Submit the verified application form. There is no fee and no minimum follower requirement. We review each application against our Research Use Only content standards.",
+      "Fill in the form below. Joining is free, audience size does not matter, and a person reads every application against our research-use-only content rules.",
   },
   {
     number: "02",
-    title: "Receive Link & Code",
+    title: "Receive Your Code",
     description:
-      "Upon approval, your partner portal issues an authenticated referral link and custom discount code. Both track independently and activate immediately.",
+      "Approved partners get a personal discount code and a dashboard. Commission is credited when buyers enter that code at checkout.",
   },
   {
     number: "03",
-    title: "Publish Compliant Content",
+    title: "Share Research Content",
     description:
-      "Share with your scientific readers, laboratory subscribers, or academic network. Official product photography and purity data sheets are provided.",
+      "Describe compounds as laboratory materials, disclose the partnership under FTC rules, and give readers your checkout code.",
   },
   {
     number: "04",
-    title: "Automated Monthly Payouts",
+    title: "Payouts On Request",
     description:
-      "Commissions accrue in real time as orders settle. Once your balance clears the $50 threshold, payments disburse automatically each month.",
+      "Each commission clears after a hold. With $50 approved, request a payout in your dashboard and our staff send it.",
   },
 ];
 
 const purposeFeatures = [
   {
     icon: TrendingUp,
-    title: "Commission On Every Qualified Sale",
-    description: "Earn predictable revenue on every verified peptide order, backed by solid-phase synthesis quality.",
+    title: "Commission On Each Credited Order",
+    description: "Earn on the discounted subtotal whenever a buyer checks out with your code.",
   },
   {
     icon: BadgePercent,
-    title: "Audience Discount Incentive",
-    description: "Referred laboratory customers receive checkout savings, making your referral naturally compelling.",
+    title: "Discount For Readers",
+    description: "Buyers who enter your code at checkout pay a reduced subtotal.",
   },
   {
     icon: LineChart,
-    title: "Real-Time Analytical Tracking",
-    description: "Observe real-time impressions, conversions, and settled commissions directly within your dashboard.",
+    title: "Partner Dashboard Figures",
+    description: "Check conversions, order revenue, and pending, approved, and paid commission totals.",
   },
   {
     icon: DollarSign,
-    title: "Reliable Monthly Disbursements",
-    description: "Cleared balances are paid on an orderly monthly schedule with full reporting transparency.",
+    title: "Payouts You Request",
+    description: "Ask for your approved balance in the dashboard, and our staff pay it.",
   },
 ];
 
 const prohibitedPractices = [
-  "No medical, therapeutic, diagnostic, or human-use claims regarding any research peptide",
-  "No athletic performance enhancement, cosmetic, or weight-loss outcome framing",
-  "No PPC bidding on “True Science Lab” or trademarked brand terms in paid search",
-  "No unauthorized alteration of the True Science Lab seal, logos, or Certificate of Analysis files",
-  "No therapeutic promises, health claims, or consumer ingestion recommendations",
-  "No deceptive income representations or multi-tier recruitment tactics",
+  "No research peptide may carry human-use, diagnostic, therapeutic, or medical claims",
+  "Never imply weight-loss, cosmetic, or athletic performance-enhancing effects",
+  "In paid search, no PPC bids on “True Science Lab” or our trademarked terms",
+  "Never alter a Certificate of Analysis file, or the True Science Lab seal or logo",
+  "No consumer ingestion advice, health claims, or therapeutic promises",
+  "No misleading income claims and no multi-tier recruiting",
 ];
 
 const contentStandards = [
-  "Maintain an analytical, scientific tone strictly aligned with Research Use Only (RUO) standards",
-  "Prominently disclose the affiliate relationship in accordance with FTC endorsement rules",
-  "Direct traffic exclusively to active catalog items and lot-verified compound URLs",
-  "Consistently reiterate that compounds are intended solely for in-vitro laboratory investigation",
-  "Utilize only verified marketing materials and analytical documentation provided in your portal",
+  "Keep the tone analytical and scientific, within Research Use Only (RUO) standards",
+  "Make your affiliate disclosure easy to see, following FTC endorsement rules",
+  "Link only to our active catalog and current compound pages",
+  "State in every piece: compounds are only for in-vitro laboratory investigation",
+  "Use only marketing materials and test documents that our team has approved",
 ];
 
-function buildJsonLd(
-  settings: AffiliateSettings,
-  commissionLabel: string,
-  faqs: { question: string; answer: string }[]
-) {
+function buildJsonLd(faqs: { question: string; answer: string }[]) {
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -174,9 +170,9 @@ function buildJsonLd(
       {
         "@type": "HowTo",
         "@id": `${PAGE_URL}#howto`,
-        name: "How to join the True Science Lab affiliate program",
+        name: "Joining the True Science Lab affiliate program",
         description:
-          "The four steps to join the True Science Lab research peptide affiliate program, from application through to monthly commission payout.",
+          "Four steps take you from an application to a payout request in the True Science Lab research peptide affiliate program.",
         step: processSteps.map((step, i) => ({
           "@type": "HowToStep",
           position: i + 1,
@@ -188,14 +184,6 @@ function buildJsonLd(
         "@type": "FAQPage",
         "@id": `${PAGE_URL}#faq`,
         mainEntity: [
-          {
-            "@type": "Question",
-            name: "What commission rate does the True Science Lab affiliate program pay?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: `${commissionLabel} of order value on every qualifying sale, with no cap and no tiering. We track referrals through both your referral link, which carries a ${settings.defaultCookieDurationDays}-day cookie, and your personal discount code, which has no expiry.`,
-            },
-          },
           ...faqs.map((faq) => ({
             "@type": "Question",
             name: faq.question,
@@ -228,40 +216,40 @@ export default async function AffiliatesPage() {
 
   const faqs = [
     {
-      question: "How does the True Science Lab partner program work?",
-      answer: `You apply, undergo content review, and receive your verified tracking link and custom coupon code. When researchers order within your ${settings.defaultCookieDurationDays}-day cookie window, you earn ${commissionLabel} commission.`,
+      question: "How do True Science Lab partners earn commission?",
+      answer: `Apply, pass content review, and receive a code. When buyers enter it at checkout, inside or outside the listed ${settings.defaultCookieDurationDays}-day period, you earn ${commissionLabel} commission.`,
     },
     {
-      question: "How are commission disbursements processed?",
-      answer: `Approved earnings are disbursed on a monthly cadence once your cleared balance reaches $${settings.defaultMinimumPayoutThreshold}, paid directly through your preferred payment option in the dashboard.`,
+      question: "How are partner payouts made?",
+      answer: `Request a payout in your dashboard once your approved balance reaches $${settings.defaultMinimumPayoutThreshold}, and our staff pay it using your submitted payout details.`,
     },
     {
-      question: "How long is the conversion holding window?",
-      answer: `Referrals remain pending for ${settings.defaultPendingPeriodDays} days after delivery to accommodate returns or order adjustments, after which they are verified and included in the next monthly distribution.`,
+      question: "How long does new commission stay pending?",
+      answer: `Commission stays pending for ${settings.defaultPendingPeriodDays} days from confirmed payment, which allows for refunds and order changes. Approved amounts then join the balance you can request.`,
     },
     {
-      question: "Are scientific educators and boutique blogs eligible?",
+      question: "Can science educators and small blogs apply?",
       answer:
-        "Yes. We welcome academic publishers, biochemistry newsletter writers, scientific podcasters, and analytical research portals. We review for scientific integrity and RUO compliance rather than raw follower count.",
+        "Yes. Academic publishers, biochemistry newsletters, science podcasts, and analytical research sites can apply. We check scientific accuracy and RUO compliance; audience size is not a criterion.",
     },
     {
-      question: "How does dual attribution link and coupon tracking function?",
+      question: "How does the discount code give me commission credit?",
       answer:
-        "Our attribution system monitors clicks via cookie and tracks custom coupon codes independently, ensuring you receive full credit whether a customer clicks your link or enters your code at checkout.",
+        "Your code is saved with the order when a buyer enters it at checkout, and that creates the commission. A visit or a shared link alone earns nothing.",
     },
     {
-      question: "What is the cookie attribution duration?",
-      answer: `Your referral tracking link features a ${settings.defaultCookieDurationDays}-day persistent cookie window, ensuring that returning laboratory buyers within that month-long timeframe credit your account.`,
+      question: "Does the listed referral period matter?",
+      answer: `No credit depends on the listed ${settings.defaultCookieDurationDays}-day period. A laboratory buyer who returns later still earns you commission by entering your code.`,
     },
     {
-      question: "Can affiliates offer exclusive audience discount codes?",
+      question: "Do partners get their own discount code?",
       answer:
-        "Yes. Every accepted partner is issued a personalized promotional discount code that gives referred researchers a discount while securing your attribution.",
+        "Yes. Each approved partner gets a personal code that lowers the researcher's subtotal at checkout and credits the order to you.",
     },
     {
-      question: "How is attribution resolved when multiple channels interact?",
+      question: "Which partner is credited if several are involved?",
       answer:
-        "Attribution defaults to the direct coupon code entered at purchase. If no code is entered, the active referral link cookie within the 30-day window receives the commission.",
+        "The partner whose code is entered at checkout receives the commission. If the buyer enters no partner code, no partner is credited, even within the 30-day period.",
     },
   ];
 
@@ -269,7 +257,7 @@ export default async function AffiliatesPage() {
     <main className="min-h-screen bg-white text-trl-black font-sans">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd(settings, commissionLabel, faqs)) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd(faqs)) }}
       />
 
       <AboutPageAnimator>
@@ -290,22 +278,22 @@ export default async function AffiliatesPage() {
             <div className="max-w-3xl mx-auto">
               <div className="about-fade font-ui inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-trl-tealSoft text-trl-tealDark text-[11px] font-semibold uppercase tracking-[0.12em] mb-6">
                 <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-                <span>True Science Lab Research Partner Network</span>
+                <span>For Research Publishers and Educators</span>
               </div>
 
               <h1 className="about-fade font-display text-4xl sm:text-5xl lg:text-[58px] font-normal tracking-[-0.03em] leading-[1.06] text-trl-black mb-5">
-                Peptide Research <span className="italic">Affiliate Program</span>
+                Research Peptide <span className="italic">Affiliate Program</span>
               </h1>
 
               <p className="about-fade text-[13.5px] sm:text-base text-trl-muted leading-relaxed mb-8 max-w-2xl mx-auto">
-                Partner with a verified United States peptide synthesis supplier. Earn{" "}
-                <strong className="text-trl-black font-semibold">{commissionLabel} commission</strong> on every
-                qualifying referral of{" "}
+                Introduce laboratories to a US-based research peptide supplier. Earn{" "}
+                <strong className="text-trl-black font-semibold">{commissionLabel} commission</strong> on each
+                credited order of{" "}
                 <Link href="/shop" className="text-trl-black font-semibold underline underline-offset-4 hover:text-trl-tealDark">
-                  ≥99% HPLC verified research peptides
+                  ≥99% HPLC-target research peptides
                 </Link>
-                . Dual attribution tracks both your {settings.defaultCookieDurationDays}-day link and indefinite
-                discount code.
+                . Your code, not the listed {settings.defaultCookieDurationDays}-day period, earns you
+                the credit.
               </p>
 
               <div className="about-fade flex flex-col sm:flex-row items-center justify-center gap-3 mb-10">
@@ -313,7 +301,7 @@ export default async function AffiliatesPage() {
                   href="#apply"
                   className="trl-pill inline-flex items-center justify-center gap-2 rounded-full bg-trl-black hover:bg-trl-navy text-white px-7 py-3.5 text-xs sm:text-sm font-semibold shadow-sm group"
                 >
-                  <span>Apply to the Program</span>
+                  <span>Start an Application</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
 
@@ -322,17 +310,17 @@ export default async function AffiliatesPage() {
                   className="trl-pill inline-flex items-center justify-center gap-2 rounded-full border border-trl-black/12 bg-white hover:bg-trl-tealSoft/60 text-trl-black px-6 py-3.5 text-xs sm:text-sm font-semibold"
                 >
                   <FlaskConical className="w-4 h-4 text-trl-tealDark" />
-                  <span>Explore Research Catalog</span>
+                  <span>View the Catalog</span>
                 </Link>
               </div>
 
               <div className="about-fade flex flex-wrap items-center justify-center gap-x-2.5 gap-y-2 font-ui text-[11px] font-semibold text-trl-black uppercase tracking-wider">
                 {[
                   `${commissionLabel} Commission`,
-                  `${settings.defaultCookieDurationDays}-Day Cookie`,
-                  "Dual Link + Code Tracking",
-                  `$${settings.defaultMinimumPayoutThreshold} Low Payout`,
-                  "Monthly Disbursements",
+                  `${settings.defaultCookieDurationDays}-Day Period`,
+                  "Credit by Discount Code",
+                  `$${settings.defaultMinimumPayoutThreshold} Min Payout`,
+                  "On-Request Payouts",
                 ].map((label) => (
                   <span key={label} className="px-2.5 py-1 rounded-full bg-slate-100 border border-trl-black/[0.06]">
                     {label}
@@ -351,7 +339,7 @@ export default async function AffiliatesPage() {
             <div className="rounded-3xl sm:rounded-[36px] overflow-hidden border border-trl-black/[0.08] shadow-2xs">
               <img
                 src="/assets/brand/tsl-affiliate-banner.png"
-                alt="True Science Lab peptide research affiliate program"
+                alt="Three research vials and a laboratory beaker"
                 className="w-full h-[240px] sm:h-[340px] md:h-[420px] object-cover object-center"
               />
             </div>
@@ -365,13 +353,13 @@ export default async function AffiliatesPage() {
           <div className="max-w-[1392px] mx-auto px-4 sm:px-6">
             <div className="max-w-2xl mb-8 sm:mb-10">
               <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
-                Operational Overview
+                Program Summary
               </span>
               <h2 className="about-fade font-display text-[28px] sm:text-4xl font-normal text-trl-black tracking-[-0.03em] mt-2 mb-3">
-                Program Terms at a Glance
+                Key Terms for Partners
               </h2>
               <p className="about-fade text-[13.5px] sm:text-base text-trl-muted leading-relaxed">
-                Clear and transparent guidelines for academic publishers, scientific creators, and laboratory affiliates.
+                One table of rates, limits, and rules for publishers, creators, and laboratories.
               </p>
             </div>
 
@@ -379,19 +367,19 @@ export default async function AffiliatesPage() {
               <table className="w-full text-left text-sm">
                 <tbody>
                   {[
-                    ["Commission rate", `${commissionLabel} of order subtotal on every qualifying referral`],
-                    ["Earnings cap", "None — unlimited scaling on high-volume laboratory orders"],
-                    ["Cookie duration", `${settings.defaultCookieDurationDays} calendar days from initial referral click`],
-                    ["Attribution model", "Independent referral link and coupon code tracking"],
-                    ["Code expiration", "None — your custom discount code remains active indefinitely"],
-                    ["Audience discount", "Referred buyers receive checkout savings automatically"],
-                    ["Minimum payout threshold", `$${settings.defaultMinimumPayoutThreshold} minimum balance for release`],
-                    ["Payout schedule", "Monthly automatic disbursements"],
-                    ["Cost to join", "100% Free — no membership or software charges"],
-                    ["Audience size requirement", "None — applications are evaluated on content compliance and fit"],
-                    ["Review process", "Manual review by scientific partnership team against RUO criteria"],
-                    ["Approved channels", "Research blogs, newsletters, academic portals, podcasts, laboratory communities"],
-                    ["Prohibited promotion", "Human consumption claims, medical/diagnostic advice, branded PPC bidding"],
+                    ["Partner rate", `${commissionLabel} of the discounted subtotal per credited order`],
+                    ["Upper limit", "None; total commission has no volume limit"],
+                    ["Listed period", `${settings.defaultCookieDurationDays} calendar days; not used for credit`],
+                    ["Credit basis", "Your discount code, entered at checkout"],
+                    ["Code validity", "Open-ended; your discount code has no expiry date"],
+                    ["Buyer discount", "Applied when buyers enter your code"],
+                    ["Payout minimum", `$${settings.defaultMinimumPayoutThreshold} in approved commission`],
+                    ["Payout timing", "After your request"],
+                    ["Joining fee", "None; applying and membership are both free"],
+                    ["Minimum audience", "None; content quality and RUO compliance decide the outcome"],
+                    ["Our review", "A person checks every application against RUO content rules"],
+                    ["Suitable channels", "Podcasts, academic sites, laboratory groups, newsletters, research blogs"],
+                    ["Not allowed", "PPC brand bids, medical/diagnostic advice, human consumption claims"],
                   ].map(([term, detail], i) => (
                     <tr key={term} className={i % 2 === 1 ? "bg-slate-50/70" : undefined}>
                       <th
@@ -420,25 +408,25 @@ export default async function AffiliatesPage() {
               <div className="order-2 lg:order-1">
                 <div className="font-ui inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-trl-teal text-[11px] font-semibold uppercase tracking-[0.12em] mb-4">
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>Audience Alignment</span>
+                  <span>Partner Fit</span>
                 </div>
                 <h2 className="about-fade font-display text-3xl sm:text-4xl lg:text-[46px] font-normal tracking-[-0.03em] mb-5 leading-[1.08]">
-                  Engineered for Scientific Publishers &amp; Research Creators
+                  A Program for Laboratory Science Writers
                 </h2>
                 <p className="about-fade text-[13.5px] sm:text-base text-white/70 leading-relaxed mb-4 max-w-xl">
-                  This program is built specifically for creators and institutions who communicate with audiences
-                  engaged in in-vitro biochemistry, solid-phase synthesis, and cellular receptor models.
+                  It fits writers, educators, and institutions whose readers work with in-vitro biochemistry,
+                  peptide synthesis methods, or receptor models in cultured cells.
                 </p>
                 <p className="about-fade text-[13.5px] sm:text-base text-white/70 leading-relaxed mb-8 max-w-xl">
-                  We provide a comprehensive framework ensuring all promotional content adheres to Research Use Only
-                  (RUO) boundaries: documented compliance rules, approved COA documentation, and reliable attribution.
+                  The Research Use Only (RUO) rules are written out below. They cover claims to avoid, disclosures to
+                  make, and the documents you may share.
                 </p>
 
                 <Link
                   href="#apply"
                   className="about-fade trl-pill inline-flex items-center gap-2 rounded-full bg-white hover:bg-trl-tealSoft text-trl-navy px-7 py-3.5 text-xs sm:text-sm font-semibold shadow-sm"
                 >
-                  <span>Submit Partner Inquiry</span>
+                  <span>Go to Application</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -479,14 +467,14 @@ export default async function AffiliatesPage() {
           <div className="max-w-[1392px] mx-auto px-4 sm:px-6">
             <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
               <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
-                Simple Onboarding
+                Joining Steps
               </span>
               <h2 className="about-fade font-display text-[28px] sm:text-4xl font-normal text-trl-black tracking-[-0.03em] mt-2 mb-3">
-                How to Join in Four Steps
+                Four Steps to Get Started
               </h2>
               <p className="about-fade text-[13.5px] sm:text-base text-trl-muted leading-relaxed">
-                No complex integration required. Every application is reviewed against our laboratory content
-                standards to protect partner compliance.
+                No installation is needed. We check every application against the laboratory content
+                standards before issuing a code.
               </p>
             </div>
 
@@ -522,15 +510,15 @@ export default async function AffiliatesPage() {
                   <div className="flex items-center gap-3 mb-5">
                     <div className="w-8 h-px bg-trl-teal" />
                     <span className="font-ui text-xs uppercase tracking-[0.2em] text-trl-teal font-semibold">
-                      Earning Potential
+                      Commission Math
                     </span>
                   </div>
                   <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal text-white mb-5 leading-tight tracking-[-0.03em]">
-                    Transparent Earning Structure
+                    How Commission Works
                   </h2>
                   <p className="text-[13.5px] sm:text-base text-white/70 mb-8 leading-relaxed max-w-lg">
-                    Partners earn {commissionLabel} commission on qualifying order values with zero caps and no
-                    arbitrary tiers. Below is an arithmetic illustration to help model your projections.
+                    You earn {commissionLabel} commission on the order subtotal after the buyer&apos;s
+                    discount, with no cap and no tiers. The sums shown are arithmetic examples only.
                   </p>
 
                   <div className="grid grid-cols-2 gap-4">
@@ -539,22 +527,22 @@ export default async function AffiliatesPage() {
                         {settings.defaultCookieDurationDays}-Day
                       </span>
                       <span className="font-ui text-[10px] font-semibold uppercase tracking-wider text-trl-teal mb-1 block">
-                        Cookie Window
+                        Listed Period
                       </span>
                       <p className="text-[11px] text-white/60 leading-relaxed">
-                        Purchases made within 30 days of the referral click credit to your account.
+                        This does not affect credit. Your code still earns it after 30 days.
                       </p>
                     </div>
 
                     <div className="bg-white/[0.06] border border-white/10 rounded-2xl p-5">
                       <span className="font-display block text-2xl sm:text-3xl font-light text-white mb-1">
-                        Dual
+                        Code
                       </span>
                       <span className="font-ui text-[10px] font-semibold uppercase tracking-wider text-trl-teal mb-1 block">
-                        Attribution
+                        Credit
                       </span>
                       <p className="text-[11px] text-white/60 leading-relaxed">
-                        Referral link + custom discount code operate independently for 100% capture.
+                        Orders are credited only when buyers enter your discount code.
                       </p>
                     </div>
                   </div>
@@ -564,16 +552,16 @@ export default async function AffiliatesPage() {
                 <div className="bg-white/[0.07] backdrop-blur-md border border-white/15 rounded-[24px] p-6 sm:p-8 flex flex-col justify-between">
                   <div className="flex justify-between items-center mb-6">
                     <span className="font-ui text-xs font-semibold uppercase tracking-widest text-white/60">
-                      Sample Calculation
+                      Worked Example
                     </span>
                     <span className="font-ui text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-trl-teal/15 text-trl-teal border border-trl-teal/30">
-                      Live Rate
+                      Our Rate
                     </span>
                   </div>
 
                   <div className="space-y-4 pb-6 border-b border-white/10">
                     <div className="flex justify-between items-baseline">
-                      <span className="font-ui text-xs uppercase tracking-wider text-white/60">Order Value</span>
+                      <span className="font-ui text-xs uppercase tracking-wider text-white/60">Net Order</span>
                       <span className="font-mono text-xl sm:text-2xl text-white font-bold">
                         ${exampleOrder.toFixed(2)}
                       </span>
@@ -581,7 +569,7 @@ export default async function AffiliatesPage() {
 
                     <div className="flex justify-between items-baseline">
                       <span className="font-ui text-xs uppercase tracking-wider text-trl-teal font-semibold">
-                        Your Commission ({commissionLabel})
+                        You Earn ({commissionLabel})
                       </span>
                       <span className="font-display text-3xl sm:text-4xl md:text-5xl font-light text-trl-teal">
                         ${exampleCommission.toFixed(2)}
@@ -591,7 +579,7 @@ export default async function AffiliatesPage() {
 
                   <div className="pt-6">
                     <span className="font-ui text-xs font-semibold uppercase tracking-wider text-white/60 block mb-3">
-                      Estimated Monthly Volume (@ ${avgOrder} average order)
+                      Sample Monthly Commission (${avgOrder} net orders)
                     </span>
                     <div className="space-y-2.5">
                       {[10, 25, 50].map((referrals) => (
@@ -599,7 +587,7 @@ export default async function AffiliatesPage() {
                           key={referrals}
                           className="flex justify-between items-center px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10"
                         >
-                          <span className="text-xs font-semibold text-white/80">{referrals} referrals / mo</span>
+                          <span className="text-xs font-semibold text-white/80">{referrals} orders / month</span>
                           <span className="font-mono text-sm sm:text-base font-bold text-trl-teal">
                             ${(perReferralCommission * referrals).toFixed(2)}
                           </span>
@@ -607,8 +595,8 @@ export default async function AffiliatesPage() {
                       ))}
                     </div>
                     <p className="text-[10px] text-white/40 mt-3 leading-relaxed">
-                      Projections are illustrative and do not guarantee specific income. Actual returns depend on your
-                      audience size, engagement, and order volumes.
+                      These figures are examples and do not guarantee any income. Your result depends on audience
+                      size, engagement, and orders placed.
                     </p>
                   </div>
                 </div>
@@ -624,14 +612,14 @@ export default async function AffiliatesPage() {
           <div className="max-w-[1392px] mx-auto px-4 sm:px-6">
             <div className="max-w-2xl mb-10 sm:mb-12">
               <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
-                Compliance Protocol
+                Partner Rules
               </span>
               <h2 className="about-fade font-display text-[28px] sm:text-4xl font-normal text-trl-black tracking-[-0.03em] mt-2 mb-3">
-                Content Standards &amp; RUO Governance
+                RUO Partner Content Rules
               </h2>
               <p className="about-fade text-[13.5px] sm:text-base text-trl-muted leading-relaxed">
-                All compounds synthesized by True Science Lab are sold exclusively for laboratory in-vitro and biochemical
-                investigation. Affiliate content must strictly adhere to these compliance parameters.
+                True Science Lab supplies its compounds only for in-vitro laboratory and biochemical research. Both lists
+                below bind every partner and cover everything you publish.
               </p>
             </div>
 
@@ -643,8 +631,8 @@ export default async function AffiliatesPage() {
                     <AlertTriangle className="w-5 h-5 text-rose-600" />
                   </div>
                   <div>
-                    <h3 className="font-display text-xl font-normal text-rose-950">Prohibited Practices</h3>
-                    <span className="font-ui text-[11px] font-semibold uppercase tracking-wider text-rose-600">Strictly Enforced</span>
+                    <h3 className="font-display text-xl font-normal text-rose-950">Banned Promotion</h3>
+                    <span className="font-ui text-[11px] font-semibold uppercase tracking-wider text-rose-600">No Exceptions</span>
                   </div>
                 </div>
                 <ul className="space-y-3.5">
@@ -664,8 +652,8 @@ export default async function AffiliatesPage() {
                     <ShieldCheck className="w-5 h-5 text-emerald-700" />
                   </div>
                   <div>
-                    <h3 className="font-display text-xl font-normal text-emerald-950">Content Standards</h3>
-                    <span className="font-ui text-[11px] font-semibold uppercase tracking-wider text-emerald-700">Required Practices</span>
+                    <h3 className="font-display text-xl font-normal text-emerald-950">Publishing Rules</h3>
+                    <span className="font-ui text-[11px] font-semibold uppercase tracking-wider text-emerald-700">Always Required</span>
                   </div>
                 </div>
                 <ul className="space-y-3.5">
@@ -688,13 +676,13 @@ export default async function AffiliatesPage() {
           <div className="max-w-[1392px] mx-auto px-4 sm:px-6">
             <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
               <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
-                Partner Assets
+                Partner Tools
               </span>
               <h2 className="about-fade font-display text-[28px] sm:text-4xl font-normal text-trl-black tracking-[-0.03em] mt-2 mb-3">
-                Your Complete Partner Toolkit
+                What Approved Partners Get
               </h2>
               <p className="about-fade text-[13.5px] sm:text-base text-trl-muted leading-relaxed">
-                Everything required to present verified peptide synthesis with complete analytical authority.
+                After approval you receive a code, reporting, and clear content rules.
               </p>
             </div>
 
@@ -702,23 +690,23 @@ export default async function AffiliatesPage() {
               {[
                 {
                   icon: BarChart3,
-                  title: "Live Analytical Reporting",
-                  desc: "Monitor visitor sessions, verified conversions, and monthly statements as they register.",
+                  title: "Credited Order Totals",
+                  desc: "Your dashboard lists credited orders, their subtotals, and commission by status.",
                 },
                 {
                   icon: Link2,
-                  title: "Deep Link Generator",
-                  desc: "Construct custom tracking URLs directly to specific peptide vials, lots, and category indices.",
+                  title: "Link to Share",
+                  desc: "Copy your link to our website and remind readers to enter your code.",
                 },
                 {
                   icon: BadgePercent,
-                  title: "Personalized Discount Code",
-                  desc: "Issue direct checkout savings to your readers that credit commissions even without click tracking.",
+                  title: "Your Discount Code",
+                  desc: "Buyers save when they type it at checkout, and that entry earns your commission.",
                 },
                 {
                   icon: FileText,
-                  title: "Verified Documentation & Creatives",
-                  desc: "Access approved lot photographs, high-resolution vial assets, and verified HPLC/MS diagrams.",
+                  title: "Certificates to Cite",
+                  desc: "Point readers to published certificates, searchable by compound or lot number.",
                 },
               ].map((card) => {
                 const Icon = card.icon;
@@ -746,14 +734,14 @@ export default async function AffiliatesPage() {
           <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-start">
             <div>
               <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
-                Join the Network
+                Start Here
               </span>
               <h2 className="about-fade font-display text-3xl sm:text-4xl font-normal text-trl-black tracking-[-0.03em] mt-2 mb-4">
-                Apply to the Partner Program
+                Submit Your Application
               </h2>
               <p className="about-fade text-[13.5px] sm:text-base text-trl-muted leading-relaxed mb-8">
-                Applications take approximately 2–3 minutes. If your readership values analytical purity (≥99% HPLC)
-                and you can represent compounds within rigorous RUO standards, we invite you to apply.
+                The form takes about 2–3 minutes. Apply if your readers care about HPLC purity (release target ≥99%)
+                and you will follow the RUO content rules.
               </p>
 
               <div className="about-stagger grid grid-cols-1 sm:grid-cols-3 gap-3.5">
@@ -767,14 +755,14 @@ export default async function AffiliatesPage() {
                   <div className="font-display text-2xl font-normal text-white">
                     {settings.defaultCookieDurationDays}d
                   </div>
-                  <p className="font-ui text-[10px] font-semibold uppercase tracking-wider text-white/60 mt-0.5">Cookie</p>
+                  <p className="font-ui text-[10px] font-semibold uppercase tracking-wider text-white/60 mt-0.5">Period</p>
                 </div>
                 <div className="about-stagger-item bg-trl-navy rounded-2xl p-4 text-center">
                   <DollarSign className="w-5 h-5 text-trl-teal mx-auto mb-1.5" />
                   <div className="font-display text-2xl font-normal text-white">
                     ${settings.defaultMinimumPayoutThreshold}
                   </div>
-                  <p className="font-ui text-[10px] font-semibold uppercase tracking-wider text-white/60 mt-0.5">Min Payout</p>
+                  <p className="font-ui text-[10px] font-semibold uppercase tracking-wider text-white/60 mt-0.5">Minimum</p>
                 </div>
               </div>
             </div>
@@ -787,24 +775,23 @@ export default async function AffiliatesPage() {
                     <LogIn className="w-6 h-6" />
                   </div>
                   <h3 className="font-display text-2xl text-trl-black font-normal mb-2">
-                    Create Account to Apply
+                    Log In or Register
                   </h3>
                   <p className="text-sm text-trl-muted mb-6 max-w-sm mx-auto leading-relaxed">
-                    To link your application to an authenticated partner dashboard, please sign in or register a free
-                    research account.
+                    Each application is saved to an account. Log in or create a free one, then come back here.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-3 justify-center">
                     <Link
                       href="/register?callbackUrl=/affiliates"
                       className="trl-pill px-6 py-3 rounded-full text-xs font-semibold text-white bg-trl-black hover:bg-trl-navy transition-all shadow-xs"
                     >
-                      Create Partner Account
+                      Create an Account
                     </Link>
                     <Link
                       href="/login?callbackUrl=/affiliates"
                       className="trl-pill px-6 py-3 rounded-full text-xs font-semibold text-trl-black bg-white border border-trl-black/12 hover:bg-trl-tealSoft/60 transition-colors"
                     >
-                      Sign In
+                      Log In
                     </Link>
                   </div>
                 </div>
@@ -816,24 +803,24 @@ export default async function AffiliatesPage() {
                     <LineChart className="w-6 h-6" />
                   </div>
                   <h3 className="font-display text-2xl text-trl-black font-normal mb-2">
-                    {affiliate.status === "approved" ? "Active Partner Account" : "Application Under Review"}
+                    {affiliate.status === "approved" ? "You Are Approved" : "Application Status"}
                   </h3>
                   <p className="text-sm text-trl-muted mb-6 max-w-sm mx-auto leading-relaxed">
                     {affiliate.status === "approved" &&
-                      "Access your live partner dashboard to generate tracking links and inspect analytical conversions."}
+                      "Open your dashboard to see conversions, copy your code, and request a payout."}
                     {affiliate.status === "pending" &&
-                      "Your partner application is currently undergoing manual review by our compliance team."}
+                      "Our team is reviewing your application. You do not need to reapply."}
                     {affiliate.status === "suspended" &&
-                      "Your partner account is currently suspended. Please contact institutional support."}
+                      "Partner access is suspended. Email our support team for details."}
                     {affiliate.status === "rejected" &&
-                      "Your partner application was not approved for content compliance at this time."}
+                      "We did not approve this application because of our content compliance rules."}
                   </p>
                   {affiliate.status === "approved" && (
                     <Link
                       href="/affiliates/dashboard"
                       className="trl-pill inline-flex items-center gap-2 px-7 py-3 rounded-full text-xs font-semibold text-white bg-trl-black hover:bg-trl-navy transition-all shadow-xs"
                     >
-                      <span>Open Partner Dashboard</span>
+                      <span>View Your Dashboard</span>
                       <ArrowRight className="w-4 h-4" />
                     </Link>
                   )}
@@ -844,10 +831,10 @@ export default async function AffiliatesPage() {
                 <>
                   <div className="mb-6 pb-4 border-b border-trl-black/[0.07]">
                     <h3 className="font-display text-2xl text-trl-black font-normal">
-                      Partner Application
+                      Application Form
                     </h3>
                     <p className="text-xs text-trl-muted mt-1">
-                      Applying as <strong className="text-trl-black">{user.email}</strong>
+                      Applicant <strong className="text-trl-black">{user.email}</strong>
                     </p>
                   </div>
                   <ApplyForm />
@@ -861,13 +848,13 @@ export default async function AffiliatesPage() {
         {/* 11. FAQ SECTION                                           */}
         {/* ========================================================= */}
         <FAQSection
-          badgeText="Affiliate Program FAQ"
+          badgeText="Partner Program FAQ"
           title={
             <>
-              Frequently Asked <span className="text-trl-tealDark italic font-normal">Questions</span>
+              Program Terms <span className="text-trl-tealDark italic font-normal">Explained</span>
             </>
           }
-          subtitle="Key details regarding commission attribution, monthly disbursements, and content compliance."
+          subtitle="How credit, holds, payout requests, codes, and eligibility work."
           faqs={faqs}
         />
 
@@ -877,11 +864,11 @@ export default async function AffiliatesPage() {
         <section className="bg-[#F6F8FC] text-trl-muted py-10 sm:py-12 px-4 sm:px-6 border-t border-trl-black/[0.05]">
           <div className="max-w-4xl mx-auto text-center">
             <p className="about-fade text-xs leading-relaxed">
-              <strong className="text-trl-black font-semibold">Research Use Only (RUO):</strong> All peptide formulations
-              synthesized and distributed by True Science Lab are intended solely for in-vitro laboratory research, cellular
-              assays, and analytical calibration. They are not pharmaceuticals, medical treatments, dietary supplements,
-              or food additives, and are not intended for human or animal administration under any circumstances.
-              Partners must fully abide by FTC disclosure guidelines and maintain accurate scientific attribution.
+              <strong className="text-trl-black font-semibold">Research Use Only (RUO):</strong> True Science Lab supplies
+              its research compounds strictly for in-vitro laboratory work, cell-based assays, and analytical calibration.
+              No product is a drug, medical treatment, dietary supplement, or food additive, and none may ever be given to a
+              person or an animal by any route. Every partner must meet FTC disclosure rules in full and cite scientific
+              sources accurately.
             </p>
           </div>
         </section>

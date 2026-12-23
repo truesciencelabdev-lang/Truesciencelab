@@ -21,10 +21,10 @@ export default function ApplyForm() {
           <CheckCircle2 className="w-8 h-8" />
         </div>
         <h3 className="text-xl font-display text-trl-black font-normal">
-          Application Submitted Successfully
+          Application Received
         </h3>
         <p className="text-sm text-trl-muted max-w-md leading-relaxed">
-          Thank you for applying to the True Science Lab Partner Network. Our scientific partnership team will review your application against our content standards and follow up by email shortly.
+          Thank you. A member of our team will read your application against the partner content rules. Approved partners receive their code by email. One application is enough.
         </p>
       </div>
     );
@@ -49,13 +49,13 @@ export default function ApplyForm() {
           type="text"
           required
           className={fieldClass}
-          placeholder="e.g. Dr. Jane Smith or PeptideReviewHub"
+          placeholder="e.g. Example University Lab Blog"
         />
       </div>
 
       <div>
         <label htmlFor="websiteUrl" className={labelClass}>
-          Primary Website / Channel URL
+          Website or Channel URL
         </label>
         <input
           id="websiteUrl"
@@ -68,7 +68,7 @@ export default function ApplyForm() {
 
       <div>
         <label htmlFor="estimatedMonthlyReach" className={labelClass}>
-          Estimated Monthly Audience
+          Approximate Monthly Reach
         </label>
         <select
           id="estimatedMonthlyReach"
@@ -76,8 +76,8 @@ export default function ApplyForm() {
           className={fieldClass}
           defaultValue=""
         >
-          <option value="" disabled>Select approximate range</option>
-          <option value="<1k">Under 1,000</option>
+          <option value="" disabled>Choose a range</option>
+          <option value="<1k">Below 1,000</option>
           <option value="1k-10k">1,000 – 10,000</option>
           <option value="10k-100k">10,000 – 100,000</option>
           <option value="100k+">100,000+</option>
@@ -86,7 +86,7 @@ export default function ApplyForm() {
 
       <div>
         <label htmlFor="promotionMethods" className={labelClass}>
-          Primary Promotion Channels *
+          Where You Publish *
         </label>
         <textarea
           id="promotionMethods"
@@ -94,33 +94,33 @@ export default function ApplyForm() {
           required
           rows={2}
           className={`${fieldClass} resize-none`}
-          placeholder="e.g. Science newsletter, laboratory blog, biochemical podcast..."
+          placeholder="e.g. University blog, assay newsletter, chemistry podcast..."
         />
       </div>
 
       <div>
         <label htmlFor="niche" className={labelClass}>
-          Audience Focus &amp; Scientific Niche
+          Readers and Research Topics
         </label>
         <textarea
           id="niche"
           name="niche"
           rows={2}
           className={`${fieldClass} resize-none`}
-          placeholder="e.g. Cellular longevity, biochemical assays, academic research..."
+          placeholder="e.g. Receptor binding, assay development, analytical chemistry..."
         />
       </div>
 
       <div>
         <label htmlFor="whyJoin" className={labelClass}>
-          Why Partner With True Science Lab?
+          Why Do You Want to Join?
         </label>
         <textarea
           id="whyJoin"
           name="whyJoin"
           rows={2}
           className={`${fieldClass} resize-none`}
-          placeholder="Share your goals and why you recommend verified peptide synthesis."
+          placeholder="Describe your laboratory audience and what you plan to publish."
         />
       </div>
 
@@ -132,7 +132,7 @@ export default function ApplyForm() {
           className="mt-0.5 w-4 h-4 rounded border-trl-black/20 text-trl-tealDark focus:ring-trl-tealDark"
         />
         <span>
-          I confirm that all promotional content will adhere to Research Use Only (RUO) compliance standards and FTC disclosure guidelines. *
+          I agree to follow Research Use Only (RUO) rules and FTC disclosure guidelines in all promotional content. *
         </span>
       </label>
 
@@ -144,11 +144,11 @@ export default function ApplyForm() {
         {isPending ? (
           <>
             <Loader2 className="w-4 h-4 animate-spin" />
-            <span>Submitting Application...</span>
+            <span>Sending Application...</span>
           </>
         ) : (
           <>
-            <span>Submit Partner Application</span>
+            <span>Send Application</span>
             <Send className="w-3.5 h-3.5" />
           </>
         )}

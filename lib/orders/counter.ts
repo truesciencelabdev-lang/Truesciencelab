@@ -16,6 +16,6 @@ export async function getNextOrderNumber(payload: Payload): Promise<string> {
     RETURNING counter
   `);
   const counter = Number(result.rows?.[0]?.counter);
-  if (!Number.isFinite(counter)) throw new Error("Could not allocate an order number.");
+  if (!Number.isFinite(counter)) throw new Error("Order not saved. Please try again.");
   return String(1000 + counter);
 }

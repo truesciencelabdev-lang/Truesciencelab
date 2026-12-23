@@ -23,6 +23,7 @@ import { useWishlistToggle } from "@/components/wishlist/useWishlistToggle";
 import { getProductDisplayDetails } from "@/lib/shopCardProduct";
 import Footer from "@/components/Footer";
 import FAQSection from "@/components/FAQSection";
+import PackPicker, { packSavingPercent, packVialCount } from "@/components/product/PackPicker";
 import { resolveMediaUrl, type ShopProduct } from "@/lib/types/shop";
 import { type ProductRelatedPost } from "@/lib/types/blog";
 import type { ShopMockProduct } from "@/lib/shopCardProduct";
@@ -133,6 +134,7 @@ export default function ProductClient({
   const activePrice = packVariant
     ? packVariant.salePrice || packVariant.price
     : displayDetails.price;
+  const packSaving = packVariant ? packSavingPercent(packVariant, packVariants) : 0;
   const activeSku = packVariant?.sku ?? displayDetails.variantSku;
   const onRequest = !(activePrice > 0);
 
@@ -376,52 +378,47 @@ export default function ProductClient({
 
               {/* Strength / Vial Size Selector Pills */}
               {dosageChoices.length > 0 && !(dosageChoices.length === 1 && dosageChoices[0] === "Standard") && (
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {dosageChoices.map((dosage: string) => {
-                    const active = selectedDosage === dosage;
-                    return (
-                      <button
-                        key={dosage}
-                        type="button"
-                        onClick={() => setSelectedDosage(dosage)}
-                        className={`font-ui px-4 py-1.5 rounded-full border text-xs font-semibold uppercase transition-colors cursor-pointer ${
-                          active
-                            ? "border-trl-black bg-trl-black text-white"
-                            : "border-trl-black/15 bg-white text-trl-black hover:border-trl-black/40"
-                        }`}
-                      >
-                        {dosage}
-                      </button>
-                    );
-                  })}
+                <div className="mt-4">
+                  <p id="vial-size-label" className="text-[13px] font-semibold text-trl-black">
+                    Vial size
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-2" role="group" aria-labelledby="vial-size-label">
+                    {dosageChoices.map((dosage: string) => {
+                      const active = selectedDosage === dosage;
+                      return (
+                        <button
+                          key={dosage}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => setSelectedDosage(dosage)}
+                          className={`font-ui px-4 py-1.5 rounded-full border text-xs font-semibold uppercase transition-colors cursor-pointer ${
+                            active
+                              ? "border-trl-black bg-trl-black text-white"
+                              : "border-trl-black/15 bg-white text-trl-black hover:border-trl-black/40"
+                          }`}
+                        >
+                          {dosage}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               )}
 
               {packVariants.length > 1 && !onRequest && (
-                <div className="mt-2.5 flex flex-wrap gap-2" role="group" aria-label="Pack size">
-                  {packVariants.map((v) => (
-                    <button
-                      key={v.sku}
-                      type="button"
-                      aria-pressed={v.sku === activeSku}
-                      onClick={() => setSelectedPack(v.pack as string)}
-                      className={`font-ui px-4 py-1.5 rounded-full border text-xs font-semibold transition-colors cursor-pointer ${
-                        v.sku === activeSku
-                          ? "border-trl-tealDark bg-trl-tealSoft text-trl-tealDark"
-                          : "border-trl-black/15 bg-white text-trl-black hover:border-trl-black/40"
-                      }`}
-                    >
-                      {v.pack}
-                    </button>
-                  ))}
-                </div>
+                <PackPicker packs={packVariants} activeSku={activeSku} onSelect={setSelectedPack} />
               )}
 
               {/* Prominent Price */}
-              <div className="mt-3.5 flex items-baseline gap-2.5">
+              <div className="mt-4 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                 <span className="font-sans text-[24px] sm:text-[26px] font-bold tracking-[-0.02em] text-trl-black tabular-nums leading-none">
                   {onRequest ? "Contact us for price" : `$${activePrice.toFixed(2)}`}
                 </span>
+                {packVariant && packSaving > 0 && (
+                  <span className="text-[13px] font-semibold text-trl-tealDark">
+                    {packVialCount(packVariant)} vials, {packSaving}% less than buying singly
+                  </span>
+                )}
               </div>
 
               {/* Soft Mint Feature Strip (Reference Green Box) */}

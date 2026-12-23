@@ -94,36 +94,36 @@ export default function SiteNav({
                 "@type": "SiteNavigationElement",
                 position: 1,
                 name: "Research Compounds",
-                description: "High-purity research peptides verified by third-party HPLC testing.",
-                url: "https://truesciencelab.com/shop",
+                description: "Research compounds, lot-tested independently by RP-HPLC and ESI-MS.",
+                url: "https://www.truesciencelab.com/shop",
               },
               {
                 "@type": "SiteNavigationElement",
                 position: 2,
                 name: "Peptide Reconstitution Calculator",
-                description: "Interactive dosage and bacteriostatic water reconstitution calculator.",
-                url: "https://truesciencelab.com/peptide-calculator",
+                description: "Concentration and transfer-volume math for laboratory solutions.",
+                url: "https://www.truesciencelab.com/peptide-calculator",
               },
               {
                 "@type": "SiteNavigationElement",
                 position: 3,
                 name: "COAs",
-                description: "Batch-specific HPLC and mass spectrometry lab testing certificates.",
-                url: "https://truesciencelab.com/certificates",
+                description: "Published HPLC and ESI-MS results, searchable by lot.",
+                url: "https://www.truesciencelab.com/certificates",
               },
               {
                 "@type": "SiteNavigationElement",
                 position: 4,
                 name: "About",
-                description: "American research peptide supplier committed to verified analytical purity.",
-                url: "https://truesciencelab.com/about-us",
+                description: "US-based supplier: independent lot testing, packaging and dispatch.",
+                url: "https://www.truesciencelab.com/about-us",
               },
               {
                 "@type": "SiteNavigationElement",
                 position: 5,
                 name: "Contact",
-                description: "Contact True Science Lab customer and laboratory support.",
-                url: "https://truesciencelab.com/contact-us",
+                description: "Email or message our team, Monday to Friday.",
+                url: "https://www.truesciencelab.com/contact-us",
               },
             ],
           }),
@@ -138,13 +138,13 @@ export default function SiteNav({
             href="/"
             onClick={() => setMobileMenuOpen(false)}
             className="shrink-0 pl-0 sm:pl-1"
-            aria-label="True Science Lab — Home"
+            aria-label="True Science Lab home"
           >
             <TSLLogo variant="dark" />
           </Link>
 
           {/* Center: Clean Pill Navigation Links */}
-          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-1 xl:gap-1.5">
+          <nav aria-label="Main menu" className="hidden lg:flex items-center gap-1 xl:gap-1.5">
             {NAV_LINKS.map((item) => {
               const active =
                 pathname === item.href || (item.href !== "/" && pathname?.startsWith(item.href));
@@ -177,8 +177,8 @@ export default function SiteNav({
                 setMobileMenuOpen(false);
                 setIsSearchOpen(true);
               }}
-              aria-label="Search compounds"
-              title="Search catalog (Ctrl+K)"
+              aria-label="Find compounds"
+              title="Find compounds (Ctrl+K)"
               className="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-slate-700 hover:text-trl-black hover:bg-slate-100 transition-colors cursor-pointer"
             >
               <Search className="w-4 h-4" />
@@ -187,12 +187,12 @@ export default function SiteNav({
             <Link
               href={status === "authenticated" ? "/account" : "/login"}
               onClick={() => setMobileMenuOpen(false)}
-              aria-label={status === "authenticated" ? "Account" : "Sign in"}
+              aria-label={status === "authenticated" ? "Account" : "Log in"}
               className="inline-flex items-center gap-1.5 h-8 px-2 sm:h-9 sm:px-3.5 rounded-full border border-trl-black/10 bg-slate-50 hover:bg-trl-tealSoft text-trl-black text-xs font-semibold transition-colors"
             >
               <User className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">
-                {status === "authenticated" ? "Account" : "Sign in"}
+                {status === "authenticated" ? "Account" : "Log in"}
               </span>
             </Link>
 
@@ -202,7 +202,7 @@ export default function SiteNav({
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
-              aria-label="Toggle navigation menu"
+              aria-label="Show/hide site menu"
               className="lg:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-slate-700 hover:text-trl-black hover:bg-slate-100 transition-colors"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -218,7 +218,7 @@ export default function SiteNav({
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
-                aria-label="Close navigation menu"
+                aria-label="Hide site menu"
                 className="w-9 h-9 -ml-2 flex items-center justify-center text-trl-black/70 hover:text-trl-black transition-colors"
               >
                 <X className="w-6 h-6" />
@@ -227,7 +227,7 @@ export default function SiteNav({
               <Link
                 href="/"
                 onClick={() => setMobileMenuOpen(false)}
-                aria-label="True Science Lab — Home"
+                aria-label="True Science Lab home"
                 className="inline-flex items-center"
               >
                 <TSLLogo variant="dark" />
@@ -274,7 +274,7 @@ export default function SiteNav({
                     onClick={() => setMobileMenuOpen(false)}
                     className="text-sm font-medium text-trl-muted hover:text-trl-black transition-colors"
                   >
-                    Create account
+                    Sign up
                   </Link>
                 )}
               </div>
@@ -290,7 +290,7 @@ export default function SiteNav({
                 }}
                 className="w-full flex items-center justify-between gap-2 px-4 py-3.5 rounded-xl bg-slate-100 text-sm text-trl-muted"
               >
-                <span>Search compounds</span>
+                <span>Find compounds</span>
                 <Search className="w-4 h-4" />
               </button>
             </div>

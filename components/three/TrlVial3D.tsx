@@ -21,7 +21,9 @@ export interface TrlVial3DProps {
   /** Continuous slow Y-axis revolution speed in radians/sec (0 = off) */
   autoRotateSpeed?: number;
   /** Which 3D compound label to render */
-  labelVariant?: "retatrutide" | "glow70" | "klow80";
+  labelVariant?: "retatrutide" | "glow70" | "klow80" | "bpc157" | "tb500";
+  /** Spin around the vial's own long axis even when it is tilted */
+  spinOnOwnAxis?: boolean;
   className?: string;
 }
 
@@ -44,6 +46,7 @@ export default function TrlVial3D({
   interactive = false,
   autoRotateSpeed = 0,
   labelVariant = "retatrutide",
+  spinOnOwnAxis = false,
   className = "",
 }: TrlVial3DProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -212,6 +215,7 @@ export default function TrlVial3D({
 
     // Pivot group centered at vial midpoint (y = 2.08)
     const pivot = new THREE.Group();
+    if (spinOnOwnAxis) pivot.rotation.order = "ZXY";
     scene.add(pivot);
 
     const vial = new THREE.Group();
@@ -459,7 +463,7 @@ export default function TrlVial3D({
       const lc = document.createElement("canvas");
       const lx = lc.getContext("2d");
       if (lx) {
-        if (labelVariant === "glow70" || labelVariant === "klow80") {
+        if (labelVariant !== "retatrutide") {
           const wrapAspect = (2 * Math.PI * 0.982) / 2.29;
           const cw = Math.round(labelImg.height * wrapAspect);
           lc.width = cw;
@@ -567,6 +571,10 @@ export default function TrlVial3D({
         ? "/assets/brand/tsl-glow-70mg-3d-label.png"
         : labelVariant === "klow80"
         ? "/assets/brand/tsl-klow-80mg-3d-label.png"
+        : labelVariant === "bpc157"
+        ? "/assets/brand/tsl-bpc157-10mg-3d-label.png"
+        : labelVariant === "tb500"
+        ? "/assets/brand/tsl-tb500-10mg-3d-label.png"
         : "/assets/brand/tsl-retatrutide-3d-label.jpg";
 
     // 5. Crimped silver seal ring & slim seal groove
@@ -683,7 +691,7 @@ export default function TrlVial3D({
       currentRotX += (targetX - currentRotX) * 0.08;
       currentRotZ += (targetZ - currentRotZ) * 0.08;
 
-      pivot.rotation.set(currentRotX, currentRotY, currentRotZ);
+      pivot.rotation.set(currentRotX, currentRotY, currentRotZ, pivot.rotation.order);
       pivot.position.y = idleFloat;
 
       renderer.render(scene, camera);
@@ -697,7 +705,7 @@ export default function TrlVial3D({
       disposables.forEach((d) => d.dispose());
       renderer.dispose();
     };
-  }, [baseTiltZ, baseSpinY, autoRotateSpeed, labelVariant]);
+  }, [baseTiltZ, baseSpinY, autoRotateSpeed, labelVariant, spinOnOwnAxis]);
 
   const handlePointerDown = (e: React.PointerEvent) => {
     if (!interactive) return;

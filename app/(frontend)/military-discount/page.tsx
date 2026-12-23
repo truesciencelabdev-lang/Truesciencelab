@@ -7,9 +7,9 @@ import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/nav/Breadcrumbs";
 import { siteUrl } from "@/lib/siteUrl";
 
-const TITLE = "Military & Veteran Discount | True Science Lab";
+const TITLE = "Military Discount Request | True Science Lab";
 const DESCRIPTION =
-  "Active duty, reserve, and veteran researchers get 25% off with a verified Military ID. Submit your verification to receive a one-time discount code.";
+  "Request the military discount from True Science Lab: 25% off one order of research peptides for qualified military and veteran researchers aged 21+.";
 const PAGE_URL = `${siteUrl}/military-discount`;
 
 export const metadata: Metadata = {
@@ -36,22 +36,22 @@ const eligibilityGroups = [
   {
     icon: ShieldCheck,
     title: "Active Duty",
-    description: "Currently serving in any branch of the U.S. Armed Forces.",
+    description: "Full-time members of any U.S. military branch.",
   },
   {
     icon: Award,
-    title: "Reserve & Guard",
-    description: "Serving in the Reserves or National Guard, any component.",
+    title: "Guard & Reserve",
+    description: "Members of any Reserve component or the National Guard.",
   },
   {
     icon: FlaskConical,
     title: "Veterans",
-    description: "Honorably discharged veterans of any branch or era.",
+    description: "Former members of any branch, honorably discharged.",
   },
   {
     icon: Users,
-    title: "Immediate Family",
-    description: "Spouses and dependents of qualifying service members.",
+    title: "Family Members",
+    description: "Military or veteran spouses and dependents, 21+.",
   },
 ];
 
@@ -71,7 +71,7 @@ export default function MilitaryDiscountPage() {
               <Breadcrumbs
                 items={[
                   { label: "Home", href: "/" },
-                  { label: "Military & Veteran Verification" },
+                  { label: "Military Discount Request" },
                 ]}
               />
             </div>
@@ -79,23 +79,23 @@ export default function MilitaryDiscountPage() {
             <div className="max-w-3xl mx-auto">
               <div className="about-fade font-ui inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-trl-tealSoft text-trl-tealDark text-[11px] font-semibold uppercase tracking-[0.12em] mb-6">
                 <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-                <span>Honoring Our Heroes</span>
+                <span>Military Community</span>
               </div>
 
               <h1 className="about-fade font-display text-4xl sm:text-5xl lg:text-[58px] font-normal tracking-[-0.03em] leading-[1.06] text-trl-black mb-5">
-                Military &amp; Veteran <span className="italic">Research Discount</span>
+                Military Discount <span className="italic">for Researchers</span>
               </h1>
 
               <p className="about-fade text-[13.5px] sm:text-base text-trl-muted leading-relaxed mb-8 max-w-2xl mx-auto">
-                A sincere thank-you to our military members, veterans, and their families. Active
-                duty, reserve, and veteran researchers receive{" "}
-                <strong className="text-trl-black font-semibold">25% off every order</strong> with a
-                verified Military ID. Submit a photo of your ID below and our team will review it
-                and email you a one-time discount code within 1&ndash;2 business days.
+                Veterans, service members, spouses and dependents who are qualified
+                researchers aged 21 or older can request{" "}
+                <strong className="text-trl-black font-semibold">25% off one order</strong> by
+                sending a military or veteran ID photo. If our team approves it, we email a
+                single-use code within 1–2 business days; later orders need a new request.
               </p>
 
               <div className="about-fade flex flex-wrap items-center justify-center gap-x-2.5 gap-y-2 font-ui text-[11px] font-semibold text-trl-black uppercase tracking-wider">
-                {["25% Standing Discount", "1–2 Day Review", "ID Deleted After Verification", "Applies Account-Wide"].map(
+                {["25% Single-Use Code", "1–2 Workdays", "Reviewed By Our Team", "Per-Order Request"].map(
                   (label) => (
                     <span key={label} className="px-2.5 py-1 rounded-full bg-slate-100 border border-trl-black/[0.06]">
                       {label}
@@ -116,7 +116,7 @@ export default function MilitaryDiscountPage() {
             <div className="about-fade lg:col-span-5 relative rounded-3xl sm:rounded-[32px] overflow-hidden border border-trl-black/[0.08] shadow-2xs min-h-[360px] sm:min-h-[440px] md:min-h-[560px] group">
               <Image
                 src="/assets/brand/tsl-military-flag-hero.jpg"
-                alt="American flag, honoring military service and sacrifice"
+                alt="American flag with its stars and stripes"
                 fill
                 sizes="(min-width: 1024px) 40vw, 100vw"
                 className="object-cover object-[center_32%] transition-transform duration-1000 group-hover:scale-105"
@@ -124,7 +124,7 @@ export default function MilitaryDiscountPage() {
               <div className="absolute inset-0 bg-gradient-to-t from-trl-navy/60 via-transparent to-transparent pointer-events-none" />
               <div className="absolute top-4 left-4 sm:top-6 sm:left-6 bg-white/95 backdrop-blur-sm px-4 py-2 sm:px-5 sm:py-2.5 rounded-2xl shadow-sm border border-white/40">
                 <span className="text-trl-black font-semibold text-xs sm:text-sm tracking-tight flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-trl-tealDark" /> Honoring Our Heroes
+                  <ShieldCheck className="w-4 h-4 text-trl-tealDark" /> Military Community
                 </span>
               </div>
             </div>
@@ -132,19 +132,19 @@ export default function MilitaryDiscountPage() {
             {/* Mission statement */}
             <div className="about-fade lg:col-span-7 flex flex-col justify-center">
               <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
-                Our Commitment
+                Our Thanks
               </span>
               <h2 className="font-display text-[28px] sm:text-4xl font-normal text-trl-black tracking-[-0.03em] mt-2 mb-4 leading-[1.1]">
-                A Thank You, Not Just a Discount
+                What the Discount Covers
               </h2>
               <p className="text-[13.5px] sm:text-base text-trl-muted leading-relaxed mb-4 max-w-xl">
-                Every member of the military community who has served, is serving, or supports someone who
-                does, carries a commitment that research alone can&apos;t repay. This standing 25% discount is
-                our way of saying thank you — a permanent benefit on your account, not a one-time coupon.
+                This discount is how we thank military members, veterans and their families for their service.
+                Each approved request earns one code, good for 25% off a single order. Once used, the code is
+                spent. When you plan another purchase, send us a new request.
               </p>
               <p className="text-[13.5px] sm:text-base text-trl-muted leading-relaxed max-w-xl">
-                Verification is quick: upload a photo of your ID below, a human reviewer checks it within
-                1&ndash;2 business days, and your discount code is emailed to you directly.
+                Use the form below to send your ID photo. One of our staff checks it, and approved
+                requests receive a code by email within 1–2 business days.
               </p>
 
               <div className="flex items-center gap-2.5 mt-7 text-trl-black">
@@ -152,8 +152,8 @@ export default function MilitaryDiscountPage() {
                   <Lock className="w-4 h-4" />
                 </div>
                 <p className="text-xs sm:text-sm text-trl-muted">
-                  Your ID photo is reviewed once, then{" "}
-                  <strong className="text-trl-black font-semibold">permanently deleted</strong> — never stored or shared.
+                  Your photo is emailed to our{" "}
+                  <strong className="text-trl-black font-semibold">support team</strong> — this website saves no copy.
                 </p>
               </div>
             </div>
@@ -167,13 +167,13 @@ export default function MilitaryDiscountPage() {
           <div className="max-w-[1392px] mx-auto px-4 sm:px-6">
             <div className="max-w-2xl mb-8 sm:mb-10">
               <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
-                Eligibility
+                Applicants
               </span>
               <h2 className="about-fade font-display text-[28px] sm:text-4xl font-normal text-trl-black tracking-[-0.03em] mt-2 mb-3">
-                Who Qualifies
+                Eligibility
               </h2>
               <p className="about-fade text-[13.5px] sm:text-base text-trl-muted leading-relaxed">
-                If any of the following describe you, you&apos;re eligible for the standing 25% research discount.
+                Each applicant must belong to one group below and be a qualified researcher aged 21+.
               </p>
             </div>
 
@@ -208,12 +208,11 @@ export default function MilitaryDiscountPage() {
         <section className="bg-[#F6F8FC] text-trl-muted py-10 sm:py-12 px-4 sm:px-6 border-t border-trl-black/[0.05]">
           <div className="max-w-4xl mx-auto text-center">
             <p className="about-fade text-xs leading-relaxed">
-              <strong className="text-trl-black font-semibold">Research Use Only (RUO):</strong> This discount is
-              extended as a thank-you to military, veteran, and first-responder researchers and their immediate
-              families. It applies to your verified account on every qualifying order going forward. Questions about
-              your verification status?{" "}
+              <strong className="text-trl-black font-semibold">Research Use Only (RUO):</strong> Products are for
+              in-vitro laboratory research only, never for human or animal use. The discount is open to qualified
+              researchers aged 21+ and covers one order per approved request. Questions about a request?{" "}
               <a href="/contact-us" className="text-trl-tealDark font-semibold underline underline-offset-2 hover:text-trl-black inline-flex items-center gap-1">
-                Contact support
+                Message support
                 <ArrowRight className="w-3 h-3" />
               </a>
               .

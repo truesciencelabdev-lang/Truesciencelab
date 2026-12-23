@@ -18,11 +18,11 @@ export default async function AffiliateLinksPage() {
     <div className="space-y-6">
       <div className="bg-white border border-white/10 rounded-[22px] p-6 sm:p-8 shadow-2xs">
         <h2 className="text-xs font-bold tracking-wider text-white uppercase mb-2">
-          Persistent Referral Link
+          Your Shareable Link
         </h2>
         <p className="text-slate-300 text-xs sm:text-sm mb-4">
-          Direct researchers with this tracking link &mdash; visits that convert within{" "}
-          <strong className="text-white">{affiliate.cookieDurationDays ?? 30} days</strong> are fully credited to your account.
+          This link opens our website. The listed period of{" "}
+          <strong className="text-white">{affiliate.cookieDurationDays ?? 30} days</strong> creates no credit; your code does.
         </p>
         {referralLink ? (
           <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
@@ -33,18 +33,18 @@ export default async function AffiliateLinksPage() {
           </div>
         ) : (
           <p className="text-slate-400 text-xs sm:text-sm italic">
-            Your referral link is currently being generated. Check back shortly.
+            Your link is not ready yet. Check this page later.
           </p>
         )}
       </div>
 
       <div className="bg-white border border-white/10 rounded-[22px] p-6 sm:p-8 shadow-2xs">
         <h2 className="text-xs font-bold tracking-wider text-white uppercase mb-2">
-          Custom Audience Coupon Code
+          Your Audience Discount Code
         </h2>
         <p className="text-slate-300 text-xs sm:text-sm mb-4">
-          Your readers can enter this coupon code at checkout
-          {affiliate.customerDiscount ? ` to receive a ${affiliate.customerDiscount}% discount` : ""} &mdash; attribution occurs automatically even if cookies are disabled.
+          Give this code to readers to enter at checkout
+          {affiliate.customerDiscount ? ` for a ${affiliate.customerDiscount}% discount` : ""} — you earn commission only when they enter it.
         </p>
         {affiliate.couponCode ? (
           <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
@@ -55,7 +55,7 @@ export default async function AffiliateLinksPage() {
           </div>
         ) : (
           <p className="text-slate-400 text-xs sm:text-sm italic">
-            No coupon code has been assigned to this account yet.
+            This account has no code yet. Please email our team.
           </p>
         )}
       </div>

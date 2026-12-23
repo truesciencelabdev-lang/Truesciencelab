@@ -71,7 +71,7 @@ export default function Footer(_props: FooterProps = {}) {
           <div className="col-span-2 lg:col-span-4 space-y-4">
             <TSLLogo variant="light" />
             <p className="text-xs sm:text-sm text-white/65 leading-relaxed max-w-xs">
-              Research-grade peptides independently tested via RP-HPLC and ESI-MS, with lot-matched documentation.
+              Laboratory-only research compounds with independent RP-HPLC and ESI-MS testing by lot.
             </p>
             <div className="pt-1 flex flex-wrap items-center gap-3">
               <Link
@@ -94,7 +94,7 @@ export default function Footer(_props: FooterProps = {}) {
           {/* Library */}
           <div className="lg:col-span-3">
             <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-white/90">
-              Library
+              Explore
             </h3>
             <ul className="mt-4 space-y-2.5 text-[13px] sm:text-sm text-white/70">
               <li>
@@ -123,7 +123,7 @@ export default function Footer(_props: FooterProps = {}) {
           {/* Support */}
           <div className="lg:col-span-3">
             <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-white/90">
-              Support
+              Help
             </h3>
             <ul className="mt-4 space-y-2.5 text-[13px] sm:text-sm text-white/70">
               <li>
@@ -143,12 +143,12 @@ export default function Footer(_props: FooterProps = {}) {
               </li>
               <li>
                 <Link href="/refund-policy" className="hover:text-white transition-colors">
-                  Returns and refunds
+                  Refunds &amp; returns
                 </Link>
               </li>
               <li>
                 <Link href="/account" className="hover:text-white transition-colors">
-                  Account &amp; Orders
+                  Your Account
                 </Link>
               </li>
               <li>
@@ -198,15 +198,15 @@ export default function Footer(_props: FooterProps = {}) {
         <div className="mt-10 rounded-2xl bg-white/[0.04] border border-white/10 p-5 sm:p-6">
           <div className="flex items-center gap-2 text-xs font-bold text-white">
             <AlertTriangle className="w-4 h-4 text-trl-teal shrink-0" />
-            <span>FDA Disclaimer</span>
+            <span>FDA Statement</span>
           </div>
           <p className="mt-2 text-xs leading-relaxed text-white/60">
-            Statements regarding our products have not been evaluated by the U.S. Food and Drug
-            Administration. These products are not intended to diagnose, treat, cure, or prevent
-            any disease. All products sold on this website are intended strictly for laboratory
-            research and are not intended for human or veterinary use. By purchasing from this
-            website, you confirm that you are a qualified researcher and will use all products in
-            accordance with applicable laws and regulations.
+            The United States Food and Drug Administration has not evaluated or approved our
+            products or any statement about them. No product here is intended to treat, cure,
+            mitigate, prevent or diagnose any disease. Everything we sell is for laboratory
+            research only, never for human, animal or veterinary use. By ordering, you confirm
+            you are aged 21 or older and a qualified researcher, and that you will use every
+            product lawfully and under applicable regulations.
           </p>
         </div>
 
@@ -215,15 +215,15 @@ export default function Footer(_props: FooterProps = {}) {
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-white/70">
             <span className="inline-flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-trl-teal" />
-              99%+ purity
+              HPLC tested
             </span>
             <span className="inline-flex items-center gap-1.5">
               <PackageCheck className="w-4 h-4 text-trl-teal" />
-              Shipment protection
+              Tracked shipping
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Lock className="w-4 h-4 text-trl-teal" />
-              SSL secured
+              HTTPS site
             </span>
           </div>
 
@@ -245,7 +245,7 @@ export default function Footer(_props: FooterProps = {}) {
         <div className="mt-6 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-center text-[11px] text-white/45">
           <span>© 2026 True Science Lab. All rights reserved.</span>
           <span>
-            Designed by{" "}
+            Website by{" "}
             <a
               href="https://www.belkdigital.com/"
               target="_blank"

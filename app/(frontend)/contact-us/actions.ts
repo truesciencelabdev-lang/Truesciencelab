@@ -88,7 +88,7 @@ async function getClientIp(): Promise<string> {
 }
 
 const TOO_MANY =
-  "You have sent several messages recently. Please wait a few minutes before sending another.";
+  "Too many messages in a short time. Try again in an hour.";
 
 export async function submitContactMessage(
   _prevState: ContactFormState,
@@ -101,18 +101,18 @@ export async function submitContactMessage(
   const message = String(formData.get("message") ?? "").trim();
 
   if (!email) {
-    return { success: false, error: "Please provide your email address." };
+    return { success: false, error: "Enter your email address." };
   }
   if (!message) {
-    return { success: false, error: "Please enter a message." };
+    return { success: false, error: "Your message is empty." };
   }
   if (email.length > MAX_EMAIL || !EMAIL_SHAPE.test(email)) {
-    return { success: false, error: "Please provide a valid email address." };
+    return { success: false, error: "Check the email address for typos." };
   }
   if (message.length > MAX_MESSAGE) {
     return {
       success: false,
-      error: `Please shorten your message to ${MAX_MESSAGE} characters or fewer.`,
+      error: `Keep your message within ${MAX_MESSAGE} characters in total.`,
     };
   }
   if (
@@ -120,7 +120,7 @@ export async function submitContactMessage(
     subject.length > MAX_SUBJECT ||
     orderNumber.length > MAX_ORDER_NUMBER
   ) {
-    return { success: false, error: "One of the fields is too long. Please shorten it." };
+    return { success: false, error: "Your name, subject or order number is too long." };
   }
 
   // Checked after validation so a flood of malformed requests cannot consume a
@@ -205,6 +205,6 @@ export async function submitContactMessage(
     return { success: true };
   } catch (err) {
     console.error("Failed to submit contact message:", err);
-    return { success: false, error: "Something went wrong. Please try again." };
+    return { success: false, error: "That didn't work. Please try again." };
   }
 }

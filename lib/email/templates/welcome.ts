@@ -84,7 +84,7 @@ export function generateWelcomeEmail(firstName: string): { subject: string; html
                   Welcome${safeName ? `, ${safeName}` : ""}
                 </h1>
                 <p style="margin:0;font-size:15px;color:#55606E;line-height:1.6;max-width:420px;">
-                  We&apos;re glad to have you at True Science Lab—your workspace for verified peptides and lot-level analytical documentation.
+                  We&apos;re glad to have you at True Science Lab, your source for research peptides and published certificates.
                 </p>
               </td>
             </tr>
@@ -104,7 +104,7 @@ export function generateWelcomeEmail(firstName: string): { subject: string; html
                 </p>
 
                 <p style="margin:0 0 22px 0;font-size:15px;color:#334155;line-height:1.7;">
-                  Your True Science Lab account is now active. Everything is set up so your laboratory can browse lyophilized compounds, inspect batch Certificates of Analysis, and manage orders from one clean portal.
+                  Your True Science Lab account is now active. Your laboratory can browse lyophilized compounds, search published Certificates of Analysis, and follow its orders in one place.
                 </p>
 
                 <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:14px;">
@@ -112,22 +112,22 @@ export function generateWelcomeEmail(firstName: string): { subject: string; html
                     "#E3FBF4",
                     "#0F3D33",
                     "&#10003;",
-                    "Lot-Matched Certificates of Analysis",
-                    "Verify RP-HPLC purity and ESI-MS identity reports matched directly to each vial lot."
+                    "Published Certificates of Analysis",
+                    "Search published certificates by compound name or your vial's lot number."
                   )}
                   ${featureRow(
                     "#E8F1FE",
                     "#1D4ED8",
                     "&#9889;",
                     "Faster Repeat Ordering &amp; Tracking",
-                    "Save shipping details, review past orders, and monitor dispatch status in real time."
+                    "Save addresses, review past orders, and open the tracking link after dispatch."
                   )}
                   ${featureRow(
                     "#EFEBFD",
                     "#4338CA",
                     "&#10052;",
-                    "Cold-Chain Lyophilized Handling",
-                    "Vacuum-sealed Type-1 borosilicate vials stored and dispatched from our US facility."
+                    "Insulated Vial Packaging",
+                    "Sealed, crimp-capped glass vials ship from the US with gel packs."
                   )}
                 </table>
 

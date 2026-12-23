@@ -18,7 +18,7 @@ export function MobileNav({ userName }: MobileNavProps) {
 
   const current =
     ACCOUNT_NAV_ITEMS.find((item) => isNavItemActive(pathname, item.href, item.exact))
-      ?.label ?? "Portal";
+      ?.label ?? "Menu";
 
   return (
     <div className="lg:hidden sticky top-0 z-40 bg-trl-black/95 backdrop-blur-md border-b border-white/10 text-white">
@@ -44,7 +44,7 @@ export function MobileNav({ userName }: MobileNavProps) {
 
         <button
           onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle account menu"
+          aria-label="Account menu"
           className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
         >
           {open ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -80,7 +80,7 @@ export function MobileNav({ userName }: MobileNavProps) {
               className="flex items-center gap-3 px-4 py-2.5 rounded-full text-xs text-white/70 hover:text-white hover:bg-white/10 transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>Back to Store</span>
+              <span>Back to Shop</span>
             </Link>
             <button
               onClick={() => {
@@ -90,7 +90,7 @@ export function MobileNav({ userName }: MobileNavProps) {
               className="flex items-center gap-3 px-4 py-2.5 rounded-full text-xs text-red-400 hover:text-red-300 hover:bg-red-500/10 transition-colors w-full text-left cursor-pointer"
             >
               <LogOut className="w-4 h-4 shrink-0" />
-              <span>Sign Out</span>
+              <span>Log Out</span>
             </button>
           </div>
         </nav>

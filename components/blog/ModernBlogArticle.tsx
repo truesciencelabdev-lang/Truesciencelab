@@ -37,17 +37,17 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
       list.push({ id: sec.id, label: sec.heading });
     });
     if (post.limitations && post.limitations.length > 0) {
-      list.push({ id: "section-limitations", label: "Research Scope & Limitations" });
+      list.push({ id: "section-limitations", label: "Scope & Research Limits" });
     }
     if (post.conclusion) {
-      list.push({ id: "section-conclusion", label: "Conclusion" });
+      list.push({ id: "section-conclusion", label: "Summary" });
     }
     list.push({ id: "section-ruo", label: "Research Use Only (RUO)" });
     if (post.faqs && post.faqs.length > 0) {
-      list.push({ id: "section-faqs", label: "Frequently Asked Questions" });
+      list.push({ id: "section-faqs", label: "Lab Questions, Answered" });
     }
     if (post.references && post.references.length > 0) {
-      list.push({ id: "section-references", label: "Scientific References" });
+      list.push({ id: "section-references", label: "References Cited" });
     }
     return list;
   }, [post]);
@@ -95,7 +95,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
   const imageUrl = resolveBlogMediaUrl(post.featuredImage) || "/assets/blogs/hplc-autosampler-carousel.jpg";
   const ruoText =
     post.ruoStatement ||
-    "All compounds and analytical documentation provided by True Science Lab are supplied strictly for qualified in-vitro laboratory research and reference calibration only. Not for human, clinical, or veterinary use.";
+    "Qualified laboratories may use True Science Lab compounds and analytical documents only for in-vitro research and reference calibration. Human, veterinary and clinical use are all prohibited.";
 
   return (
     <div className="min-h-screen bg-[#FAFBFD] text-trl-black font-sans">
@@ -128,8 +128,8 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
               theme="dark"
               items={[
                 { label: "Home", href: "/" },
-                { label: "Journal", href: "/blog" },
-                { label: post.category || "Article" },
+                { label: "Blog", href: "/blog" },
+                { label: post.category || "Post" },
               ]}
             />
             <Link
@@ -137,7 +137,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
               className="trl-pill inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 px-4 py-1.5 text-xs font-semibold text-white"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>All technical briefs</span>
+              <span>See all articles</span>
             </Link>
           </div>
 
@@ -153,7 +153,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                 )}
                 <span className="font-ui inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white/80 text-xs font-medium">
                   <ShieldCheck className="w-3.5 h-3.5 text-trl-teal" />
-                  RUO Monograph
+                  RUO Article
                 </span>
               </div>
 
@@ -182,7 +182,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                 )}
                 <span className="inline-flex items-center gap-1.5">
                   <FlaskConical className="w-4 h-4 text-trl-teal" />
-                  True Science Lab Editorial
+                  TSL Editorial Team
                 </span>
               </div>
             </div>
@@ -220,7 +220,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                   <div className="space-y-2.5">
                     <span className="font-ui inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-trl-teal">
                       <BookOpen className="w-3.5 h-3.5" />
-                      Executive Summary
+                      Short Answer
                     </span>
                     <p className="text-[15px] sm:text-[17px] text-white/90 leading-relaxed">
                       {post.shortAnswer}
@@ -231,7 +231,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                 {post.keyTakeaways && post.keyTakeaways.length > 0 && (
                   <div className="pt-5 border-t border-white/12 space-y-3">
                     <h2 className="font-ui text-xs font-semibold uppercase tracking-[0.12em] text-white/70">
-                      Key Takeaways
+                      Main Points
                     </h2>
                     <ul className="space-y-2.5">
                       {post.keyTakeaways.map((item, idx) => (
@@ -295,7 +295,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
               >
                 <div className="flex items-center gap-2 text-trl-black">
                   <AlertCircle className="w-4 h-4 text-trl-tealDark shrink-0" />
-                  <h2 className="font-sans text-lg font-semibold">Research Scope &amp; Limitations</h2>
+                  <h2 className="font-sans text-lg font-semibold">Scope &amp; Research Limits</h2>
                 </div>
                 <ul className="space-y-2 pl-6 list-disc text-sm sm:text-[15px] text-trl-muted leading-relaxed">
                   {post.limitations.map((lim, idx) => (
@@ -312,7 +312,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                 className="space-y-3 scroll-mt-28 pt-8 border-t border-trl-black/[0.07]"
               >
                 <h2 className="font-display text-2xl sm:text-3xl font-normal tracking-[-0.025em] text-trl-black">
-                  Conclusion
+                  Summary
                 </h2>
                 <p className="text-[15px] sm:text-base text-trl-muted leading-[1.75]">
                   {post.conclusion}
@@ -327,7 +327,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
             >
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-trl-tealDark font-ui">
                 <ShieldCheck className="w-4 h-4 text-emerald-700" />
-                <span>Research Use Only (RUO) Compliance</span>
+                <span>Research Use Only (RUO) Notice</span>
               </div>
               <p className="text-sm text-trl-muted leading-relaxed">{ruoText}</p>
             </section>
@@ -337,10 +337,10 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
               <section id="section-faqs" className="pt-8 border-t border-trl-black/[0.07] scroll-mt-28">
                 <div className="space-y-1.5 mb-6">
                   <span className="font-ui block text-[11px] font-semibold uppercase tracking-[0.14em] text-trl-tealDark">
-                    Article FAQ
+                    Topic FAQ
                   </span>
                   <h2 className="font-display text-2xl sm:text-3xl lg:text-[36px] font-normal tracking-[-0.03em] text-trl-black">
-                    Frequently asked questions
+                    Lab questions, answered
                   </h2>
                 </div>
                 <FaqAccordionGrid faqs={post.faqs} columns={1} defaultOpenIndex={0} />
@@ -354,7 +354,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                 className="space-y-3 scroll-mt-28 pt-8 border-t border-trl-black/[0.07]"
               >
                 <h2 className="font-sans text-lg font-semibold text-trl-black">
-                  Primary Scientific References
+                  References Cited
                 </h2>
                 <ol className="space-y-2 pl-5 list-decimal text-sm text-trl-muted leading-relaxed">
                   {post.references.map((ref, idx) => (
@@ -367,7 +367,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                           rel="noopener noreferrer"
                           className="ml-2 inline-flex items-center gap-1 text-trl-tealDark hover:underline font-medium"
                         >
-                          <span>Source</span>
+                          <span>View</span>
                           <ExternalLink className="w-3 h-3" />
                         </a>
                       )}
@@ -377,15 +377,15 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
               </section>
             )}
 
-            {/* Optional Next Read Link */}
-            {post.nextRead && (
+            {/* Optional Next Read Link. The CMS returns an empty group when it isn't filled in. */}
+            {post.nextRead?.slug && post.nextRead.title && (
               <Link
                 href={`/blog/${post.nextRead.slug}`}
                 className="group flex items-center justify-between gap-4 pt-8 border-t border-trl-black/[0.07]"
               >
                 <div>
                   <span className="font-ui text-xs font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
-                    Next Brief
+                    Read Next
                   </span>
                   <p className="mt-1 font-sans text-lg font-semibold text-trl-black group-hover:text-trl-tealDark transition-colors">
                     {post.nextRead.title}
@@ -401,9 +401,9 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
             {tocItems.length > 0 && (
               <div className="trl-card rounded-[24px] p-6 space-y-4">
                 <span className="font-ui block text-xs font-semibold uppercase tracking-[0.12em] text-trl-muted">
-                  On This Page
+                  Contents
                 </span>
-                <nav aria-label="Article table of contents" className="space-y-1.5">
+                <nav aria-label="Sections in this article" className="space-y-1.5">
                   {tocItems.map((item, idx) => {
                     const active = activeSectionId === item.id;
                     return (
@@ -431,27 +431,27 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
             <div className="trl-wash-x rounded-[24px] p-6 border border-trl-black/[0.06] space-y-4">
               <span className="font-ui inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
-                TSL Verification
+                Lot Testing
               </span>
               <h3 className="font-display text-2xl font-normal tracking-[-0.025em] text-trl-black leading-tight">
-                Inspect batch COAs &amp; research compounds.
+                Find lot certificates and compounds.
               </h3>
               <p className="text-sm text-trl-muted leading-relaxed">
-                Verify lot-level RP-HPLC and ESI-MS reports or browse our full lyophilized catalog.
+                Search published HPLC and mass results by lot, or see the catalog.
               </p>
               <div className="flex flex-col gap-2.5 pt-1">
                 <Link
                   href="/certificates"
                   className="trl-pill w-full inline-flex items-center justify-center gap-2 rounded-full bg-trl-black hover:bg-trl-navy text-white px-5 py-3 text-sm font-semibold"
                 >
-                  <span>Open COA Portal</span>
+                  <span>Search the COAs</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/shop"
                   className="trl-pill w-full inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-trl-tealSoft/60 border border-trl-black/10 text-trl-black px-5 py-3 text-sm font-semibold"
                 >
-                  <span>Browse Catalog</span>
+                  <span>View Catalog</span>
                 </Link>
               </div>
             </div>
@@ -467,17 +467,17 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
           <div className="flex items-end justify-between gap-4 mb-8 pt-6">
             <div>
               <span className="font-ui text-xs font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
-                Continue Reading
+                More Articles
               </span>
               <h2 className="mt-1 font-display text-3xl sm:text-4xl font-normal tracking-[-0.03em] text-trl-black">
-                Related research briefs
+                Similar lab topics
               </h2>
             </div>
             <Link
               href="/blog"
               className="trl-pill inline-flex items-center gap-2 rounded-full border border-trl-black/12 bg-white hover:bg-trl-tealSoft/50 px-5 py-2.5 text-xs font-semibold text-trl-black"
             >
-              <span>All briefs</span>
+              <span>View all</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -514,7 +514,7 @@ export default function ModernBlogArticle({ post, allPosts, slug }: ModernBlogAr
                     )}
                   </div>
                   <span className="font-ui inline-flex items-center gap-1.5 text-xs font-semibold text-trl-black pt-1">
-                    Read brief
+                    Open brief
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>

@@ -34,7 +34,7 @@ export default function StripeCheckoutForm({ amount, orderInput, onOrderPlaced }
     try {
       const { error: submitError } = await elements.submit();
       if (submitError) {
-        setError(submitError.message || "Please check your payment details and try again.");
+        setError(submitError.message || "Correct your payment details, then resubmit.");
         setIsProcessing(false);
         return;
       }
@@ -53,7 +53,7 @@ export default function StripeCheckoutForm({ amount, orderInput, onOrderPlaced }
       const { clientSecret } = await createPaymentIntent(Math.round(amount * 100), orderId);
 
       if (!clientSecret) {
-        setError("Could not initialize payment. Please try again.");
+        setError("Payment did not start. Please contact us.");
         setIsProcessing(false);
         return;
       }
@@ -68,7 +68,7 @@ export default function StripeCheckoutForm({ amount, orderInput, onOrderPlaced }
       });
 
       if (confirmError) {
-        setError(confirmError.message || "Your payment could not be processed.");
+        setError(confirmError.message || "The payment did not go through.");
         setIsProcessing(false);
         return;
       }
@@ -82,7 +82,7 @@ export default function StripeCheckoutForm({ amount, orderInput, onOrderPlaced }
       router.push(`/order-confirmation/${orderId}`);
     } catch (err) {
       console.error("Stripe checkout failed:", err);
-      setError("Something went wrong while processing your payment. Please try again.");
+      setError("Payment not confirmed. Please contact us before paying again.");
       setIsProcessing(false);
     }
   }
@@ -102,7 +102,7 @@ export default function StripeCheckoutForm({ amount, orderInput, onOrderPlaced }
         disabled={!stripe || !elements || isProcessing}
         className="w-full py-4.5 bg-[#121214] hover:bg-black disabled:opacity-50 text-white text-xs sm:text-sm font-bold uppercase tracking-[0.2em] transition-all shadow-md active:scale-98 cursor-pointer"
       >
-        {isProcessing ? "PROCESSING PAYMENT…" : `PAY AND PLACE ORDER — $${amount.toFixed(2)}`}
+        {isProcessing ? "PAYMENT UNDERWAY…" : `PAY FOR THIS ORDER — $${amount.toFixed(2)}`}
       </button>
     </form>
   );

@@ -29,10 +29,10 @@ export async function updateAffiliateSettings(
   formData: FormData
 ): Promise<SettingsFormState> {
   const user = await getPayloadUser();
-  if (!user) return { success: false, error: "You must be logged in." };
+  if (!user) return { success: false, error: "Please log in first." };
 
   const affiliate = await getAffiliateForUser(user.id);
-  if (!affiliate) return { success: false, error: "Affiliate account not found." };
+  if (!affiliate) return { success: false, error: "No partner account found." };
 
   const displayName = String(formData.get("displayName") ?? "").trim();
   const websiteUrl = String(formData.get("websiteUrl") ?? "").trim();
@@ -59,7 +59,7 @@ export async function updateAffiliateSettings(
     : [];
 
   if (primaryMethodType && !payoutMethodTypes.includes(primaryMethodType)) {
-    return { success: false, error: "Invalid payout method type." };
+    return { success: false, error: "Choose a listed method." };
   }
 
   try {
@@ -81,6 +81,6 @@ export async function updateAffiliateSettings(
     return { success: true };
   } catch (err) {
     console.error("Failed to update affiliate settings:", err);
-    return { success: false, error: "Something went wrong. Please try again." };
+    return { success: false, error: "That didn't work. Please try again." };
   }
 }

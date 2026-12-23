@@ -3,12 +3,12 @@
 import { motion } from "framer-motion";
 
 const TRUST_ITEMS = [
-  "≥99% HPLC Purity",
-  "Lot-Specific COAs",
-  "Cold-Chain 2–8°C",
-  "USA-Synthesised",
-  "Same-Day Dispatch",
-  "24/7 Lab Support",
+  "≥99% HPLC Target",
+  "COA Lookup",
+  "Insulated Boxes",
+  "US-Based",
+  "Tracked Dispatch",
+  "Weekday Support",
 ];
 
 /**
@@ -17,7 +17,7 @@ const TRUST_ITEMS = [
 export default function TrustMarqueeStrip() {
   return (
     <section
-      aria-label="True Science Lab Standards"
+      aria-label="Supply and testing facts"
       data-motion-owner="true"
       className="relative w-full py-4 sm:py-5 bg-[#0B162C] border-y border-white/10 overflow-hidden select-none font-caviar"
     >

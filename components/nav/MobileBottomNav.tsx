@@ -21,7 +21,7 @@ export default function MobileBottomNav() {
   return (
     <div className="md:hidden fixed bottom-3 inset-x-0 z-40 px-3 pb-[env(safe-area-inset-bottom)] pointer-events-none">
       <nav
-        aria-label="Mobile Bottom Navigation"
+        aria-label="Bottom menu bar"
         className="pointer-events-auto max-w-md mx-auto rounded-full bg-[#0D1F30]/95 backdrop-blur-xl border border-white/15 shadow-[0_14px_34px_rgba(10,25,48,0.45)] p-1.5 grid grid-cols-5 items-center gap-1"
       >
         {DOCK_LINKS.map((item) => {
@@ -61,7 +61,7 @@ export default function MobileBottomNav() {
         <button
           type="button"
           onClick={openCart}
-          aria-label="Open bag"
+          aria-label="View bag"
           className="relative flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-full text-white/70 hover:text-white transition-colors cursor-pointer"
         >
           <span className="relative inline-flex">

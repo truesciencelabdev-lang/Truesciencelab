@@ -6,7 +6,7 @@ export async function POST(request: Request) {
   try {
     const { email } = await request.json();
     if (!email || typeof email !== "string") {
-      return NextResponse.json({ error: "Email is required" }, { status: 400 });
+      return NextResponse.json({ error: "Enter your email" }, { status: 400 });
     }
 
     const payload = await getPayload({ config });
@@ -27,6 +27,6 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ success: true });
   } catch {
-    return NextResponse.json({ error: "Failed to subscribe" }, { status: 500 });
+    return NextResponse.json({ error: "Sign-up not saved" }, { status: 500 });
   }
 }

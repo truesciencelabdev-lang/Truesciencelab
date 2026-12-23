@@ -37,7 +37,7 @@ export default function CopyLinkButton({
       ) : (
         <>
           <Copy className="w-3.5 h-3.5" />
-          <span>Copy Link</span>
+          <span>Copy</span>
         </>
       )}
     </button>

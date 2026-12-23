@@ -48,7 +48,7 @@ export function generateMilitaryApprovedEmail(couponCode: string): { subject: st
       ${emailParagraph("Your military ID has been successfully verified by our team. We deeply appreciate your service.")}
       ${emailParagraph("As a token of our gratitude, here is your unique 25% off discount code:", { mb: 24 })}
       ${emailCodeBox(escapeHtml(couponCode), true)}
-      <p style="margin:16px 0 32px 0;font-size:13px;color:#8A8A8A;font-style:italic;text-align:center;">Note: This coupon is locked to your email address and cannot be shared.</p>
+      <p style="margin:16px 0 32px 0;font-size:13px;color:#8A8A8A;font-style:italic;text-align:center;">Note: This single-use code is good for one order only.</p>
       ${emailButton({ label: "Shop Now", href: `${SITE_URL}/shop` })}
     `,
   });

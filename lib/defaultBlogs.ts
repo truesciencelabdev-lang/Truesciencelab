@@ -4,7 +4,7 @@ export const DEFAULT_RESEARCH_BLOGS: BlogPost[] = [
   {
     id: "reading-peptide-coa",
     slug: "how-to-read-a-peptide-certificate-of-analysis",
-    title: "How to Read a Peptide Certificate of Analysis (COA): Chromatograms, Mass Peaks & Lot Matching",
+    title: "Reading a Peptide Certificate of Analysis (COA): HPLC Traces, Mass Results & Lot Checks",
     status: "published",
     category: "Analytical Verification",
     publishedAt: "2026-12-12T12:00:00.000Z",
@@ -13,83 +13,83 @@ export const DEFAULT_RESEARCH_BLOGS: BlogPost[] = [
     featuredImage: {
       id: "media-trl-blog-hplc",
       url: "/assets/blogs/hplc-autosampler-carousel.jpg",
-      alt: "Stainless steel HPLC autosampler carousel with clear and amber analytical vials",
+      alt: "Ring-shaped HPLC sample tray holding amber and clear glass vials",
     },
     excerpt:
-      "A practical benchtop guide to verifying RP-HPLC purity percentages, ESI-MS ion envelopes, and matching batch numbers on every vial.",
+      "How to match the lot number, read the HPLC purity figure, and compare measured mass with expected mass.",
     keyTakeaways: [
       {
-        text: "Always match the printed lot identifier on the borosilicate vial label directly against the batch number on the COA.",
+        text: "Before anything else, compare the lot number on the vial label with the one printed on the certificate.",
       },
       {
-        text: "A single sharp main peak at 214 nm UV absorbance on RP-HPLC indicates high chemical homogeneity without significant deletion or oxidation byproducts.",
+        text: "On an RP-HPLC trace at 214 nm, one dominant, narrow peak means few deletion or oxidation products were detected beside it.",
       },
       {
-        text: "ESI-MS mass-to-charge peaks ([M+2H]2+, [M+3H]3+) confirm that the isolated peak matches the exact theoretical molecular weight of the target sequence.",
+        text: "ESI-MS charge states ([M+2H]2+, [M+3H]3+) give the measured mass, which should match the expected molecular mass of the peptide.",
       },
       {
-        text: "Net peptide content differs from gross lyophilized powder weight because of trace counter-ions and bound moisture.",
+        text: "Lyophilized powder also holds counter-ions and moisture, so peptide content is below total weight.",
       },
     ],
     shortAnswer:
-      "To verify a peptide COA, confirm three elements in order: (1) the lot ID matches your physical vial, (2) the RP-HPLC chromatogram reports ≥99.0% area-under-curve purity for the main peak, and (3) the deconvoluted ESI-MS mass matches the theoretical molecular weight within ±0.5 Da.",
+      "Work through a peptide certificate in three steps: (1) match its lot number to the vial in hand, (2) read the RP-HPLC main-peak area against the ≥99.0% release specification, and (3) check that the measured ESI-MS mass agrees with the expected molecular mass.",
     introScope:
-      "This laboratory reference explains how investigators can independently interpret True Science Lab Certificates of Analysis prior to assay setup.",
+      "A reference for laboratory staff reading a True Science Lab certificate for themselves before setting up an assay.",
     structuredSections: [
       {
         id: "section-lot-matching",
-        heading: "1. Verifying Lot Number & Batch Identity",
+        heading: "Checking Vial & Lot Details",
         subsections: [
           {
-            heading: "Vial-to-Report Traceability",
+            heading: "Lot-Number Matching",
             content:
-              "Every True Science Lab lyophilized vial carries a printed lot identifier. Before preparing stock solutions, match that lot code in our online Certificates Portal so the analytical data you rely on corresponds to your exact synthesis batch.",
+              "The lot number is printed on the vial label. Before you prepare a stock solution, search for it on the Certificates page. Only published certificates appear there; for any other lot, contact us with the number.",
           },
           {
-            heading: "Appearance & Physical State",
+            heading: "Checking the Powder",
             content:
-              "A properly lyophilized peptide should appear as a uniform white-to-off-white porous cake or powder sealed under vacuum, free of discoloration or moisture clumping.",
+              "The sealed vial should hold a cake, pellet or film, white to off-white (blue for copper peptides), without discoloration or damp clumps.",
           },
         ],
       },
       {
         id: "section-chromatogram-mass",
-        heading: "2. Interpreting RP-HPLC & ESI-MS Data",
+        heading: "Reading Purity & Mass Results",
         subsections: [
           {
-            heading: "Area-Under-Curve (AUC) Purity",
+            heading: "HPLC Peak-Area Purity",
             content:
-              "Reverse-phase high-performance liquid chromatography separates the target peptide from closely related synthesis impurities on a C18 column. Peak integration at 214 nm quantifies amide-bond absorbance to verify ≥99.0% chromatographic purity.",
+              "In RP-HPLC, a C18 column separates the peptide from synthesis by-products. Purity is the main peak's share of total area at 214 nm, judged against the ≥99.0% release specification.",
           },
           {
-            heading: "Mass Spectrometry Confirmation",
+            heading: "Molecular Mass Check",
             content:
-              "Because two different sequences can occasionally share similar retention times, orthogonal electrospray ionization mass spectrometry (ESI-MS) verifies the intact monoisotopic mass against the theoretical formula.",
+              "Different peptides can leave the column at nearly the same time. ESI-MS adds a second check by comparing the measured mass with the calculated mass.",
           },
         ],
       },
     ],
     limitations: [
-      { text: "Chromatographic purity measures organic peptide-related species and does not quantify inorganic salt counter-ions." },
-      { text: "Certificates of Analysis apply strictly to laboratory research qualification and non-clinical reference workflows." },
+      { text: "HPLC purity covers peptide-related peaks only, leaving counter-ions, water and salts unmeasured." },
+      { text: "A certificate documents laboratory research material and does not support any clinical use." },
     ],
     faqs: [
       {
-        question: "Where do I look up a True Science Lab Certificate of Analysis?",
+        question: "How do I find the certificate for a True Science Lab vial?",
         answer:
-          "Visit our Certificates Portal (/certificates) and search by compound name or the lot code printed on your vial label.",
+          "Enter a compound or lot number on the Certificates page (/certificates). If yours is missing, contact us.",
       },
       {
-        question: "Why does ESI-MS show multiple m/z peaks for one peptide?",
+        question: "Why does one peptide give several m/z peaks in ESI-MS?",
         answer:
-          "Larger peptides ionize with multiple protons (+2, +3, +4), producing a characteristic charge-state envelope that deconvolutes to a single exact molecular mass.",
+          "A larger peptide can carry +2, +3 or +4 charges. Each state gives its own peak; all convert to one molecular mass.",
       },
     ],
   },
   {
     id: "lyophilized-reconstitution-storage",
     slug: "lyophilized-peptide-storage-and-reconstitution",
-    title: "Lyophilized Peptide Storage, Cold-Chain Handling & Reconstitution",
+    title: "Lyophilized Peptide Storage & Preparation for Assays",
     status: "published",
     category: "Lab Protocols",
     publishedAt: "2026-12-04T12:00:00.000Z",
@@ -98,64 +98,64 @@ export const DEFAULT_RESEARCH_BLOGS: BlogPost[] = [
     featuredImage: {
       id: "media-trl-blog-reconstitution",
       url: "/assets/blogs/pipette-lyophilized-rack.jpg",
-      alt: "Gloved researcher pipetting into sterile borosilicate vials containing lyophilized peptide cakes",
+      alt: "Gloved hands pipetting into racked glass vials of white powder",
     },
     excerpt:
-      "How vacuum freeze-drying, -20°C archival storage, diluent selection, and gentle wall-directed reconstitution preserve peptide activity.",
+      "How freeze-drying, storage at -20°C, diluent choice and gentle swirling help protect the peptide.",
     keyTakeaways: [
       {
-        text: "Allow frozen vials to equilibrate to room temperature (20–30 minutes) before piercing the stopper to prevent moisture condensation.",
+        text: "Give a frozen vial 20–30 minutes at room temperature before opening, to keep condensation off the powder.",
       },
       {
-        text: "Introduce bacteriostatic water or sterile assay buffer slowly down the inside glass wall and swirl gently rather than vortexing.",
+        text: "Run the diluent slowly down the inner wall, then swirl gently. Shaking causes foam and can make peptides clump.",
       },
       {
-        text: "Store sealed lyophilized cakes at -20°C and reconstituted working aliquots at 2°C–8°C away from light.",
+        text: "Freeze sealed lyophilized vials at -20°C. Keep solutions at 2°C–8°C. Protect both from light.",
       },
     ],
     shortAnswer:
-      "Keep sealed lyophilized vials frozen at -20°C until use. Let the vial warm to room temperature before reconstitution, dispense diluent gently down the glass wall, swirl until dissolved, and refrigerate working aliquots at 2°C–8°C.",
+      "Store sealed lyophilized vials in a laboratory freezer at -20°C. Before opening one, let it reach room temperature. Add diluent slowly along the inner wall, swirl until clear, and keep the solution at 2°C–8°C.",
     introScope:
-      "Standard benchtop handling guidelines for maintaining chemical stability from cold-chain arrival through multi-day in-vitro assays.",
+      "Bench notes on keeping a peptide stable, from the vial's arrival to the last assay.",
     structuredSections: [
       {
         id: "section-freeze-dried-stability",
-        heading: "Why Lyophilized Cakes Outlast Liquid Stocks",
+        heading: "Dry Powder Keeps Longer Than Solution",
         subsections: [
           {
-            heading: "Preventing Hydrolysis & Oxidation",
+            heading: "Slowing Chemical Breakdown",
             content:
-              "Removing mobile-phase water via cryogenic vacuum sublimation locks the peptide in an amorphous dry state, dramatically slowing amide-bond hydrolysis, deamidation, and methionine oxidation.",
+              "Freeze-drying under vacuum removes most of the water. In the dry solid, methionine oxidation, deamidation and amide-bond hydrolysis run much more slowly.",
           },
           {
-            heading: "Choosing the Right Diluent",
+            heading: "Matching Diluent to Assay",
             content:
-              "Sterile water or assay buffer fits single-session protocols, whereas bacteriostatic water (0.9% benzyl alcohol) supports multi-draw refrigerated stocks. Hydrophobic sequences can be pre-solubilized in minimal DMSO prior to buffer dilution.",
+              "Assay buffer or sterile water suits work finished in one session; bacteriostatic water (0.9% benzyl alcohol) suits refrigerated multi-day stocks. Hydrophobic sequences may need a little DMSO before the buffer.",
           },
         ],
       },
     ],
     limitations: [
-      { text: "Benzyl alcohol preservatives may affect sensitive primary cell assays; confirm buffer compatibility before dosing." },
-      { text: "Repeated freeze-thaw cycles degrade reconstituted peptide solutions—aliquot into low-bind tubes if long-term archiving is required." },
+      { text: "Benzyl alcohol can disturb primary cells, so include a diluent-only control in the assay." },
+      { text: "Each freeze-thaw cycle can degrade dissolved peptide; freeze stocks only in single-use, low-bind tubes." },
     ],
     faqs: [
       {
-        question: "How can I calculate exact reconstitution concentrations quickly?",
+        question: "How do I work out a reconstituted concentration?",
         answer:
-          "Use our interactive Peptide Reconstitution Calculator (/peptide-calculator) to compute exact mg/mL concentrations and syringe draw volumes.",
+          "Enter vial mass and diluent volume in our Peptide Calculator (/peptide-calculator) for mg/mL and transfer volumes.",
       },
       {
-        question: "How long does a reconstituted solution remain stable at 2°C–8°C?",
+        question: "How many days can peptide solutions be kept at 2°C–8°C?",
         answer:
-          "Most aqueous peptide stocks prepared with bacteriostatic water remain stable for 21–28 days at 2°C–8°C.",
+          "About 28 days in bacteriostatic water is a working reference; check your own stability data.",
       },
     ],
   },
   {
     id: "cellular-receptor-assay-design",
     slug: "in-vitro-receptor-kinetics-and-assay-design",
-    title: "In-Vitro Receptor Kinetics & Multi-Well Peptide Assay Design",
+    title: "Planning In-Vitro Peptide Receptor Assays in Microplates",
     status: "published",
     category: "Pathway Research",
     publishedAt: "2026-11-26T12:00:00.000Z",
@@ -164,57 +164,57 @@ export const DEFAULT_RESEARCH_BLOGS: BlogPost[] = [
     featuredImage: {
       id: "media-trl-blog-microscopy",
       url: "/assets/blogs/microscope-assay-plate.jpg",
-      alt: "Precision optical microscope objective lenses positioned over a clear multi-well assay plate",
+      alt: "Microscope objectives above a clear plastic plate with many small wells",
     },
     excerpt:
-      "Minimizing non-specific plastic adsorption, calibrating serial dilutions, and maintaining consistent receptor-binding baselines across multi-well plates.",
+      "Limiting peptide loss to plastic, diluting accurately, and keeping receptor-binding baselines steady between plates.",
     keyTakeaways: [
       {
-        text: "Peptides at nanomolar or picomolar working concentrations can adsorb to standard polypropylene or polystyrene surfaces unless low-bind plates or carrier buffers are used.",
+        text: "Very dilute peptide, at nanomolar or picomolar levels, can stick to polystyrene and polypropylene. Low-bind plates or a carrier buffer limit the loss.",
       },
       {
-        text: "Freshly prepared serial dilutions from a verified stock eliminate drift across dose-response curves.",
+        text: "Fresh serial dilutions from a single stock help keep concentration-response curves from drifting.",
       },
       {
-        text: "Lot-matched RP-HPLC purity ≥99.0% prevents trace synthesis byproducts from skewing GPCR or enzyme-kinetics readouts.",
+        text: "A ≥99.0% RP-HPLC release specification limits by-products that could distort enzyme-kinetics and GPCR readouts.",
       },
     ],
     shortAnswer:
-      "Accurate in-vitro peptide assays rely on low-bind labware to prevent surface adsorption, freshly prepared serial dilutions, and ≥99.0% HPLC-verified compounds so trace impurities never confound receptor-binding curves.",
+      "Use low-bind labware so less peptide is lost to surfaces, make serial dilutions fresh, and choose compounds with a ≥99.0% HPLC specification to limit interference from impurities.",
     introScope:
-      "Technical considerations for investigators designing reproducible cell-culture, imaging, and receptor-binding assays with synthetic peptides.",
+      "Practical points for investigators planning receptor-binding, imaging or cell-culture experiments with synthetic peptides.",
     structuredSections: [
       {
         id: "section-adsorption-controls",
-        heading: "Controlling Surface Loss & Dilution Accuracy",
+        heading: "Keeping the Working Concentration Accurate",
         subsections: [
           {
-            heading: "Low-Bind Consumables & Carrier Media",
+            heading: "Tips, Plates and Buffers",
             content:
-              "Amphipathic and positively charged peptides readily stick to untreated pipette tips and assay plates at sub-micromolar levels. Using low-retention tips and compatible BSA or surfactant-buffered media preserves nominal concentration.",
+              "Below micromolar levels, amphipathic or positively charged peptides cling to ordinary tips and plates. Low-retention tips and a buffer with BSA or surfactant help hold the planned concentration.",
           },
           {
-            heading: "Why Analytical Purity Impacts EC50",
+            heading: "How Impurities Can Shift EC50",
             content:
-              "Even 3–5% truncated or oxidized peptide impurities can act as partial agonists or competitive antagonists, shifting apparent EC50 values and reducing plate-to-plate consistency.",
+              "If 3–5% of a sample is truncated or oxidized, that fraction may block or partly activate receptors, shifting EC50 and adding plate-to-plate scatter.",
           },
         ],
       },
     ],
     limitations: [
-      { text: "All assay guidelines are provided strictly for in-vitro laboratory and biochemical research use only." },
-      { text: "Optimal buffer pH and carrier protein levels vary by receptor family and detection chemistry." },
+      { text: "These notes apply to in-vitro and biochemical research only, never human or animal use." },
+      { text: "Each receptor family and detection method calls for its own pH and carrier protein." },
     ],
     faqs: [
       {
-        question: "Why use ≥99.0% HPLC-verified peptides for receptor assays?",
+        question: "How does ≥99.0% HPLC purity help receptor assays?",
         answer:
-          "Higher chromatographic purity minimizes competitive interference from deletion sequences, improving dose-response reproducibility.",
+          "Fewer competing deletion sequences are present, so concentration-response curves are more reproducible.",
       },
       {
-        question: "Where can I browse True Science Lab compounds by pathway?",
+        question: "Where are True Science Lab research compounds listed?",
         answer:
-          "Explore our full catalog filtered by research area on the Research Compounds page (/shop).",
+          "The Research Compounds page (/shop) shows the full catalog. Open any product for details.",
       },
     ],
   },

@@ -30,36 +30,36 @@ const INITIAL_FORM_STATE: ContactFormState = { success: false };
 
 const SUPPORT_FAQS = [
   {
-    q: "How quickly will I receive a response?",
-    a: "Our laboratory support specialists typically respond within 24 hours on business days (Monday–Friday, 09:00–18:00 EST). Requests with an order number or lot code are prioritized.",
+    q: "When will someone answer my message?",
+    a: "Usually within one business day. Our team works Monday–Friday, 09:00–18:00 EST. Adding your order or lot number helps us find the right record.",
   },
   {
-    q: "How can I track my order?",
-    a: "You can check real-time fulfillment status, carrier tracking numbers, and order history anytime from your True Science Lab Account portal without waiting on email.",
+    q: "Where can I see tracking?",
+    a: "When the order ships, we email you a tracking link. The same link appears in your account, along with order status and past orders.",
   },
   {
-    q: "I received the wrong item or my shipment arrived damaged. What should I do?",
-    a: "Please send us a message above or email orders@truesciencelab.com with your order number and a clear photo of the packaging and vial label within 48 hours of delivery so we can issue a prompt replacement.",
+    q: "My package arrived damaged, or something is wrong or missing. What now?",
+    a: "Email orders@truesciencelab.com within 7 calendar days of delivery with your order number, a short summary and photos. The contact form cannot take files. We offer a free replacement or a full refund.",
   },
   {
-    q: "How can I verify the quality of the compounds in my order?",
-    a: "Every True Science Lab batch undergoes independent third-party HPLC and LC-MS analytical testing for ≥99% purity and identity. Visit our Certificates page to inspect lot-specific reports.",
+    q: "Who tests the compounds, and what do they measure?",
+    a: "An independent laboratory tests a sample from each lot: HPLC for purity (target ≥99%) and ESI-MS for mass. Once published, results appear on our Certificates page.",
   },
   {
-    q: "Do you offer volume or institutional pricing?",
-    a: "Yes. Accredited research facilities, university labs, and recurring institutional buyers qualify for tiered volume quotes. Include your compound list and target quantities in the inquiry form above.",
+    q: "Can my institution get a volume quote?",
+    a: "Yes. Laboratories, universities and repeat institutional accounts can ask for one. List the compounds, quantities and institution in the form above, and we will reply by email.",
   },
   {
-    q: "Can you recommend compounds or dosing protocols?",
-    a: "All True Science Lab products are strictly for in-vitro and laboratory research use only—not for human or veterinary consumption. We cannot provide medical advice or dosing guidance, though we can share analytical specifications.",
+    q: "Do you give usage or medical advice?",
+    a: "No. Support gives no medical, clinical or dosing guidance. Every product is for in-vitro laboratory research only, never for human or veterinary use. We can answer questions about specifications, lots and storage.",
   },
   {
-    q: "How do I get a Certificate of Analysis (COA) for my lot?",
-    a: "You can browse published batch reports on our Certificates page, or submit your vial's batch/lot number through the form above and our QA team will send the corresponding PDF.",
+    q: "What if my lot's COA is not on the Certificates page?",
+    a: "That page shows published certificates only. For any other lot, use the form above to send us the lot number on your vial label, and we will reply.",
   },
   {
-    q: "My payment was declined. What should I do?",
-    a: "Verify that your billing ZIP code matches your card issuer's records and that international or specialty-merchant blocks are not active. If the issue persists, contact our support desk with the timestamp of your attempt.",
+    q: "What can I do if payment is declined?",
+    a: "Ask us for a new payment link and include your order number. Your bank can explain why the charge was refused. Payment happens only through our secure Stripe link; never send us card details.",
   },
 ] as const;
 
@@ -139,16 +139,16 @@ export default function ContactUsClient() {
           <div className="relative z-20 lg:col-span-7 text-center lg:text-left space-y-5">
             <div className="font-ui inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-trl-black/10 shadow-2xs text-xs font-medium text-trl-black/85">
               <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
-              Typically respond within 24 hours
+              Usual reply: one business day
             </div>
 
             <h1 className="font-display text-4xl sm:text-6xl lg:text-[64px] font-normal tracking-[-0.03em] text-trl-black leading-[1.04]">
-              How can we help?
+              Got a question?
             </h1>
 
             <p className="text-[15px] sm:text-[17px] text-trl-muted max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              Our laboratory support team is here to assist your facility with orders, batch
-              Certificates of Analysis, compound questions, and institutional quotes.
+              Contact us about an order, a lot certificate, a product specification or a
+              quote for your institution. Staff answer on weekdays.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
@@ -163,7 +163,7 @@ export default function ContactUsClient() {
                 href="#contact-form"
                 className="trl-pill inline-flex items-center gap-2 rounded-full bg-white hover:bg-trl-tealSoft/60 text-trl-black border border-trl-black/12 px-7 py-3.5 text-sm font-semibold shadow-2xs"
               >
-                <span>Send a message</span>
+                <span>Use the form</span>
                 <ChevronRight className="w-4 h-4 text-trl-muted" />
               </a>
             </div>
@@ -222,10 +222,10 @@ export default function ContactUsClient() {
             </div>
             <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold text-trl-black group-hover:text-trl-tealDark transition-colors">
-                Looking for your order?
+                Checking on an order?
               </p>
               <p className="text-xs sm:text-[13px] text-trl-muted mt-0.5 line-clamp-2">
-                Track order status, shipping updates, and tracking numbers.
+                Log in for order status and tracking links.
               </p>
             </div>
             <ChevronRight className="w-4 h-4 text-trl-muted group-hover:translate-x-0.5 group-hover:text-trl-black transition-all shrink-0" />
@@ -240,10 +240,10 @@ export default function ContactUsClient() {
             </div>
             <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold text-trl-black group-hover:text-trl-tealDark transition-colors">
-                Verify a batch COA
+                Find a certificate
               </p>
               <p className="text-xs sm:text-[13px] text-trl-muted mt-0.5 line-clamp-2">
-                Inspect third-party HPLC &amp; ESI-MS purity reports by lot.
+                Search published HPLC &amp; ESI-MS results by lot.
               </p>
             </div>
             <ChevronRight className="w-4 h-4 text-trl-muted group-hover:translate-x-0.5 group-hover:text-trl-black transition-all shrink-0" />
@@ -259,10 +259,10 @@ export default function ContactUsClient() {
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-6 border-b border-trl-black/[0.07]">
             <div>
               <h2 className="font-display text-2xl sm:text-3xl font-normal tracking-[-0.025em] text-trl-black">
-                Send a direct inquiry
+                Write to our team
               </h2>
               <p className="text-sm text-trl-muted mt-1">
-                Submit a message directly to our laboratory support desk.
+                Use this form and we will answer by email.
               </p>
             </div>
             <div className="font-ui inline-flex items-center gap-2 text-xs font-medium text-trl-muted bg-[#F6F8FC] border border-trl-black/[0.08] rounded-full px-3.5 py-1.5 self-start sm:self-auto">
@@ -275,11 +275,11 @@ export default function ContactUsClient() {
             <div className="mt-8 flex flex-col items-center text-center gap-3 py-10 px-6 rounded-[22px] bg-trl-tealSoft/60 border border-trl-teal/30">
               <CheckCircle2 className="w-11 h-11 text-trl-tealDark" />
               <h3 className="font-display text-2xl font-normal text-trl-black">
-                Message Transmitted
+                Message Received
               </h3>
               <p className="text-sm text-trl-muted max-w-md leading-relaxed">
-                Thank you for contacting True Science Lab. Your inquiry has been routed to our
-                laboratory support team and we will reply within one business day.
+                Thank you. Our support team has your message and usually replies by email
+                within one business day, Monday to Friday.
               </p>
             </div>
           ) : (
@@ -304,7 +304,7 @@ export default function ContactUsClient() {
                     name="name"
                     type="text"
                     required
-                    placeholder="Dr. Jane Doe"
+                    placeholder="Jane Doe"
                     className="w-full rounded-2xl border border-trl-black/[0.08] bg-[#F6F8FC] px-4 py-3 text-sm text-trl-black placeholder:text-trl-muted/65 focus:bg-white focus:outline-none focus:border-trl-tealDark transition-colors"
                   />
                 </div>
@@ -331,13 +331,13 @@ export default function ContactUsClient() {
                     htmlFor="contact-order"
                     className="font-ui block text-xs sm:text-[13px] font-semibold text-trl-black mb-1.5"
                   >
-                    Order or lot number <span className="text-trl-muted font-normal">(optional)</span>
+                    Lot or order number <span className="text-trl-muted font-normal">(optional)</span>
                   </label>
                   <input
                     id="contact-order"
                     name="orderNumber"
                     type="text"
-                    placeholder="e.g. TSL-10482"
+                    placeholder="e.g. 1013"
                     className="w-full rounded-2xl border border-trl-black/[0.08] bg-[#F6F8FC] px-4 py-3 text-sm text-trl-black placeholder:text-trl-muted/65 focus:bg-white focus:outline-none focus:border-trl-tealDark transition-colors"
                   />
                 </div>
@@ -353,7 +353,7 @@ export default function ContactUsClient() {
                     id="contact-subject"
                     name="subject"
                     type="text"
-                    placeholder="COA request, order support, bulk quote..."
+                    placeholder="Lot certificate, order, volume quote..."
                     className="w-full rounded-2xl border border-trl-black/[0.08] bg-[#F6F8FC] px-4 py-3 text-sm text-trl-black placeholder:text-trl-muted/65 focus:bg-white focus:outline-none focus:border-trl-tealDark transition-colors"
                   />
                 </div>
@@ -371,14 +371,14 @@ export default function ContactUsClient() {
                   name="message"
                   required
                   rows={4}
-                  placeholder="Share details about your inquiry, compound lot number, or institutional requirements..."
+                  placeholder="Your question, plus any compound name, lot number or quantity involved..."
                   className="w-full rounded-2xl border border-trl-black/[0.08] bg-[#F6F8FC] px-4 py-3 text-sm text-trl-black placeholder:text-trl-muted/65 focus:bg-white focus:outline-none focus:border-trl-tealDark transition-colors resize-none"
                 />
               </div>
 
               <div className="pt-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <p className="text-xs sm:text-[13px] text-trl-muted">
-                  Direct email:{" "}
+                  Or email:{" "}
                   <a
                     href="mailto:orders@truesciencelab.com"
                     className="font-semibold text-trl-black hover:text-trl-tealDark underline underline-offset-2"
@@ -400,7 +400,7 @@ export default function ContactUsClient() {
                   ) : (
                     <>
                       <Send className="w-4 h-4" />
-                      <span>Send message</span>
+                      <span>Send inquiry</span>
                     </>
                   )}
                 </button>
@@ -416,13 +416,13 @@ export default function ContactUsClient() {
       <section className="max-w-[1392px] mx-auto px-4 sm:px-6 py-10 sm:py-16 border-t border-trl-black/[0.06]">
         <div className="flex items-end justify-between gap-4 mb-6 sm:mb-8">
           <h2 className="font-display text-[28px] sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] text-trl-black">
-            Common questions
+            Quick answers
           </h2>
           <Link
             href="/faq"
             className="text-xs sm:text-sm font-semibold text-trl-tealDark hover:underline underline-offset-4 whitespace-nowrap"
           >
-            Full FAQ &rarr;
+            All FAQs →
           </Link>
         </div>
 
@@ -472,11 +472,11 @@ export default function ContactUsClient() {
             <HelpCircle className="w-6 h-6" />
           </div>
           <h3 className="font-display text-2xl sm:text-3xl font-normal tracking-[-0.025em] text-trl-black">
-            Still have questions?
+            Need something else?
           </h3>
           <p className="text-sm text-trl-muted max-w-md mx-auto leading-relaxed">
-            Need lot-specific documentation, bulk pricing, or order assistance? Reach our
-            laboratory support team directly by email.
+            Email us about a quote, lot or order, and include any lot or order
+            number.
           </p>
           <div className="pt-2">
             <a
@@ -484,7 +484,7 @@ export default function ContactUsClient() {
               className="trl-pill inline-flex items-center gap-2.5 rounded-full bg-trl-black hover:bg-trl-navy text-white px-7 py-3.5 text-sm font-semibold shadow-sm"
             >
               <Mail className="w-4 h-4" />
-              <span>Email Support</span>
+              <span>Send Email</span>
             </a>
           </div>
         </div>
@@ -497,11 +497,11 @@ export default function ContactUsClient() {
         <div className="trl-wash-x rounded-[28px] p-7 sm:p-10 lg:p-12 border border-trl-black/[0.05] grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-6 space-y-2">
             <h3 className="font-display text-2xl sm:text-3xl lg:text-[34px] font-normal tracking-[-0.03em] text-trl-black">
-              Lab notices from True Science Lab
+              Batch news from True Science Lab
             </h3>
             <p className="text-sm sm:text-[15px] text-trl-muted leading-relaxed max-w-md">
-              Catalog additions, newly published lot Certificates of Analysis, and supply or
-              lead-time notices for your lab.
+              Email updates when we add a compound, publish a certificate or expect a change
+              in supply.
             </p>
           </div>
 
@@ -509,7 +509,7 @@ export default function ContactUsClient() {
             {noticeState === "success" ? (
               <div className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-emerald-700 shadow-sm">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
-                <span>Subscribed to True Science Lab lab notices.</span>
+                <span>You are signed up for batch news.</span>
               </div>
             ) : (
               <form
@@ -524,7 +524,7 @@ export default function ContactUsClient() {
                     value={noticeEmail}
                     onChange={(e) => setNoticeEmail(e.target.value)}
                     placeholder="Email"
-                    aria-label="Email for lab notices"
+                    aria-label="Email for batch news"
                     className="w-full rounded-full bg-white/95 border border-trl-black/10 pl-10 pr-4 py-3 text-sm text-trl-black placeholder:text-trl-muted/70 focus:outline-none focus:border-trl-tealDark shadow-sm"
                   />
                 </div>
@@ -533,13 +533,13 @@ export default function ContactUsClient() {
                   disabled={noticeState === "loading"}
                   className="trl-pill rounded-full bg-trl-black hover:bg-trl-navy text-white px-6 py-3 text-sm font-semibold whitespace-nowrap cursor-pointer disabled:opacity-60"
                 >
-                  {noticeState === "loading" ? "Sending..." : "Notify me"}
+                  {noticeState === "loading" ? "Sending..." : "Sign up"}
                 </button>
               </form>
             )}
             {noticeState === "error" && (
               <p className="mt-2 text-xs text-red-600 lg:text-right">
-                Could not subscribe right now. Please try again shortly.
+                Your subscription did not go through. Try again soon.
               </p>
             )}
           </div>

@@ -65,7 +65,7 @@ export function AddressesClient({ addresses }: { addresses: AddressItem[] }) {
         setMessage({ type: "error", text: result.error });
         return;
       }
-      setMessage({ type: "success", text: editingId ? "Address updated successfully." : "Address added successfully." });
+      setMessage({ type: "success", text: editingId ? "Address changes saved." : "New address saved." });
       closeForm();
     });
   }
@@ -77,7 +77,7 @@ export function AddressesClient({ addresses }: { addresses: AddressItem[] }) {
         setMessage({ type: "error", text: result.error });
         return;
       }
-      setMessage({ type: "success", text: "Address deleted." });
+      setMessage({ type: "success", text: "Address removed." });
     });
   }
 
@@ -89,7 +89,7 @@ export function AddressesClient({ addresses }: { addresses: AddressItem[] }) {
             Addresses
           </h1>
           <p className="text-xs sm:text-sm text-neutral-500 mt-1.5 max-w-lg leading-relaxed">
-            Manage your verified shipping and billing destinations for laboratory deliveries.
+            Shipping and billing addresses you have saved for your laboratory.
           </p>
         </div>
         <button
@@ -97,7 +97,7 @@ export function AddressesClient({ addresses }: { addresses: AddressItem[] }) {
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-neutral-950 hover:bg-neutral-800 text-white text-xs font-semibold tracking-wide transition-all shadow-xs active:scale-95 cursor-pointer w-fit"
         >
           <Plus className="w-4 h-4" />
-          <span>Add Destination</span>
+          <span>New Address</span>
         </button>
       </div>
 
@@ -130,7 +130,7 @@ export function AddressesClient({ addresses }: { addresses: AddressItem[] }) {
             >
               <div className="flex items-center justify-between pb-3 border-b border-neutral-100">
                 <h2 className="text-base font-bold text-neutral-950">
-                  {editingId ? "Edit Address Details" : "New Address Details"}
+                  {editingId ? "Change This Address" : "Add an Address"}
                 </h2>
                 <button
                   type="button"
@@ -151,7 +151,7 @@ export function AddressesClient({ addresses }: { addresses: AddressItem[] }) {
                   <input name="lastName" required defaultValue={editingAddress?.lastName} className={inputClass} />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className={labelClass}>Institution / Company (optional)</label>
+                  <label className={labelClass}>Organization (optional)</label>
                   <input name="company" defaultValue={editingAddress?.company} className={inputClass} />
                 </div>
                 <div className="sm:col-span-2">
@@ -159,7 +159,7 @@ export function AddressesClient({ addresses }: { addresses: AddressItem[] }) {
                   <input name="line1" required defaultValue={editingAddress?.line1} className={inputClass} />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className={labelClass}>Apartment, Suite, Unit, Lab # (optional)</label>
+                  <label className={labelClass}>Building, Room or Suite (optional)</label>
                   <input name="line2" defaultValue={editingAddress?.line2} className={inputClass} />
                 </div>
                 <div>
@@ -179,7 +179,7 @@ export function AddressesClient({ addresses }: { addresses: AddressItem[] }) {
                   <input name="country" required defaultValue={editingAddress?.country || "US"} className={inputClass} />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className={labelClass}>Contact Phone</label>
+                  <label className={labelClass}>Phone Number</label>
                   <input name="phone" type="tel" required defaultValue={editingAddress?.phone} className={inputClass} />
                 </div>
                 <input type="hidden" name="label" defaultValue={editingAddress?.label} />
@@ -192,7 +192,7 @@ export function AddressesClient({ addresses }: { addresses: AddressItem[] }) {
                     className="w-4 h-4 rounded border-neutral-300 accent-neutral-950"
                   />
                   <label htmlFor="isDefault" className="text-xs font-medium text-neutral-700 cursor-pointer">
-                    Set as default laboratory destination
+                    Make this the main address
                   </label>
                 </div>
               </div>
@@ -203,7 +203,7 @@ export function AddressesClient({ addresses }: { addresses: AddressItem[] }) {
                   disabled={isPending}
                   className="px-6 py-2.5 rounded-full bg-neutral-950 hover:bg-neutral-800 disabled:opacity-60 text-white text-xs font-semibold tracking-wide transition-colors cursor-pointer"
                 >
-                  {isPending ? "Saving..." : "Save Address"}
+                  {isPending ? "Saving..." : "Save Details"}
                 </button>
                 <button
                   type="button"
@@ -236,7 +236,7 @@ export function AddressesClient({ addresses }: { addresses: AddressItem[] }) {
                     </span>
                     {address.isDefault && (
                       <span className="text-[9px] font-bold uppercase tracking-wider bg-neutral-100 text-neutral-900 border border-neutral-200 px-2 py-0.5 rounded-full">
-                        Default
+                        Main
                       </span>
                     )}
                   </div>
@@ -276,16 +276,16 @@ export function AddressesClient({ addresses }: { addresses: AddressItem[] }) {
         <div className="flex flex-col items-center justify-center text-center py-20 bg-white border border-neutral-200/80 rounded-2xl p-8 shadow-xs">
           <MapPin className="w-10 h-10 text-neutral-300 mb-3" strokeWidth={1.5} />
           <h2 className="text-base font-bold text-neutral-900">
-            No shipping addresses registered
+            No saved addresses yet
           </h2>
           <p className="text-xs text-neutral-400 max-w-sm mt-1">
-            Add a laboratory delivery destination to accelerate checkout verification.
+            Save the address where your laboratory receives its deliveries.
           </p>
           <button
             onClick={openForNew}
             className="mt-5 px-6 py-2.5 rounded-full bg-neutral-950 text-white text-xs font-semibold hover:bg-neutral-800 transition-colors cursor-pointer"
           >
-            Add First Address
+            Save an Address
           </button>
         </div>
       )}

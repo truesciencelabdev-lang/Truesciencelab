@@ -53,7 +53,7 @@ export default function LoginPage() {
       });
 
       if (result?.error) {
-        setError("Invalid email or password. Please try again.");
+        setError("Email or password is wrong. Check both.");
         setIsSubmitting(false);
         return;
       }
@@ -61,7 +61,7 @@ export default function LoginPage() {
       router.push("/account");
       router.refresh();
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError("That didn't work. Please try again.");
       setIsSubmitting(false);
     }
   };
@@ -75,7 +75,7 @@ export default function LoginPage() {
           className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-white border border-trl-black/10 text-[11px] font-ui font-semibold uppercase tracking-[0.12em] text-trl-black transition-all shadow-xs"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to site</span>
+          <span>Back to home</span>
         </Link>
       </div>
 
@@ -86,11 +86,11 @@ export default function LoginPage() {
         <div className="relative z-20 flex items-center justify-center p-7 sm:p-10 lg:p-12 order-2 lg:order-1">
           <div className="w-full max-w-[330px]">
             <div className="flex flex-col items-center mb-7">
-              <Link href="/" aria-label="True Science Lab — Home" className="mb-4">
+              <Link href="/" aria-label="True Science Lab home" className="mb-4">
                 <TSLLogo showText={false} />
               </Link>
               <p className="font-ui text-[10.5px] font-semibold uppercase tracking-[0.2em] text-trl-tealDark mb-1.5">
-                Researcher Access
+                Research Login
               </p>
               <h1 className="font-display text-[28px] sm:text-[30px] font-normal tracking-[-0.02em] text-trl-black">
                 Log in
@@ -168,7 +168,7 @@ export default function LoginPage() {
                 {isSubmitting ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Signing in...</span>
+                    <span>Logging in...</span>
                   </>
                 ) : (
                   "Log in"
@@ -180,7 +180,7 @@ export default function LoginPage() {
             <div className="relative flex items-center justify-center my-5">
               <div className="w-full border-t border-trl-black/[0.08]" />
               <span className="px-3 text-[11px] text-trl-muted whitespace-nowrap bg-transparent">
-                or log in with
+                another option
               </span>
               <div className="w-full border-t border-trl-black/[0.08]" />
             </div>
@@ -205,11 +205,11 @@ export default function LoginPage() {
                   href="/forgot-password"
                   className="text-[11px] font-medium text-trl-tealDark hover:underline"
                 >
-                  Forgot login or password?
+                  Need a password reset?
                 </Link>
               </div>
               <p className="text-[11px] text-trl-muted">
-                Don&apos;t have an account?{" "}
+                No lab account yet?{" "}
                 <Link
                   href="/register"
                   className="font-semibold text-trl-black hover:underline"
@@ -243,8 +243,8 @@ export default function LoginPage() {
               Research Use Only
             </span>
             <h2 className="font-display text-[20px] sm:text-2xl lg:text-[26px] font-normal leading-[1.25] text-white max-w-[220px] sm:max-w-xs mx-auto lg:mx-0">
-              Lab-verified peptides,
-              <br className="hidden lg:block" /> one login away.
+              Laboratory orders,
+              <br className="hidden lg:block" /> easy to track.
             </h2>
           </div>
 
@@ -258,7 +258,7 @@ export default function LoginPage() {
             <div className="relative w-[40%] sm:w-[44%] lg:w-[52%] max-w-[300px] aspect-[1103/1426] drop-shadow-[0_30px_50px_rgba(0,0,0,0.45)]">
               <Image
                 src="/assets/brand/tsl-hand-vial-login.png"
-                alt="Hand holding a True Science Lab research peptide vial"
+                alt="True Science Lab research vial held in one hand"
                 fill
                 priority
                 sizes="(max-width: 1024px) 60vw, 300px"

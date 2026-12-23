@@ -137,7 +137,7 @@ export default async function OrderConfirmationPage({
           items={[
             { label: "Home", href: "/" },
             { label: "Orders", href: "/account/orders" },
-            { label: `Confirmation #${order.orderNumber || order.id}` },
+            { label: `Order #${order.orderNumber || order.id}` },
           ]}
           className="self-start"
         />
@@ -147,12 +147,12 @@ export default async function OrderConfirmationPage({
             <CheckCircle2 className="w-8 h-8 text-trl-tealDark" />
           </div>
           <h1 className="text-2xl md:text-4xl font-inter uppercase font-bold tracking-wider text-gray-900">
-            Order Confirmed
+            Order Received
           </h1>
           <p className="text-sm text-gray-500">
             Order{" "}
-            <span className="text-gray-900 font-medium">#{order.orderNumber || order.id}</span> has
-            been received.
+            <span className="text-gray-900 font-medium">#{order.orderNumber || order.id}</span> is
+            now recorded.
           </p>
         </div>
 
@@ -161,21 +161,21 @@ export default async function OrderConfirmationPage({
             <Clock className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
             <div>
               <h2 className="text-sm font-bold text-amber-800 uppercase tracking-widest">
-                Payment Pending Confirmation
+                Awaiting Your Payment
               </h2>
               <p className="text-xs text-amber-700 mt-2 leading-relaxed">
                 {order.paymentMethod === "zelle" &&
-                  "We've reserved your order. Please complete your Zelle payment for the total amount below and our team will confirm receipt shortly."}
+                  "Your items are set aside. Send the total shown below by Zelle, and we will confirm the payment when it arrives."}
                 {order.paymentMethod === "venmo" &&
-                  "We've reserved your order. Please complete your Venmo payment for the total amount below and our team will confirm receipt shortly."}
+                  "Your items are set aside. Send the total shown below by Venmo, and we will confirm the payment when it arrives."}
                 {order.paymentMethod === "cashapp" &&
-                  "We've reserved your order. Please complete your Cash App payment for the total amount below and our team will confirm receipt shortly."}
+                  "Your items are set aside. Send the total shown below by Cash App, and we will confirm the payment when it arrives."}
                 {order.paymentMethod === "amex" &&
-                  "We've reserved your order. Our team will reach out with instructions to complete your American Express payment."}
+                  "Your items are set aside. We'll contact you and explain how to pay by American Express card."}
                 {order.paymentMethod === "circoflows" &&
-                  "Your order has been created and is awaiting confirmation from CircoFlows. We'll update your order status once payment clears."}
+                  "We have your order and are waiting for CircoFlows to confirm payment. Your order status changes after it clears."}
                 {order.paymentMethod === "stripe_link" &&
-                  "We've reserved your order. Our team will contact you shortly via email or SMS with a secure payment link to complete your Stripe payment."}
+                  "Your items are set aside. We'll send a secure Stripe payment link by email or text message, and ship after your payment clears."}
               </p>
               {paymentInfo && (
                 <div className="mt-4 flex flex-col items-start gap-2">
@@ -185,31 +185,31 @@ export default async function OrderConfirmationPage({
                           re-encoding or resampling risks corrupting the modules. */}
                       <Image
                         src={paymentInfo.qrPath}
-                        alt={`${paymentInfo.label} payment QR code for True Science Lab`}
+                        alt={`${paymentInfo.label} QR code for paying this order`}
                         width={200}
                         height={200}
                         unoptimized
                         className="block h-[200px] w-[200px]"
                       />
                       <p className="mt-2 text-[11px] text-amber-700">
-                        Scan with your banking app to open {paymentInfo.label}
+                        Scan this code to pay by {paymentInfo.label}
                       </p>
                     </div>
                   )}
                   {paymentInfo.recipient ? (
                     <p className="text-xs text-amber-800">
-                      Send to: <strong>{paymentInfo.recipient}</strong>
+                      Pay to: <strong>{paymentInfo.recipient}</strong>
                     </p>
                   ) : (
                     <p className="text-xs text-amber-800">
                       {paymentInfo.qrPath
-                        ? `If the QR code above will not scan, contact us and we will send your ${paymentInfo.label} payment details.`
-                        : `Please contact us before sending payment and we will confirm the ${paymentInfo.label} details for your order.`}
+                        ? `Contact us if this code does not scan. We can send the ${paymentInfo.label} account details.`
+                        : `Contact us before you pay, and we will confirm which ${paymentInfo.label} account to use.`}
                     </p>
                   )}
                   <p className="text-xs text-amber-700">
-                    Send <strong>${Number(order.total || 0).toFixed(2)}</strong> and include order{" "}
-                    <strong>#{order.orderNumber || order.id}</strong> in the payment note.
+                    Pay <strong>${Number(order.total || 0).toFixed(2)}</strong> and enter order{" "}
+                    <strong>#{order.orderNumber || order.id}</strong> as the reference.
                   </p>
                 </div>
               )}
@@ -248,7 +248,7 @@ export default async function OrderConfirmationPage({
                 );
               })
             ) : (
-              <p className="text-sm text-gray-500">No items recorded.</p>
+              <p className="text-sm text-gray-500">No items listed.</p>
             )}
           </div>
         </div>
@@ -271,7 +271,7 @@ export default async function OrderConfirmationPage({
 
         <div className="bg-white border border-black/5 rounded-2xl shadow-sm p-6 flex flex-col gap-3">
           <h2 className="text-xs font-bold uppercase tracking-widest text-gray-900 border-b border-black/10 pb-4 mb-1">
-            Order Summary
+            Order Totals
           </h2>
           <div className="flex justify-between text-sm text-gray-500">
             <span>Subtotal</span>
@@ -303,7 +303,7 @@ export default async function OrderConfirmationPage({
           href="/shop"
           className="w-fit mx-auto px-8 py-3 bg-trl-black text-white text-sm font-bold uppercase tracking-wider rounded-full hover:bg-trl-tealDark transition-colors"
         >
-          Continue Shopping
+          Keep Shopping
         </Link>
       </div>
       </div>

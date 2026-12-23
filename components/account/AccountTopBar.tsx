@@ -16,12 +16,12 @@ export function AccountTopBar({ userName, points }: AccountTopBarProps) {
   const pathname = usePathname() || "/account";
 
   const getAccountSectionLabel = () => {
-    if (pathname === "/account/orders") return "Order History";
-    if (pathname.startsWith("/account/orders/")) return "Order Details";
-    if (pathname === "/account/addresses") return "Saved Addresses";
-    if (pathname === "/account/settings") return "Profile Settings";
-    if (pathname === "/account/wishlist") return "Saved Compounds";
-    return "Account Overview";
+    if (pathname === "/account/orders") return "Your Orders";
+    if (pathname.startsWith("/account/orders/")) return "Order Record";
+    if (pathname === "/account/addresses") return "Address Book";
+    if (pathname === "/account/settings") return "Account Settings";
+    if (pathname === "/account/wishlist") return "Your Wishlist";
+    return "Account Summary";
   };
 
   const sectionLabel = getAccountSectionLabel();
@@ -44,7 +44,7 @@ export function AccountTopBar({ userName, points }: AccountTopBarProps) {
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-neutral-100 border border-neutral-200/80 text-xs font-medium text-neutral-700 hover:text-black shadow-xs transition-colors shrink-0"
         >
           <ArrowLeft size={13} />
-          <span>Return to Catalog</span>
+          <span>Back to Shop</span>
         </Link>
 
       {/* User Status Capsule matching the dark floating pill theme */}
@@ -57,7 +57,7 @@ export function AccountTopBar({ userName, points }: AccountTopBarProps) {
             {userName}
           </span>
           <span className="text-white/50 text-[10px] font-medium mt-0.5">
-            Verified Customer
+            Research Customer
           </span>
         </div>
 
@@ -70,7 +70,7 @@ export function AccountTopBar({ userName, points }: AccountTopBarProps) {
                 {Number(points || 0).toFixed(0)} pts
               </span>
               <span className="text-white/50 text-[9px] font-medium mt-0.5 whitespace-nowrap">
-                Rewards Balance
+                Reward Points
               </span>
             </div>
           </div>

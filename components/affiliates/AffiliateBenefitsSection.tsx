@@ -12,37 +12,37 @@ export default function AffiliateBenefitsSection({
   const features = [
     {
       icon: Link2,
-      topRightText: "LINK + COUPON\nCODE TRACKING",
-      titleMain: "DUAL",
-      titleSub: "ATTRIBUTION: LINK AND CODE BOTH TRACKED",
-      description: `Most programs track a referral link and nothing else. We track both independently — your link carries a ${cookieDurationDays}-day cookie, and your personal discount code earns credit whenever someone uses it, with no expiry. You get paid whichever route the customer takes.`,
-      badges: ["LINK TRACKING", "CODE TRACKING", "NEVER MISS A SALE"],
+      topRightText: "YOUR PERSONAL PARTNER CODE",
+      titleMain: "CODE",
+      titleSub: "ONE CODE CREDITS YOU AT CHECKOUT",
+      description: `Commission is credited when a buyer enters your personal code at checkout. The program also lists a ${cookieDurationDays}-day referral period, but it neither creates credit nor limits the code. Orders placed later still count when the buyer enters your code.`,
+      badges: ["CODE CREDIT", "NO EXPIRY", "USED AT CHECKOUT"],
     },
     {
       icon: DollarSign,
-      topRightText: "PAID ON EVERY\nQUALIFYING SALE",
+      topRightText: "REQUEST IT IN YOUR DASHBOARD",
       titleMain: `$${minimumPayoutThreshold}`,
-      titleSub: "LOW PAYOUT THRESHOLD",
-      description: `A payout threshold decides whether you actually get paid or merely accrue an unreleased balance. Programs that set it at $100+ mean smaller scientific creators wait months. Ours is $${minimumPayoutThreshold}, disbursed monthly.`,
-      badges: ["NO EARNINGS CAP", "MONTHLY PAYOUTS", "LOW THRESHOLD"],
+      titleSub: "MINIMUM PAYOUT",
+      description: `Commission joins your approved balance when the hold period ends. Nothing is sent out by itself. Our staff pay from that balance once it reaches $${minimumPayoutThreshold}, on request.`,
+      badges: ["NO UPPER LIMIT", "ON REQUEST", "FREE SIGNUP"],
     },
     {
       icon: Activity,
-      topRightText: "LIVE RESEARCH\nDASHBOARD",
-      titleMain: "REAL-TIME",
-      titleSub: "LIVE DATA, NOT A MONTHLY REPORT",
+      topRightText: "YOUR PARTNER FIGURES",
+      titleMain: "DASHBOARD",
+      titleSub: "CREDITED ORDERS AND COMMISSION",
       description:
-        "Clicks, conversions, and pending commissions update in your dashboard as they happen, so you can see what's converting while your research content is actively being read.",
-      badges: ["LIVE CLICKS", "CONVERSION RATE", "PENDING EARNINGS"],
+        "See how many orders used your code, the revenue they brought in, and how much commission is pending, approved, or paid. Each credited order is listed.",
+      badges: ["CONVERSIONS", "ORDER SUBTOTALS", "PAYOUT HISTORY"],
     },
     {
       icon: TrendingUp,
-      topRightText: "BUILT-IN AUDIENCE\nSAVINGS",
-      titleMain: "HIGH",
-      titleSub: "A DISCOUNT YOUR AUDIENCE ACTUALLY USES",
+      topRightText: "SAVINGS FOR READERS",
+      titleMain: "SAVE",
+      titleSub: "BUYERS PAY LESS WITH YOUR CODE",
       description:
-        "Referred customers receive an authentic discount at checkout, so your recommendation delivers concrete laboratory value rather than just an empty tracking link.",
-      badges: ["LOW FRICTION", "EASY SHARE", "BUILT TO CONVERT"],
+        "A researcher who enters your code at checkout gets the partner discount on that order. Commission is based on the reduced subtotal.",
+      badges: ["BUYER SAVES", "ONE CODE", "LOWER SUBTOTAL"],
     },
   ];
 
@@ -51,13 +51,13 @@ export default function AffiliateBenefitsSection({
       <div className="max-w-[1392px] mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
           <span className="font-ui inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-trl-tealSoft text-trl-tealDark text-[11px] font-semibold uppercase tracking-[0.12em] mb-3">
-            Program Advantages
+            Program Benefits
           </span>
           <h2 className="about-fade font-display text-[28px] sm:text-4xl font-normal text-trl-black tracking-[-0.03em]">
-            What Sets Our Affiliate Program Apart
+            Four Features of the Partner Program
           </h2>
           <p className="about-fade text-[13.5px] sm:text-base text-trl-muted mt-2.5 leading-relaxed">
-            Engineered specifically for scientific educators, biochemistry publishers, and peptide research communities.
+            The basics for science educators, biochemistry writers, and peptide research groups.
           </p>
         </div>
 

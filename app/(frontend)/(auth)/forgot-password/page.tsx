@@ -25,14 +25,14 @@ export default function ForgotPasswordPage() {
       const data = await res.json().catch(() => ({}));
 
       if (!res.ok) {
-        setError(data?.error || "Unable to process request. Please try again.");
+        setError(data?.error || "Request not completed. Please try again.");
       } else {
         setMessage(
-          data?.message || "If an account exists for that email, a reset link has been sent."
+          data?.message || "We have emailed a reset link if that address is registered."
         );
       }
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError("That didn't work. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -41,10 +41,10 @@ export default function ForgotPasswordPage() {
   return (
     <AuthShell
       mode="recovery"
-      title="Reset your password"
-      subtitle="Enter your email address and we'll send you an instant reset link."
-      footerText="Remembered your password?"
-      footerLinkText="Sign in"
+      title="Forgotten password"
+      subtitle="Enter the email you signed up with to receive a reset link."
+      footerText="Know your password?"
+      footerLinkText="Log in"
       footerLinkHref="/login"
     >
       {message ? (
@@ -90,10 +90,10 @@ export default function ForgotPasswordPage() {
             {isSubmitting ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin text-black" />
-                <span>Sending Reset Link...</span>
+                <span>Emailing Your Link...</span>
               </>
             ) : (
-              "Send Reset Link"
+              "Get Reset Link"
             )}
           </button>
         </form>

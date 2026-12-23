@@ -41,7 +41,7 @@ export default async function AffiliateConversionsPage() {
   return (
     <div className="bg-white border border-white/10 rounded-[22px] p-6 sm:p-8 shadow-2xs">
       <h2 className="text-xs font-bold tracking-wider text-white uppercase mb-6">
-        Analytical Conversions
+        Your Conversions
       </h2>
 
       {conversions.length === 0 ? (
@@ -49,9 +49,9 @@ export default async function AffiliateConversionsPage() {
           <div className="w-12 h-12 rounded-full bg-[#0B0F0E]/5 border border-[#0B0F0E]/10 flex items-center justify-center text-white mb-3">
             <Inbox className="w-6 h-6" strokeWidth={1.5} />
           </div>
-          <h3 className="text-base font-bold text-white mb-1">No Conversions Logged Yet</h3>
+          <h3 className="text-base font-bold text-white mb-1">No Credited Orders Yet</h3>
           <p className="text-slate-400 text-xs sm:text-sm max-w-sm">
-            Once a referral completes an order using your dedicated link or custom coupon code, the verified record will appear here.
+            An order is listed here after a buyer enters your code at checkout and the payment is confirmed.
           </p>
         </div>
       ) : (
@@ -60,7 +60,7 @@ export default async function AffiliateConversionsPage() {
             <thead>
               <tr className="border-b border-white/10 text-[11px] font-bold uppercase tracking-wider text-slate-400 bg-[#121917]">
                 <th className="py-3 px-4">Date</th>
-                <th className="py-3 px-4">Order Subtotal</th>
+                <th className="py-3 px-4">Subtotal</th>
                 <th className="py-3 px-4">Commission</th>
                 <th className="py-3 px-4">Status</th>
               </tr>

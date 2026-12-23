@@ -22,6 +22,7 @@ import FAQSection from "@/components/FAQSection";
 import { CALCULATOR_FAQS } from "@/lib/calculatorFaqs";
 import Breadcrumbs from "@/components/nav/Breadcrumbs";
 import SyringePistonVisualizer from "@/components/calculator/SyringePistonVisualizer";
+import CalculatorHeroVials from "@/components/calculator/CalculatorHeroVials";
 
 const MASS_PRESETS = [2, 3, 5, 10, 15, 30];
 const VOLUME_PRESETS = [1, 2, 3];
@@ -74,34 +75,33 @@ export default function PeptideCalculatorClient() {
             <Breadcrumbs
               items={[
                 { label: "Home", href: "/" },
-                { label: "Research Tools", href: "/blog" },
-                { label: "Reconstitution Calculator" },
+                { label: "Blog", href: "/blog" },
+                { label: "Concentration Calculator" },
               ]}
             />
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4 text-center sm:text-left">
               <span className="font-ui inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-trl-teal text-[10.5px] font-semibold uppercase tracking-[0.16em]">
                 <span className="w-1.5 h-1.5 rounded-full bg-trl-teal" />
-                True Science Lab · Analytical Tool
+                True Science Lab · Bench Tool
               </span>
 
               <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-semibold tracking-[-0.025em] leading-[1.06] text-white">
-                Peptide Concentration Calculator
+                Peptide Reconstitution Calculator
               </h1>
 
               <p className="text-sm sm:text-base text-white/75 leading-relaxed max-w-2xl mx-auto sm:mx-0">
-                Enter <strong className="text-white font-semibold">vial mass (mg)</strong> and{" "}
+                Set <strong className="text-white font-semibold">vial mass (mg)</strong> and{" "}
                 <strong className="text-white font-semibold">diluent volume (mL)</strong> to
-                calculate working concentration in{" "}
+                read the concentration in{" "}
                 <strong className="text-white font-semibold">mg/mL</strong> and{" "}
-                <strong className="text-white font-semibold">mcg/mL</strong> in real time.
+                <strong className="text-white font-semibold">mcg/mL</strong> as you type.
               </p>
-            </div>
 
-            <div className="lg:col-span-5 flex flex-wrap items-center justify-center sm:justify-start lg:justify-end gap-2.5">
-              {["Research Use Only", "Pure Concentration Math", "Zero Dosing Advice"].map(
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 pt-2">
+              {["Research Use Only", "Laboratory Math Only", "No Usage Guidance"].map(
                 (pill) => (
                   <span
                     key={pill}
@@ -112,6 +112,11 @@ export default function PeptideCalculatorClient() {
                   </span>
                 )
               )}
+            </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <CalculatorHeroVials />
             </div>
           </div>
         </div>
@@ -134,10 +139,10 @@ export default function PeptideCalculatorClient() {
                 </span>
                 <div>
                   <h2 className="font-display text-lg sm:text-xl font-semibold text-trl-black leading-none">
-                    Concentration Console
+                    Dilution Worksheet
                   </h2>
                   <span className="font-ui block text-[10.5px] font-semibold uppercase tracking-[0.14em] text-trl-tealDark mt-1">
-                    Live Benchtop Calculation
+                    Mass Per Volume
                   </span>
                 </div>
               </div>
@@ -247,11 +252,11 @@ export default function PeptideCalculatorClient() {
               <div className="lg:col-span-5 trl-night-surface rounded-[24px] p-6 sm:p-7 text-white flex flex-col justify-between gap-6 shadow-[0_20px_50px_-24px_rgba(10,25,48,0.45)]">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-ui text-[10.5px] font-semibold uppercase tracking-[0.14em] text-trl-teal">
-                    Working Concentration
+                    Nominal Concentration
                   </span>
                   <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 text-[10px] font-semibold text-white/85">
                     <span className="w-1.5 h-1.5 rounded-full bg-trl-teal" />
-                    Real-Time
+                    Live
                   </span>
                 </div>
 
@@ -317,7 +322,7 @@ export default function PeptideCalculatorClient() {
                   <span className="font-mono">
                     {isValid
                       ? `${mass} mg ÷ ${volume} mL = ${mgPerMl.toFixed(2)} mg/mL (${Math.round(mcgPerMl).toLocaleString()} mcg/mL)`
-                      : "Enter positive numbers for both fields."}
+                      : "Both values must be above zero."}
                   </span>
                 </div>
               </div>
@@ -344,10 +349,10 @@ export default function PeptideCalculatorClient() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
           <div className="space-y-2">
             <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
-              Bench Reference
+              Bench Notes
             </span>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-trl-black">
-              Reconstitution Manual
+              Reconstitution Guide
             </h2>
           </div>
 
@@ -355,10 +360,10 @@ export default function PeptideCalculatorClient() {
           <div className="flex flex-wrap gap-2">
             {(
               [
-                { id: "procedure", num: "01", title: "Procedure & Mistakes", icon: FlaskConical },
-                { id: "matrix", num: "02", title: "Concentration Matrix", icon: FileSpreadsheet },
-                { id: "storage", num: "03", title: "Storage & Stability", icon: ThermometerSnowflake },
-                { id: "glossary", num: "04", title: "Glossary", icon: CheckCircle2 },
+                { id: "procedure", num: "01", title: "Method & Errors", icon: FlaskConical },
+                { id: "matrix", num: "02", title: "Concentration Chart", icon: FileSpreadsheet },
+                { id: "storage", num: "03", title: "Storage & Handling", icon: ThermometerSnowflake },
+                { id: "glossary", num: "04", title: "Terms", icon: CheckCircle2 },
               ] as const
             ).map((tab) => {
               const Icon = tab.icon;
@@ -403,25 +408,25 @@ export default function PeptideCalculatorClient() {
               <div className="space-y-8">
                 <div>
                   <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
-                    Three Laboratory Steps
+                    Three-Step Procedure
                   </span>
                   <h3 className="font-display text-2xl sm:text-3xl font-semibold text-trl-black mt-1">
-                    Prep, Transfer &amp; Gentle Dissolution
+                    Prep, Transfer, Then Dissolve
                   </h3>
 
                   <div className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4">
                     {[
                       {
                         step: "01 · Prep",
-                        body: "Allow the sealed lyophilized vial to equilibrate to room temperature (20–30 min) and swab the rubber stopper with sterile alcohol.",
+                        body: "Leave the sealed vial at room temperature for 20–30 minutes before opening, and follow your laboratory's aseptic technique.",
                       },
                       {
                         step: "02 · Transfer",
-                        body: "Measure the diluent volume accurately and direct the stream slowly along the interior glass wall to avoid disturbing the cake.",
+                        body: "Use a calibrated pipette to run the measured diluent slowly down the inside wall, so it never strikes the cake.",
                       },
                       {
                         step: "03 · Dissolve",
-                        body: "Swirl slowly until the lyophilized cake dissolves completely. Never shake or vortex vigorously to avoid peptide shear.",
+                        body: "Swirl until no powder remains visible. Shaking or vortexing creates foam, which can make a peptide clump.",
                       },
                     ].map((card) => (
                       <div
@@ -441,28 +446,28 @@ export default function PeptideCalculatorClient() {
 
                 <div className="pt-6 border-t border-trl-black/[0.08]">
                   <h4 className="font-display text-base font-semibold text-trl-black mb-3">
-                    Five Common Errors That Compromise a Vial
+                    Five Bench Mistakes to Avoid
                   </h4>
                   <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2.5 text-xs sm:text-[13px] text-trl-muted">
                     <li>
-                      • <strong className="text-trl-black">Shaking instead of swirling:</strong>{" "}
-                      Mechanical shear causes foaming and structural aggregation.
+                      • <strong className="text-trl-black">Shaking or vortexing:</strong>{" "}
+                      Creates foam, where peptides unfold and aggregate.
                     </li>
                     <li>
-                      • <strong className="text-trl-black">Blasting diluent onto the cake:</strong>{" "}
-                      Direct jet impact damages delicate peptide bonds.
+                      • <strong className="text-trl-black">Adding diluent too fast:</strong>{" "}
+                      Splashing against the powder can cause foam.
                     </li>
                     <li>
-                      • <strong className="text-trl-black">Using non-sterile water:</strong>{" "}
-                      Introduces microbes and trace ions that degrade solutions.
+                      • <strong className="text-trl-black">Unsterilized diluent:</strong>{" "}
+                      Can bring microbes and unwanted ions into solution.
                     </li>
                     <li>
-                      • <strong className="text-trl-black">Unit confusion (mg vs mcg):</strong> 1 mg
-                      equals 1,000 mcg — always check unit labels.
+                      • <strong className="text-trl-black">Mixing up mg and mcg:</strong> 1,000
+                      mcg make 1 mg, so write every unit.
                     </li>
                     <li>
-                      • <strong className="text-trl-black">Repeated freeze-thaw cycles:</strong>{" "}
-                      Aliquot working volumes instead of refreezing vials.
+                      • <strong className="text-trl-black">Refreezing a solution:</strong>{" "}
+                      Split it into single-use aliquots before freezing.
                     </li>
                   </ul>
                 </div>
@@ -474,14 +479,14 @@ export default function PeptideCalculatorClient() {
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                   <div>
                     <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
-                      Interactive Lookup Table
+                      Common Vial Sizes
                     </span>
                     <h3 className="font-display text-2xl sm:text-3xl font-semibold text-trl-black mt-1">
-                      Standard Concentration Reference
+                      Nominal Concentration Values
                     </h3>
                   </div>
                   <span className="text-xs font-medium text-trl-muted">
-                    Click any row to load into calculator
+                    Select a row to fill the calculator
                   </span>
                 </div>
 
@@ -493,7 +498,7 @@ export default function PeptideCalculatorClient() {
                         <th className="py-3.5 px-4">Diluent</th>
                         <th className="py-3.5 px-4">mg / mL</th>
                         <th className="py-3.5 px-4">mcg / mL</th>
-                        <th className="py-3.5 px-4">Per 0.1 mL</th>
+                        <th className="py-3.5 px-4">In 0.1 mL</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-trl-black/[0.06] bg-white">
@@ -534,10 +539,10 @@ export default function PeptideCalculatorClient() {
               <div className="space-y-6">
                 <div>
                   <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
-                    Thermal Stability
+                    Temperature Guide
                   </span>
                   <h3 className="font-display text-2xl sm:text-3xl font-semibold text-trl-black mt-1">
-                    Storage &amp; Degradation Controls
+                    Storing Vials &amp; Solutions
                   </h3>
                 </div>
 
@@ -547,10 +552,10 @@ export default function PeptideCalculatorClient() {
                       <ThermometerSnowflake className="w-4 h-4" />
                     </span>
                     <div className="font-display text-sm font-semibold text-trl-black">
-                      Dry Lyophilized (-20°C)
+                      Sealed Vials (-20°C)
                     </div>
                     <p className="text-xs sm:text-[13px] text-trl-muted leading-relaxed">
-                      Sealed dry vials remain stable for 24–36 months at -20°C (or -80°C archival).
+                      Generally stable for 24 months or longer at -20°C (-80°C for archiving).
                     </p>
                   </div>
 
@@ -559,11 +564,11 @@ export default function PeptideCalculatorClient() {
                       <Sun className="w-4 h-4" />
                     </span>
                     <div className="font-display text-sm font-semibold text-trl-black">
-                      Reconstituted (2–8°C)
+                      Solutions (2–8°C)
                     </div>
                     <p className="text-xs sm:text-[13px] text-trl-muted leading-relaxed">
-                      Keep aqueous solutions refrigerated away from UV light and use within 21–28
-                      days.
+                      Keep dark. Around 28 days in bacteriostatic water: a reference, not a
+                      guarantee.
                     </p>
                   </div>
 
@@ -572,10 +577,10 @@ export default function PeptideCalculatorClient() {
                       <Wind className="w-4 h-4" />
                     </span>
                     <div className="font-display text-sm font-semibold text-trl-black">
-                      Minimize Agitation
+                      Gentle Handling
                     </div>
                     <p className="text-xs sm:text-[13px] text-trl-muted leading-relaxed">
-                      Avoid air exposure, repeated thermal cycling, and mechanical shaking.
+                      Swirl, never shake. Keep vials closed; avoid repeated freeze–thaw.
                     </p>
                   </div>
                 </div>
@@ -586,10 +591,10 @@ export default function PeptideCalculatorClient() {
               <div className="space-y-5">
                 <div>
                   <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
-                    Definitions
+                    Glossary
                   </span>
                   <h3 className="font-display text-2xl sm:text-3xl font-semibold text-trl-black mt-1">
-                    Key Reconstitution Terms
+                    Four Terms Defined
                   </h3>
                 </div>
 
@@ -597,19 +602,19 @@ export default function PeptideCalculatorClient() {
                   {[
                     {
                       term: "Lyophilized Cake",
-                      def: "Freeze-dried solid peptide powder sealed under vacuum for ambient transit stability.",
+                      def: "Peptide solid remaining in the vial once freeze-drying has removed water.",
                     },
                     {
                       term: "Diluent",
-                      def: "Sterile bacteriostatic water or reagent solvent used to dissolve dry peptide mass.",
+                      def: "Liquid that dissolves the dry peptide, such as sterile water or buffer.",
                     },
                     {
-                      term: "Working Concentration",
-                      def: "Actual strength of the dissolved solution (mg/mL or mcg/mL) at the bench.",
+                      term: "Nominal Concentration",
+                      def: "The mg/mL figure from dividing labeled vial mass by diluent volume.",
                     },
                     {
                       term: "Aliquot",
-                      def: "Measured sub-volume divided into single-use tubes to prevent repeat freeze-thaw cycles.",
+                      def: "Single-use portion of a stock solution, separated to avoid repeated freeze–thaw.",
                     },
                   ].map((item) => (
                     <div
@@ -639,9 +644,9 @@ export default function PeptideCalculatorClient() {
         showMarqueeStrip={false}
         title={
           <>
-            Calculator FAQ,
+            FAQ: Dilution,
             <br />
-            Answered Clearly
+            Units, Storage
           </>
         }
         faqs={CALCULATOR_FAQS}
@@ -657,12 +662,12 @@ export default function PeptideCalculatorClient() {
               </div>
               <div className="space-y-1">
                 <h4 className="font-display text-sm font-semibold text-trl-black">
-                  Laboratory Research Use Only (RUO) Notice
+                  RUO Notice: For Laboratory Research Only
                 </h4>
                 <p className="text-xs sm:text-[13px] text-trl-muted leading-relaxed max-w-3xl">
-                  All materials referenced on this page are intended strictly for laboratory and
-                  in-vitro research by qualified professionals. This calculator performs
-                  concentration math only and provides no dosing or usage guidance.
+                  Everything on this page is for in-vitro laboratory research by trained
+                  professionals, never for human or veterinary use. The calculator does
+                  concentration arithmetic and gives no dosing or usage advice.
                 </p>
               </div>
             </div>
@@ -671,7 +676,7 @@ export default function PeptideCalculatorClient() {
               href="/shop"
               className="trl-pill shrink-0 inline-flex items-center justify-center gap-2 rounded-full bg-trl-black hover:bg-trl-navy text-white px-6 py-3 text-xs font-semibold"
             >
-              <span>Browse Catalog</span>
+              <span>View Catalog</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>

@@ -192,15 +192,15 @@ export default function FaqHubClient() {
 
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm shadow-2xs text-xs font-semibold text-trl-teal">
               <span className="w-1.5 h-1.5 rounded-full bg-trl-teal" />
-              Support Center
+              Support Topics
             </span>
 
             <h1 className="font-display text-4xl sm:text-5xl lg:text-[58px] font-normal text-white leading-[1.05] tracking-[-0.03em]">
-              Frequently Asked Questions
+              Research Peptide FAQ
             </h1>
 
             <p className="text-sm sm:text-base text-white/70 max-w-lg mx-auto lg:mx-0 leading-relaxed">
-              Answers on research peptide purity, Certificates of Analysis, shipping, storage, and compliance.
+              Testing, certificates, orders, shipping, storage, returns, and the rules on research-only use.
             </p>
 
             {/* Glass Pill Search Input */}
@@ -209,17 +209,17 @@ export default function FaqHubClient() {
                 <Search className="w-4 h-4 text-white/50 absolute left-4 pointer-events-none" />
                 <input
                   type="text"
-                  placeholder="Search questions..."
+                  placeholder="Search topics..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  aria-label="Search frequently asked questions"
+                  aria-label="Find an FAQ answer"
                   className="w-full pl-11 pr-10 py-3.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md focus:border-trl-teal/60 text-sm text-white placeholder:text-white/45 shadow-sm outline-none transition-colors"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery("")}
-                    aria-label="Clear search"
+                    aria-label="Reset search"
                     className="absolute right-3.5 p-1 rounded-full hover:bg-white/10 text-white/50 hover:text-white cursor-pointer"
                   >
                     <X className="w-4 h-4" />
@@ -258,17 +258,17 @@ export default function FaqHubClient() {
           <div className="text-center py-16 bg-white border border-trl-black/8 rounded-3xl p-8 shadow-2xs">
             <HelpCircle className="w-10 h-10 text-trl-tealDark mx-auto mb-3" />
             <h3 className="text-xl font-bold text-trl-black mb-2">
-              No matching questions found
+              Nothing matches that search
             </h3>
             <p className="text-slate-500 text-sm mb-5">
-              Try searching with another keyword or browse all categories below.
+              Try a shorter word, or reset to see every question.
             </p>
             <button
               type="button"
               onClick={() => setSearchQuery("")}
               className="px-6 py-2.5 bg-trl-black hover:bg-trl-tealDark text-white text-xs font-semibold rounded-full transition-colors cursor-pointer"
             >
-              Clear Search
+              Reset Search
             </button>
           </div>
         ) : (
@@ -285,7 +285,7 @@ export default function FaqHubClient() {
                       href="/contact-us"
                       className="text-trl-tealDark underline underline-offset-4 hover:text-trl-black font-semibold"
                     >
-                      Contact our team.
+                      Ask our team.
                     </Link>
                   </p>
                 </div>
@@ -401,7 +401,7 @@ export default function FaqHubClient() {
                                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                                     <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
                                       <span className="text-emerald-800 font-bold block text-[11px] uppercase tracking-wider mb-1">
-                                        What it changed:
+                                        What changed:
                                       </span>
                                       <p className="text-emerald-900 text-xs leading-relaxed">
                                         {row.changed}
@@ -409,7 +409,7 @@ export default function FaqHubClient() {
                                     </div>
                                     <div className="bg-red-50 border border-red-200 rounded-xl p-3">
                                       <span className="text-red-800 font-bold block text-[11px] uppercase tracking-wider mb-1">
-                                        What it did NOT change:
+                                        What stayed the same:
                                       </span>
                                       <p className="text-red-900 text-xs leading-relaxed">
                                         {row.notChanged}
@@ -417,7 +417,7 @@ export default function FaqHubClient() {
                                     </div>
                                   </div>
                                   <div className="text-xs text-slate-500">
-                                    <span className="font-bold text-trl-black">Primary source: </span>
+                                    <span className="font-bold text-trl-black">Source: </span>
                                     {row.source}
                                   </div>
                                 </div>
@@ -447,23 +447,23 @@ export default function FaqHubClient() {
             <Mail className="w-5 h-5" />
           </div>
           <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-trl-black">
-            Need something not covered here?
+            Still have an open question?
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto leading-relaxed">
-            Can&apos;t find the answer you&apos;re looking for? Reach out to our laboratory support desk or browse our catalog.
+            Send it to our support team with your order or lot number, or look through the catalog.
           </p>
           <div className="pt-1 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/contact-us"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-trl-black hover:bg-trl-tealDark text-white text-xs font-semibold transition-colors"
             >
-              <span>Contact Support</span>
+              <span>Message Support</span>
             </Link>
             <Link
               href="/shop"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-slate-100 hover:bg-trl-tealSoft text-trl-black text-xs font-semibold transition-colors"
             >
-              <span>Browse Catalog</span>
+              <span>View Catalog</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -474,8 +474,8 @@ export default function FaqHubClient() {
           <div className="flex items-center gap-2 text-xs text-slate-500">
             <User className="w-4 h-4 text-trl-tealDark" />
             <span>
-              Written &amp; Curated by:{" "}
-              <strong className="text-trl-black">True Science Lab Scientific Operations</strong>
+              Prepared by:{" "}
+              <strong className="text-trl-black">True Science Lab Support Team</strong>
             </span>
           </div>
 
@@ -485,7 +485,7 @@ export default function FaqHubClient() {
               <span>Research Use Only</span>
             </p>
             <p className="text-slate-600 text-xs leading-relaxed">
-              Products supplied by True Science Lab are intended strictly for laboratory and in-vitro research by qualified professionals. They are not drugs, dietary supplements, or cosmetics, and are not intended for human or animal consumption.
+              True Science Lab sells every product for in-vitro laboratory work by trained researchers only. None is a drug, supplement, food, or cosmetic, and none may be given to or used on people or animals.
             </p>
           </div>
         </div>

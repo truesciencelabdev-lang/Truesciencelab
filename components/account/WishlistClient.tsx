@@ -40,7 +40,7 @@ export function WishlistClient({ items }: { items: WishlistItemData[] }) {
             Wishlist
           </h1>
           <p className="text-xs sm:text-sm text-neutral-500 mt-1.5 max-w-lg leading-relaxed">
-            {displayItems.length} research compound{displayItems.length === 1 ? "" : "s"} bookmarked for future synthesis orders.
+            {displayItems.length} catalog compound{displayItems.length === 1 ? "" : "s"} saved for a later order.
           </p>
         </div>
 
@@ -49,7 +49,7 @@ export function WishlistClient({ items }: { items: WishlistItemData[] }) {
             href="/shop"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-neutral-950 text-white text-xs font-semibold hover:bg-neutral-800 transition-colors shadow-xs shrink-0 w-fit"
           >
-            <span>Explore Catalog</span>
+            <span>View Catalog</span>
             <ArrowRight size={13} />
           </Link>
         )}
@@ -66,7 +66,7 @@ export function WishlistClient({ items }: { items: WishlistItemData[] }) {
                 disabled={isPending}
                 onClick={() => handleRemove(item.variantSku)}
                 className="absolute top-3.5 right-3.5 z-10 w-8 h-8 rounded-full bg-white/90 border border-neutral-200 flex items-center justify-center text-neutral-400 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50 transition-colors disabled:opacity-50 cursor-pointer shadow-2xs"
-                aria-label="Remove from wishlist"
+                aria-label="Delete saved item"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -99,7 +99,7 @@ export function WishlistClient({ items }: { items: WishlistItemData[] }) {
                     </span>
                   )}
                   <span className="text-[11px] text-neutral-400 mt-0.5 block">
-                    Saved Quantity: {item.quantity}
+                    Quantity: {item.quantity}
                   </span>
                 </div>
 
@@ -112,7 +112,7 @@ export function WishlistClient({ items }: { items: WishlistItemData[] }) {
                       href={`/product/${item.slug}`}
                       className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-neutral-950 text-white text-xs font-semibold hover:bg-neutral-800 transition-colors"
                     >
-                      <span>View</span>
+                      <span>Open</span>
                       <ShoppingBag className="w-3 h-3" />
                     </Link>
                   )}
@@ -125,16 +125,16 @@ export function WishlistClient({ items }: { items: WishlistItemData[] }) {
         <div className="flex flex-col items-center justify-center text-center py-20 bg-white border border-neutral-200/80 rounded-2xl p-8 shadow-xs">
           <Heart className="w-10 h-10 text-neutral-300 mb-3" strokeWidth={1.5} />
           <h2 className="text-base font-bold text-neutral-900">
-            Your wishlist is empty
+            Nothing saved yet
           </h2>
           <p className="text-xs text-neutral-400 max-w-sm mt-1">
-            Bookmark research peptides while browsing our catalog to access them quickly here.
+            Save a product from the catalog and you&apos;ll find it listed here.
           </p>
           <Link
             href="/shop"
             className="mt-5 px-6 py-2.5 rounded-full bg-neutral-950 text-white text-xs font-semibold hover:bg-neutral-800 transition-colors shadow-xs"
           >
-            Start Browsing Peptides
+            View Peptide Catalog
           </Link>
         </div>
       )}

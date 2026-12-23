@@ -22,15 +22,15 @@ export function generateAffiliateWelcomeEmail(args: {
     heroImage: `${SITE_URL}/email/welcome-hero-tsl.jpg`,
     bodyHtml: `
       ${emailHeading(`Hi ${escapeHtml(args.displayName)},`)}
-      ${emailParagraph("Your application has been approved! We're thrilled to have you join True Science Lab as an official partner. You now have a personal referral link and coupon code your audience can use for a discount, while you earn commission on every sale.", { mb: 24 })}
+      ${emailParagraph("Your application is approved, and you are now a True Science Lab partner. Below is your personal discount code. Laboratory buyers enter it at checkout to pay less, and you earn commission on each eligible order.", { mb: 24 })}
       ${emailCard(`
         <h3 style="margin:0 0 20px 0;font-size:13px;text-transform:uppercase;letter-spacing:0.1em;color:${ACCENT};font-weight:700;">Your Partner Toolkit</h3>
-        <p style="margin:0 0 8px 0;font-size:14px;font-weight:bold;color:#0A0A0A;">Your Unique Referral Link</p>
+        <p style="margin:0 0 8px 0;font-size:14px;font-weight:bold;color:#0A0A0A;">Link to Our Website</p>
         <div style="margin-bottom:24px;">${emailCodeBox(escapeHtml(referralLink))}</div>
         <p style="margin:0 0 8px 0;font-size:14px;font-weight:bold;color:#0A0A0A;">Your Custom Discount Code</p>
         ${emailCodeBox(escapeHtml(args.couponCode))}
       `)}
-      ${emailParagraph("Share your link or your code with your audience. Track clicks, conversions, and payouts anytime from your affiliate dashboard.")}
+      ${emailParagraph("Share your code: a link visit alone earns nothing. Your dashboard shows credited orders, commission and payouts.")}
     `,
     button: { label: "View Your Dashboard", href: `${SITE_URL}/affiliates/dashboard` },
   });

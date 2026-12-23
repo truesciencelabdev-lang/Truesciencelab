@@ -112,7 +112,7 @@ interface FAQSectionProps {
 
 export default function FAQSection({
   id = "faq-section",
-  badgeText = "Laboratory FAQ",
+  badgeText = "Bench FAQ",
   title,
   faqs = DEFAULT_FAQS,
   calloutButtonLink = "/faq",
@@ -133,14 +133,14 @@ export default function FAQSection({
                 {badgeText}
               </span>
               <h2 className="font-display text-[28px] sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] text-trl-black">
-                {title ?? "Common questions"}
+                {title ?? "Quick answers"}
               </h2>
             </div>
             <Link
               href={calloutButtonLink || "/faq"}
               className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full border border-trl-black/10 bg-slate-50 hover:bg-trl-tealSoft text-xs sm:text-sm font-semibold text-trl-tealDark transition-colors whitespace-nowrap"
             >
-              Full FAQ &rarr;
+              All FAQs →
             </Link>
           </div>
 

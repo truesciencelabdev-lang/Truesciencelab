@@ -5,9 +5,9 @@ import { getPayloadUser } from "@/lib/auth/getPayloadUser";
 import { getAffiliateForUser } from "@/lib/affiliate/getAffiliateForUser";
 
 const navItems = [
-  { href: "/affiliates/dashboard", label: "Overview", icon: Home },
+  { href: "/affiliates/dashboard", label: "Summary", icon: Home },
   { href: "/affiliates/dashboard/conversions", label: "Conversions", icon: BarChart3 },
-  { href: "/affiliates/dashboard/links", label: "Links", icon: LinkIcon },
+  { href: "/affiliates/dashboard/links", label: "Share", icon: LinkIcon },
   { href: "/affiliates/dashboard/payouts", label: "Payouts", icon: Wallet },
   { href: "/affiliates/dashboard/settings", label: "Settings", icon: Settings },
 ];
@@ -35,10 +35,10 @@ export default async function AffiliateDashboardLayout({ children }: { children:
           <div className="mb-8">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 mb-3 text-xs font-bold tracking-widest text-white bg-cyan-500/10 border border-cyan-400/30 rounded-full uppercase">
               <ShieldCheck className="w-3.5 h-3.5 text-cyan-600" />
-              <span>Partner Dashboard</span>
+              <span>Partner Account</span>
             </div>
             <h1 className="text-3xl md:text-4xl font-serif text-white font-normal tracking-tight">
-              Welcome, <span className="font-semibold text-white">{affiliate.displayName || "Partner"}</span>
+              Hello, <span className="font-semibold text-white">{affiliate.displayName || "there"}</span>
             </h1>
           </div>
 

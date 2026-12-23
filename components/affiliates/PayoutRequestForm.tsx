@@ -20,13 +20,13 @@ export default function PayoutRequestForm({ minimumThreshold }: { minimumThresho
       {state.success && (
         <div className="flex items-center gap-2 px-4 py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm">
           <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
-          <span>Payout request submitted. Our accounts department will process it within the next disbursement window.</span>
+          <span>Your payout request was sent. Our staff review each request before paying.</span>
         </div>
       )}
 
       <div>
         <label htmlFor="amount" className="block text-xs font-semibold uppercase tracking-wider text-white mb-1.5">
-          Withdrawal Amount (USD) &mdash; Minimum ${minimumThreshold.toFixed(2)}
+          Payout Amount (USD) — Minimum ${minimumThreshold.toFixed(2)}
         </label>
         <input
           id="amount"
@@ -42,7 +42,7 @@ export default function PayoutRequestForm({ minimumThreshold }: { minimumThresho
 
       <div>
         <label htmlFor="payoutMethod" className="block text-xs font-semibold uppercase tracking-wider text-white mb-1.5">
-          Disbursement Method
+          Payout Method
         </label>
         <select
           id="payoutMethod"
@@ -59,7 +59,7 @@ export default function PayoutRequestForm({ minimumThreshold }: { minimumThresho
 
       <div>
         <label htmlFor="payoutDetails" className="block text-xs font-semibold uppercase tracking-wider text-white mb-1.5">
-          Account / Wallet Coordinates
+          Your Payout Details
         </label>
         <input
           id="payoutDetails"
@@ -67,20 +67,20 @@ export default function PayoutRequestForm({ minimumThreshold }: { minimumThresho
           type="text"
           required
           className="w-full px-4 py-2.5 bg-[#121917] border border-white/10 rounded-xl text-sm text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0B0F0E] focus:ring-1 focus:ring-[#0B0F0E] transition-all"
-          placeholder="PayPal email, bank account / routing, or wallet address"
+          placeholder="Details for the method you selected above"
         />
       </div>
 
       <div>
         <label htmlFor="notes" className="block text-xs font-semibold uppercase tracking-wider text-white mb-1.5">
-          Accounting Reference Notes (Optional)
+          Reference Notes (Optional)
         </label>
         <textarea
           id="notes"
           name="notes"
           rows={2}
           className="w-full px-4 py-2.5 bg-[#121917] border border-white/10 rounded-xl text-sm text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0B0F0E] focus:ring-1 focus:ring-[#0B0F0E] transition-all resize-none"
-          placeholder="e.g. November 2026 partner cycle settlement"
+          placeholder="e.g. Commission approved in November 2026"
         />
       </div>
 
@@ -92,11 +92,11 @@ export default function PayoutRequestForm({ minimumThreshold }: { minimumThresho
         {isPending ? (
           <>
             <Loader2 className="w-4 h-4 animate-spin" />
-            <span>Submitting Request...</span>
+            <span>Sending Request...</span>
           </>
         ) : (
           <>
-            <span>Submit Withdrawal Request</span>
+            <span>Send Payout Request</span>
             <ArrowRight className="w-4 h-4" />
           </>
         )}

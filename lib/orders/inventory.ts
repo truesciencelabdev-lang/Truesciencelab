@@ -58,7 +58,7 @@ export async function reserveStock(payload: Payload, lines: StockLine[], names: 
     if (!ok) {
       await releaseStock(payload, taken).catch((err) => console.error("Failed to roll back stock reservation:", err));
       const label = names[String(line.productId)] || `Product ${line.productId}`;
-      throw new Error(`Sorry, "${label}" doesn't have enough stock for the quantity requested.`);
+      throw new Error(`Item "${label}" is short on stock. Reduce or remove it.`);
     }
     taken.push(line);
   }

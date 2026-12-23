@@ -31,7 +31,7 @@ import {
 import type { ShopMockProduct } from "@/lib/shopCardProduct";
 import type { CategoryCardData } from "@/components/CategoriesSection";
 import type { BlogPostCardData } from "@/components/BlogSection";
-import ShopProductCard from "@/components/shop/ShopProductCard";
+import FeaturedCompounds from "@/components/home/FeaturedCompounds";
 import type { VialLandingFraction } from "@/components/home/VialBox3DShowcase";
 import Footer from "@/components/Footer";
 import { FaqAccordionGrid } from "@/components/FAQSection";
@@ -59,31 +59,31 @@ interface HomeClientProps {
 }
 
 const RELEASE_CHECKS = [
-  { name: "Assay purity", standard: "RP-HPLC" },
-  { name: "Mass identity", standard: "ESI-MS / LC-MS" },
-  { name: "Cake integrity", standard: "Visual inspection" },
-  { name: "Vial sealing", standard: "Borosilicate glass" },
-  { name: "Fill accuracy", standard: "Lot verified" },
-  { name: "Moisture barrier", standard: "Vacuum crimp" },
-  { name: "Batch tracking", standard: "Public COA" },
-  { name: "Compliance", standard: "Research use only" },
+  { name: "Purity test", standard: "RP-HPLC" },
+  { name: "Measured mass", standard: "ESI-MS" },
+  { name: "Physical form", standard: "Lyophilized solid" },
+  { name: "Vial closure", standard: "Crimp cap" },
+  { name: "Container", standard: "Glass vial" },
+  { name: "Vial storage", standard: "Lab freezer" },
+  { name: "Batch identity", standard: "Lot number" },
+  { name: "Purpose", standard: "Research use only" },
 ];
 
 const FULFILLMENT_STEPS = [
-  { label: "Lot allocated", detail: "Batch assigned" },
-  { label: "Thermal pack", detail: "Insulated mailer" },
-  { label: "US dispatch", detail: "Live tracking" },
-  { label: "Bench ready", detail: "Arrives sealed" },
+  { label: "Order picked", detail: "After payment" },
+  { label: "Order boxed", detail: "Insulated parcel" },
+  { label: "Parcel sent", detail: "Tracking link" },
+  { label: "Lab receipt", detail: "Check contents" },
 ];
 
 const FALLBACK_CATEGORIES: CategoryCardData[] = [
-  { id: "glp-1", name: "GLP-1 & Metabolic", slug: "glp-1-metabolic-research-compounds", image: "/assets/categories/pathway-01-metabolic.jpg" },
-  { id: "healing", name: "Healing & Recovery", slug: "healing-recovery-research-compounds", image: "/assets/categories/pathway-02-healing.jpg" },
-  { id: "longevity", name: "Longevity & Cellular", slug: "longevity-anti-aging-research-compounds", image: "/assets/categories/pathway-03-longevity.jpg" },
-  { id: "cognitive", name: "Cognitive & Nootropic", slug: "cognitive-nootropic-research-compounds", image: "/assets/categories/pathway-04-cognitive.jpg" },
+  { id: "glp-1", name: "GLP-1 Analogs", slug: "glp-1-metabolic-research-compounds", image: "/assets/categories/pathway-01-metabolic.jpg" },
+  { id: "healing", name: "Matrix Peptides", slug: "healing-recovery-research-compounds", image: "/assets/categories/pathway-02-healing.jpg" },
+  { id: "longevity", name: "Cellular & Redox", slug: "longevity-anti-aging-research-compounds", image: "/assets/categories/pathway-03-longevity.jpg" },
+  { id: "cognitive", name: "Neuropeptide Assays", slug: "cognitive-nootropic-research-compounds", image: "/assets/categories/pathway-04-cognitive.jpg" },
   { id: "gh", name: "GH Secretagogues", slug: "growth-hormone-secretagogue-research-compounds", image: "/assets/categories/pathway-05-gh.jpg" },
-  { id: "hormonal", name: "Sexual & Hormonal", slug: "sexual-hormonal-research-compounds", image: "/assets/categories/pathway-06-hormonal.jpg" },
-  { id: "cosmetic", name: "Cosmetic & Dermal", slug: "cosmetic-skin-research-compounds", image: "/assets/categories/pathway-07-cosmetic.jpg" },
+  { id: "hormonal", name: "Endocrine Ligands", slug: "sexual-hormonal-research-compounds", image: "/assets/categories/pathway-06-hormonal.jpg" },
+  { id: "cosmetic", name: "Copper Peptides", slug: "cosmetic-skin-research-compounds", image: "/assets/categories/pathway-07-cosmetic.jpg" },
   { id: "supplies", name: "Lab Supplies", slug: "reconstitution-lab-supplies", image: "/assets/categories/pathway-08-supplies.jpg" },
 ];
 
@@ -92,65 +92,65 @@ const CATEGORY_TILE_STYLES = [
     bg: "bg-[linear-gradient(145deg,#E6FAF3_0%,#D2F2EA_58%,#F3FCFA_100%)]",
     iconColor: "text-emerald-800",
     code: "01",
-    subtitle: "Metabolic signaling",
-    badge: "Incretin & GLP",
-    description: "Multi-receptor agonists assayed for metabolic and glycemic pathway studies.",
+    subtitle: "Incretin receptors",
+    badge: "GLP receptors",
+    description: "Incretin and amylin analogs for in-vitro receptor binding assays.",
   },
   {
     bg: "bg-[linear-gradient(145deg,#EBF4FD_0%,#D6E8FB_58%,#F5F9FE_100%)]",
     iconColor: "text-sky-900",
     code: "02",
-    subtitle: "Tissue signaling",
-    badge: "Repair & Recovery",
-    description: "Lyophilized peptides formulated for cellular repair and angiogenesis research.",
+    subtitle: "GHRH & ghrelin",
+    badge: "Receptor Ligands",
+    description: "GHRH and ghrelin receptor ligands for in-vitro binding assays.",
   },
   {
     bg: "bg-[linear-gradient(145deg,#EFECFD_0%,#DFD9FA_58%,#F8F7FE_100%)]",
     iconColor: "text-indigo-900",
     code: "03",
-    subtitle: "Mitochondrial focus",
-    badge: "NAD+ & Longevity",
-    description: "Compounds targeting sirtuin activation, telomere, and redox balance.",
+    subtitle: "Cell migration",
+    badge: "Cell Culture",
+    description: "Peptides for cell migration and extracellular matrix assays.",
   },
   {
     bg: "bg-[linear-gradient(145deg,#EEF2F7_0%,#DCE4EE_58%,#F7F9FB_100%)]",
     iconColor: "text-slate-800",
     code: "04",
-    subtitle: "Neural pathways",
-    badge: "Neuropeptides",
-    description: "High-purity neuropeptide sequences for synaptic and cognitive assays.",
+    subtitle: "Redox chemistry",
+    badge: "Cofactors",
+    description: "Redox-active compounds for in-vitro enzyme and chemistry assays.",
   },
   {
     bg: "bg-[linear-gradient(145deg,#E7F4F6_0%,#D0E8EC_58%,#F3FAFB_100%)]",
     iconColor: "text-teal-900",
     code: "05",
-    subtitle: "Pituitary axis",
+    subtitle: "Other classes",
     badge: "GH Secretagogues",
-    description: "GHRH and ghrelin-mimetic analogs verified by mass spectrometry.",
+    description: "Catalog compounds that fall outside the other classes.",
   },
   {
     bg: "bg-[linear-gradient(145deg,#F6EEF2_0%,#EADCE4_58%,#FBF7F9_100%)]",
     iconColor: "text-rose-900",
     code: "06",
-    subtitle: "Endocrine axis",
-    badge: "Hormonal Signaling",
-    description: "Melanocortin and hypothalamic analogs for neuroendocrine receptor studies.",
+    subtitle: "Neuroendocrine",
+    badge: "Melanocortins",
+    description: "Melanocortin receptor ligands for in-vitro competitive binding assays.",
   },
   {
     bg: "bg-[linear-gradient(145deg,#EAF6F5_0%,#D4ECE9_58%,#F4FBFA_100%)]",
     iconColor: "text-teal-900",
     code: "07",
-    subtitle: "Dermal matrix",
-    badge: "Copper Tripeptides",
-    description: "Matrikine and copper-chelated sequences for extracellular matrix assays.",
+    subtitle: "Matrix assays",
+    badge: "Copper Peptides",
+    description: "Copper-binding peptides for in-vitro studies of matrix proteins.",
   },
   {
     bg: "bg-[linear-gradient(145deg,#F0F2F5_0%,#E0E5EC_58%,#F8F9FB_100%)]",
     iconColor: "text-trl-navy",
     code: "08",
-    subtitle: "Diluents & vials",
+    subtitle: "Bench supplies",
     badge: "Lab Supplies",
-    description: "Sterile bacteriostatic diluents and borosilicate accessories for prep.",
+    description: "Diluents and supplies for preparing laboratory stock solutions.",
   },
 ];
 
@@ -182,45 +182,45 @@ const HERO_SLIDES = [
   {
     id: "retatrutide",
     image: "/assets/brand/tsl-retatrutide-vial.png",
-    alt: "True Science Lab Retatrutide 10 MG vial, independently verified purity",
-    eyebrow: "PEPTIDE SUPPLY · LOT VERIFIED",
-    titleLine1: "Pure research peptides,",
-    titleLine2: "batch verified.",
+    alt: "Glass Retatrutide 10 mg vial with a silver crimp cap",
+    eyebrow: "US-BASED · RESEARCH USE ONLY",
+    titleLine1: "Research-only peptides,",
+    titleLine2: "HPLC tested.",
     description:
-      "Each vial is third-party analyzed and shipped with a matching Certificate of Analysis. Strictly for laboratory research use.",
-    primaryLabel: "Explore Catalog",
+      "Each lot is sampled for independent laboratory analysis. Strictly for in-vitro research, never for human or veterinary use.",
+    primaryLabel: "View Catalog",
     primaryHref: "/shop",
-    secondaryLabel: "Lookup COA",
+    secondaryLabel: "Find COAs",
     secondaryHref: "/certificates",
     mobileObjectPos: "object-center",
   },
   {
     id: "molecular-rigor",
     image: "/assets/brand/tsl-retatrutide-vial.png",
-    alt: "True Science Lab vial under independent HPLC and mass spectrometry analysis",
-    eyebrow: "DUAL TESTING · HPLC & LC-MS",
-    titleLine1: "Verified purity.",
-    titleLine2: "Traceable batches.",
+    alt: "Retatrutide research vial with black label on a gray studio surface",
+    eyebrow: "TESTED BY RP-HPLC & ESI-MS",
+    titleLine1: "Tested purity.",
+    titleLine2: "Numbered lots.",
     description:
-      "Lyophilized sequences are independently screened to ≥99.0% purity, with full chromatographic PDFs tied to each lot.",
-    primaryLabel: "Shop Peptides",
+      "Release specification: ≥99.0% purity by HPLC. Mass spectrometry compares the measured mass with the expected mass.",
+    primaryLabel: "View Peptides",
     primaryHref: "/shop",
-    secondaryLabel: "Check Lot COA",
+    secondaryLabel: "Search by Lot",
     secondaryHref: "/certificates",
     mobileObjectPos: "object-center",
   },
   {
     id: "cold-chain",
     image: "/assets/brand/tsl-retatrutide-vial.png",
-    alt: "True Science Lab cold-chain sealed research vial",
-    eyebrow: "VACUUM SEALED · COLD STORED",
-    titleLine1: "Lyophilized vials.",
-    titleLine2: "Lab-ready stability.",
+    alt: "Sealed Retatrutide vial with metal crimp cap",
+    eyebrow: "LYOPHILIZED · CRIMP CAPPED",
+    titleLine1: "Sealed vials.",
+    titleLine2: "Temperature matters.",
     description:
-      "Nitrogen-flushed, crimp-sealed research compounds kept under climate control for consistent assay reproducibility.",
-    primaryLabel: "View All Vials",
+      "Recommended storage: laboratory freezer temperatures, protected from moisture, light and repeated thawing.",
+    primaryLabel: "Browse Vials",
     primaryHref: "/shop",
-    secondaryLabel: "Lab Standards",
+    secondaryLabel: "Test Methods",
     secondaryHref: "/certificates",
     mobileObjectPos: "object-center",
   },
@@ -339,7 +339,6 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
 
   const displayCategories =
     categories && categories.length > 0 ? categories.slice(0, 8) : FALLBACK_CATEGORIES;
-  const displayProducts = products && products.length > 0 ? products.slice(0, 4) : [];
   const displayPosts = posts && posts.length > 0 ? posts.slice(0, 3) : [];
 
   // Auto-advances the pathway coverflow every 4s; restarting on every change (including a
@@ -385,11 +384,11 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
         form.reset();
       } else {
         setContactState("error");
-        setContactError(result.error || "Could not send message. Please try again.");
+        setContactError(result.error || "Your message was not sent. Try again.");
       }
     } catch {
       setContactState("error");
-      setContactError("Could not send message right now. Please try again shortly.");
+      setContactError("Your message did not go through. Try again soon.");
     }
   };
 
@@ -450,7 +449,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                 href="/shop"
                 className="trl-pill inline-flex items-center gap-2.5 rounded-full bg-black hover:bg-neutral-900 text-white text-[13.5px] sm:text-sm font-medium px-7 py-3.5 shadow-lg transition-all"
               >
-                <span>Shop research compounds</span>
+                <span>View research compounds</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -491,7 +490,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                   <div className="relative w-[136px] min-[400px]:w-[148px] sm:w-[215px] lg:w-[228px] -translate-x-14 min-[400px]:-translate-x-12 sm:translate-x-0 aspect-[408/933] trl-vial-drift drop-shadow-[0_24px_40px_rgba(0,0,0,0.5)]">
                     <Image
                       src="/assets/brand/tsl-hero-vial-3d.png"
-                      alt="True Science Lab Retatrutide 10 mg Peptide Vial"
+                      alt="Retatrutide 10 mg vial from True Science Lab"
                       fill
                       priority
                       sizes="(max-width: 640px) 175px, 255px"
@@ -506,15 +505,15 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
             <div className="hidden sm:block absolute left-0 xl:left-2 top-[22%] z-20 rounded-2xl bg-white/14 backdrop-blur-md border border-white/25 px-4 py-3 text-xs text-white/95 shadow-xl space-y-1.5">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-trl-teal shrink-0" />
-                <span>≥99% purity confirmed</span>
+                <span>≥99% HPLC target</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-trl-teal shrink-0" />
-                <span>Molecular mass verified</span>
+                <span>ESI-MS mass check</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-trl-teal shrink-0" />
-                <span>Downloadable lot COA</span>
+                <span>Lot COA lookup</span>
               </div>
             </div>
 
@@ -522,11 +521,11 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
             <div className="absolute right-0 sm:right-2 bottom-2 sm:bottom-4 z-20 w-[184px] min-[400px]:w-[204px] sm:w-[300px] lg:w-[325px] rounded-xl sm:rounded-2xl bg-white/18 backdrop-blur-xl border border-white/30 p-2.5 sm:p-4 lg:p-5 text-white shadow-2xl">
               <div className="flex items-center justify-between gap-1 sm:gap-2">
                 <span className="text-[8px] sm:text-[10.5px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.14em] text-white/80 whitespace-nowrap">
-                  Lot Documentation
+                  COA Contents
                 </span>
                 <span className="inline-flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-100 text-[8px] sm:text-[10px] font-semibold shrink-0">
                   <ShieldCheck className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-                  Passed
+                  Sample
                 </span>
               </div>
 
@@ -536,18 +535,18 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                 </span>
                 <span className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full bg-white/15 text-[7.5px] sm:text-[10px] font-medium text-white/90 whitespace-nowrap shrink-0">
                   <span className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-trl-teal" />
-                  Current Lot
+                  Product
                 </span>
               </div>
 
               <div className="mt-1.5 sm:mt-3 space-y-0.5 sm:space-y-1 text-[9.5px] sm:text-xs text-white/85">
                 <div className="flex items-center justify-between gap-1.5 sm:gap-2">
-                  <span>Test Method</span>
-                  <span className="font-semibold text-white whitespace-nowrap">RP-HPLC &amp; LC-MS</span>
+                  <span>Methods</span>
+                  <span className="font-semibold text-white whitespace-nowrap">HPLC &amp; ESI-MS</span>
                 </div>
                 <div className="flex items-center justify-between gap-1.5 sm:gap-2">
-                  <span>Assay Result</span>
-                  <span className="font-semibold text-trl-teal whitespace-nowrap">99.4% Purity</span>
+                  <span>HPLC Purity</span>
+                  <span className="font-semibold text-trl-teal whitespace-nowrap">≥99% target</span>
                 </div>
               </div>
 
@@ -556,14 +555,19 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
               </div>
 
               <div className="mt-1.5 sm:mt-2 flex items-center justify-between text-[8.5px] sm:text-[11px] text-white/80">
-                <span>Lyophilized</span>
-                <span>Lab Tested</span>
-                <span>Lot Archived</span>
+                <span>Lot</span>
+                <span>Mass Data</span>
+                <span>Test Date</span>
               </div>
             </div>
           </div>
         </div>
       </section>
+
+      {/* ===================================================================== */}
+      {/* 1.5 FEATURED COMPOUNDS (LIVE DATA, SWIPEABLE ROW)                     */}
+      {/* ===================================================================== */}
+      <FeaturedCompounds products={products} />
 
       {/* ===================================================================== */}
       {/* 2. ANALYTICAL VERIFICATION BAND (PASTEL WASH + CARDS)                 */}
@@ -574,14 +578,14 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-end">
             <div className="lg:col-span-5 space-y-2.5 sm:space-y-3">
               <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
-                Analytical Standards
+                Analytical Methods
               </span>
               <h2 className="font-display text-[28px] sm:text-5xl lg:text-[54px] font-normal tracking-[-0.03em] leading-[1.06] text-trl-black">
-                Third-party confirmed.
+                Independently tested.
               </h2>
               <p className="text-[13.5px] sm:text-base text-trl-muted leading-relaxed">
-                Independent assay testing for purity and molecular mass, with downloadable reports
-                linked directly to every vial lot.
+                An outside laboratory tests a sample from each lot. Published certificates are
+                searchable by compound or lot.
               </p>
             </div>
 
@@ -589,15 +593,15 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
               {[
                 {
                   icon: Microscope,
-                  title: "Reverse-Phase HPLC",
-                  tag: "Purity assay",
-                  desc: "Resolves the target sequence from minor synthesis peaks to verify area-percent purity before release.",
+                  title: "RP-HPLC Analysis",
+                  tag: "Peak area",
+                  desc: "Separates the sample's components and reports the main peak's share of total peak area.",
                 },
                 {
                   icon: ShieldCheck,
-                  title: "Mass Spectrometry",
-                  tag: "Sequence check",
-                  desc: "Matches observed molecular weight to theoretical peptide mass so every batch meets spec.",
+                  title: "ESI-MS Analysis",
+                  tag: "Mass match",
+                  desc: "Measures molecular mass and compares it with the value calculated for the compound.",
                 },
               ].map((method) => {
                 const Icon = method.icon;
@@ -633,10 +637,10 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
             <div className="lg:col-span-8 trl-card rounded-2xl sm:rounded-[24px] p-4 sm:p-7 flex flex-col justify-between">
               <div className="flex items-center justify-between gap-2 pb-2.5 sm:pb-4 border-b border-trl-black/[0.07]">
                 <h3 className="font-display text-[15px] sm:text-lg font-semibold text-trl-black">
-                  Batch Release Panel
+                  Vial Specifications
                 </h3>
                 <span className="font-ui text-[10px] sm:text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 sm:py-1 rounded-full whitespace-nowrap shrink-0">
-                  Verified Standard
+                  Quick Reference
                 </span>
               </div>
               <div className="mt-3 sm:mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-px sm:bg-trl-black/[0.07] sm:rounded-2xl sm:overflow-hidden sm:border sm:border-trl-black/[0.07]">
@@ -655,57 +659,26 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
             <div className="lg:col-span-4 trl-card rounded-2xl sm:rounded-[24px] p-4 sm:p-7 flex flex-col justify-between">
               <div className="space-y-1.5 sm:space-y-2">
                 <span className="font-ui text-[10.5px] sm:text-xs font-semibold uppercase tracking-[0.12em] text-emerald-700">
-                  Batch Records
+                  COA Search
                 </span>
                 <h3 className="font-display text-lg sm:text-2xl font-semibold text-trl-black leading-tight">
-                  Find your lot report in seconds.
+                  Look up a certificate by lot.
                 </h3>
                 <p className="text-xs sm:text-sm text-trl-muted leading-relaxed">
-                  Search published lab certificates by peptide name or printed vial lot number.
+                  Published certificates only. Enter a compound name or your vial&apos;s lot number.
                 </p>
               </div>
               <Link
                 href="/certificates"
                 className="trl-pill mt-4 sm:mt-6 w-full inline-flex items-center justify-center gap-2 rounded-full bg-trl-black hover:bg-trl-navy text-white px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold"
               >
-                <span>Search COA Records</span>
+                <span>Go to Certificates</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
         </div>
       </section>
-
-      {/* ===================================================================== */}
-      {/* 3. FEATURED COMPOUNDS (LIVE DATA, ROOMY 4-COLUMN GRID)                */}
-      {/* ===================================================================== */}
-      {displayProducts.length > 0 && (
-        <section className="max-w-[1392px] mx-auto px-4 sm:px-6 py-12 sm:py-20">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
-            <div className="space-y-2">
-              <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
-                Top Formulations
-              </span>
-              <h2 className="font-display text-[28px] sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] text-trl-black">
-                Popular peptides
-              </h2>
-            </div>
-            <Link
-              href="/shop"
-              className="trl-pill inline-flex items-center gap-2 rounded-full border border-trl-black/12 bg-white hover:bg-trl-tealSoft/50 px-5 py-2.5 text-xs font-semibold text-trl-black self-start sm:self-auto"
-            >
-              <span>Browse all vials</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {displayProducts.map((product, idx) => (
-              <ShopProductCard key={product.id} product={product} index={idx} />
-            ))}
-          </div>
-        </section>
-      )}
 
       {/* ===================================================================== */}
       {/* 4. FULFILLMENT & COLD-CHAIN STEPPER (SCROLL-PINNED PROGRESS)          */}
@@ -719,21 +692,21 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
               <div className="lg:col-span-6 space-y-5 sm:space-y-6">
                 <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
-                  Storage &amp; Dispatch
+                  Packing &amp; Delivery
                 </span>
                 <h2 className="font-display text-[28px] sm:text-5xl lg:text-[54px] font-normal tracking-[-0.03em] leading-[1.05] text-trl-black">
-                  Sealed from synthesis to lab bench.
+                  Boxed with gel packs, then tracked.
                 </h2>
                 <p className="text-[13.5px] sm:text-base text-trl-muted leading-relaxed max-w-lg">
-                  Lyophilized vials remain in climate-controlled US storage and ship inside
-                  cushioned, discreet insulated packaging.
+                  Orders ship from the United States in plain insulated packaging with
+                  cooling gel packs.
                 </p>
 
                 <div className="grid grid-cols-1 min-[380px]:grid-cols-3 gap-2.5 sm:gap-4 pt-1 sm:pt-2">
                   {[
-                    { icon: Snowflake, label: "Cold stored" },
-                    { icon: PackageCheck, label: "Cushion packed" },
-                    { icon: Truck, label: "Tracked ship" },
+                    { icon: Snowflake, label: "Gel packs" },
+                    { icon: PackageCheck, label: "Plain exterior" },
+                    { icon: Truck, label: "US dispatch" },
                   ].map((item) => {
                     const Icon = item.icon;
                     return (
@@ -753,7 +726,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                     {FULFILLMENT_STEPS[activeFulfillmentStep].label}
                   </span>
                   <span className="hidden lg:inline-block font-ui text-[10px] font-medium text-trl-muted">
-                    Scroll to advance
+                    Keep scrolling
                   </span>
                 </div>
 
@@ -818,13 +791,13 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
       <section className="max-w-[1392px] mx-auto px-4 sm:px-6 py-14 sm:py-22 overflow-hidden">
         <div className="text-center max-w-2xl mx-auto space-y-3 mb-10 sm:mb-14">
           <span className="font-ui text-xs font-semibold uppercase tracking-[0.14em] text-trl-tealDark block">
-            Compound Classes
+            Catalog Sections
           </span>
           <h2 className="font-display text-3xl sm:text-5xl lg:text-[52px] font-normal tracking-[-0.03em] text-trl-black leading-[1.06]">
-            Shop by pathway
+            Browse by class
           </h2>
           <p className="text-sm sm:text-base text-trl-muted leading-relaxed">
-            Explore our HPLC-verified compound classes across metabolic, cellular, and neuroendocrine research.
+            Choose a class, then compare compounds, fill amounts and pack sizes.
           </p>
         </div>
 
@@ -860,7 +833,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                   </p>
                   <div className="mt-4">
                     <span className="inline-flex items-center justify-center bg-trl-black group-hover:bg-trl-tealDark text-white font-ui text-[11px] font-semibold uppercase tracking-[0.1em] px-5 py-3 transition-colors">
-                      See in details
+                      View compounds
                     </span>
                   </div>
                 </div>
@@ -886,7 +859,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
               <button
                 type="button"
                 onClick={() => setActiveCategoryIdx((prev) => (prev - 1 + total) % total)}
-                aria-label="Previous pathway"
+                aria-label="Previous class"
                 className="absolute left-1 sm:left-6 lg:left-12 top-1/2 -translate-y-1/2 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white hover:bg-trl-black text-trl-black hover:text-white border border-trl-black/10 shadow-[0_10px_28px_-8px_rgba(12,24,41,0.22)] flex items-center justify-center transition-all duration-200"
               >
                 <ChevronLeft className="w-5 h-5" />
@@ -895,7 +868,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
               <button
                 type="button"
                 onClick={() => setActiveCategoryIdx((prev) => (prev + 1) % total)}
-                aria-label="Next pathway"
+                aria-label="Next class"
                 className="absolute right-1 sm:right-6 lg:right-12 top-1/2 -translate-y-1/2 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white hover:bg-trl-black text-trl-black hover:text-white border border-trl-black/10 shadow-[0_10px_28px_-8px_rgba(12,24,41,0.22)] flex items-center justify-center transition-all duration-200"
               >
                 <ChevronRight className="w-5 h-5" />
@@ -1001,7 +974,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                         </p>
                         <div className="mt-5">
                           <span className="inline-flex items-center justify-center bg-trl-black group-hover:bg-trl-tealDark text-white font-ui text-[11px] font-semibold uppercase tracking-[0.1em] px-5 py-3 transition-colors">
-                            See in details
+                            View compounds
                           </span>
                         </div>
                       </div>
@@ -1022,21 +995,21 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
           <div className="space-y-4 sm:space-y-5 max-w-2xl">
             <span className="font-ui inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-trl-teal text-[11px] font-semibold">
               <Calculator className="w-3.5 h-3.5" />
-              Lab Calculator
+              Dilution Tool
             </span>
             <h2 className="font-display text-[28px] sm:text-5xl lg:text-[54px] font-normal tracking-[-0.03em] leading-[1.05]">
-              Dilution math, made effortless.
+              Check your dilution arithmetic.
             </h2>
             <p className="text-[13.5px] sm:text-base text-white/70 max-w-xl leading-[1.6]">
-              Run quick reconstitution ratios, concentration targets, and volumetric unit visuals
-              right inside our interactive peptide tool.
+              Enter the vial mass and diluent volume. The calculator shows concentration in
+              mg/mL and mcg/mL.
             </p>
             <div className="pt-1">
               <Link
                 href="/peptide-calculator"
                 className="trl-pill inline-flex items-center gap-2 rounded-full bg-white hover:bg-trl-tealSoft text-trl-navy px-7 py-3.5 text-sm font-semibold shadow-sm"
               >
-                <span>Launch Tool</span>
+                <span>Open Tool</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -1073,14 +1046,14 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
               <div className="space-y-2.5 sm:space-y-3">
                 <span className="font-ui inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-trl-tealDark">
                   <span className="w-1.5 h-1.5 rounded-full bg-trl-teal" />
-                  Verified COA · Dual-Vial Kit
+                  Packaging · Tray and Sleeve
                 </span>
                 <h2 className="font-display text-[28px] sm:text-5xl lg:text-[52px] font-normal tracking-[-0.03em] leading-[1.05] text-trl-black">
-                  Precision-packed, batch-verified.
+                  Lot-tested, tray-packed.
                 </h2>
                 <p className="text-[13.5px] sm:text-base text-trl-muted leading-[1.6] max-w-lg">
-                  Every True Science Lab dual-vial kit seats each compound in a custom molded tray,
-                  vacuum-sealed and paired with a lot-matched Certificate of Analysis.
+                  Vials sit in a molded tray inside a protective sleeve. Each has a crimp cap and a
+                  label showing compound and fill amount.
                 </p>
               </div>
 
@@ -1089,18 +1062,18 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                 {[
                   {
                     num: "01",
-                    title: "Verified COA",
-                    detail: "Independent RP-HPLC purity (≥99%) & ESI-MS mass report per lot.",
+                    title: "Lot Testing",
+                    detail: "RP-HPLC against a ≥99% release specification, ESI-MS for mass.",
                   },
                   {
                     num: "02",
-                    title: "Automated Tray Seating",
-                    detail: "BPC-157 & GLOW 10 mg vials seated with tamper-evident crimp seals.",
+                    title: "Molded Vial Tray",
+                    detail: "Each crimp-capped vial rests in its own molded compartment.",
                   },
                   {
                     num: "03",
-                    title: "Sealed & Ready for Dispatch",
-                    detail: "Forest-teal protective sleeve closes over the tray for cold-chain transit.",
+                    title: "Sleeve Closed for Shipping",
+                    detail: "A teal sleeve slides over the tray before insulated packing.",
                   },
                 ].map((item, idx) => {
                   const isActive = idx === activeBoxStage;
@@ -1136,13 +1109,13 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                   className="trl-pill inline-flex items-center gap-2 rounded-full bg-trl-black hover:bg-trl-navy text-white px-6 py-3 text-xs sm:text-[13px] font-semibold shadow-sm"
                 >
                   <ShieldCheck className="w-4 h-4 text-trl-teal" />
-                  <span>Verify Batch COA</span>
+                  <span>Search Lot COAs</span>
                 </Link>
                 <Link
                   href="/shop"
                   className="trl-pill inline-flex items-center gap-2 rounded-full border border-trl-black/12 bg-white hover:bg-trl-tealSoft/60 text-trl-black px-6 py-3 text-xs sm:text-[13px] font-semibold"
                 >
-                  <span>Explore Compounds</span>
+                  <span>Browse Compounds</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
@@ -1161,7 +1134,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                 className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 z-30 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-trl-black/85 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-white shadow-lg whitespace-nowrap"
               >
                 <ShieldCheck className="w-3.5 h-3.5 text-trl-teal shrink-0" />
-                <span>COA Verified · 2 × 10 mg Sealed</span>
+                <span>Sealed Vials · Protective Tray</span>
               </motion.div>
             </div>
           </div>
@@ -1186,17 +1159,17 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
             <div className="space-y-2">
               <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
-                Technical Notes
+                Research Blog
               </span>
               <h2 className="font-display text-[28px] sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] text-trl-black">
-                Research briefs &amp; insights
+                Compound &amp; method briefs
               </h2>
             </div>
             <Link
               href="/blog"
               className="trl-pill inline-flex items-center gap-2 rounded-full border border-trl-black/12 bg-white hover:bg-trl-tealSoft/50 px-5 py-2.5 text-xs font-semibold text-trl-black self-start sm:self-auto"
             >
-              <span>All guides</span>
+              <span>All briefs</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -1233,7 +1206,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                     )}
                   </div>
                   <span className="font-ui inline-flex items-center gap-1.5 text-xs font-semibold text-trl-black pt-0.5 sm:pt-1">
-                    Read brief
+                    Open brief
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
@@ -1252,24 +1225,23 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
           <div className="lg:col-span-7 space-y-4 sm:space-y-5">
             <span className="font-ui inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-trl-black/10 text-trl-tealDark text-xs font-semibold shadow-2xs">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
-              Service Appreciation Program
+              Military Discount Program
             </span>
 
             <h2 className="font-display text-[28px] sm:text-4xl lg:text-[46px] font-normal tracking-[-0.03em] leading-[1.06] text-trl-black">
-              20% off for military &amp; first responders.
+              25% off for service members &amp; veterans.
             </h2>
 
             <p className="text-[13.5px] sm:text-base text-trl-muted leading-relaxed max-w-xl">
-              We extend an exclusive 20% research discount to active-duty service members,
-              veterans, reservists, law enforcement officers, firefighters, and EMTs. Submit quick
-              ID verification and receive your single-use code by email.
+              Trained researchers aged 21+ who are active duty, Reserve, Guard or veterans can
+              submit a photo ID. After review, we email a single-use 25% code for one order.
             </p>
 
             <div className="flex flex-wrap gap-2 pt-1">
               {[
-                "Active Duty & Veterans",
-                "Law Enforcement & Fire",
-                "EMS & First Responders",
+                "Active Duty",
+                "Reserve and Guard",
+                "Veterans",
               ].map((group) => (
                 <span
                   key={group}
@@ -1286,14 +1258,14 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                 href="/military-discount"
                 className="trl-pill inline-flex items-center gap-2 rounded-full bg-trl-black hover:bg-trl-navy text-white px-7 py-3.5 text-sm font-semibold shadow-sm"
               >
-                <span>Verify &amp; Claim 20% Off</span>
+                <span>Apply for 25% Off</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/military-discount"
                 className="text-sm font-semibold text-trl-tealDark hover:underline underline-offset-4 px-2"
               >
-                How verification works &rarr;
+                Eligibility and steps →
               </Link>
             </div>
           </div>
@@ -1304,7 +1276,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
               <div className="relative aspect-[4/3] w-full rounded-[20px] overflow-hidden bg-trl-navy">
                 <Image
                   src="/assets/brand/service-appreciation-hero.jpg"
-                  alt="US Military & First Responder Service Appreciation"
+                  alt="Camouflage uniform with American flag patch"
                   fill
                   sizes="(max-width: 1024px) 100vw, 42vw"
                   className="object-cover object-center"
@@ -1315,24 +1287,24 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                 />
                 <div className="absolute top-3 left-3 right-3 sm:top-3.5 sm:left-3.5 sm:right-3.5 flex items-center justify-between gap-2">
                   <span className="font-ui px-2.5 py-1 sm:px-3 rounded-full bg-trl-navy/85 backdrop-blur-md border border-white/15 text-trl-teal text-[10px] sm:text-[11px] font-semibold whitespace-nowrap">
-                    Verified Service Pass
+                    Service Discount
                   </span>
                   <span className="font-ui px-2.5 py-1 sm:px-3 rounded-full bg-white/90 text-trl-black text-[10px] sm:text-[11px] font-semibold shadow-2xs whitespace-nowrap">
-                    24h Review
+                    One Order
                   </span>
                 </div>
 
                 <div className="absolute bottom-3 left-3 right-3 sm:bottom-3.5 sm:left-3.5 sm:right-3.5 rounded-xl sm:rounded-2xl bg-[#0A1930]/80 backdrop-blur-md border border-white/15 px-3 py-2.5 sm:px-4 sm:py-3 text-white flex items-center justify-between gap-2 sm:gap-3">
                   <div>
                     <div className="font-display text-xl sm:text-3xl font-normal tracking-[-0.02em] leading-none">
-                      20% Off
+                      25% Off
                     </div>
                     <span className="block text-[10px] sm:text-[11px] text-white/75 mt-1">
-                      Photo ID upload · Emailed code
+                      ID review: 1–2 business days
                     </span>
                   </div>
                   <span className="font-ui shrink-0 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-trl-teal text-trl-navy text-[10px] sm:text-[11px] font-semibold whitespace-nowrap">
-                    Active &amp; Veterans
+                    Single-Use Code
                   </span>
                 </div>
               </div>
@@ -1348,17 +1320,17 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
         <div className="flex items-end justify-between gap-4 mb-6 sm:mb-8">
           <div className="space-y-1.5">
             <span className="font-ui block text-[11px] font-semibold uppercase tracking-[0.14em] text-trl-tealDark">
-              Laboratory FAQ
+              Bench FAQ
             </span>
             <h2 className="font-display text-[28px] sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] text-trl-black">
-              Common questions
+              Quick answers
             </h2>
           </div>
           <Link
             href="/faq"
             className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full border border-trl-black/10 bg-slate-50 hover:bg-trl-tealSoft text-xs sm:text-sm font-semibold text-trl-tealDark transition-colors whitespace-nowrap"
           >
-            Full FAQ &rarr;
+            All FAQs →
           </Link>
         </div>
 
@@ -1377,21 +1349,21 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
           <div className="lg:col-span-5 flex flex-col justify-between gap-5 sm:gap-6">
             <div className="space-y-2.5 sm:space-y-3">
               <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-tealDark">
-                Direct Support
+                Lab Support
               </span>
               <h2 className="font-display text-[28px] sm:text-4xl lg:text-[42px] font-normal tracking-[-0.03em] leading-[1.06] text-trl-black">
-                Connect with our lab desk.
+                Ask our support team.
               </h2>
               <p className="text-[13.5px] sm:text-base text-trl-muted leading-relaxed max-w-md">
-                Need a batch certificate, shipping update, or bulk lab quote? Message us and our
-                team will respond promptly.
+                Write to us about a lot certificate, a parcel or a volume quote. We reply Monday
+                to Friday.
               </p>
             </div>
 
             <div className="trl-night-surface rounded-2xl sm:rounded-[24px] p-5 sm:p-6 text-white space-y-4 sm:space-y-5 shadow-[0_18px_40px_-22px_rgba(10,25,48,0.45)]">
               <div className="space-y-1">
                 <span className="font-ui block text-[10.5px] font-semibold uppercase tracking-[0.12em] text-trl-teal">
-                  Support Email
+                  Email Us
                 </span>
                 <a
                   href="mailto:orders@truesciencelab.com"
@@ -1404,16 +1376,16 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
 
               <div className="pt-4 border-t border-white/12 grid grid-cols-2 gap-4 text-xs">
                 <div>
-                  <span className="block text-white/50 text-[11px]">Reply Window</span>
-                  <span className="mt-1 block font-semibold text-white">Under 24 business hrs</span>
+                  <span className="block text-white/50 text-[11px]">Usual Reply</span>
+                  <span className="mt-1 block font-semibold text-white">Within 1 business day</span>
                 </div>
                 <div>
-                  <span className="block text-white/50 text-[11px]">Batch Archive</span>
+                  <span className="block text-white/50 text-[11px]">Certificates</span>
                   <Link
                     href="/certificates"
                     className="mt-1 inline-flex items-center gap-1 font-semibold text-trl-teal hover:text-white transition-colors"
                   >
-                    <span>View Reports</span>
+                    <span>Search COAs</span>
                     <ArrowRight className="w-3 h-3" />
                   </Link>
                 </div>
@@ -1429,11 +1401,11 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                   <CheckCircle2 className="w-6 h-6" />
                 </span>
                 <h3 className="font-display text-2xl font-semibold text-trl-black">
-                  Inquiry submitted
+                  Message received
                 </h3>
                 <p className="text-sm text-trl-muted max-w-sm mx-auto">
-                  Thanks for contacting us. Our desk will reply directly to the email address you
-                  entered.
+                  Thank you. Our support team will answer by email, usually within one business
+                  day.
                 </p>
                 <div className="pt-2">
                   <button
@@ -1441,7 +1413,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                     onClick={() => setContactState("idle")}
                     className="trl-pill rounded-full border border-trl-black/12 bg-white hover:bg-trl-tealSoft/50 px-5 py-2.5 text-xs font-semibold text-trl-black cursor-pointer"
                   >
-                    New inquiry
+                    New message
                   </button>
                 </div>
               </div>
@@ -1456,7 +1428,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                       id="home-contact-name"
                       name="name"
                       type="text"
-                      placeholder="Dr. Jordan Patel"
+                      placeholder="Jordan Patel"
                       className="w-full rounded-2xl bg-[#F6F8FC] border border-trl-black/[0.08] px-4 py-3 text-sm text-trl-black placeholder:text-trl-muted/65 focus:outline-none focus:bg-white focus:border-trl-tealDark transition-colors"
                     />
                   </div>
@@ -1484,7 +1456,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                       id="home-contact-subject"
                       name="subject"
                       type="text"
-                      placeholder="COA request, bulk quote, or help"
+                      placeholder="Certificate, order or quote"
                       className="w-full rounded-2xl bg-[#F6F8FC] border border-trl-black/[0.08] px-4 py-3 text-sm text-trl-black placeholder:text-trl-muted/65 focus:outline-none focus:bg-white focus:border-trl-tealDark transition-colors"
                     />
                   </div>
@@ -1496,7 +1468,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                       id="home-contact-order"
                       name="orderNumber"
                       type="text"
-                      placeholder="e.g. TSL-2048"
+                      placeholder="e.g. 1013"
                       className="w-full rounded-2xl bg-[#F6F8FC] border border-trl-black/[0.08] px-4 py-3 text-sm text-trl-black placeholder:text-trl-muted/65 focus:outline-none focus:bg-white focus:border-trl-tealDark transition-colors"
                     />
                   </div>
@@ -1511,7 +1483,7 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                     name="message"
                     rows={4}
                     required
-                    placeholder="Share your compound, lot, or order inquiry..."
+                    placeholder="Question, plus any lot or order number..."
                     className="w-full rounded-2xl bg-[#F6F8FC] border border-trl-black/[0.08] px-4 py-3 text-sm text-trl-black placeholder:text-trl-muted/65 focus:outline-none focus:bg-white focus:border-trl-tealDark transition-colors resize-none"
                   />
                 </div>
@@ -1525,14 +1497,14 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
                     href="/contact-us"
                     className="text-xs font-medium text-trl-muted hover:text-trl-black underline underline-offset-4 transition-colors"
                   >
-                    Full contact page
+                    Open contact page
                   </Link>
                   <button
                     type="submit"
                     disabled={contactState === "loading"}
                     className="trl-pill inline-flex items-center gap-2 rounded-full bg-trl-black hover:bg-trl-navy text-white px-7 py-3 text-sm font-semibold cursor-pointer disabled:opacity-60"
                   >
-                    <span>{contactState === "loading" ? "Sending..." : "Submit inquiry"}</span>
+                    <span>{contactState === "loading" ? "Sending..." : "Send message"}</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
@@ -1549,17 +1521,17 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
         <div className="relative trl-wash-x rounded-3xl sm:rounded-[28px] p-5 sm:p-10 lg:p-12 border border-trl-black/[0.05] grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center overflow-hidden">
           <div className="lg:col-span-6 space-y-2">
             <h2 className="font-display text-2xl sm:text-3xl lg:text-[34px] font-normal tracking-[-0.03em] text-trl-black">
-              Batch updates from True Science Lab
+              Lot and catalog news by email
             </h2>
             <p className="text-sm sm:text-[15px] text-trl-muted leading-relaxed max-w-md">
-              Fresh lot drops, new COA filings, and catalog additions sent sparingly. Never spam.
+              Get an email when we add lots, publish certificates or list new compounds.
             </p>
 
             <div className="pt-3">
               {subState === "success" ? (
                 <div className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-emerald-700 shadow-sm">
                   <CheckCircle2 className="w-4 h-4" />
-                  <span>Subscribed to batch updates.</span>
+                  <span>Your email is subscribed.</span>
                 </div>
               ) : (
                 <form
@@ -1589,37 +1561,45 @@ export default function HomeClient({ products, categories, posts }: HomeClientPr
               )}
               {subState === "error" && (
                 <p className="mt-2 text-xs text-red-600">
-                  Could not subscribe right now. Please try again shortly.
+                  Your subscription did not go through. Try again soon.
                 </p>
               )}
             </div>
           </div>
 
-          <div className="hidden lg:flex lg:col-span-6 items-center justify-end h-full">
+          {/* One large vial in front, two smaller beside it, all standing on the same floor line. */}
+          <div className="hidden lg:flex lg:col-span-6 items-end justify-center gap-2 h-[280px]">
             {newsletterInView && (
               <>
-                <TrlVial3D
-                  compoundName="RETATRUTIDE"
-                  dosage="10 mg"
-                  autoRotateSpeed={0.45}
-                  baseTiltZ={0.05}
-                  className="flex-1 min-w-0 h-[240px]"
-                />
-                <TrlVial3D
-                  compoundName="KLOW"
-                  dosage="80 mg"
-                  labelVariant="klow80"
-                  autoRotateSpeed={0.45}
-                  className="flex-1 min-w-0 h-[240px]"
-                />
-                <TrlVial3D
-                  compoundName="GLOW"
-                  dosage="70 mg"
-                  labelVariant="glow70"
-                  autoRotateSpeed={0.45}
-                  baseTiltZ={-0.05}
-                  className="flex-1 min-w-0 h-[240px]"
-                />
+                <div className="relative w-[30%] mb-1.5">
+                  <span aria-hidden="true" className="absolute bottom-1 left-1/2 -translate-x-1/2 h-3 w-24 rounded-[50%] bg-trl-black/25 blur-md" />
+                  <TrlVial3D
+                    compoundName="RETATRUTIDE"
+                    dosage="10 mg"
+                    autoRotateSpeed={0.45}
+                    className="relative w-full h-[195px]"
+                  />
+                </div>
+                <div className="relative w-[40%]">
+                  <span aria-hidden="true" className="absolute bottom-2 left-1/2 -translate-x-1/2 h-4 w-36 rounded-[50%] bg-trl-black/25 blur-md" />
+                  <TrlVial3D
+                    compoundName="KLOW"
+                    dosage="80 mg"
+                    labelVariant="klow80"
+                    autoRotateSpeed={0.45}
+                    className="relative w-full h-[280px]"
+                  />
+                </div>
+                <div className="relative w-[30%] mb-1.5">
+                  <span aria-hidden="true" className="absolute bottom-1 left-1/2 -translate-x-1/2 h-3 w-24 rounded-[50%] bg-trl-black/25 blur-md" />
+                  <TrlVial3D
+                    compoundName="GLOW"
+                    dosage="70 mg"
+                    labelVariant="glow70"
+                    autoRotateSpeed={0.45}
+                    className="relative w-full h-[195px]"
+                  />
+                </div>
               </>
             )}
           </div>

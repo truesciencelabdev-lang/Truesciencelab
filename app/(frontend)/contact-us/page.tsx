@@ -5,14 +5,14 @@ import { siteUrl } from "@/lib/siteUrl";
 export const metadata: Metadata = {
   title: "Contact Us | True Science Lab",
   description:
-    "Get in touch with True Science Lab for batch Certificates of Analysis, institutional quotes, or laboratory order support.",
+    "Contact True Science Lab about orders, lot certificates or institutional pricing. We usually reply in one business day.",
   alternates: {
     canonical: `${siteUrl}/contact-us`,
   },
   openGraph: {
     title: "Contact Us | True Science Lab",
     description:
-      "Get in touch with True Science Lab's laboratory support team for technical inquiries, institutional quotes, or order support.",
+      "Reach our support team by form or email, Monday to Friday, about orders, test certificates and laboratory quotes.",
     url: `${siteUrl}/contact-us`,
     siteName: "True Science Lab",
     type: "website",
@@ -46,7 +46,7 @@ const JSON_LD = {
       url: `${siteUrl}/contact-us`,
       name: "Contact Us | True Science Lab",
       description:
-        "Contact True Science Lab for batch COA verification, institutional quotes, and laboratory support.",
+        "Contact True Science Lab about your order, a lot certificate or laboratory pricing.",
       isPartOf: {
         "@id": `${siteUrl}/#website`,
       },

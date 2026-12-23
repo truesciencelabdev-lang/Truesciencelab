@@ -51,7 +51,7 @@ export default function LegalPageLayout({
         <div className="relative z-10 max-w-4xl mx-auto text-center space-y-4">
           <span className="font-ui inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold uppercase tracking-[0.16em] text-trl-teal backdrop-blur-md">
             <span className="w-1.5 h-1.5 rounded-full bg-trl-teal" />
-            {eyebrow || "Legal & Compliance"}
+            {eyebrow || "Policies & Notices"}
           </span>
 
           <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-semibold text-white tracking-[-0.025em] leading-[1.06]">
@@ -60,7 +60,7 @@ export default function LegalPageLayout({
 
           {lastUpdated && (
             <p className="text-xs sm:text-sm text-white/70 font-medium">
-              Effective &amp; updated {lastUpdated}
+              Revised &amp; effective {lastUpdated}
             </p>
           )}
         </div>
@@ -70,7 +70,7 @@ export default function LegalPageLayout({
       {/* 2. CLEAN PILL POLICY SWITCHER                             */}
       {/* ========================================================= */}
       <nav
-        aria-label="Legal documents navigation"
+        aria-label="Browse legal pages"
         className="relative bg-white/95 border-b border-trl-black/[0.06] px-4 sm:px-6 py-3.5 overflow-x-auto no-scrollbar"
       >
         <div className="max-w-4xl mx-auto flex items-center justify-start sm:justify-center gap-2">
@@ -114,10 +114,10 @@ export default function LegalPageLayout({
               <div className="space-y-1.5">
                 <h4 className="font-display text-sm sm:text-base font-semibold text-white flex items-center gap-2">
                   <ShieldAlert className="w-4 h-4 text-trl-teal shrink-0" />
-                  <span>Documentation &amp; Compliance Desk</span>
+                  <span>Documents &amp; Policy Support</span>
                 </h4>
                 <p className="text-xs text-white/70 leading-relaxed max-w-md">
-                  Need batch certificates, institutional account onboarding, or policy clarification?
+                  Questions about lot certificates, institutional accounts, or this policy?
                 </p>
               </div>
               <Link
@@ -125,7 +125,7 @@ export default function LegalPageLayout({
                 className="trl-pill inline-flex items-center gap-2 bg-white hover:bg-trl-tealSoft text-trl-navy px-5 py-2.5 rounded-full text-xs font-semibold shrink-0"
               >
                 <Mail className="w-3.5 h-3.5" />
-                <span>Reach Support</span>
+                <span>Contact Us</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>

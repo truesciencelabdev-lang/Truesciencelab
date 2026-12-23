@@ -23,7 +23,7 @@ export default function ResetPasswordPage() {
     setMessage(null);
 
     if (password !== confirmPassword) {
-      setError("Passwords do not match.");
+      setError("These passwords differ.");
       return;
     }
 
@@ -37,15 +37,15 @@ export default function ResetPasswordPage() {
       const data = await res.json().catch(() => ({}));
 
       if (!res.ok) {
-        setError(data?.error || "This reset link is invalid or has expired.");
+        setError(data?.error || "Link no longer works. Request a new one.");
         setIsSubmitting(false);
         return;
       }
 
-      setMessage("Your password has been reset successfully. Redirecting to sign in…");
+      setMessage("New password saved. Taking you to the login page…");
       setTimeout(() => router.push("/login"), 2000);
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError("That didn't work. Please try again.");
       setIsSubmitting(false);
     }
   };
@@ -53,10 +53,10 @@ export default function ResetPasswordPage() {
   return (
     <AuthShell
       mode="recovery"
-      title="Choose a new password"
-      subtitle="Enter a new secure password for your account."
-      footerText="Changed your mind?"
-      footerLinkText="Back to sign in"
+      title="Set your new password"
+      subtitle="This will replace your current password."
+      footerText="Not resetting now?"
+      footerLinkText="Return to login"
       footerLinkHref="/login"
     >
       {message ? (
@@ -89,7 +89,7 @@ export default function ResetPasswordPage() {
                 minLength={8}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="At least 8 characters"
+                placeholder="8 characters or more"
                 className="w-full pl-10 pr-10 py-3 bg-white/[0.04] hover:bg-white/[0.07] focus:bg-white/[0.09] border border-white/15 focus:border-white/50 rounded-xl text-xs sm:text-sm text-white placeholder:text-white/30 focus:outline-none transition-all font-mono tracking-wider"
               />
               <button
@@ -112,7 +112,7 @@ export default function ResetPasswordPage() {
               htmlFor="confirmPassword"
               className="block text-xs font-medium text-white/70 mb-1.5"
             >
-              Confirm New Password
+              Repeat New Password
             </label>
             <div className="relative flex items-center">
               <Lock className="absolute left-3.5 w-4 h-4 text-white/40 pointer-events-none" />
@@ -123,7 +123,7 @@ export default function ResetPasswordPage() {
                 minLength={8}
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                placeholder="Confirm your password"
+                placeholder="Type it again"
                 className="w-full pl-10 pr-4 py-3 bg-white/[0.04] hover:bg-white/[0.07] focus:bg-white/[0.09] border border-white/15 focus:border-white/50 rounded-xl text-xs sm:text-sm text-white placeholder:text-white/30 focus:outline-none transition-all font-mono tracking-wider"
               />
             </div>
@@ -137,10 +137,10 @@ export default function ResetPasswordPage() {
             {isSubmitting ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin text-black" />
-                <span>Resetting Password...</span>
+                <span>Saving Password...</span>
               </>
             ) : (
-              "Update Password"
+              "Change Password"
             )}
           </button>
         </form>

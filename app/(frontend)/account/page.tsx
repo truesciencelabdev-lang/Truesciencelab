@@ -186,11 +186,11 @@ export default async function AccountOverviewPage() {
     product ? safeProductImageUrl(product?.images?.[0]?.image?.url) : null;
 
   const STAT_CARDS = [
-    { label: "Orders Placed", value: String(ordersPlaced), icon: ShoppingBag, color: "text-neutral-900 bg-neutral-100" },
-    { label: "Saved Wishlist", value: String(wishlistCount), suffix: "items", icon: Heart, color: "text-rose-600 bg-rose-50" },
-    { label: "Saved Addresses", value: String(addresses.length), suffix: "locations", icon: MapPin, color: "text-sky-600 bg-sky-50" },
+    { label: "Total Orders", value: String(ordersPlaced), icon: ShoppingBag, color: "text-neutral-900 bg-neutral-100" },
+    { label: "Your Wishlist", value: String(wishlistCount), suffix: "saved", icon: Heart, color: "text-rose-600 bg-rose-50" },
+    { label: "Address Book", value: String(addresses.length), suffix: "saved", icon: MapPin, color: "text-sky-600 bg-sky-50" },
     { label: "Reward Points", value: Number(hbPoints).toFixed(0), suffix: "pts", icon: Award, color: "text-amber-600 bg-amber-50" },
-    { label: "Member Since", value: memberSince, icon: Calendar, color: "text-emerald-600 bg-emerald-50" },
+    { label: "Year Joined", value: memberSince, icon: Calendar, color: "text-emerald-600 bg-emerald-50" },
   ];
 
   return (
@@ -202,13 +202,13 @@ export default async function AccountOverviewPage() {
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-100 border border-neutral-200/80 text-[10px] font-semibold uppercase tracking-wider text-neutral-600 mb-2">
             <Sparkles className="w-3 h-3 text-cyan-600" />
-            Research Portal
+            Lab Account
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950 font-sans">
-            Welcome back, {userName}
+            Hello again, {userName}
           </h1>
           <p className="text-xs sm:text-sm text-neutral-500 mt-2 max-w-xl leading-relaxed">
-            Manage your research peptide orders, lot-specific COA documentation, and delivery destinations.
+            Follow research orders and update your addresses, wishlist and account settings.
           </p>
         </div>
 
@@ -216,7 +216,7 @@ export default async function AccountOverviewPage() {
           href="/shop"
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-neutral-950 text-white text-xs font-semibold hover:bg-neutral-800 transition-all shadow-xs active:scale-95 shrink-0 w-fit"
         >
-          <span>Explore Catalog</span>
+          <span>View Catalog</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </Link>
       </div>
@@ -261,17 +261,17 @@ export default async function AccountOverviewPage() {
           <div className="flex items-center justify-between pb-3 border-b border-neutral-100">
             <div>
               <h2 className="text-base font-bold text-neutral-950 tracking-tight">
-                Order Activity
+                Latest Orders
               </h2>
               <p className="text-xs text-neutral-400 mt-0.5">
-                Recent verified peptide synthesis orders
+                Newest first, with current status
               </p>
             </div>
             <Link
               href="/account/orders"
               className="inline-flex items-center gap-1 text-xs font-semibold text-neutral-900 hover:text-black transition-colors"
             >
-              View All <ArrowRight size={13} />
+              See All <ArrowRight size={13} />
             </Link>
           </div>
 
@@ -281,7 +281,7 @@ export default async function AccountOverviewPage() {
                 const firstItem = order.items?.[0];
                 const product = typeof firstItem?.product === "object" ? firstItem.product : null;
                 const imageUrl = getImageUrl(product);
-                const itemTitle = firstItem?.title || product?.name || (order.orderNumber ? `Order #${order.orderNumber}` : "Research Order");
+                const itemTitle = firstItem?.title || product?.name || (order.orderNumber ? `Order #${order.orderNumber}` : "Lab Order");
                 return (
                   <Link
                     href={`/account/orders/${order.orderNumber || order.id}`}
@@ -304,7 +304,7 @@ export default async function AccountOverviewPage() {
                         <Clock size={11} />
                         {order.createdAt
                           ? new Date(order.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
-                          : "Recent"}
+                          : "Latest"}
                       </span>
                     </div>
                     <span
@@ -324,15 +324,15 @@ export default async function AccountOverviewPage() {
           ) : (
             <div className="py-12 flex flex-col items-center justify-center text-center bg-neutral-50/60 rounded-xl border border-dashed border-neutral-200">
               <Package size={28} className="text-neutral-300 mb-3" />
-              <p className="text-sm font-semibold text-neutral-900">No research orders yet</p>
+              <p className="text-sm font-semibold text-neutral-900">Nothing ordered yet</p>
               <p className="text-xs text-neutral-400 mt-1 max-w-[220px]">
-                When you order HPLC-tested peptides, your batch details will appear here.
+                Your first order will show here with its status and total.
               </p>
               <Link
                 href="/shop"
                 className="mt-4 px-5 py-2 rounded-full bg-neutral-950 text-white text-xs font-semibold hover:bg-neutral-800 transition-colors"
               >
-                Start An Order
+                View Catalog
               </Link>
             </div>
           )}
@@ -343,10 +343,10 @@ export default async function AccountOverviewPage() {
           <div className="flex items-center justify-between pb-3 border-b border-neutral-100">
             <div>
               <h2 className="text-base font-bold text-neutral-950 tracking-tight">
-                Annual Expenditure
+                Yearly Spending
               </h2>
               <p className="text-xs text-neutral-400 mt-0.5">
-                {currentYear} calendar year totals
+                {currentYear} totals by month
               </p>
             </div>
             <span className="text-xs font-bold text-neutral-900 bg-neutral-100 border border-neutral-200 rounded-full px-3 py-1">
@@ -356,7 +356,7 @@ export default async function AccountOverviewPage() {
 
           <div>
             <span className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider">
-              Cumulative Spend
+              Total Ordered
             </span>
             <div className="text-3xl font-extrabold text-neutral-950 mt-0.5 font-sans">
               ${totalSpent.toFixed(2)}
@@ -368,7 +368,7 @@ export default async function AccountOverviewPage() {
           </div>
 
           <p className="text-xs text-neutral-400 pt-3 border-t border-neutral-100">
-            Total laboratory investment for {currentYear}: <strong className="text-neutral-900 font-semibold">${totalSpent.toFixed(2)}</strong>.
+            Combined order value for {currentYear}: <strong className="text-neutral-900 font-semibold">${totalSpent.toFixed(2)}</strong>.
           </p>
         </div>
 
@@ -383,13 +383,13 @@ export default async function AccountOverviewPage() {
         <div className="md:col-span-6 bg-white border border-neutral-200/70 rounded-2xl p-5 sm:p-7 shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex flex-col justify-between gap-4">
           <div className="flex items-center justify-between pb-3 border-b border-neutral-100">
             <h2 className="text-base font-bold text-neutral-950 tracking-tight">
-              Primary Lab Address
+              Main Lab Address
             </h2>
             <Link
               href="/account/addresses"
               className="text-xs font-semibold text-neutral-900 hover:text-black underline underline-offset-2 transition-colors"
             >
-              Manage
+              Update
             </Link>
           </div>
 
@@ -415,19 +415,19 @@ export default async function AccountOverviewPage() {
             </div>
           ) : (
             <div className="py-6 flex flex-col items-start gap-3">
-              <p className="text-xs sm:text-sm text-neutral-500">No laboratory address registered yet.</p>
+              <p className="text-xs sm:text-sm text-neutral-500">No main address saved yet.</p>
               <Link
                 href="/account/addresses"
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-neutral-300 text-neutral-900 text-xs font-semibold hover:border-black transition-colors"
               >
-                Add Shipping Address
+                Save an Address
               </Link>
             </div>
           )}
 
           <div className="pt-3 border-t border-neutral-100 text-[11px] text-neutral-400 flex items-center gap-1.5">
             <ShieldCheck size={13} className="text-emerald-600" />
-            <span>Discreet, temperature-controlled laboratory shipping</span>
+            <span>Tracked delivery, insulated packaging</span>
           </div>
         </div>
 
@@ -435,9 +435,9 @@ export default async function AccountOverviewPage() {
         <div className="md:col-span-6 bg-white border border-neutral-200/70 rounded-2xl p-5 sm:p-7 shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex flex-col justify-between gap-4">
           <div className="flex items-center justify-between pb-3 border-b border-neutral-100">
             <h2 className="text-base font-bold text-neutral-950 tracking-tight">
-              Research Quick Access
+              Laboratory Shortcuts
             </h2>
-            <span className="text-[11px] text-neutral-400 font-medium">Tools &amp; COA</span>
+            <span className="text-[11px] text-neutral-400 font-medium">Math &amp; COAs</span>
           </div>
 
           <div className="grid grid-cols-2 gap-3 py-1">
@@ -447,8 +447,8 @@ export default async function AccountOverviewPage() {
             >
               <Calculator size={18} className="text-neutral-700 group-hover:text-black mb-2" />
               <div>
-                <span className="text-xs font-bold text-neutral-950 block">Reconstitution</span>
-                <span className="text-[10px] text-neutral-400">Calculate volume &amp; dose</span>
+                <span className="text-xs font-bold text-neutral-950 block">Calculator</span>
+                <span className="text-[10px] text-neutral-400">Dilution &amp; mg/mL math</span>
               </div>
             </Link>
 
@@ -458,19 +458,19 @@ export default async function AccountOverviewPage() {
             >
               <FileText size={18} className="text-neutral-700 group-hover:text-black mb-2" />
               <div>
-                <span className="text-xs font-bold text-neutral-950 block">Verify COA</span>
-                <span className="text-[10px] text-neutral-400">HPLC &amp; MS reports</span>
+                <span className="text-xs font-bold text-neutral-950 block">COA Search</span>
+                <span className="text-[10px] text-neutral-400">Published results</span>
               </div>
             </Link>
           </div>
 
           <div className="pt-3 border-t border-neutral-100 text-[11px] text-neutral-400 flex items-center justify-between">
-            <span>Need researcher assistance?</span>
+            <span>Have a question?</span>
             <Link
               href="/contact-us"
               className="font-semibold text-neutral-900 hover:text-black underline underline-offset-2 transition-colors"
             >
-              Contact Support
+              Message Support
             </Link>
           </div>
         </div>

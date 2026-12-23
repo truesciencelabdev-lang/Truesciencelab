@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getPayload } from "payload";
 import config from "@payload-config";
 import type { BlogPost } from "@/lib/types/blog";
-import { resolveBlogMediaUrl } from "@/lib/types/blog";
+import { resolveBlogMediaUrl, toPublicBlogPost } from "@/lib/types/blog";
 import { DEFAULT_RESEARCH_BLOGS } from "@/lib/defaultBlogs";
 import ModernBlogArticle from "@/components/blog/ModernBlogArticle";
 import { SITE_URL } from "@/lib/siteUrl";
@@ -49,7 +49,7 @@ const getAllPosts = cache(async (): Promise<BlogPost[]> => {
       depth: 1,
     });
     if (result.docs && result.docs.length > 0) {
-      return result.docs as unknown as BlogPost[];
+      return (result.docs as unknown as BlogPost[]).map(toPublicBlogPost);
     }
   } catch (err) {
     console.error("Failed to load blog posts from database:", err);
@@ -72,7 +72,7 @@ const getPost = cache(async (slug: string): Promise<BlogPost | null> => {
       depth: 1,
     });
     if (result.docs && result.docs.length > 0) {
-      return result.docs[0] as unknown as BlogPost;
+      return toPublicBlogPost(result.docs[0] as unknown as BlogPost);
     }
   } catch (err) {
     console.error("Failed to load blog post from database:", err);
@@ -83,18 +83,22 @@ const getPost = cache(async (slug: string): Promise<BlogPost | null> => {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = await getPost(slug);
-  if (!post) return { title: "Article Not Found | True Science Lab" };
+  if (!post) return { title: "No Such Article | True Science Lab" };
 
   const cleanSlug = slug.replace(/^\/+/, "");
-  // Strict rule: Title max 60 characters
+  // Strict rule: Title max 60 characters, cut after a whole word
   let title = `${post.title} | True Science Lab`;
   if (title.length > 60) {
     const maxTitleLen = 60 - " | True Science Lab".length;
-    title = `${post.title.slice(0, maxTitleLen).trim()} | True Science Lab`;
+    const cut = post.title
+      .slice(0, maxTitleLen + 1)
+      .replace(/\S*$/, "")
+      .replace(/(?:\s+(?:a|an|and|for|in|of|on|the|to|with)|[\s&:;,–—-]+)+$/i, "");
+    title = `${cut || post.title.slice(0, maxTitleLen).trim()} | True Science Lab`;
   }
 
   // Strict rule: Meta description max 155 characters
-  let description = post.excerpt || "Technical peptide research monograph by the True Science Lab research team.";
+  let description = post.excerpt || "A peptide research note for laboratories, written by True Science Lab.";
   if (description.length > 155) {
     description = description.slice(0, 152).trim() + "...";
   }
@@ -151,7 +155,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         dateModified: post.updatedAt ?? post.publishedAt ?? undefined,
         author: {
           "@type": "Organization",
-          name: "True Science Lab Team",
+          name: "TSL Editorial Team",
         },
         publisher: {
           "@type": "Organization",

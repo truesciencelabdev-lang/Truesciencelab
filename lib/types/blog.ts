@@ -139,6 +139,16 @@ export interface BlogAuthorProfile {
   title?: string | null;
 }
 
+/**
+ * Drops the author before a post reaches a client component. At depth 1 Payload returns the
+ * whole staff user (email, role, login sessions), and every client prop is readable in the
+ * page source. The blog never displays the author, so nothing needs to replace it.
+ */
+export function toPublicBlogPost(post: BlogPost): BlogPost {
+  const { author: _author, ...publicPost } = post;
+  return publicPost;
+}
+
 export function resolveBlogMediaUrl(
   media: (string | number) | BlogMediaDoc | null | undefined
 ): string | undefined {
@@ -157,7 +167,7 @@ export function getAuthorDisplayName(
     if (name) return name;
     if (author.email) return author.email;
   }
-  return fallback || "True Science Lab Research Team";
+  return fallback || "TSL Editorial Team";
 }
 
 export function formatBlogDate(dateStr?: string | null): string {

@@ -1,14 +1,15 @@
 import { getPayload } from "payload";
 import config from "@payload-config";
 import type { BlogPost } from "@/lib/types/blog";
+import { toPublicBlogPost } from "@/lib/types/blog";
 import { DEFAULT_RESEARCH_BLOGS } from "@/lib/defaultBlogs";
 import { DEFAULT_FAQS } from "@/lib/defaultFaqs";
 import BlogListingClient from "@/components/blog/BlogListingClient";
 import { siteUrl } from "@/lib/siteUrl";
 
-const TITLE = "Research Journal & Scientific Notes | True Science Lab";
+const TITLE = "Research Peptide Lab Guides | True Science Lab";
 const DESCRIPTION =
-  "In-depth laboratory guides on peptide synthesis, RP-HPLC and ESI-MS verification, reconstitution protocols, and pathway modeling from True Science Lab.";
+  "Guides from True Science Lab on reading certificates of analysis, storing and reconstituting peptides, and planning in-vitro receptor assays.";
 
 export const metadata = {
   title: TITLE,
@@ -44,7 +45,7 @@ export default async function BlogIndexPage() {
       limit: 50,
       depth: 1,
     });
-    posts = (result.docs ?? []) as unknown as BlogPost[];
+    posts = ((result.docs ?? []) as unknown as BlogPost[]).map(toPublicBlogPost);
   } catch (err) {
     console.error("Failed to load blog posts from database:", err);
     posts = [];

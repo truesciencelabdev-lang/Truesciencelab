@@ -16,7 +16,7 @@ export async function submitAffiliateApplication(
 ): Promise<ApplyFormState> {
   const user = await getPayloadUser();
   if (!user) {
-    return { success: false, error: "You must be logged in to apply." };
+    return { success: false, error: "Please log in before you apply." };
   }
 
   const displayName = String(formData.get("displayName") ?? "").trim();
@@ -28,13 +28,13 @@ export async function submitAffiliateApplication(
   const agreedToTerms = formData.get("agreedToTerms") === "on";
 
   if (!displayName) {
-    return { success: false, error: "Please provide a display name." };
+    return { success: false, error: "Enter your name or brand." };
   }
   if (!promotionMethods) {
-    return { success: false, error: "Please describe how you plan to promote us." };
+    return { success: false, error: "Tell us where you will promote the program." };
   }
   if (!agreedToTerms) {
-    return { success: false, error: "You must agree to the affiliate program terms." };
+    return { success: false, error: "Check the box to accept the content rules." };
   }
 
   try {
@@ -48,7 +48,7 @@ export async function submitAffiliateApplication(
       overrideAccess: true,
     });
     if (existing.docs.length > 0) {
-      return { success: false, error: "You already have a pending application." };
+      return { success: false, error: "Your application is already in review." };
     }
 
     await payload.create({
@@ -71,6 +71,6 @@ export async function submitAffiliateApplication(
     return { success: true };
   } catch (err) {
     console.error("Failed to submit affiliate application:", err);
-    return { success: false, error: "Something went wrong. Please try again." };
+    return { success: false, error: "That didn't work. Please try again." };
   }
 }

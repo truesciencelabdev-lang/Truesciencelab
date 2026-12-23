@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 
 export const ACCOUNT_NAV_ITEMS = [
-  { href: "/account", label: "Overview", icon: LayoutDashboard, exact: true },
+  { href: "/account", label: "Summary", icon: LayoutDashboard, exact: true },
   { href: "/account/orders", label: "Orders", icon: Package, exact: false },
   { href: "/account/addresses", label: "Addresses", icon: MapPin, exact: false },
   { href: "/account/settings", label: "Settings", icon: Settings, exact: false },
@@ -49,7 +49,7 @@ export function AccountSidebar({ userName, userEmail }: AccountSidebarProps) {
         <Link
           href="/"
           className="flex items-center gap-2.5 group pt-1 pb-4"
-          aria-label="True Science Lab — Home"
+          aria-label="True Science Lab home"
         >
           <div className="w-9 h-9 rounded-lg bg-black border border-white/20 flex items-center justify-center shrink-0 shadow-sm transition-transform group-hover:scale-105 overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -64,7 +64,7 @@ export function AccountSidebar({ userName, userEmail }: AccountSidebarProps) {
               TRUE SCIENCE LAB
             </span>
             <span className="text-[8.5px] font-semibold tracking-[0.2em] text-[#2EE6B8] uppercase mt-0.5">
-              Research Portal
+              Lab Account
             </span>
           </div>
         </Link>
@@ -112,7 +112,7 @@ export function AccountSidebar({ userName, userEmail }: AccountSidebarProps) {
           className="flex items-center gap-2.5 px-4 py-2.5 rounded-full text-xs text-white/60 hover:text-white hover:bg-white/[0.08] transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to Store</span>
+          <span>Back to Shop</span>
         </Link>
         <button
           onClick={() => {
@@ -122,7 +122,7 @@ export function AccountSidebar({ userName, userEmail }: AccountSidebarProps) {
           className="flex items-center gap-2.5 px-4 py-2.5 rounded-full text-xs text-red-400 hover:text-red-300 hover:bg-red-500/10 transition-colors w-full text-left cursor-pointer"
         >
           <LogOut className="w-3.5 h-3.5" />
-          <span>Sign Out</span>
+          <span>Log Out</span>
         </button>
       </div>
     </aside>

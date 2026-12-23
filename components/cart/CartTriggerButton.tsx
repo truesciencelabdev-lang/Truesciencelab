@@ -12,7 +12,7 @@ export default function CartTriggerButton({ className }: { className?: string })
       type="button"
       onClick={openCart}
       className={`relative text-white/80 hover:text-white transition-colors ${className ?? ""}`}
-      aria-label="Open cart"
+      aria-label="View cart"
     >
       <ShoppingBag className="w-5 h-5" />
       {itemCount > 0 && (

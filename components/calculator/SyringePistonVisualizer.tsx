@@ -128,7 +128,7 @@ export default function SyringePistonVisualizer({
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-600 mr-1 flex items-center gap-1.5">
             <Activity className="w-3.5 h-3.5 text-neutral-800" />
-            <span>Target Dose:</span>
+            <span>Sample Mass:</span>
           </span>
 
           {/* Stepper with number input */}
@@ -137,7 +137,7 @@ export default function SyringePistonVisualizer({
               type="button"
               onClick={() => adjustDose(-50)}
               className="w-6 h-6 rounded-full bg-white hover:bg-neutral-200 border border-neutral-200 text-neutral-700 flex items-center justify-center transition-colors cursor-pointer active:scale-95 text-xs font-bold"
-              aria-label="Decrease dose by 50 mcg"
+              aria-label="Decrease mass by 50 mcg"
             >
               <Minus className="w-3 h-3" />
             </button>
@@ -150,7 +150,7 @@ export default function SyringePistonVisualizer({
               value={targetDoseMcg || ""}
               onChange={(e) => setTargetDoseMcg(Math.max(1, parseFloat(e.target.value) || 0))}
               className="w-16 text-center font-mono font-bold text-xs bg-transparent outline-none text-neutral-900"
-              aria-label="Target dose in micrograms"
+              aria-label="Sample mass in micrograms"
             />
             <span className="text-[10px] font-mono font-semibold text-neutral-500">mcg</span>
 
@@ -158,7 +158,7 @@ export default function SyringePistonVisualizer({
               type="button"
               onClick={() => adjustDose(50)}
               className="w-6 h-6 rounded-full bg-white hover:bg-neutral-200 border border-neutral-200 text-neutral-700 flex items-center justify-center transition-colors cursor-pointer active:scale-95 text-xs font-bold"
-              aria-label="Increase dose by 50 mcg"
+              aria-label="Increase mass by 50 mcg"
             >
               <Plus className="w-3 h-3" />
             </button>
@@ -190,7 +190,7 @@ export default function SyringePistonVisualizer({
         <div className="flex items-center gap-2 self-start sm:self-auto">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black text-white font-mono text-xs font-bold shadow-2xs">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span>Draw to: {rawUnits.toFixed(1)} Units</span>
+            <span>Scale: {rawUnits.toFixed(1)}/100</span>
             <span className="text-neutral-400">({drawMl.toFixed(3)} mL)</span>
           </div>
 
@@ -224,7 +224,7 @@ export default function SyringePistonVisualizer({
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerUp}
           onPointerMove={handlePointerMoveEvent}
-          aria-label={`U-100 Graduated Syringe showing ${clampedUnits.toFixed(1)} units`}
+          aria-label={`Graduated barrel filled to ${clampedUnits.toFixed(1)}%`}
         >
           <defs>
             {/* Glass Cylinder Translucency & Specular Highlights */}
@@ -510,7 +510,7 @@ export default function SyringePistonVisualizer({
             fill="#0F172A"
             fillOpacity="0.2"
           >
-            TRUE SCIENCE LAB &bull; U-100 &bull; 1.0 mL
+            TRUE SCIENCE LAB • BENCH • 1.0 mL
           </text>
 
           {/* REAL-TIME DYNAMIC CALIPER POINTER */}
@@ -536,7 +536,7 @@ export default function SyringePistonVisualizer({
       <div className="mt-3 flex items-center justify-between text-[11px] text-neutral-500 font-mono gap-3">
         <span className="shrink-0 flex items-center gap-1">
           <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
-          <span>0 IU</span>
+          <span>0 mL</span>
         </span>
 
         <input
@@ -552,11 +552,11 @@ export default function SyringePistonVisualizer({
             }
           }}
           className="flex-1 h-2 bg-neutral-200 rounded-full appearance-none cursor-pointer accent-black transition-all"
-          aria-label="Direct Syringe Units Slider"
+          aria-label="Barrel fill level slider"
         />
 
         <span className="shrink-0 flex items-center gap-1">
-          <span>100 IU (1.0 mL)</span>
+          <span>1.0 mL (full)</span>
           <span className="w-1.5 h-1.5 rounded-full bg-black" />
         </span>
       </div>

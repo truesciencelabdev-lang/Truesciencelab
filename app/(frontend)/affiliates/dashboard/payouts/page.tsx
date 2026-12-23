@@ -53,20 +53,20 @@ export default async function AffiliatePayoutsPage() {
       {/* Available balance card */}
       <div className="bg-white border border-white/10 rounded-[22px] p-6 sm:p-8 shadow-2xs">
         <h2 className="text-xs font-bold tracking-wider text-white uppercase mb-1">
-          Approved Available Balance
+          Available to Request
         </h2>
         <p className="text-3xl font-serif text-white font-normal mb-1">
           {formatUsd(affiliate?.totalCommissionApproved)}
         </p>
         <p className="text-xs text-slate-400">
-          Verified commission balance cleared for automatic or requested disbursement.
+          Approved commission you can include in a payout request.
         </p>
       </div>
 
       {/* Request payout */}
       <div className="bg-white border border-white/10 rounded-[22px] p-6 sm:p-8 shadow-2xs">
         <h2 className="text-xs font-bold tracking-wider text-white uppercase mb-6">
-          Submit Payout Request
+          Request a Payout
         </h2>
         <PayoutRequestForm minimumThreshold={minimumThreshold} />
       </div>
@@ -74,16 +74,16 @@ export default async function AffiliatePayoutsPage() {
       {/* Payout history */}
       <div className="bg-white border border-white/10 rounded-[22px] p-6 sm:p-8 shadow-2xs">
         <h2 className="text-xs font-bold tracking-wider text-white uppercase mb-6">
-          Disbursement Records
+          Payout History
         </h2>
         {payoutRequests.length === 0 ? (
           <div className="flex flex-col items-center justify-center text-center py-12">
             <div className="w-12 h-12 rounded-full bg-[#0B0F0E]/5 border border-[#0B0F0E]/10 flex items-center justify-center text-white mb-3">
               <Inbox className="w-6 h-6" strokeWidth={1.5} />
             </div>
-            <h3 className="text-base font-bold text-white mb-1">No Disbursements Recorded</h3>
+            <h3 className="text-base font-bold text-white mb-1">No Requests Yet</h3>
             <p className="text-slate-400 text-xs sm:text-sm max-w-sm">
-              Your historical withdrawal records and settlement statements will appear here.
+              Your payout requests and their current status will appear here.
             </p>
           </div>
         ) : (

@@ -74,7 +74,7 @@ export function SettingsClient({ user }: { user: SettingsUser }) {
         setProfileMessage({ type: "error", text: result.error });
         return;
       }
-      setProfileMessage({ type: "success", text: "Profile updated successfully." });
+      setProfileMessage({ type: "success", text: "Account settings saved." });
     });
   }
 
@@ -83,7 +83,7 @@ export function SettingsClient({ user }: { user: SettingsUser }) {
     setPasswordMessage(null);
 
     if (newPassword !== confirmPassword) {
-      setPasswordMessage({ type: "error", text: "New passwords do not match." });
+      setPasswordMessage({ type: "error", text: "Your new passwords differ." });
       return;
     }
 
@@ -93,7 +93,7 @@ export function SettingsClient({ user }: { user: SettingsUser }) {
         setPasswordMessage({ type: "error", text: result.error });
         return;
       }
-      setPasswordMessage({ type: "success", text: "Password updated successfully." });
+      setPasswordMessage({ type: "success", text: "New password saved." });
       setCurrentPassword("");
       setNewPassword("");
       setConfirmPassword("");
@@ -107,14 +107,14 @@ export function SettingsClient({ user }: { user: SettingsUser }) {
           Settings
         </h1>
         <p className="text-xs sm:text-sm text-neutral-500 mt-1.5 max-w-lg leading-relaxed">
-          Update your researcher profile, notification preferences, and account security credentials.
+          Edit your name, phone number, message preferences and account password.
         </p>
       </div>
 
       {/* Personal Information */}
       <section className="bg-white border border-neutral-200/80 rounded-2xl p-6 sm:p-7 shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex flex-col gap-6">
         <h2 className="text-sm font-bold text-neutral-950 pb-3 border-b border-neutral-100 font-sans">
-          Personal Information
+          Your Details
         </h2>
 
         <form action={handleProfileSubmit} className="flex flex-col gap-5">
@@ -140,15 +140,15 @@ export function SettingsClient({ user }: { user: SettingsUser }) {
           <div className="flex flex-col gap-4 pt-4 border-t border-neutral-100">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <p className="text-xs sm:text-sm font-semibold text-neutral-900">Research &amp; Product Updates</p>
-                <p className="text-[11px] text-neutral-400">Receive verified lot releases and scientific publication highlights.</p>
+                <p className="text-xs sm:text-sm font-semibold text-neutral-900">Catalog &amp; Lot Emails</p>
+                <p className="text-[11px] text-neutral-400">Covers new lots, published certificates and blog articles.</p>
               </div>
               <Toggle checked={acceptsMarketing} onChange={setAcceptsMarketing} />
             </div>
             <div className="flex items-center justify-between gap-4">
               <div>
-                <p className="text-xs sm:text-sm font-semibold text-neutral-900">Delivery SMS Alerts</p>
-                <p className="text-[11px] text-neutral-400">Receive cold-chain dispatch and shipment tracking text alerts.</p>
+                <p className="text-xs sm:text-sm font-semibold text-neutral-900">Contact by Text</p>
+                <p className="text-[11px] text-neutral-400">Allow our team to text you about orders.</p>
               </div>
               <Toggle checked={orderSmsUpdates} onChange={setOrderSmsUpdates} />
             </div>
@@ -177,7 +177,7 @@ export function SettingsClient({ user }: { user: SettingsUser }) {
             className="w-fit inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-neutral-950 hover:bg-neutral-800 disabled:opacity-60 text-white text-xs font-semibold tracking-wide transition-all shadow-xs active:scale-95 cursor-pointer"
           >
             <Save className="w-4 h-4" />
-            <span>{isPending ? "Saving..." : "Save Preferences"}</span>
+            <span>{isPending ? "Saving..." : "Save Settings"}</span>
           </button>
         </form>
       </section>
@@ -186,12 +186,12 @@ export function SettingsClient({ user }: { user: SettingsUser }) {
       {user.authProvider !== "google" && (
         <section className="bg-white border border-neutral-200/80 rounded-2xl p-6 sm:p-7 shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex flex-col gap-6">
           <h2 className="text-sm font-bold text-neutral-950 pb-3 border-b border-neutral-100 font-sans">
-            Password &amp; Security
+            Account Password
           </h2>
 
           <form onSubmit={handlePasswordSubmit} className="flex flex-col gap-4">
             <div>
-              <label className={labelClass}>Current Password</label>
+              <label className={labelClass}>Old Password</label>
               <input
                 type="password"
                 required
@@ -212,7 +212,7 @@ export function SettingsClient({ user }: { user: SettingsUser }) {
                 />
               </div>
               <div>
-                <label className={labelClass}>Confirm New Password</label>
+                <label className={labelClass}>Repeat New Password</label>
                 <input
                   type="password"
                   required
@@ -246,7 +246,7 @@ export function SettingsClient({ user }: { user: SettingsUser }) {
               className="w-fit inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-neutral-950 hover:bg-neutral-800 disabled:opacity-60 text-white text-xs font-semibold tracking-wide transition-all shadow-xs active:scale-95 cursor-pointer mt-1"
             >
               <Lock className="w-3.5 h-3.5" />
-              <span>{passwordPending ? "Updating..." : "Update Password"}</span>
+              <span>{passwordPending ? "Saving..." : "Change Password"}</span>
             </button>
           </form>
         </section>

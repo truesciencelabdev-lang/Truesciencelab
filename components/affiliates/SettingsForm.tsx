@@ -32,7 +32,7 @@ export default function SettingsForm({ affiliate }: { affiliate: Affiliate }) {
       {state.success && (
         <div className="flex items-center gap-2 px-4 py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm">
           <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
-          <span>Preferences updated successfully.</span>
+          <span>Settings saved.</span>
         </div>
       )}
 
@@ -51,7 +51,7 @@ export default function SettingsForm({ affiliate }: { affiliate: Affiliate }) {
 
       <div>
         <label htmlFor="websiteUrl" className="block text-xs font-semibold uppercase tracking-wider text-white mb-1.5">
-          Primary Website / Blog URL
+          Your Website or Blog
         </label>
         <input
           id="websiteUrl"
@@ -63,7 +63,7 @@ export default function SettingsForm({ affiliate }: { affiliate: Affiliate }) {
       </div>
 
       <div>
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-white mb-2.5">Social Media Profiles</h3>
+        <h3 className="text-xs font-semibold uppercase tracking-wider text-white mb-2.5">Your Social Profiles</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           {socialPlatforms.map((platform) => (
             <div key={platform.key}>
@@ -85,7 +85,7 @@ export default function SettingsForm({ affiliate }: { affiliate: Affiliate }) {
 
       <div>
         <label htmlFor="payoutCurrency" className="block text-xs font-semibold uppercase tracking-wider text-white mb-1.5">
-          Settlement Currency
+          Payout Currency
         </label>
         <select
           id="payoutCurrency"
@@ -102,14 +102,14 @@ export default function SettingsForm({ affiliate }: { affiliate: Affiliate }) {
       </div>
 
       <div className="space-y-3.5 pt-2 border-t border-[#F1F5F9]">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-white">Primary Disbursement Route</h3>
+        <h3 className="text-xs font-semibold uppercase tracking-wider text-white">Preferred Payout Method</h3>
         <select
           id="payoutMethodType"
           name="payoutMethodType"
           defaultValue={primaryMethod?.type ?? ""}
           className="w-full px-4 py-2.5 bg-[#121917] border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-[#0B0F0E] focus:ring-1 focus:ring-[#0B0F0E] transition-all"
         >
-          <option value="">Not selected</option>
+          <option value="">None chosen</option>
           <option value="paypal">PayPal</option>
           <option value="wise">Wise</option>
           <option value="bank_wire">ACH / Bank Wire</option>
@@ -123,7 +123,7 @@ export default function SettingsForm({ affiliate }: { affiliate: Affiliate }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
             <label htmlFor="paypalEmail" className="block text-[11px] font-medium text-slate-400 mb-1">
-              PayPal Email (if applicable)
+              PayPal Email (if used)
             </label>
             <input
               id="paypalEmail"
@@ -135,7 +135,7 @@ export default function SettingsForm({ affiliate }: { affiliate: Affiliate }) {
           </div>
           <div>
             <label htmlFor="walletAddress" className="block text-[11px] font-medium text-slate-400 mb-1">
-              Wallet Address (if cryptocurrency)
+              Wallet Address (if used)
             </label>
             <input
               id="walletAddress"
@@ -156,11 +156,11 @@ export default function SettingsForm({ affiliate }: { affiliate: Affiliate }) {
         {isPending ? (
           <>
             <Loader2 className="w-4 h-4 animate-spin" />
-            <span>Saving Preferences...</span>
+            <span>Saving Settings...</span>
           </>
         ) : (
           <>
-            <span>Save Preferences</span>
+            <span>Save Settings</span>
             <Save className="w-3.5 h-3.5" />
           </>
         )}

@@ -40,9 +40,9 @@ function GoogleIcon({ className = "w-4 h-4" }: { className?: string }) {
 }
 
 const TRUST_HIGHLIGHTS = [
-  "≥99% RP-HPLC verified purity",
-  "Lot-matched Certificates of Analysis",
-  "Climate-controlled US dispatch",
+  "≥99% HPLC release target",
+  "Lot-numbered vial labels",
+  "Insulated, tracked shipping",
 ];
 
 export default function RegisterPage() {
@@ -77,7 +77,7 @@ export default function RegisterPage() {
       const data = await res.json().catch(() => ({}));
 
       if (!res.ok) {
-        setError(data?.error || "Unable to create account. Please try again.");
+        setError(data?.error || "Account not created. Please try again.");
         setIsSubmitting(false);
         return;
       }
@@ -96,7 +96,7 @@ export default function RegisterPage() {
       router.push("/account");
       router.refresh();
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError("That didn't work. Please try again.");
       setIsSubmitting(false);
     }
   };
@@ -110,7 +110,7 @@ export default function RegisterPage() {
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/95 hover:bg-white border border-trl-black/10 text-[11px] font-semibold uppercase tracking-[0.12em] text-trl-black transition-all shadow-2xs"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to site</span>
+          <span>Back to home</span>
         </Link>
       </div>
 
@@ -124,7 +124,7 @@ export default function RegisterPage() {
           <div className="absolute top-1/2 -translate-y-1/2 -right-6 sm:-right-8 w-[220px] sm:w-[280px] aspect-[1122/1402] z-0 pointer-events-none">
             <Image
               src="/assets/brand/register-gloved-hand-vial.png"
-              alt="Gloved hand holding a True Science Lab research peptide vial"
+              alt="Research vial from True Science Lab in a gloved hand"
               fill
               priority
               sizes="300px"
@@ -134,14 +134,14 @@ export default function RegisterPage() {
 
           {/* Top Brand Header */}
           <div className="relative z-10 space-y-4">
-            <Link href="/" aria-label="True Science Lab — Home" className="inline-block">
+            <Link href="/" aria-label="True Science Lab home" className="inline-block">
               <TSLLogo variant="light" />
             </Link>
 
             <div className="pt-2">
               <span className="font-ui inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-semibold uppercase tracking-[0.16em] text-trl-teal">
                 <span className="w-1.5 h-1.5 rounded-full bg-trl-teal" />
-                Researcher Access · RUO
+                Research Sign-up · RUO
               </span>
             </div>
           </div>
@@ -159,7 +159,7 @@ export default function RegisterPage() {
           {/* Bottom Compliance Footer */}
           <div className="relative z-10 flex items-center gap-2 text-[10.5px] text-white/65 pt-2 border-t border-white/10">
             <ShieldCheck className="w-3.5 h-3.5 text-trl-teal shrink-0" />
-            <span>For in-vitro laboratory research use only.</span>
+            <span>Sold for in-vitro laboratory work only.</span>
           </div>
         </div>
 
@@ -168,13 +168,13 @@ export default function RegisterPage() {
           <div className="max-w-[400px] w-full mx-auto">
             <div className="mb-6 space-y-1.5">
               <span className="font-ui text-[10.5px] font-semibold uppercase tracking-[0.14em] text-trl-tealDark">
-                Laboratory Account
+                Research Account
               </span>
               <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-trl-black">
-                Create your account
+                Open your account
               </h1>
               <p className="text-xs sm:text-[13px] text-trl-muted">
-                Access saved compounds, order manifests, and lot-matched COAs.
+                See order status, tracking links, addresses and wishlist.
               </p>
             </div>
 
@@ -290,7 +290,7 @@ export default function RegisterPage() {
                   className="mt-0.5 w-3.5 h-3.5 rounded border-trl-black/20 accent-trl-tealDark cursor-pointer"
                 />
                 <span className="leading-snug">
-                  Receive new lot releases &amp; COA filing updates.
+                  Email me about new lots and certificates.
                 </span>
               </label>
 
@@ -303,10 +303,10 @@ export default function RegisterPage() {
                 {isSubmitting ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Creating account...</span>
+                    <span>Opening account...</span>
                   </>
                 ) : (
-                  "Create account"
+                  "Open account"
                 )}
               </button>
             </form>
@@ -315,7 +315,7 @@ export default function RegisterPage() {
             <div className="relative flex items-center justify-center my-5">
               <div className="w-full border-t border-trl-black/[0.08]" />
               <span className="px-3 text-[11px] text-trl-muted whitespace-nowrap bg-white">
-                or continue with
+                or register with
               </span>
               <div className="w-full border-t border-trl-black/[0.08]" />
             </div>
@@ -333,7 +333,7 @@ export default function RegisterPage() {
             {/* Sign In Link */}
             <div className="mt-5 text-center">
               <p className="text-xs text-trl-muted">
-                Already have an account?{" "}
+                Already registered here?{" "}
                 <Link href="/login" className="font-semibold text-trl-tealDark hover:underline">
                   Log in
                 </Link>

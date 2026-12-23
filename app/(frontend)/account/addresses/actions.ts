@@ -27,7 +27,7 @@ function readAddressForm(formData: FormData) {
 export async function addAddress(formData: FormData): Promise<ActionResult> {
   try {
     const user = await getPayloadUser();
-    if (!user) return { success: false, error: "You must be signed in." };
+    if (!user) return { success: false, error: "Please log in first." };
 
     const data = readAddressForm(formData);
     if (
@@ -39,7 +39,7 @@ export async function addAddress(formData: FormData): Promise<ActionResult> {
       !data.postalCode ||
       !data.phone
     ) {
-      return { success: false, error: "Please fill in all required fields." };
+      return { success: false, error: "Some required fields are empty." };
     }
 
     const payload = await getPayload({ config });
@@ -89,7 +89,7 @@ export async function addAddress(formData: FormData): Promise<ActionResult> {
   } catch (error: any) {
     return {
       success: false,
-      error: error?.message || "Something went wrong. Please try again.",
+      error: error?.message || "That didn't work. Please try again.",
     };
   }
 }
@@ -100,7 +100,7 @@ export async function updateAddress(
 ): Promise<ActionResult> {
   try {
     const user = await getPayloadUser();
-    if (!user) return { success: false, error: "You must be signed in." };
+    if (!user) return { success: false, error: "Please log in first." };
 
     const data = readAddressForm(formData);
     if (
@@ -112,7 +112,7 @@ export async function updateAddress(
       !data.postalCode ||
       !data.phone
     ) {
-      return { success: false, error: "Please fill in all required fields." };
+      return { success: false, error: "Some required fields are empty." };
     }
 
     const payload = await getPayload({ config });
@@ -127,7 +127,7 @@ export async function updateAddress(
         ? (address as any).user?.id
         : (address as any).user;
     if (String(ownerId) !== String(user.id)) {
-      return { success: false, error: "You do not own this address." };
+      return { success: false, error: "Address not in your account." };
     }
 
     if (data.isDefault) {
@@ -175,7 +175,7 @@ export async function updateAddress(
   } catch (error: any) {
     return {
       success: false,
-      error: error?.message || "Something went wrong. Please try again.",
+      error: error?.message || "That didn't work. Please try again.",
     };
   }
 }
@@ -183,7 +183,7 @@ export async function updateAddress(
 export async function deleteAddress(addressId: string): Promise<ActionResult> {
   try {
     const user = await getPayloadUser();
-    if (!user) return { success: false, error: "You must be signed in." };
+    if (!user) return { success: false, error: "Please log in first." };
 
     const payload = await getPayload({ config });
 
@@ -197,7 +197,7 @@ export async function deleteAddress(addressId: string): Promise<ActionResult> {
         ? (address as any).user?.id
         : (address as any).user;
     if (String(ownerId) !== String(user.id)) {
-      return { success: false, error: "You do not own this address." };
+      return { success: false, error: "Address not in your account." };
     }
 
     await payload.delete({
@@ -212,7 +212,7 @@ export async function deleteAddress(addressId: string): Promise<ActionResult> {
   } catch (error: any) {
     return {
       success: false,
-      error: error?.message || "Something went wrong. Please try again.",
+      error: error?.message || "That didn't work. Please try again.",
     };
   }
 }
