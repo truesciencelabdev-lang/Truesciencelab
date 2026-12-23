@@ -454,12 +454,19 @@ async function createPayloadOrderImpl(
   }));
 
   const isGuest = !input.userId;
+  // Orders.owner is a Postgres relationship field (numeric IDs). The session's user.id is always
+  // a string (NextAuth JWT convention — see authOptions.ts), so it must be converted here or
+  // Payload rejects it with "invalid field: Customer > Owner" for every signed-in checkout.
+  const ownerId =
+    !isGuest && input.userId !== null && input.userId !== undefined
+      ? Number(input.userId)
+      : undefined;
 
   const order: any = await payload.create({
     collection: "orders",
     data: {
       orderNumber,
-      owner: isGuest ? undefined : input.userId,
+      owner: ownerId,
       guestEmail: isGuest ? input.guestEmail || undefined : undefined,
       customerFirstName: input.customerFirstName,
       customerLastName: input.customerLastName,
