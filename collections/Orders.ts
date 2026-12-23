@@ -1,6 +1,13 @@
-import type { CollectionConfig, Field } from 'payload'
-import { handleOrderChangeEmails } from '../lib/email/orderNotifications'
-import { handleOrderLifecycle } from '../lib/orders/lifecycle'
+import { APIError, type CollectionConfig, type Field } from 'payload'
+import {
+  handleSavedOrder,
+  hasOrderFollowUp,
+  sendNewOrderEmail,
+  withOneTimeFlagsCleared,
+} from '../lib/email/orderNotifications'
+import { runAfterSave } from '../lib/orders/afterSave'
+import { getShipStationConfig, MAX_SYNC_ATTEMPTS } from '../lib/shipstation/config'
+import { handleOrderReversal } from '../lib/orders/lifecycle'
 import { assertValidTransition, syncStatusFields } from '../lib/orders/state'
 
 const addressFields: Field[] = [
@@ -14,6 +21,30 @@ const addressFields: Field[] = [
 
 const statusOptions = (values: string[]) =>
   values.map((v) => ({ label: v[0].toUpperCase() + v.slice(1), value: v }))
+
+// Written only by the site itself, with direct SQL (see lib/orders/lifecycle.ts, lib/shipstation/sync.ts).
+// The admin form sends every field back on save, so without this a page opened earlier would overwrite
+// newer values. beforeChange also drops them from every update, which covers saves made by our own code.
+const SYSTEM_FIELDS = [
+  'isFinalized',
+  'carrier',
+  'trackingNumber',
+  'shippedAt',
+  'shippedEmailSentAt',
+  'shipstationSyncStatus',
+  'shipstationOrderId',
+  'shipstationSyncError',
+  'shipstationSyncAttempts',
+  'shipstationSyncedAt',
+  'shipstationClaimedAt',
+]
+
+const systemAccess = { update: () => false }
+// Customers can read their own orders through the API; how we ship them is nobody else's business.
+const internalAccess = {
+  read: ({ req }: any) => req.user?.role === 'admin',
+  update: () => false,
+}
 
 // Orders are created server-side by the checkout (app/checkout/actions.ts), which also reserves stock
 // and coupon usage. Everything that happens afterwards — payment confirmation, cancel/refund
@@ -91,19 +122,60 @@ export const Orders: CollectionConfig = {
         const synced = syncStatusFields(data as any, originalDoc as any)
         assertValidTransition('status', originalDoc.status, synced.status)
         assertValidTransition('paymentStatus', originalDoc.paymentStatus, synced.paymentStatus)
+        for (const field of SYSTEM_FIELDS) delete (synced as any)[field]
+
+        // Without this the customer gets "your order has shipped" with nothing to track, and the automatic
+        // email that comes with the real label is then skipped as already sent.
+        const link = synced.trackingLink === undefined ? originalDoc.trackingLink : synced.trackingLink
+        if (synced.sendTrackingEmail && !originalDoc.sendTrackingEmail && !link && !originalDoc.trackingNumber) {
+          throw new APIError('Add a tracking link before sending the tracking email.', 400, undefined, true)
+        }
         return synced
+      },
+    ],
+    beforeDelete: [
+      async ({ req, id }) => {
+        const order: any = await req.payload
+          .findByID({ collection: 'orders', id, depth: 0, overrideAccess: true })
+          .catch(() => null)
+        if (!order || !getShipStationConfig() || ['shipped', 'completed'].includes(order.status)) return
+        // Once the order is gone here, nothing can cancel its ShipStation copy any more.
+        const attempts = Number(order.shipstationSyncAttempts) || 0
+        const sync = order.shipstationSyncStatus
+        const mayBeThere = !!order.shipstationOrderId || attempts > 0
+        const reversed = ['cancelled', 'refunded'].includes(order.status)
+        const stillOpen =
+          sync === 'synced' ||
+          sync === 'pending' ||
+          (sync === 'failed' && attempts < MAX_SYNC_ATTEMPTS) ||
+          (sync === 'manual' && !reversed)
+        if (mayBeThere && stillOpen) {
+          throw new APIError(
+            'This order may still be waiting to ship in ShipStation. Set its status to "Cancelled" or "Refunded", wait until its ShipStation status is "Cancelled in ShipStation", then delete it.',
+            409,
+            undefined,
+            true
+          )
+        }
       },
     ],
     afterChange: [
       async ({ doc, previousDoc, operation, req }) => {
-        // Awaited so the serverless function isn't frozen before side effects / emails finish.
-        await handleOrderLifecycle({ doc, previousDoc, operation, payload: req.payload }).catch((err) =>
+        const payload = req.payload
+        if (operation === 'create') {
+          await sendNewOrderEmail(doc, payload).catch((err) => console.error('Order email hook failed:', err))
+          return doc
+        }
+        if (!previousDoc) return doc
+
+        await handleOrderReversal({ doc, previousDoc, operation, payload }).catch((err) =>
           console.error('Order lifecycle hook failed:', err)
         )
-        await handleOrderChangeEmails({ doc, previousDoc, operation, payload: req.payload }).catch((err) =>
-          console.error('Order email hook failed:', err)
-        )
-        return doc
+        // The order row stays locked until this hook returns. Awaiting anything here that updates the
+        // same order hangs the save forever, so that work is handed over instead.
+        if (!hasOrderFollowUp(doc, previousDoc)) return doc
+        runAfterSave(`Order ${doc.id} follow-up`, () => handleSavedOrder({ doc, previousDoc, payload }))
+        return withOneTimeFlagsCleared(doc)
       },
     ],
   },
@@ -198,6 +270,7 @@ export const Orders: CollectionConfig = {
           name: 'isFinalized',
           type: 'checkbox',
           defaultValue: false,
+          access: systemAccess,
           admin: {
             readOnly: true,
             description: 'Set automatically the first time payment is confirmed (affiliate commission is recorded then).',
@@ -270,12 +343,70 @@ export const Orders: CollectionConfig = {
       admin: { initCollapsed: false },
       fields: [
         { name: 'shippingMethod', type: 'text' },
-        { name: 'trackingLink', type: 'text', admin: { description: 'URL to track the package.' } },
+        { name: 'carrier', type: 'text', access: systemAccess, admin: { readOnly: true, description: 'Filled in by ShipStation.' } },
+        {
+          name: 'trackingNumber',
+          type: 'text',
+          access: systemAccess,
+          admin: { readOnly: true, description: 'Filled in by ShipStation. The customer is emailed automatically.' },
+        },
+        { name: 'shippedAt', type: 'date', access: systemAccess, admin: { readOnly: true } },
+        {
+          name: 'trackingLink',
+          type: 'text',
+          admin: { description: 'Only for packages sent without ShipStation: the URL to track the package.' },
+        },
         {
           name: 'sendTrackingEmail',
           type: 'checkbox',
-          admin: { description: 'Tick and save to email the tracking link to the customer (sent once).' },
+          admin: { description: 'Tick and save to email the tracking details to the customer (sent once).' },
         },
+        {
+          name: 'shippedEmailSentAt',
+          type: 'date',
+          label: 'Tracking email sent',
+          access: internalAccess,
+          admin: { readOnly: true, description: 'Empty means the customer has not been emailed yet.' },
+        },
+      ],
+    },
+    {
+      type: 'collapsible',
+      label: 'ShipStation',
+      admin: { initCollapsed: false },
+      fields: [
+        {
+          // Empty means the order was placed before ShipStation was connected, so it is never sent.
+          name: 'shipstationSyncStatus',
+          type: 'select',
+          options: [
+            { label: 'Waiting to be sent', value: 'pending' },
+            { label: 'In ShipStation', value: 'synced' },
+            { label: 'Failed (tried up to 6 times)', value: 'failed' },
+            { label: 'Needs staff', value: 'manual' },
+            { label: 'Not needed', value: 'skipped' },
+            { label: 'Cancelled in ShipStation', value: 'cancelled' },
+          ],
+          index: true,
+          access: internalAccess,
+          admin: {
+            readOnly: true,
+            description:
+              'New orders are sent automatically once paid. Empty means the order was placed before ShipStation was connected: it is only sent if you tick "Send to ShipStation again".',
+          },
+        },
+        { name: 'shipstationSyncError', type: 'textarea', access: internalAccess, admin: { readOnly: true, condition: (data) => !!data?.shipstationSyncError } },
+        {
+          name: 'shipstationRetry',
+          type: 'checkbox',
+          label: 'Send to ShipStation again',
+          access: { read: internalAccess.read },
+          admin: { description: 'Tick and save, for example after correcting the address.' },
+        },
+        { name: 'shipstationOrderId', type: 'text', index: true, access: internalAccess, admin: { readOnly: true } },
+        { name: 'shipstationSyncedAt', type: 'date', access: internalAccess, admin: { readOnly: true } },
+        { name: 'shipstationSyncAttempts', type: 'number', access: internalAccess, admin: { readOnly: true } },
+        { name: 'shipstationClaimedAt', type: 'date', access: internalAccess, admin: { hidden: true } },
       ],
     },
     {

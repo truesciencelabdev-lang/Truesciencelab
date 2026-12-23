@@ -6,6 +6,8 @@
  * an Unpaid payment), so they're now kept in sync automatically: setting either one to its
  * paid/refunded value updates the other. `cancelled` and `refunded` are terminal.
  */
+import { APIError } from "payload";
+
 export const ORDER_STATUSES = ["pending", "paid", "fulfilled", "shipped", "completed", "refunded", "cancelled"] as const;
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
 
@@ -35,8 +37,12 @@ export function assertValidTransition(
   const allowed = kind === "status" ? STATUS_TRANSITIONS[from as OrderStatus] : PAYMENT_TRANSITIONS[from];
   if (allowed && !allowed.includes(to)) {
     const label = kind === "status" ? "Status" : "Payment Status";
-    throw new Error(
-      `Invalid ${label} change: "${from}" → "${to}". ${from === "refunded" || from === "cancelled" ? `"${from}" is final and can't be changed.` : `Allowed: ${allowed.join(", ") || "none"}.`}`
+    // Public, so staff see this text. A plain Error shows up as "Something went wrong".
+    throw new APIError(
+      `Invalid ${label} change: "${from}" → "${to}". ${from === "refunded" || from === "cancelled" ? `"${from}" is final and can't be changed.` : `Allowed: ${allowed.join(", ") || "none"}.`} If the order changed while this page was open, reload it.`,
+      400,
+      undefined,
+      true
     );
   }
 }
@@ -57,7 +63,7 @@ export function syncStatusFields<T extends { status?: string; paymentStatus?: st
   const paymentChanged = !!previous && out.paymentStatus !== undefined && out.paymentStatus !== previous.paymentStatus;
 
   if (statusChanged && !paymentChanged) {
-    if (status === "paid" && payment === "unpaid") out.paymentStatus = "captured";
+    if (status === "paid" && (payment === "unpaid" || payment === "authorized")) out.paymentStatus = "captured";
     if (status === "refunded" && (payment === "captured" || payment === "authorized")) out.paymentStatus = "refunded";
   } else if (paymentChanged && !statusChanged) {
     if (payment === "captured" && status === "pending") out.status = "paid";

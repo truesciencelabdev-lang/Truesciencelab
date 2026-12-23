@@ -36,6 +36,16 @@ async function updateOrderFromPaymentIntent(
   }
 }
 
+async function isUnpaidCardOrder(paymentIntent: Stripe.PaymentIntent): Promise<boolean> {
+  const id = Number(paymentIntent.metadata?.orderId);
+  if (!Number.isSafeInteger(id)) return false;
+  const payload = await getPayload({ config });
+  const { docs } = await payload.find({
+    collection: "orders", where: { id: { equals: id } }, limit: 1, depth: 0, overrideAccess: true,
+  });
+  return docs[0]?.paymentMethod === "stripe" && docs[0].paymentStatus !== "captured" && docs[0].paymentStatus !== "refunded";
+}
+
 export async function POST(req: NextRequest) {
   const secretKey = process.env.STRIPE_SECRET_KEY || "";
   const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
@@ -68,13 +78,22 @@ export async function POST(req: NextRequest) {
       }
       case "payment_intent.payment_failed": {
         const paymentIntent = event.data.object as Stripe.PaymentIntent;
-        await updateOrderFromPaymentIntent(paymentIntent, {
-          status: "cancelled",
-        });
+        // A late or stray failure must never cancel an order that was paid, or that is paid another way.
+        if (await isUnpaidCardOrder(paymentIntent)) {
+          await updateOrderFromPaymentIntent(paymentIntent, {
+            status: "cancelled",
+          });
+        }
         break;
       }
       case "charge.refunded": {
         const charge = event.data.object as Stripe.Charge;
+        // Stripe sends this event for partial refunds too. Marking the order refunded would take back the
+        // stock and cancel the shipment, so only a full refund does that.
+        if (!charge.refunded) {
+          console.warn(`Stripe: charge ${charge.id} was partly refunded. The order was left as it is.`);
+          break;
+        }
         const paymentIntentId =
           typeof charge.payment_intent === "string" ? charge.payment_intent : charge.payment_intent?.id;
         if (paymentIntentId) {

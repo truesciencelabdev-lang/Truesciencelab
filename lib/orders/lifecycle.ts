@@ -13,11 +13,15 @@ const idOf = (v: any) => (v && typeof v === "object" ? v.id : v);
  * client-side sync, or an admin marking it paid). The claim is a single atomic UPDATE, so two
  * paths racing — or an admin re-saving the order — can never run the side effects twice.
  * Side effects: affiliate attribution (conversions only count once an order is actually paid).
+ *
+ * Returns true only for the caller that won the claim. It updates the order row, so never await it
+ * inside an Orders hook — see runAfterSave.
  */
 export async function finalizeOrder(payload: Payload, order: any): Promise<boolean> {
   const claim = await dbOf(payload).execute(sql`
     UPDATE orders SET is_finalized = true
     WHERE id = ${order.id} AND (is_finalized IS NOT TRUE)
+      AND payment_status = 'captured' AND status NOT IN ('cancelled', 'refunded')
     RETURNING id`);
   if ((claim.rows?.length ?? 0) === 0) return false;
 
@@ -85,8 +89,8 @@ export async function reverseOrder(payload: Payload, order: any, reason: "order_
   }
 }
 
-/** Orders `afterChange` entry point: reacts to payment confirmation and to cancel/refund. */
-export async function handleOrderLifecycle(args: {
+/** Orders `afterChange` entry point for cancel/refund. Payment confirmation is handled after the save. */
+export async function handleOrderReversal(args: {
   doc: any;
   previousDoc?: any;
   operation: "create" | "update";
@@ -94,10 +98,6 @@ export async function handleOrderLifecycle(args: {
 }): Promise<void> {
   const { doc, previousDoc, operation, payload } = args;
   if (operation !== "update" || !previousDoc) return;
-
-  if (previousDoc.paymentStatus !== "captured" && doc.paymentStatus === "captured") {
-    await finalizeOrder(payload, doc);
-  }
 
   const wasReversed = previousDoc.status === "cancelled" || previousDoc.status === "refunded";
   if (!wasReversed && (doc.status === "cancelled" || doc.status === "refunded")) {

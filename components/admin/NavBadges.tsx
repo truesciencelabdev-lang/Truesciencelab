@@ -2,6 +2,11 @@
 
 import { useEffect, useState } from "react";
 
+// Orders someone still has to deal with. Once shipped by hand they drop off by themselves.
+const SHIPSTATION_PROBLEMS =
+  "where[or][0][and][0][shipstationSyncStatus][in]=failed,manual&where[or][0][and][1][status][in]=pending,paid,fulfilled" +
+  "&where[or][1][and][0][shipstationSyncStatus][equals]=failed&where[or][1][and][1][status][in]=cancelled,refunded";
+
 type Item = { label: string; href: string; url: string };
 
 const ITEMS: Item[] = [
@@ -14,6 +19,11 @@ const ITEMS: Item[] = [
     label: "Paid, not yet shipped",
     href: "/pb-console/collections/orders?where[and][0][status][equals]=paid&where[and][1][fulfillmentStatus][equals]=unfulfilled",
     url: "/api/orders?where[and][0][status][equals]=paid&where[and][1][fulfillmentStatus][equals]=unfulfilled&limit=0",
+  },
+  {
+    label: "ShipStation problems",
+    href: `/pb-console/collections/orders?${SHIPSTATION_PROBLEMS}`,
+    url: `/api/orders?${SHIPSTATION_PROBLEMS}&limit=0`,
   },
   {
     label: "Reviews to approve",

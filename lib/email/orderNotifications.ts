@@ -1,93 +1,121 @@
 import type { Payload } from "payload";
-import { sendTrackedEmail } from "./sendTrackedEmail";
-import { generateOrderEmail, type OrderEmailNotice } from "./templates/orderInvoice";
-import { ADMIN_EMAIL } from "./layout";
+import { sql } from "@payloadcms/db-postgres/drizzle";
+import { finalizeOrder } from "@/lib/orders/lifecycle";
+import { lockSavedOrder, type SavedOrderState } from "@/lib/orders/afterSave";
+import { alertStaff, cancelOrder, pushOrder, retryOrder } from "@/lib/shipstation/sync";
+import { trackingUrl } from "@/lib/shipstation/tracking";
+import { sendOrderNotice } from "./orderNotice";
 
 const MANUAL_PAYMENT_METHODS = new Set(["zelle", "venmo", "cashapp", "amex", "circoflows", "stripe_link"]);
 
-async function resolveRecipientEmail(doc: any, payload: Payload): Promise<string | null> {
-  if (doc.guestEmail) return doc.guestEmail;
-  const ownerId = typeof doc.owner === "object" ? doc.owner?.id : doc.owner;
-  if (!ownerId) return null;
-  const user = await payload.findByID({ collection: "users", id: ownerId, overrideAccess: true }).catch(() => null);
-  return user?.email ?? null;
+/** New order placed via a manual/no-webhook payment method: invoice immediately, since there may be
+ * no later "payment captured" step for a long time. */
+export async function sendNewOrderEmail(doc: any, payload: Payload): Promise<void> {
+  if (!MANUAL_PAYMENT_METHODS.has(doc.paymentMethod)) return;
+  await sendOrderNotice(doc, payload, { kind: "confirmation" }, true);
 }
 
-async function sendOrderNotice(doc: any, payload: Payload, notice: OrderEmailNotice, bccAdmin = false) {
-  const to = await resolveRecipientEmail(doc, payload);
-  if (!to) return;
-  const { subject, html } = generateOrderEmail(doc, notice, to);
-  await sendTrackedEmail({ to, subject, html, bcc: bccAdmin ? ADMIN_EMAIL : undefined });
+/** True when this save needs work afterwards: a confirmed payment, an email or a ShipStation change. */
+export function hasOrderFollowUp(doc: any, previousDoc: any): boolean {
+  return (
+    (previousDoc.paymentStatus !== "captured" && doc.paymentStatus === "captured") ||
+    (previousDoc.status !== doc.status && (doc.status === "refunded" || doc.status === "cancelled")) ||
+    (!!doc.sendTrackingEmail && !previousDoc.sendTrackingEmail) ||
+    !!doc.shipstationRetry ||
+    hasUnsentCustomerNote(doc)
+  );
 }
+
+const hasUnsentCustomerNote = (doc: any): boolean =>
+  (Array.isArray(doc.notes) ? doc.notes : []).some((n: any) => n?.type === "customer" && !n.isEmailed);
 
 /**
- * Central order-lifecycle email dispatcher, wired as an afterChange hook on the Orders
- * collection. Fires the customer-facing invoice/status emails at every meaningful
- * transition — new manual-payment order, Stripe payment captured, refunded, cancelled,
- * shipped (admin sets sendTrackingEmail), and ad-hoc admin notes to the customer.
+ * Everything that follows a saved order update: finalizing a confirmed payment, the customer emails
+ * (confirmed, refunded, cancelled, shipped, and admin notes to the customer) and ShipStation.
+ *
+ * Must run through runAfterSave, never awaited in the hook: it updates the order row. Each step first
+ * claims its flag with one atomic UPDATE, so racing saves send an email once, and a save that was
+ * rolled back sends nothing.
  */
-export async function handleOrderChangeEmails(args: {
-  doc: any;
-  previousDoc?: any;
-  operation: "create" | "update";
-  payload: Payload;
-}): Promise<void> {
-  const { doc, previousDoc, operation, payload } = args;
+export async function handleSavedOrder(args: { doc: any; previousDoc: any; payload: Payload }): Promise<void> {
+  const { doc, previousDoc, payload } = args;
 
-  // New order placed via a manual/no-webhook payment method — invoice immediately,
-  // since there's no later "payment captured" transition to hang the email on.
-  if (operation === "create" && MANUAL_PAYMENT_METHODS.has(doc.paymentMethod)) {
-    await sendOrderNotice(doc, payload, { kind: "confirmation" }, true);
-    return;
+  const saved = await lockSavedOrder(payload, doc.id);
+  if (!saved) return;
+
+  await sendOrderEmails(doc, previousDoc, saved, payload).catch((err) =>
+    console.error(`Order ${doc.id} emails failed:`, err)
+  );
+
+  // Last, so a slow or unreachable ShipStation never holds up an email. The cron job retries failures.
+  if (doc.shipstationRetry) await retryOrder(payload, doc.id);
+  if (saved.status === "cancelled" || saved.status === "refunded") {
+    if (previousDoc.status !== saved.status) await cancelOrder(payload, doc.id, { justReversed: true });
+  } else if (!doc.shipstationRetry && previousDoc.paymentStatus !== "captured" && saved.paymentStatus === "captured") {
+    await pushOrder(payload, doc.id);
   }
+}
 
-  if (operation !== "update" || !previousDoc) return;
+async function sendOrderEmails(doc: any, previousDoc: any, saved: SavedOrderState, payload: Payload): Promise<void> {
+  const db = (payload.db as any).drizzle;
 
-  // Stripe payment just captured (via client-side confirm or the webhook, whichever lands first).
+  // Payment just confirmed (webhook, client-side sync or "Mark as paid", whichever lands first).
   if (previousDoc.paymentStatus !== "captured" && doc.paymentStatus === "captured") {
-    await sendOrderNotice(doc, payload, { kind: "confirmation" }, true);
+    if (await finalizeOrder(payload, doc)) {
+      await sendOrderNotice(doc, payload, { kind: "confirmation" }, true);
+    }
   }
 
-  if (previousDoc.status !== "refunded" && doc.status === "refunded") {
+  if (previousDoc.status !== "refunded" && doc.status === "refunded" && saved.status === "refunded") {
     await sendOrderNotice(doc, payload, { kind: "refunded" });
   }
 
-  if (previousDoc.status !== "cancelled" && doc.status === "cancelled") {
+  if (previousDoc.status !== "cancelled" && doc.status === "cancelled" && saved.status === "cancelled") {
     const wasEverPaid = previousDoc.paymentStatus === "captured" || previousDoc.paymentStatus === "authorized";
     await sendOrderNotice(doc, payload, { kind: wasEverPaid ? "cancelled" : "payment_failed" });
   }
 
-  // Admin checked "Dispatched" + filled a tracking link — send once, then reset the flag.
+  // Admin ticked "send tracking email": untick it and send once.
   if (doc.sendTrackingEmail && !previousDoc.sendTrackingEmail) {
-    await sendOrderNotice(doc, payload, { kind: "shipped", trackingLink: doc.trackingLink });
-    await payload
-      .update({
-        collection: "orders",
-        id: doc.id,
-        data: { sendTrackingEmail: false },
-        overrideAccess: true,
-      })
-      .catch((err) => console.error("Failed to reset sendTrackingEmail flag:", err));
-  }
-
-  // Any newly-added "message to customer" order note that hasn't been emailed yet.
-  const notes: any[] = Array.isArray(doc.notes) ? doc.notes : [];
-  const pendingNoteIndexes = notes
-    .map((note, index) => ({ note, index }))
-    .filter(({ note }) => note.type === "customer" && !note.isEmailed);
-
-  if (pendingNoteIndexes.length > 0) {
-    for (const { note } of pendingNoteIndexes) {
-      await sendOrderNotice(doc, payload, { kind: "custom_note", note: note.note });
+    const claim = await db.execute(sql`
+      UPDATE orders SET send_tracking_email = false, shipped_email_sent_at = now()
+      WHERE id = ${doc.id} AND send_tracking_email = true
+      RETURNING id`);
+    if ((claim.rows?.length ?? 0) > 0) {
+      const sent = await sendOrderNotice(doc, payload, {
+        kind: "shipped", trackingLink: trackingUrl(doc), carrier: doc.carrier, trackingNumber: doc.trackingNumber,
+      });
+      if (!sent) {
+        await db.execute(sql`UPDATE orders SET shipped_email_sent_at = NULL WHERE id = ${doc.id}`);
+        await alertStaff(doc, "The tracking email to the customer could not be delivered.", 'Tick "Send tracking email" on the order and save to try again.');
+      }
     }
-    const updatedNotes = notes.map((note) => (note.type === "customer" ? { ...note, isEmailed: true } : note));
-    await payload
-      .update({
-        collection: "orders",
-        id: doc.id,
-        data: { notes: updatedNotes },
-        overrideAccess: true,
-      })
-      .catch((err) => console.error("Failed to mark order notes as emailed:", err));
   }
+
+  // Any "message to customer" note that hasn't been emailed yet.
+  if (hasUnsentCustomerNote(doc)) {
+    const claim = await db.execute(sql`
+      UPDATE orders_notes SET is_emailed = true
+      WHERE _parent_id = ${doc.id} AND type = 'customer' AND is_emailed IS NOT TRUE
+      RETURNING note, _order`);
+    const notes = [...(claim.rows ?? [])].sort((a: any, b: any) => a._order - b._order);
+    for (const row of notes as any[]) {
+      await sendOrderNotice(doc, payload, { kind: "custom_note", note: row.note });
+    }
+  }
+}
+
+/**
+ * The order as the admin form should show it after saving. The form keeps whatever the save returns,
+ * so a tick left on here would be saved again next time and, say, email the customer twice.
+ */
+export function withOneTimeFlagsCleared(doc: any): any {
+  return {
+    ...doc,
+    sendTrackingEmail: false,
+    shipstationRetry: false,
+    notes: Array.isArray(doc.notes)
+      ? doc.notes.map((n: any) => (n?.type === "customer" ? { ...n, isEmailed: true } : n))
+      : doc.notes,
+  };
 }

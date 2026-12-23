@@ -7,13 +7,14 @@ import { getPayloadUser } from "@/lib/auth/getPayloadUser";
 import { ArrowLeft, Package, MapPin, Truck, Receipt } from "lucide-react";
 import { safeProductImageUrl } from "@/lib/products/productImage";
 import Breadcrumbs from "@/components/nav/Breadcrumbs";
+import { trackingUrl } from "@/lib/shipstation/tracking";
 
 export const dynamic = "force-dynamic";
 
 const STATUS_STEPS = ["pending", "paid", "shipped", "completed"];
 const STATUS_LABELS: Record<string, string> = {
   pending: "Placed",
-  paid: "Processing",
+  paid: "Preparing",
   shipped: "Shipped",
   completed: "Delivered",
 };
@@ -77,6 +78,7 @@ export default async function OrderDetailPage({
   }
 
   const items: any[] = Array.isArray(order.items) ? order.items : [];
+  const trackingHref = trackingUrl(order);
   const shippingAddress = order.shippingAddress;
   const billingAddress = order.billingAddress;
 
@@ -107,14 +109,14 @@ export default async function OrderDetailPage({
           className="font-inter w-fit flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-gray-500 hover:text-gray-900 transition-colors bg-gray-50 border border-black/5 px-4 py-2 rounded-full"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          Back to Orders
+          All Orders
         </Link>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <h1 className="font-inter text-2xl md:text-4xl uppercase font-bold tracking-wider text-gray-900">
               Order #{order.orderNumber || order.id}
             </h1>
-            <p className="font-inter text-sm text-gray-500 mt-2">Placed on {formattedDate}</p>
+            <p className="font-inter text-sm text-gray-500 mt-2">Ordered {formattedDate}</p>
           </div>
           <span
             className={`font-inter w-fit px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest ${
@@ -132,7 +134,7 @@ export default async function OrderDetailPage({
           {!isCancelled && (
             <div className="bg-white border border-black/5 p-4 sm:p-8 rounded-3xl shadow-sm overflow-hidden">
               <h2 className="font-inter text-xs font-bold uppercase tracking-widest text-gray-900 mb-8 border-b border-black/5 pb-4">
-                Tracking Status
+                Order Progress
               </h2>
               <div className="relative flex justify-between px-1 sm:px-4">
                 <div className="absolute top-3 sm:top-4 left-4 right-4 h-[2px] bg-gray-100 -z-10 rounded-full" />
@@ -170,27 +172,36 @@ export default async function OrderDetailPage({
 
           {order.status === "cancelled" && (
             <div className="bg-red-50 text-red-600 p-4 rounded-xl text-sm font-medium border border-red-100">
-              This order has been cancelled.
+              Order canceled. It won&apos;t ship.
             </div>
           )}
 
           {/* Tracking Link */}
-          {order.trackingLink ? (
+          {order.status !== "cancelled" && (trackingHref || order.trackingNumber) ? (
             <div className="bg-emerald-50 border border-emerald-100 p-6 md:p-8 rounded-3xl shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div className="flex flex-col gap-2">
-                <h2 className="font-inter text-lg font-bold text-emerald-800 tracking-tight">Track Your Package</h2>
+                <h2 className="font-inter text-lg font-bold text-emerald-800 tracking-tight">Order Has Shipped</h2>
                 <p className="font-inter text-sm text-emerald-700/80">
-                  Your order is on its way. Use the tracking link to monitor your shipment.
+                  {trackingHref
+                    ? "Open the carrier\u2019s page to see scans and the expected delivery date."
+                    : "Use this number on the carrier\u2019s website to follow your package."}
                 </p>
+                {order.trackingNumber && (
+                  <p className="font-inter text-sm text-emerald-800 font-medium break-all">
+                    {order.carrier || "Tracking"}: {order.trackingNumber}
+                  </p>
+                )}
               </div>
-              <a
-                href={order.trackingLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-inter bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-3 rounded-full text-[11px] font-bold uppercase tracking-widest transition-colors shadow-sm whitespace-nowrap"
-              >
-                Track Package
-              </a>
+              {trackingHref && (
+                <a
+                  href={trackingHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-inter bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-3 rounded-full text-[11px] font-bold uppercase tracking-widest transition-colors shadow-sm whitespace-nowrap"
+                >
+                  Open Tracking
+                </a>
+              )}
             </div>
           ) : (
             <div className="bg-gray-50/50 border border-dashed border-black/10 p-6 md:p-8 rounded-3xl flex flex-col items-center justify-center text-center gap-3">
@@ -198,9 +209,9 @@ export default async function OrderDetailPage({
                 <Package size={16} />
               </div>
               <div className="flex flex-col gap-1">
-                <h3 className="font-inter text-sm font-bold text-gray-800">Tracking Information Pending</h3>
+                <h3 className="font-inter text-sm font-bold text-gray-800">Tracking Link</h3>
                 <p className="font-inter text-xs text-gray-500 max-w-sm mx-auto">
-                  Your tracking link will be available here automatically once your product has been shipped.
+                  When an order ships, we email its tracking link and show it here.
                 </p>
               </div>
             </div>
@@ -209,7 +220,7 @@ export default async function OrderDetailPage({
           {/* Items */}
           <div className="bg-white border border-black/5 p-4 sm:p-8 rounded-3xl shadow-sm">
             <h2 className="font-inter text-xs font-bold uppercase tracking-widest text-gray-900 mb-6 border-b border-black/5 pb-4">
-              Items Ordered
+              Your Items
             </h2>
             <div className="flex flex-col gap-5">
               {items.length > 0 ? (
@@ -257,7 +268,7 @@ export default async function OrderDetailPage({
                   );
                 })
               ) : (
-                <p className="font-inter text-sm text-gray-500">No items recorded.</p>
+                <p className="font-inter text-sm text-gray-500">No items listed.</p>
               )}
             </div>
           </div>
@@ -302,7 +313,7 @@ export default async function OrderDetailPage({
           <div className="bg-white border border-black/5 p-5 sm:p-8 rounded-3xl shadow-sm flex flex-col gap-3">
             <div className="flex items-center gap-3 border-b border-black/5 pb-4 mb-1 text-gray-900">
               <Receipt size={16} />
-              <h2 className="font-inter text-xs font-bold uppercase tracking-widest">Order Summary</h2>
+              <h2 className="font-inter text-xs font-bold uppercase tracking-widest">Order Totals</h2>
             </div>
             <div className="font-inter flex justify-between text-sm text-gray-500">
               <span>Subtotal</span>

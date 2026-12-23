@@ -52,7 +52,7 @@ type OrderLike = {
 
 export type OrderEmailNotice =
   | { kind: "confirmation" }
-  | { kind: "shipped"; trackingLink?: string | null }
+  | { kind: "shipped"; trackingLink?: string | null; carrier?: string | null; trackingNumber?: string | null }
   | { kind: "refunded" }
   | { kind: "cancelled" }
   | { kind: "payment_failed" }
@@ -217,7 +217,7 @@ export function generateOrderEmail(
         emailHeading("Your order has been refunded") +
         emailParagraph(`Hi ${escapeHtml(customerName)},`) +
         emailParagraph(
-          `Order <strong>#${escapeHtml(orderNumber)}</strong> has been <strong>refunded</strong>. Please allow a few business days for the funds to appear, depending on your payment method.`,
+          `Order <strong>#${escapeHtml(orderNumber)}</strong> has been <strong>refunded</strong>. Funds usually appear within 5 to 10 business days, depending on your bank.`,
           { mb: 24 }
         );
       break;
@@ -255,12 +255,18 @@ export function generateOrderEmail(
 
   const paymentHtml = notice.kind === "confirmation" && awaitingPayment ? paymentInstructionsHtml(order, orderNumber) : "";
 
+  const trackingHref =
+    notice.kind === "shipped" && notice.trackingLink && /^https?:\/\//i.test(notice.trackingLink) ? notice.trackingLink : null;
+  const trackingNumberHtml =
+    notice.kind === "shipped" && notice.trackingNumber
+      ? `<p style="margin:0 0 12px 0;color:#065F46;font-size:14px;line-height:1.6;">${notice.carrier ? `${escapeHtml(notice.carrier)} tracking number` : "Tracking number"}: <strong>${escapeHtml(notice.trackingNumber)}</strong></p>`
+      : "";
   const trackingHtml =
-    notice.kind === "shipped" && notice.trackingLink && /^https?:\/\//i.test(notice.trackingLink)
+    trackingHref || trackingNumberHtml
       ? emailCallout(
           `<h3 style="margin:0 0 8px 0;color:#065F46;font-size:15px;font-weight:600;">Track Your Order</h3>
-           <p style="margin:0 0 12px 0;color:#065F46;font-size:14px;line-height:1.6;">Your package is on the way! You can follow its progress using the link below.</p>
-           <a href="${escapeHtml(notice.trackingLink)}" target="_blank" style="display:inline-block;padding:8px 16px;background-color:#10B981;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;border-radius:4px;">Track Package</a>`,
+           <p style="margin:0 0 12px 0;color:#065F46;font-size:14px;line-height:1.6;">Your package is on the way!${trackingHref ? " You can follow its progress using the link below." : ""}</p>
+           ${trackingNumberHtml}${trackingHref ? `<a href="${escapeHtml(trackingHref)}" target="_blank" style="display:inline-block;padding:8px 16px;background-color:#10B981;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;border-radius:4px;">Track Package</a>` : ""}`,
           "#10B981"
         )
       : "";

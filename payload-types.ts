@@ -276,13 +276,39 @@ export interface Order {
   };
   shippingMethod?: string | null;
   /**
-   * URL to track the package.
+   * Filled in by ShipStation.
+   */
+  carrier?: string | null;
+  /**
+   * Filled in by ShipStation. The customer is emailed automatically.
+   */
+  trackingNumber?: string | null;
+  shippedAt?: string | null;
+  /**
+   * Only for packages sent without ShipStation: the URL to track the package.
    */
   trackingLink?: string | null;
   /**
-   * Tick and save to email the tracking link to the customer (sent once).
+   * Tick and save to email the tracking details to the customer (sent once).
    */
   sendTrackingEmail?: boolean | null;
+  /**
+   * Empty means the customer has not been emailed yet.
+   */
+  shippedEmailSentAt?: string | null;
+  /**
+   * New orders are sent automatically once paid. Empty means the order was placed before ShipStation was connected: it is only sent if you tick "Send to ShipStation again".
+   */
+  shipstationSyncStatus?: ('pending' | 'synced' | 'failed' | 'manual' | 'skipped' | 'cancelled') | null;
+  shipstationSyncError?: string | null;
+  /**
+   * Tick and save, for example after correcting the address.
+   */
+  shipstationRetry?: boolean | null;
+  shipstationOrderId?: string | null;
+  shipstationSyncedAt?: string | null;
+  shipstationSyncAttempts?: number | null;
+  shipstationClaimedAt?: string | null;
   /**
    * Processing fees charged on this order (snapshot at checkout).
    */
@@ -1654,8 +1680,19 @@ export interface OrdersSelect<T extends boolean = true> {
         country?: T;
       };
   shippingMethod?: T;
+  carrier?: T;
+  trackingNumber?: T;
+  shippedAt?: T;
   trackingLink?: T;
   sendTrackingEmail?: T;
+  shippedEmailSentAt?: T;
+  shipstationSyncStatus?: T;
+  shipstationSyncError?: T;
+  shipstationRetry?: T;
+  shipstationOrderId?: T;
+  shipstationSyncedAt?: T;
+  shipstationSyncAttempts?: T;
+  shipstationClaimedAt?: T;
   appliedFees?:
     | T
     | {

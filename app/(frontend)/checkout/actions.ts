@@ -7,6 +7,8 @@ import { FREE_SHIPPING_THRESHOLD, DEFAULT_COUNTRY } from "@/lib/shipping/constan
 import { getNextOrderNumber } from "@/lib/orders/counter";
 import { findProductByAnyId } from "@/lib/orders/findProduct";
 import { reserveStock, releaseStock, type StockLine } from "@/lib/orders/inventory";
+import { assertValidCartLines } from "@/lib/orders/quantity";
+import { variantLabel } from "@/lib/shipstation/mapOrder";
 import { reserveCouponUsage, releaseCouponUsage } from "@/lib/orders/coupons";
 import { getEffectivePrice } from "@/lib/types/shop";
 import { cookies } from "next/headers";
@@ -200,7 +202,7 @@ export async function getActiveProcessingFees(): Promise<ProcessingFeeOption[]> 
 export async function verifyCoupon(code: string, subtotal: number): Promise<CouponVerification> {
   const normalized = (code || "").trim().toUpperCase();
   if (!normalized) {
-    return { valid: false, message: "Please enter a coupon code." };
+    return { valid: false, message: "Type a code, then apply." };
   }
 
   const payload = await getPayload({ config });
@@ -214,18 +216,18 @@ export async function verifyCoupon(code: string, subtotal: number): Promise<Coup
 
   const coupon = docs[0] as any;
   if (!coupon) {
-    return { valid: false, message: "Invalid coupon code." };
+    return { valid: false, message: "Code not recognized." };
   }
   if (!coupon.isActive) {
-    return { valid: false, message: "This coupon is no longer active." };
+    return { valid: false, message: "That code has been switched off." };
   }
   if (coupon.expiresAt && new Date(coupon.expiresAt).getTime() < Date.now()) {
-    return { valid: false, message: "This coupon has expired." };
+    return { valid: false, message: "That code has expired." };
   }
   if (typeof coupon.minSpend === "number" && coupon.minSpend > 0 && subtotal < coupon.minSpend) {
     return {
       valid: false,
-      message: `This coupon requires a minimum order of $${coupon.minSpend.toFixed(2)}.`,
+      message: `To use this code, spend at least $${coupon.minSpend.toFixed(2)}.`,
     };
   }
   if (
@@ -233,7 +235,7 @@ export async function verifyCoupon(code: string, subtotal: number): Promise<Coup
     coupon.usageLimit > 0 &&
     (Number(coupon.usageCount) || 0) >= coupon.usageLimit
   ) {
-    return { valid: false, message: "This coupon has reached its usage limit." };
+    return { valid: false, message: "This coupon has no uses left." };
   }
 
   const freeShipping = !!coupon.freeShipping || coupon.type === "free_shipping";
@@ -295,7 +297,7 @@ export async function createPayloadOrder(
     return {
       ok: false,
       reason: "server_error",
-      message: err instanceof Error ? err.message : "Failed to place order. Please try again.",
+      message: err instanceof Error ? err.message : "We couldn't save your order. Try again.",
     };
   }
 }
@@ -303,6 +305,8 @@ export async function createPayloadOrder(
 async function createPayloadOrderImpl(
   input: CreateOrderInput
 ): Promise<CreateOrderResult> {
+  assertValidCartLines(input.items);
+
   const payload = await getPayload({ config });
 
   // Never trust item prices from the client — the cart is plain localStorage state and
@@ -312,24 +316,30 @@ async function createPayloadOrderImpl(
     input.items.map(async (item) => {
       const product = await findProductByAnyId(payload, item.productId);
       if (!product) {
-        throw new Error(`Product ${item.productId} no longer exists.`);
+        throw new Error(`Product ${item.productId} is not available.`);
       }
 
+      // Names are taken from the database too: staff pack by them, and the cart can be edited.
+      let variantTitle: string | undefined;
+      let variantSku = (product.sku as string | null | undefined) || undefined;
       let unitPrice = getEffectivePrice(product.price as number, product.salePrice as number | undefined);
       if (product.hasVariants) {
         const variant = (product.variants as any[] | undefined)?.find((v) => v.sku === item.variantSku);
         if (!variant) {
-          throw new Error(`Variant ${item.variantSku} not found on product ${product.name}.`);
+          throw new Error(`Option ${item.variantSku} is not offered for ${product.name}.`);
         }
         unitPrice = getEffectivePrice(variant.price, variant.salePrice);
+        variantTitle = variantLabel(variant) || undefined;
+        variantSku = variant.sku;
       }
 
       // Items priced on request are stored at 0 and must never be orderable.
       if (!(unitPrice > 0)) {
-        throw new Error(`${product.name} is priced on request. Please contact us to order it.`);
+        throw new Error(`${product.name} has no listed price. Contact us for a quote.`);
       }
 
-      return { ...item, priceSnapshot: unitPrice, productId: product.id };
+      const productSnapshot = { ...((item.productSnapshot as object | null | undefined) ?? {}), name: product.name };
+      return { ...item, priceSnapshot: unitPrice, productId: product.id, variantTitle, variantSku, productSnapshot };
     })
   );
 
@@ -373,7 +383,7 @@ async function createPayloadOrderImpl(
       ok: false,
       reason: "shipping_options_changed",
       message:
-        "Shipping options for your address have changed since you started checkout. Please review the shipping choices and place your order again.",
+        "That shipping method can't be used for this order. Choose another one, or reload the page to see current options.",
       availableMethods: availableShippingMethods,
     };
   }
@@ -427,7 +437,7 @@ async function createPayloadOrderImpl(
     couponReserved = await reserveCouponUsage(payload, appliedCouponCode, discountTotal);
     if (!couponReserved) {
       await releaseStock(payload, stockLines).catch(() => {});
-      throw new Error("This coupon has reached its usage limit.");
+      throw new Error("This coupon has no uses left.");
     }
   }
 
@@ -489,6 +499,8 @@ async function createPayloadOrderImpl(
       couponCode: appliedCouponCode || undefined,
       orderSource: "web",
       isFinalized: false,
+      // Marks the order for ShipStation; it is sent once it's paid. Older orders have no value and never are.
+      shipstationSyncStatus: "pending",
     } as any,
     overrideAccess: true,
   });
@@ -562,6 +574,11 @@ export async function createPaymentIntent(
     .catch(() => null);
   if (!order) {
     throw new Error(`Order ${orderId} not found.`);
+  }
+  // This is a public server action. A failed card payment cancels its order, so an intent for an order
+  // that is already paid, or is paid another way, would let anyone cancel it.
+  if (order.paymentMethod !== "stripe" || order.status !== "pending" || order.paymentStatus !== "unpaid") {
+    throw new Error(`Order ${orderId} can't be paid by card.`);
   }
   const amountCents = Math.round(Number(order.total) * 100);
 

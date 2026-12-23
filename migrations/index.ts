@@ -1,6 +1,7 @@
 import * as migration_20261207_225100_initial_schema from './20261207_225100_initial_schema';
 import * as migration_20261221_115924_add_blog_post_structured_fields from './20261221_115924_add_blog_post_structured_fields';
 import * as migration_20261221_120454_add_blog_category_options from './20261221_120454_add_blog_category_options';
+import * as migration_20261223_195523_add_shipstation_fields from './20261223_195523_add_shipstation_fields';
 
 export const migrations = [
   {
@@ -16,6 +17,11 @@ export const migrations = [
   {
     up: migration_20261221_120454_add_blog_category_options.up,
     down: migration_20261221_120454_add_blog_category_options.down,
-    name: '20261221_120454_add_blog_category_options'
+    name: '20261221_120454_add_blog_category_options',
+  },
+  {
+    up: migration_20261223_195523_add_shipstation_fields.up,
+    down: migration_20261223_195523_add_shipstation_fields.down,
+    name: '20261223_195523_add_shipstation_fields'
   },
 ];
