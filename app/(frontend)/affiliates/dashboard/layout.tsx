@@ -29,8 +29,8 @@ export default async function AffiliateDashboardLayout({ children }: { children:
     // render payouts, conversions and earnings. Applies to every
     // /affiliates/dashboard/* route through layout inheritance. The public
     // /affiliates landing page sits OUTSIDE this layout and stays recordable.
-    <main className="min-h-screen bg-[#121917] text-slate-200" data-clarity-mask="true">
-      <div className="pt-28 sm:pt-36 pb-20 px-4 md:px-8 lg:px-12">
+    <main className="min-h-screen -mt-[114px] sm:-mt-[138px] bg-[#121917] text-slate-200" data-clarity-mask="true">
+      <div className="pt-[154px] sm:pt-[186px] pb-20 px-4 md:px-8 lg:px-12">
         <div className="max-w-7xl mx-auto">
           <div className="mb-8">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 mb-3 text-xs font-bold tracking-widest text-white bg-cyan-500/10 border border-cyan-400/30 rounded-full uppercase">
@@ -45,7 +45,7 @@ export default async function AffiliateDashboardLayout({ children }: { children:
           <div className="flex flex-col lg:flex-row gap-8">
             {/* Sidebar */}
             <aside className="lg:w-64 shrink-0">
-              <nav className="flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible bg-white border border-white/10 rounded-2xl p-2.5 shadow-2xs">
+              <nav className="flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible bg-[#1B2522] border border-white/10 rounded-2xl p-2.5 shadow-2xs">
                 {navItems.map((item) => {
                   const Icon = item.icon;
                   return (

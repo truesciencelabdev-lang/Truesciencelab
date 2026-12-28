@@ -32,7 +32,7 @@ export default async function AffiliateDashboardOverviewPage() {
           return (
             <div
               key={stat.label}
-              className="bg-white border border-white/10 rounded-[20px] p-6 shadow-2xs hover:shadow-sm transition-shadow"
+              className="bg-[#1B2522] border border-white/10 rounded-[20px] p-6 shadow-2xs hover:shadow-sm transition-shadow"
             >
               <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-400/20 flex items-center justify-center text-white mb-3.5">
                 <Icon className="w-5 h-5" />
@@ -45,7 +45,7 @@ export default async function AffiliateDashboardOverviewPage() {
       </div>
 
       {/* Referral link */}
-      <div className="bg-white border border-white/10 rounded-[22px] p-6 sm:p-7 shadow-2xs">
+      <div className="bg-[#1B2522] border border-white/10 rounded-[22px] p-6 sm:p-7 shadow-2xs">
         <h2 className="text-xs font-bold tracking-wider text-white uppercase mb-3 flex items-center gap-2">
           <span>Your Link to Share</span>
         </h2>
@@ -66,7 +66,7 @@ export default async function AffiliateDashboardOverviewPage() {
       </div>
 
       {/* Commission breakdown */}
-      <div className="bg-white border border-white/10 rounded-[22px] p-6 sm:p-7 shadow-2xs">
+      <div className="bg-[#1B2522] border border-white/10 rounded-[22px] p-6 sm:p-7 shadow-2xs">
         <h2 className="text-xs font-bold tracking-wider text-white uppercase mb-5">
           Commission by Status
         </h2>
@@ -81,7 +81,7 @@ export default async function AffiliateDashboardOverviewPage() {
             <div className="text-xl font-serif text-white mb-1 font-semibold">
               {formatUsd(affiliate.totalCommissionApproved)}
             </div>
-            <p className="text-[10px] font-bold uppercase tracking-wider text-cyan-800">Ready to Request</p>
+            <p className="text-[10px] font-bold uppercase tracking-wider text-cyan-300">Ready to Request</p>
           </div>
           <div className="bg-[#121917] border border-white/10 rounded-xl p-4">
             <div className="text-xl font-serif text-slate-200 mb-1">

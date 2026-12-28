@@ -76,6 +76,7 @@ export function generateAdminAffiliateConversionEmail(args: {
 
 export function generateAdminPayoutRequestEmail(args: {
   affiliateName: string;
+  affiliateEmail: string;
   amount: number;
   payoutMethod: string;
   payoutDetails: string;
@@ -88,6 +89,7 @@ export function generateAdminPayoutRequestEmail(args: {
       ${emailCard(
         emailRows([
           ["Affiliate", escapeHtml(args.affiliateName)],
+          ["Affiliate email", `<a href="mailto:${escapeHtml(args.affiliateEmail)}" style="color:${ACCENT};">${escapeHtml(args.affiliateEmail)}</a>`],
           ["Amount", `$${args.amount.toFixed(2)}`],
           ["Method", escapeHtml(args.payoutMethod)],
           ["Details", escapeHtml(args.payoutDetails)],

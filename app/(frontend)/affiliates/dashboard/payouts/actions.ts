@@ -10,6 +10,14 @@ import { sendTrackedEmail } from "@/lib/email/sendTrackedEmail";
 import { generateAdminPayoutRequestEmail } from "@/lib/email/templates/affiliate";
 import { ADMIN_EMAIL } from "@/lib/email/layout";
 
+// Must match the options in PayoutRequestForm and collections/PayoutRequests.ts.
+const METHOD_LABELS = {
+  paypal: "PayPal",
+  bank_transfer: "Bank transfer (ACH)",
+  crypto: "Crypto (USDC / USDT)",
+} as const;
+type PayoutMethod = keyof typeof METHOD_LABELS;
+
 export type PayoutFormState = {
   success: boolean;
   error?: string;
@@ -34,7 +42,7 @@ export async function submitPayoutRequest(
   if (!amount || amount <= 0) {
     return { success: false, error: "Enter an amount greater than zero." };
   }
-  if (!["zelle", "cashapp", "applepay"].includes(payoutMethod)) {
+  if (!Object.hasOwn(METHOD_LABELS, payoutMethod)) {
     return { success: false, error: "Method unavailable. Email us." };
   }
   if (!payoutDetails) {
@@ -43,6 +51,16 @@ export async function submitPayoutRequest(
 
   try {
     const payload = await getPayload({ config });
+
+    // One open request at a time, so the same balance can't be asked for twice.
+    const open = await payload.count({
+      collection: "payout-requests",
+      where: { and: [{ affiliate: { equals: affiliate.id } }, { status: { in: ["pending", "approved"] } }] },
+      overrideAccess: true,
+    });
+    if (open.totalDocs > 0) {
+      return { success: false, error: "You already have a payout request waiting. You can send another once it is paid." };
+    }
 
     let minimumThreshold = affiliate.minimumPayoutThreshold;
     if (typeof minimumThreshold !== "number") {
@@ -72,7 +90,7 @@ export async function submitPayoutRequest(
       data: {
         affiliate: Number(affiliate.id),
         amount,
-        payoutMethod: payoutMethod as "zelle" | "cashapp" | "applepay",
+        payoutMethod: payoutMethod as PayoutMethod,
         payoutDetails,
         status: "pending",
       },
@@ -81,8 +99,9 @@ export async function submitPayoutRequest(
 
     const adminNotice = generateAdminPayoutRequestEmail({
       affiliateName: affiliate.displayName || `Partner #${affiliate.id}`,
+      affiliateEmail: user.email,
       amount,
-      payoutMethod,
+      payoutMethod: METHOD_LABELS[payoutMethod as PayoutMethod],
       payoutDetails,
     });
     void sendTrackedEmail({ to: ADMIN_EMAIL, subject: adminNotice.subject, html: adminNotice.html });

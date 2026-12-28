@@ -9,11 +9,11 @@ import { formatDate, formatUsd } from "@/lib/types/affiliate";
 export const dynamic = "force-dynamic";
 
 const statusStyles: Record<string, string> = {
-  pending: "text-amber-800 bg-amber-500/10 border-amber-400/30",
-  approved: "text-emerald-800 bg-emerald-500/10 border-emerald-400/30",
+  pending: "text-amber-300 bg-amber-500/10 border-amber-400/30",
+  approved: "text-emerald-300 bg-emerald-500/10 border-emerald-400/30",
   paid: "text-cyan-300 bg-cyan-500/10 border-cyan-400/30 font-bold",
-  reversed: "text-rose-800 bg-rose-500/10 border-rose-400/30",
-  voided: "text-slate-400 bg-slate-100 border-white/10",
+  reversed: "text-rose-300 bg-rose-500/10 border-rose-400/30",
+  voided: "text-slate-400 bg-white/5 border-white/10",
 };
 
 export default async function AffiliateConversionsPage() {
@@ -39,7 +39,7 @@ export default async function AffiliateConversionsPage() {
   }
 
   return (
-    <div className="bg-white border border-white/10 rounded-[22px] p-6 sm:p-8 shadow-2xs">
+    <div className="bg-[#1B2522] border border-white/10 rounded-[22px] p-6 sm:p-8 shadow-2xs">
       <h2 className="text-xs font-bold tracking-wider text-white uppercase mb-6">
         Your Conversions
       </h2>
@@ -67,7 +67,7 @@ export default async function AffiliateConversionsPage() {
             </thead>
             <tbody>
               {conversions.map((conversion) => (
-                <tr key={conversion.id} className="border-b border-[#F1F5F9] text-slate-200 hover:bg-[#121917]/50 transition-colors">
+                <tr key={conversion.id} className="border-b border-white/10 text-slate-200 hover:bg-[#121917]/50 transition-colors">
                   <td className="py-3.5 px-4 text-xs font-medium">{formatDate(conversion.createdAt)}</td>
                   <td className="py-3.5 px-4 text-xs font-mono">{formatUsd(conversion.orderSubtotal)}</td>
                   <td className="py-3.5 px-4 text-xs font-mono font-bold text-white">{formatUsd(conversion.commissionAmount)}</td>

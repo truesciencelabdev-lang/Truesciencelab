@@ -1165,9 +1165,9 @@ export interface PayoutRequest {
    * Amount requested in dollars
    */
   amount: number;
-  payoutMethod: 'zelle' | 'cashapp' | 'applepay';
+  payoutMethod: 'paypal' | 'bank_transfer' | 'crypto';
   /**
-   * Phone number, CashTag, or ApplePay ID
+   * PayPal email, bank details or wallet address
    */
   payoutDetails: string;
   status: 'pending' | 'approved' | 'paid' | 'rejected';

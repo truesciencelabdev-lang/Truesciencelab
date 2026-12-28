@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { sql } from '@payloadcms/db-postgres/drizzle'
 
 export const PayoutRequests: CollectionConfig = {
   slug: 'payout-requests',
@@ -37,14 +38,18 @@ export const PayoutRequests: CollectionConfig = {
     {
       name: 'payoutMethod',
       type: 'select',
-      options: ['zelle', 'cashapp', 'applepay'],
+      options: [
+        { label: 'PayPal', value: 'paypal' },
+        { label: 'Bank transfer (ACH)', value: 'bank_transfer' },
+        { label: 'Crypto (USDC / USDT)', value: 'crypto' },
+      ],
       required: true,
     },
     {
       name: 'payoutDetails',
       type: 'text',
       required: true,
-      admin: { description: 'Phone number, CashTag, or ApplePay ID' },
+      admin: { description: 'PayPal email, bank details or wallet address' },
     },
     {
       name: 'status',
@@ -58,6 +63,25 @@ export const PayoutRequests: CollectionConfig = {
     { name: 'adminNotes', type: 'textarea' },
     { name: 'rejectionReason', type: 'textarea' },
   ],
-  // TODO: port afterChange hook (afterPayoutRequestChange) that creates an AffiliatePayouts
-  // record and updates Affiliates.totalCommissionRequested when status changes.
+  hooks: {
+    afterChange: [
+      // Marking a request "paid" moves the money from the affiliate's approved balance to paid so far.
+      // Working from the difference also puts it back if the status is changed away from "paid" again.
+      async ({ doc, previousDoc, req }) => {
+        const paidAmount = (d: any) => (d?.status === 'paid' ? Number(d.amount) || 0 : 0)
+        const delta = paidAmount(doc) - paidAmount(previousDoc)
+        if (!delta) return doc
+        const affiliateId = typeof doc.affiliate === 'object' ? doc.affiliate.id : doc.affiliate
+        // Same transaction as the status change, so the two can't get out of step.
+        const adapter = req.payload.db as any
+        const db = adapter.sessions?.[String(await req.transactionID)]?.db ?? adapter.drizzle
+        await db.execute(sql`
+          UPDATE affiliates SET
+            total_commission_approved = COALESCE(total_commission_approved, 0) - ${delta},
+            total_commission_paid = COALESCE(total_commission_paid, 0) + ${delta}
+          WHERE id = ${affiliateId}`)
+        return doc
+      },
+    ],
+  },
 }

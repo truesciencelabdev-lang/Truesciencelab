@@ -109,7 +109,7 @@ export interface PayoutRequest {
   id?: string | number;
   affiliate: string | number;
   amount: number;
-  payoutMethod: "zelle" | "cashapp" | "applepay";
+  payoutMethod: "paypal" | "bank_transfer" | "crypto";
   payoutDetails: string;
   status?: "pending" | "approved" | "paid" | "rejected" | null;
   processedAt?: string | null;

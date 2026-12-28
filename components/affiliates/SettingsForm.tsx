@@ -45,7 +45,7 @@ export default function SettingsForm({ affiliate }: { affiliate: Affiliate }) {
           name="displayName"
           type="text"
           defaultValue={affiliate.displayName ?? ""}
-          className="w-full px-4 py-2.5 bg-[#121917] border border-white/10 rounded-xl text-sm text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0B0F0E] focus:ring-1 focus:ring-[#0B0F0E] transition-all"
+          className="w-full px-4 py-2.5 bg-[#121917] border border-white/10 rounded-xl text-sm text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-trl-teal focus:ring-1 focus:ring-trl-teal transition-all"
         />
       </div>
 
@@ -58,7 +58,7 @@ export default function SettingsForm({ affiliate }: { affiliate: Affiliate }) {
           name="websiteUrl"
           type="url"
           defaultValue={affiliate.websiteUrl ?? ""}
-          className="w-full px-4 py-2.5 bg-[#121917] border border-white/10 rounded-xl text-sm text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0B0F0E] focus:ring-1 focus:ring-[#0B0F0E] transition-all"
+          className="w-full px-4 py-2.5 bg-[#121917] border border-white/10 rounded-xl text-sm text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-trl-teal focus:ring-1 focus:ring-trl-teal transition-all"
         />
       </div>
 
@@ -76,7 +76,7 @@ export default function SettingsForm({ affiliate }: { affiliate: Affiliate }) {
                 type="url"
                 defaultValue={socialByPlatform.get(platform.key) ?? ""}
                 placeholder="https://"
-                className="w-full px-3.5 py-2 bg-[#121917] border border-white/10 rounded-xl text-xs sm:text-sm text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0B0F0E] focus:ring-1 focus:ring-[#0B0F0E] transition-all"
+                className="w-full px-3.5 py-2 bg-[#121917] border border-white/10 rounded-xl text-xs sm:text-sm text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-trl-teal focus:ring-1 focus:ring-trl-teal transition-all"
               />
             </div>
           ))}
@@ -91,7 +91,7 @@ export default function SettingsForm({ affiliate }: { affiliate: Affiliate }) {
           id="payoutCurrency"
           name="payoutCurrency"
           defaultValue={affiliate.payoutCurrency ?? "USD"}
-          className="w-full px-4 py-2.5 bg-[#121917] border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-[#0B0F0E] focus:ring-1 focus:ring-[#0B0F0E] transition-all"
+          className="w-full px-4 py-2.5 bg-[#121917] border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-trl-teal focus:ring-1 focus:ring-trl-teal transition-all"
         >
           {["USD", "BTC", "ETH", "USDT_ERC20", "USDT_TRC20", "STORE_CREDIT"].map((currency) => (
             <option key={currency} value={currency}>
@@ -101,13 +101,13 @@ export default function SettingsForm({ affiliate }: { affiliate: Affiliate }) {
         </select>
       </div>
 
-      <div className="space-y-3.5 pt-2 border-t border-[#F1F5F9]">
+      <div className="space-y-3.5 pt-2 border-t border-white/10">
         <h3 className="text-xs font-semibold uppercase tracking-wider text-white">Preferred Payout Method</h3>
         <select
           id="payoutMethodType"
           name="payoutMethodType"
           defaultValue={primaryMethod?.type ?? ""}
-          className="w-full px-4 py-2.5 bg-[#121917] border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-[#0B0F0E] focus:ring-1 focus:ring-[#0B0F0E] transition-all"
+          className="w-full px-4 py-2.5 bg-[#121917] border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-trl-teal focus:ring-1 focus:ring-trl-teal transition-all"
         >
           <option value="">None chosen</option>
           <option value="paypal">PayPal</option>
@@ -130,7 +130,7 @@ export default function SettingsForm({ affiliate }: { affiliate: Affiliate }) {
               name="paypalEmail"
               type="email"
               defaultValue={primaryMethod?.paypalEmail ?? ""}
-              className="w-full px-3.5 py-2 bg-[#121917] border border-white/10 rounded-xl text-xs sm:text-sm text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0B0F0E] focus:ring-1 focus:ring-[#0B0F0E] transition-all"
+              className="w-full px-3.5 py-2 bg-[#121917] border border-white/10 rounded-xl text-xs sm:text-sm text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-trl-teal focus:ring-1 focus:ring-trl-teal transition-all"
             />
           </div>
           <div>
@@ -142,7 +142,7 @@ export default function SettingsForm({ affiliate }: { affiliate: Affiliate }) {
               name="walletAddress"
               type="text"
               defaultValue={primaryMethod?.walletAddress ?? ""}
-              className="w-full px-3.5 py-2 bg-[#121917] border border-white/10 rounded-xl text-xs sm:text-sm text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0B0F0E] focus:ring-1 focus:ring-[#0B0F0E] transition-all"
+              className="w-full px-3.5 py-2 bg-[#121917] border border-white/10 rounded-xl text-xs sm:text-sm text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-trl-teal focus:ring-1 focus:ring-trl-teal transition-all"
             />
           </div>
         </div>
@@ -151,7 +151,7 @@ export default function SettingsForm({ affiliate }: { affiliate: Affiliate }) {
       <button
         type="submit"
         disabled={isPending}
-        className="inline-flex items-center justify-center gap-2 px-7 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-[#0B0F0E] hover:bg-trl-tealDark disabled:opacity-60 disabled:cursor-not-allowed rounded-full shadow-xs transition-all cursor-pointer"
+        className="inline-flex items-center justify-center gap-2 px-7 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-[#0B0F0E] border border-white/20 hover:bg-trl-tealDark disabled:opacity-60 disabled:cursor-not-allowed rounded-full shadow-xs transition-all cursor-pointer"
       >
         {isPending ? (
           <>

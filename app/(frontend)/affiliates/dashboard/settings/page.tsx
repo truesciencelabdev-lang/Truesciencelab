@@ -11,7 +11,7 @@ export default async function AffiliateSettingsPage() {
   if (!affiliate) return null;
 
   return (
-    <div className="bg-white border border-white/10 rounded-[22px] p-6 sm:p-8 shadow-2xs max-w-2xl">
+    <div className="bg-[#1B2522] border border-white/10 rounded-[22px] p-6 sm:p-8 shadow-2xs max-w-2xl">
       <h2 className="text-xs font-bold tracking-wider text-white uppercase mb-6">
         Profile and Payout Settings
       </h2>

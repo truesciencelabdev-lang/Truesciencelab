@@ -35,7 +35,7 @@ export default function PayoutRequestForm({ minimumThreshold }: { minimumThresho
           step="0.01"
           min={minimumThreshold}
           required
-          className="w-full px-4 py-2.5 bg-[#121917] border border-white/10 rounded-xl text-sm text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0B0F0E] focus:ring-1 focus:ring-[#0B0F0E] transition-all"
+          className="w-full px-4 py-2.5 bg-[#121917] border border-white/10 rounded-xl text-sm text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-trl-teal focus:ring-1 focus:ring-trl-teal transition-all"
           placeholder="0.00"
         />
       </div>
@@ -49,7 +49,7 @@ export default function PayoutRequestForm({ minimumThreshold }: { minimumThresho
           name="payoutMethod"
           required
           defaultValue="paypal"
-          className="w-full px-4 py-2.5 bg-[#121917] border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-[#0B0F0E] focus:ring-1 focus:ring-[#0B0F0E] transition-all"
+          className="w-full px-4 py-2.5 bg-[#121917] border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-trl-teal focus:ring-1 focus:ring-trl-teal transition-all"
         >
           <option value="paypal">PayPal</option>
           <option value="bank_transfer">ACH Direct Deposit / Bank Transfer</option>
@@ -66,7 +66,7 @@ export default function PayoutRequestForm({ minimumThreshold }: { minimumThresho
           name="payoutDetails"
           type="text"
           required
-          className="w-full px-4 py-2.5 bg-[#121917] border border-white/10 rounded-xl text-sm text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0B0F0E] focus:ring-1 focus:ring-[#0B0F0E] transition-all"
+          className="w-full px-4 py-2.5 bg-[#121917] border border-white/10 rounded-xl text-sm text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-trl-teal focus:ring-1 focus:ring-trl-teal transition-all"
           placeholder="Details for the method you selected above"
         />
       </div>
@@ -79,7 +79,7 @@ export default function PayoutRequestForm({ minimumThreshold }: { minimumThresho
           id="notes"
           name="notes"
           rows={2}
-          className="w-full px-4 py-2.5 bg-[#121917] border border-white/10 rounded-xl text-sm text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0B0F0E] focus:ring-1 focus:ring-[#0B0F0E] transition-all resize-none"
+          className="w-full px-4 py-2.5 bg-[#121917] border border-white/10 rounded-xl text-sm text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-trl-teal focus:ring-1 focus:ring-trl-teal transition-all resize-none"
           placeholder="e.g. Commission approved in November 2026"
         />
       </div>
@@ -87,7 +87,7 @@ export default function PayoutRequestForm({ minimumThreshold }: { minimumThresho
       <button
         type="submit"
         disabled={isPending}
-        className="inline-flex items-center justify-center gap-2 px-7 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-[#0B0F0E] hover:bg-trl-tealDark disabled:opacity-60 disabled:cursor-not-allowed rounded-full shadow-xs transition-all cursor-pointer"
+        className="inline-flex items-center justify-center gap-2 px-7 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-[#0B0F0E] border border-white/20 hover:bg-trl-tealDark disabled:opacity-60 disabled:cursor-not-allowed rounded-full shadow-xs transition-all cursor-pointer"
       >
         {isPending ? (
           <>

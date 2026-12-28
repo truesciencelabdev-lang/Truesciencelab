@@ -16,7 +16,7 @@ export default async function AffiliateLinksPage() {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white border border-white/10 rounded-[22px] p-6 sm:p-8 shadow-2xs">
+      <div className="bg-[#1B2522] border border-white/10 rounded-[22px] p-6 sm:p-8 shadow-2xs">
         <h2 className="text-xs font-bold tracking-wider text-white uppercase mb-2">
           Your Shareable Link
         </h2>
@@ -38,7 +38,7 @@ export default async function AffiliateLinksPage() {
         )}
       </div>
 
-      <div className="bg-white border border-white/10 rounded-[22px] p-6 sm:p-8 shadow-2xs">
+      <div className="bg-[#1B2522] border border-white/10 rounded-[22px] p-6 sm:p-8 shadow-2xs">
         <h2 className="text-xs font-bold tracking-wider text-white uppercase mb-2">
           Your Audience Discount Code
         </h2>

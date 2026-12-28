@@ -29,13 +29,20 @@ export async function trackAffiliateConversion(args: {
     collection: "affiliates",
     where: { couponCode: { equals: couponCode }, status: { equals: "approved" } },
     limit: 1,
+    depth: 1, // loads the affiliate's user, for their email
     overrideAccess: true,
   });
   const affiliate = affiliateResult.docs?.[0];
   if (!affiliate) return;
 
+  // No commission on an affiliate's own order: signed in to their account, or checking out as a
+  // guest with its email address.
+  const owner: any = affiliate.user;
+  const ownerId = typeof owner === "object" ? owner?.id : owner;
+  const ownerEmail = String(owner?.email ?? "").trim().toLowerCase();
   const selfReferral =
-    !!args.customerUserId && String(affiliate.user) === String(args.customerUserId);
+    (!!args.customerUserId && String(ownerId) === String(args.customerUserId)) ||
+    (!!ownerEmail && String(args.customerEmail ?? "").trim().toLowerCase() === ownerEmail);
 
   // Idempotent: never record a second conversion for the same order.
   const existing = await payload.find({
@@ -82,7 +89,7 @@ export async function trackAffiliateConversion(args: {
   await (payload.db as any).drizzle
     .execute(sql`
       UPDATE affiliates SET
-        total_conversions = COALESCE(total_conversions, 0) + 1,
+        total_conversions = COALESCE(total_conversions, 0) + ${selfReferral ? 0 : 1},
         total_revenue = COALESCE(total_revenue, 0) + ${selfReferral ? 0 : eligibleSubtotal},
         total_commission_pending = COALESCE(total_commission_pending, 0) + ${commissionAmount}
       WHERE id = ${affiliate.id}`)

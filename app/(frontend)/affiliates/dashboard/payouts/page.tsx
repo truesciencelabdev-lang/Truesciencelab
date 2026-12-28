@@ -10,10 +10,10 @@ import PayoutRequestForm from "@/components/affiliates/PayoutRequestForm";
 export const dynamic = "force-dynamic";
 
 const statusStyles: Record<string, string> = {
-  pending: "text-amber-800 bg-amber-500/10 border-amber-400/30",
-  approved: "text-emerald-800 bg-emerald-500/10 border-emerald-400/30",
+  pending: "text-amber-300 bg-amber-500/10 border-amber-400/30",
+  approved: "text-emerald-300 bg-emerald-500/10 border-emerald-400/30",
   paid: "text-cyan-300 bg-cyan-500/10 border-cyan-400/30 font-bold",
-  rejected: "text-rose-800 bg-rose-500/10 border-rose-400/30",
+  rejected: "text-rose-300 bg-rose-500/10 border-rose-400/30",
 };
 
 export default async function AffiliatePayoutsPage() {
@@ -51,7 +51,7 @@ export default async function AffiliatePayoutsPage() {
   return (
     <div className="space-y-6">
       {/* Available balance card */}
-      <div className="bg-white border border-white/10 rounded-[22px] p-6 sm:p-8 shadow-2xs">
+      <div className="bg-[#1B2522] border border-white/10 rounded-[22px] p-6 sm:p-8 shadow-2xs">
         <h2 className="text-xs font-bold tracking-wider text-white uppercase mb-1">
           Available to Request
         </h2>
@@ -64,7 +64,7 @@ export default async function AffiliatePayoutsPage() {
       </div>
 
       {/* Request payout */}
-      <div className="bg-white border border-white/10 rounded-[22px] p-6 sm:p-8 shadow-2xs">
+      <div className="bg-[#1B2522] border border-white/10 rounded-[22px] p-6 sm:p-8 shadow-2xs">
         <h2 className="text-xs font-bold tracking-wider text-white uppercase mb-6">
           Request a Payout
         </h2>
@@ -72,7 +72,7 @@ export default async function AffiliatePayoutsPage() {
       </div>
 
       {/* Payout history */}
-      <div className="bg-white border border-white/10 rounded-[22px] p-6 sm:p-8 shadow-2xs">
+      <div className="bg-[#1B2522] border border-white/10 rounded-[22px] p-6 sm:p-8 shadow-2xs">
         <h2 className="text-xs font-bold tracking-wider text-white uppercase mb-6">
           Payout History
         </h2>
@@ -99,10 +99,12 @@ export default async function AffiliatePayoutsPage() {
               </thead>
               <tbody>
                 {payoutRequests.map((req) => (
-                  <tr key={req.id} className="border-b border-[#F1F5F9] text-slate-200 hover:bg-[#121917]/50 transition-colors">
+                  <tr key={req.id} className="border-b border-white/10 text-slate-200 hover:bg-[#121917]/50 transition-colors">
                     <td className="py-3.5 px-4 text-xs font-medium">{formatDate(req.createdAt)}</td>
                     <td className="py-3.5 px-4 text-xs font-mono font-bold text-white">{formatUsd(req.amount)}</td>
-                    <td className="py-3.5 px-4 text-xs capitalize">{req.payoutMethod}</td>
+                    <td className="py-3.5 px-4 text-xs">
+                      {{ paypal: "PayPal", bank_transfer: "Bank transfer", crypto: "Crypto" }[req.payoutMethod] ?? req.payoutMethod}
+                    </td>
                     <td className="py-3.5 px-4">
                       <span
                         className={`inline-block px-2.5 py-0.5 text-[10px] font-bold rounded-full border uppercase tracking-wider ${
